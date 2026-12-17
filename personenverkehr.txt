@@ -1,0 +1,289 @@
+# Echte Fahrpläne PERSONENVERKEHR – gesammelt für eine spätere Erweiterung ("Privatverkehr").
+# Wird vom Personenverkehr-Modus in fracht.html benutzt.
+#
+# Recherche am 17.12.2026 (seit 13.12.2026 gilt der europäische Fahrplan 2027).
+# Format wie fahrplaene.txt, Verkehrsmittel: Zug, Nachtzug, Fernbus, Fähre, Flug.
+#   ORT: Stunden seit Abfahrt am ersten Halt (echte Fahrzeit, Zeitzonen herausgerechnet; Abfahrt = Ortszeit)
+# Quellen: Betreiber-Seiten (ÖBB, DB, Eurostar, P&O, Color Line, Flix), seat61.com (Fahrplanseite von Mark Smith, Fahrplan 2027),
+#          info.flightmapper.net (Flugpläne mit Gültigkeit, Winterflugplan ab 25.10.2026).
+# Für später nötig: ein Gültigkeitsfeld je Verbindung (Bauarbeiten 2027, z. B. Rosenheim–Salzburg 8.2.–9.7.2027).
+
+# ============================================================ ZUG (Tag)
+[RJX-SZG-WIE] Railjet Xpress Salzburg–Wien | ÖBB | Zug | täglich, 2 pro Stunde | Preis ab: 19,90 € | Quelle: https://www.oebb.at/en/fahrplan/fernreisen-oesterreich ; https://www.seat61.com/international-trains/trains-from-Salzburg.htm (Stand 17.12.2026)
+SZG: 0
+LNZ: 1.13
+WIE: 2.42
+# Linz-Zeit aus Beispielzug 18:07 -> 19:15, Gesamtzeit schnellster RJX laut ÖBB (2:25 h); Züge mit mehr Halten 2:54 h.
+
+[RJ-WIE-ZUR] Railjet Wien–Salzburg–Zürich (Arlberg) | ÖBB | Zug | täglich, Abfahrt 05:28 09:28 13:28 15:28 | Preis ab: 39,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+SZG: 2.47
+ZUR: 7.87
+# Bauzeit 8.2.–9.7.2027: ab 07:28 11:28 13:28, 9:52 h.
+
+[RJ-MUC-WIE] Railjet München–Salzburg–Wien | ÖBB | Zug | täglich, Abfahrt 07:22 09:28 11:27 13:28 15:28 17:29 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Munich.htm (Stand 17.12.2026)
+MUC: 0
+SZG: 1.5
+WIE: 4.07
+# Salzburg-Wert = "Railjet ab 1h30" (Seat61). 8.2.–9.7.2027 über Passau ohne Salzburg.
+
+[RJ-SZG-INN] Railjet Salzburg–Innsbruck | ÖBB | Zug | täglich, Abfahrt 06:56 10:56 (weitere stündlich) | Preis ab: 9,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Salzburg.htm (Stand 17.12.2026)
+SZG: 0
+INN: 1.8
+
+[RJ-SZG-VRN] Railjet Salzburg–Innsbruck–Verona (Umstieg Innsbruck) | ÖBB/DB | Zug | täglich, Abfahrt 06:56 08:56 10:56 12:56 14:56 | Preis ab: 29,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Salzburg.htm (Stand 17.12.2026)
+SZG: 0
+INN: 1.8
+VRN: 6.0
+
+[RJ83] Railjet München–Innsbruck–Verona–Bologna | ÖBB/DB/Trenitalia | Zug | täglich, Abfahrt 09:32 13:32 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/trains-and-routes/munich-to-venice-by-eurocity-train.htm (Stand 17.12.2026)
+MUC: 0
+INN: 1.93
+VRN: 5.48
+BLQ: 6.6
+# Bologna-Ankunft aus Tabellenlayout erschlossen (bitte prüfen).
+
+[RJ85] Railjet München–Verona–Venedig | ÖBB/DB/Trenitalia | Zug | täglich, Abfahrt 07:32 11:32 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/trains-and-routes/munich-to-venice-by-eurocity-train.htm (Stand 17.12.2026)
+MUC: 0
+INN: 1.93
+VRN: 5.43
+VCE: 6.88
+
+[RJ-WIE-BUD] Railjet Wien–Budapest Keleti | ÖBB/MÁV | Zug | täglich, Abfahrt 07:40 09:40 11:40 13:40 15:40 17:40 18:42 21:40 | Preis ab: 19,90 € | Quelle: https://www.seat61.com/trains-and-routes/vienna-to-budapest-by-train.htm (Stand 17.12.2026)
+WIE: 0
+BUD: 2.82
+
+[RJ-WIE-PRG] Railjet/Comfortjet Wien–Brno–Praha | ÖBB/ČD | Zug | täglich, alle 2 h, z. B. Abfahrt 05:10 17:10 | Preis ab: 14,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+BNO: 1.5
+PRG: 4.22
+
+[REX-WIE-BTS] REX Wien–Bratislava | ÖBB/ZSSK | Zug | stündlich | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+BTS: 0.93
+
+[RJ-WIE-KLU] Railjet Wien–Graz–Klagenfurt (Koralmbahn) | ÖBB | Zug | täglich, 26 pro Tag | Quelle: https://www.oebb.at/en/fahrplan/fernreisen-oesterreich ; https://www.oebb.at/de/neuigkeiten/fahrplan-2026 (Stand 17.12.2026)
+WIE: 0
+GRZ: 2.6
+KLU: 3.17
+# Graz-Wert aus Bauzeit-Folder 2026, Gesamtzeit laut ÖBB 3:10 h (gemischte Quellen).
+
+[RJX-GRZ-KLU] RJX Graz–Klagenfurt (Koralmbahn) | ÖBB | Zug | stündlich | Quelle: https://www.oebb.at/en/fahrplan/fernreisen-oesterreich (Stand 17.12.2026)
+GRZ: 0
+KLU: 0.68
+
+[RJ-WIE-VCE] Railjet Wien–Venedig | ÖBB | Zug | täglich, Abfahrt 08:53 12:53 | Preis ab: 28,30 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+VCE: 7.17
+
+[EC-EMONA] EC Emona Wien–Ljubljana | ÖBB/SŽ | Zug | täglich, Abfahrt 07:53 | Preis ab: 23,30 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+LJU: 6.0
+
+[EC-CROATIA] EC Croatia Wien–Zagreb | ÖBB/HŽ | Zug | täglich, Abfahrt 15:53 | Preis ab: 28,60 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+ZAG: 6.63
+
+[ICE-BELVEDERE] ICE Wien–Berlin (über Nürnberg) | DB/ÖBB | Zug | täglich ab 19.12.2026, Abfahrt 08:13 12:13 | Preis ab: 37,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+BER: 7.87
+
+[EC-SOBIESKI] EC Wien–Warszawa | PKP/ÖBB | Zug | täglich, Abfahrt 06:10 14:10 | Preis ab: 42,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+WAW: 7.72
+
+[EC-KRK] EC Wien–Kraków | PKP/ČD/ÖBB | Zug | täglich, Abfahrt 08:10 12:10 16:10 | Preis ab: 32,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+KRK: 5.65
+
+[TGV-MUC-PAR] TGV München–Paris Est | SNCF/DB | Zug | täglich, Abfahrt 06:51 | Preis ab: 49,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Munich.htm (Stand 17.12.2026; Sa/So auch 14:29)
+MUC: 0
+PAR: 5.25
+
+[EC-MUC-ZUR] EC München–Zürich | SBB/DB | Zug | täglich, 6 pro Tag | Preis ab: 18,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Munich.htm (Stand 17.12.2026)
+MUC: 0
+ZUR: 3.5
+
+[EC-ZUR-MIL] EC Zürich–Mailand (Gotthard) | SBB/Trenitalia | Zug | täglich, mehrmals täglich | Quelle: https://www.seat61.com/trains-and-routes/switzerland-to-italy-by-train.htm ; https://widgets.oev-info.ch/publikation/jahresfpl/600.pdf (Stand 17.12.2026)
+ZUR: 0
+MIL: 3.3
+
+[EUROSTAR-PAR-LON] Eurostar Paris–London | Eurostar | Zug | täglich, alle 1–2 h | Quelle: https://www.seat61.com/trains-and-routes/london-to-paris-by-eurostar.htm (Stand 17.12.2026)
+PAR: 0
+LON: 2.3
+
+[EUROSTAR-LON-AMS] Eurostar London–Brüssel–Amsterdam | Eurostar | Zug | Mo Di Mi Do Fr, Abfahrt 06:16 08:16 11:04 15:04 18:04 | Preis ab: 51 £ | Quelle: https://www.seat61.com/trains-and-routes/direct-eurostar-london-to-amsterdam.htm (Stand 17.12.2026; Sa 08:16 11:04 15:04, So zusätzlich 18:04)
+LON: 0
+BRU: 1.93
+AMS: 4.07
+
+[EUROSTAR-AMS-LON] Eurostar Amsterdam–Brüssel–London | Eurostar | Zug | Mo Di Mi Do Fr, Abfahrt 06:40 10:40 14:40 16:40 18:40 | Preis ab: 51 £ | Quelle: https://www.seat61.com/trains-and-routes/direct-eurostar-london-to-amsterdam.htm (Stand 17.12.2026; Sa 08:40 12:40 16:40)
+AMS: 0
+BRU: 2.2
+LON: 4.28
+
+[EUROSTAR-PAR-BRU] Eurostar Paris–Brüssel | Eurostar | Zug | täglich, etwa stündlich | Preis ab: 29 € | Quelle: https://www.seat61.com/international-trains/trains-from-Paris.htm (Stand 17.12.2026)
+PAR: 0
+BRU: 1.42
+
+[TGV-PAR-BCN] TGV Paris–Barcelona | SNCF/Renfe | Zug | täglich, Abfahrt 06:56 14:42 | Preis ab: 39 € | Quelle: https://www.seat61.com/international-trains/trains-from-Paris.htm (Stand 17.12.2026)
+PAR: 0
+BCN: 6.92
+
+[FR-PAR-MIL] Frecciarossa Paris–Mailand | Trenitalia France | Zug | täglich, Abfahrt 07:30 15:26 | Preis ab: 35 € | Quelle: https://www.seat61.com/international-trains/trains-from-Paris.htm (Stand 17.12.2026)
+PAR: 0
+MIL: 6.68
+
+[FR-PAR-MRS] Frecciarossa Paris–Marseille | Trenitalia France | Zug | täglich, Abfahrt 05:55 11:15 14:26 19:04 | Preis ab: 27 € | Quelle: https://trenitalia.fr/wp-content/uploads/2026/03/Trenitalia-France_dossier-de-presse-2026.pdf (Zeiten vom Start 2025)
+PAR: 0
+MRS: 3.4
+
+[ICE-FRA-KOE] ICE Frankfurt–Köln | DB | Zug | täglich, 39 pro Tag | Preis ab: 22,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/frankfurt/koeln.shtml (Stand 16.12.2026)
+FRA: 0
+KOE: 1.08
+
+[ICE-BER-HAM] ICE/RJ Berlin–Hamburg | DB/ÖBB | Zug | täglich, 40 pro Tag | Preis ab: 35,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/berlin/hamburg.shtml (Stand 16.12.2026)
+BER: 0
+HAM: 1.77
+
+[AVE-MAD-BCN] AVE Madrid–Barcelona | Renfe (auch iryo, Ouigo) | Zug | täglich, 20 pro Tag | Preis ab: 17,05 € | Quelle: https://www.seat61.com/trains-and-routes/barcelona-to-madrid-by-train.htm (Stand 17.12.2026)
+MAD: 0
+BCN: 2.5
+
+[X2000-STO-CPH] X2000 Stockholm–Kopenhagen | SJ | Zug | täglich, Abfahrt 15:21 | Preis ab: 346 SEK | Quelle: https://www.seat61.com/international-trains/trains-from-Stockholm.htm (Stand 17.12.2026; derzeit teils Ersatz mit Umstieg Malmö)
+STO: 0
+CPH: 5.2
+
+# ============================================================ NACHTZUG
+[NJ-WIE-HAM] Nightjet Wien–Linz–Hamburg/Amsterdam | ÖBB | Nachtzug | täglich, Abfahrt 20:04 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+LNZ: 1.0
+HAM: 12.57
+AMS: 13.92
+
+[NJ-HAM-WIE] Nightjet Hamburg–Wien | ÖBB | Nachtzug | täglich, Abfahrt 20:28 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Hamburg.htm (Stand 17.12.2026)
+HAM: 0
+WIE: 12.83
+
+[NJ-WIE-ROM] Nightjet Wien–Bologna–Florenz–Rom | ÖBB | Nachtzug | täglich, Abfahrt 20:05 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026; 5.5.–28.8.2027 nur bis Bologna)
+WIE: 0
+BLQ: 9.55
+FLR: 10.72
+ROM: 14.0
+
+[NJ-MUC-ROM] Nightjet München–Bologna–Florenz–Rom | ÖBB | Nachtzug | täglich, Abfahrt 20:07 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Munich.htm (Stand 17.12.2026; nicht 7.2.–4.5.2027)
+MUC: 0
+BLQ: 9.52
+FLR: 10.68
+ROM: 13.97
+
+[NJ-WIE-ZUR] Nightjet Wien–Zürich | ÖBB | Nachtzug | täglich, Abfahrt 21:39 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+ZUR: 10.68
+
+[NJ-WIE-BER] Nightjet Wien–Berlin | ÖBB | Nachtzug | täglich, Abfahrt 22:10 | Preis ab: 49,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+WIE: 0
+BER: 9.52
+
+[NJ-WIE-BRU] Nightjet Wien–Salzburg–Brüssel | ÖBB | Nachtzug | Di Do So, Abfahrt 19:36 | Preis ab: 49,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026; ab Salzburg nicht 5.2.–10.7.2027)
+WIE: 0
+SZG: 2.7
+BRU: 14.38
+
+[EN-CHOPIN] EN Chopin Wien–Kraków / Warszawa (Kurswagen) | PKP/ÖBB | Nachtzug | Abfahrt 23:19 | Preis ab: 43,50 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026; Verkehrstage nicht angegeben, zwei getrennte Äste)
+WIE: 0
+KRK: 7.85
+WAW: 9.45
+
+[EN-KALMAN] EN Kálmán Imre München–Wien | ÖBB/MÁV | Nachtzug | täglich, Abfahrt 23:53 | Preis ab: 49,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Munich.htm (Stand 17.12.2026)
+MUC: 0
+WIE: 6.68
+
+# ============================================================ FERNBUS (Flix zeigt nur Kennzahlen, keine Einzelfahrpläne)
+[FLIX-MUC-PRG] FlixBus München–Praha | Flix | Fernbus | täglich, 10 pro Tag | Preis ab: 29,38 € | Quelle: https://global.flixbus.com/bus-routes/bus-munich-prague (Stand 17.12.2026)
+MUC: 0
+PRG: 4.75
+
+[FLIX-WIE-BUD] FlixBus Wien–Budapest | Flix | Fernbus | täglich, 30 pro Tag | Preis ab: 21,88 € | Quelle: https://global.flixbus.com/bus-routes/bus-vienna-budapest (Stand 17.12.2026)
+WIE: 0
+BUD: 2.75
+
+[FLIX-SZG-ZAG] FlixBus Salzburg–Zagreb | Flix | Fernbus | täglich, 4 pro Tag | Preis ab: 31,38 € | Quelle: https://global.flixbus.com/bus-routes/bus-salzburg-zagreb (Stand 17.12.2026; kürzeste Fahrzeit)
+SZG: 0
+ZAG: 6.33
+
+# FlixBus Salzburg–Wien: weggelassen, die Flix-Seite widerspricht sich selbst (2:30 h und 6:30 h).
+
+# ============================================================ FÄHRE
+[CL-KIE-OSL] Color Line Kiel–Oslo | Color Line | Fähre | täglich, Abfahrt 14:00 | Quelle: https://colorline.com/kiel-oslo/facts (Stand 17.12.2026; Oslo–Kiel gleiche Zeiten)
+KIE: 0
+OSL: 20.0
+
+[TL-HEL-TLL] Tallink Shuttle Helsinki–Tallinn | Tallink Silja | Fähre | täglich, Abfahrt 07:30 10:30 13:30 16:30 19:30 22:30 | Quelle: https://tallink.com/travelling/one-way/helsinki-tallinn-ferry (Zeiten über Omio, Stand 17.12.2026)
+HEL: 0
+TLL: 2.0
+
+[SILJA-HEL-STO] Silja Line Helsinki–Mariehamn–Stockholm | Tallink Silja | Fähre | täglich, Abfahrt 16:45 | Quelle: https://www.myhelsinki.fi/?p=83318 (Tourismus-Quelle, Stand 17.12.2026)
+HEL: 0
+STO: 18.0
+
+[PO-DOV-CAL] P&O Ferries Dover–Calais | P&O Ferries | Fähre | täglich, Abfahrt 03:30 06:15 08:15 09:45 11:30 13:40 15:05 16:40 18:50 20:45 23:55 | Quelle: https://www.poferries.com/en/routes/dover-to-calais/timetables (Stand 17.12.2026)
+DOV: 0
+CAL: 1.5
+
+[STENA-HOL-DUB] Stena Line Holyhead–Dublin | Stena Line | Fähre | täglich, Abfahrt 02:15 14:45 20:30 | Preis ab: ca. 36 £ | Quelle: https://www.seat61.com/train-and-ferry-to-dublin.htm (aktualisiert 07.12.2026)
+HOL: 0
+DUB: 3.25
+
+[BAL-BCN-PMI] Baleària Barcelona–Palma | Baleària | Fähre | täglich, Abfahrt 22:15 | Preis ab: 35 € | Quelle: https://www.ferryhopper.com/en/blog/featured/balearia-barcelona-mallorca (Aggregator, Stand 17.12.2026)
+BCN: 0
+PMI: 7.25
+
+[MIN-ATH-HER] Minoan Lines Piräus–Heraklion | Minoan Lines | Fähre | täglich, Abfahrt 21:00 | Quelle: https://www.gtp.gr/ferries/piraeusport/heraklioport (Stand 17.12.2026; Minoan-Fahrplanstand 2024)
+ATH: 0
+HER: 9.5
+
+# ============================================================ FLUG (info.flightmapper.net, abgerufen 17.12.2026)
+[LH1103] Lufthansa Salzburg–Frankfurt | Lufthansa | Flug | Di Mi Do Fr Sa So, Abflug 10:30 | Quelle: https://info.flightmapper.net/route/Lufthansa_LH_SZG_FRA (Sommer 2026; Winter 2026/27 nicht gelesen)
+SZG: 0
+FRA: 1.0
+
+[OS199] Austrian Wien–Frankfurt | Austrian | Flug | täglich, Abflug 06:00 07:00 | Quelle: https://info.flightmapper.net/route/Austrian_OS_VIE_FRA (Stand 17.12.2026; weitere Flüge nicht erfasst)
+WIE: 0
+FRA: 1.5
+
+[OS335] Austrian Wien–London Heathrow | Austrian | Flug | Mo Di Mi Do Fr Sa, Abflug 12:35 | Quelle: https://info.flightmapper.net/route/Austrian_OS_VIE_LHR (Stand 17.12.2026; So 11:35)
+WIE: 0
+LON: 2.5
+
+[TK1884] Turkish Airlines Wien–Istanbul | Turkish Airlines | Flug | täglich, Abflug 10:00 | Quelle: https://info.flightmapper.net/route/Turkish_Airlines_TK_VIE_IST (Stand 17.12.2026)
+WIE: 0
+IST: 2.33
+
+[EK128] Emirates Wien–Dubai | Emirates | Flug | täglich, Abflug 14:55 | Quelle: https://info.flightmapper.net/route/Emirates_EK_VIE_DXB (Stand 17.12.2026; EK126 21:45)
+WIE: 0
+DXB: 5.5
+
+[OS5] Austrian Wien–Bangkok | Austrian | Flug | Mo Mi Fr So, Abflug 20:15 | Quelle: https://info.flightmapper.net/route/Austrian_OS_VIE_BKK (Stand 17.12.2026; OS7 Di Do Sa 23:25; Frequenz Winter widersprüchlich)
+WIE: 0
+BKK: 10.08
+
+[LH400] Lufthansa Frankfurt–New York JFK | Lufthansa | Flug | täglich, Abflug 11:00 | Quelle: https://info.flightmapper.net/flight/Lufthansa_LH_400 (Stand 17.12.2026)
+FRA: 0
+NYC: 9.58
+
+[LH768] Lufthansa München–Singapur | Lufthansa | Flug | täglich, Abflug 22:20 | Quelle: https://info.flightmapper.net/route/Lufthansa_LH_MUC_SIN (Stand 17.12.2026; SQ327 täglich 12:05, 11,75 h)
+MUC: 0
+SIN: 12.08
+
+[LH716] Lufthansa Frankfurt–Tokio Haneda | Lufthansa | Flug | täglich, Abflug 14:00 | Quelle: https://info.flightmapper.net/flight/Lufthansa_LH_716 (Wert aus Suchergebnis-Auszug)
+FRA: 0
+TYO: 12.75
+
+[LX282] SWISS Zürich–Johannesburg | SWISS | Flug | täglich, Abflug 22:40 | Quelle: https://info.flightmapper.net/route/Swiss_LX_ZRH_JNB (Stand 17.12.2026)
+ZUR: 0
+JNB: 10.83
+
+# Nicht gefunden / offen: Nightjet Wien–Paris (im Netzplan 2027 nicht mehr enthalten), Zwischenhalte mehrerer Nightjets,
+# genaue Abfahrten Wien–Salzburg/Graz/Klagenfurt, Zürich–Mailand, Madrid–Barcelona, Paris–London; Flugpreise.
+# Orte ohne Projekt-Code: Bozen, Hannover, Rotterdam (Personenverkehr), Mariehamn, Udine, Villach.

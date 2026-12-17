@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>DijkWay – Fracht- und Reiseplaner</title>
+<meta name="claude:search" content="DijkWay ist ein interaktiver Routenplaner auf einer Weltkarte, der mit dem Dijkstra-Algorithmus den günstigsten, schnellsten oder klimafreundlichsten Weg für Fracht oder Reisende sucht. Man wählt Start, Ziel, Menge und Verkehrsmittel und sieht die Suche Schritt für Schritt, ein fahrendes Fahrzeug und eine Zeitleiste. Ähnlich einem Frachtrechner oder Reiseplaner mit Schiff, Bahn, LKW und Flugzeug.">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><rect width='64' height='64' rx='14' fill='%230a2540'/><path d='M14 46 L28 30 L38 38 L50 18' fill='none' stroke='%231f9d5c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M14 46 L24 48 M28 30 L22 20 M38 38 L48 44' stroke='%238fd3ff' stroke-width='2.5' stroke-linecap='round' opacity='.7'/><circle cx='14' cy='46' r='5' fill='%23fff'/><circle cx='28' cy='30' r='4' fill='%238fd3ff'/><circle cx='38' cy='38' r='4' fill='%238fd3ff'/><circle cx='50' cy='18' r='6' fill='%23ff5c8a'/></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<style>
+  :root {
+    --pfad: #1f9d5c; --pruefen: #ff8f00; --baum: #3d7ff0; --kante: #7d8797;
+    --fertig: #9cbcff; --entdeckt: #ffd54f; --aktuell: #ff8f00; --start: #1f9d5c; --ziel: #e53935;
+    --text: #1f2430; --leise: #6b7280; --linie: #e3e6eb; --panel: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; color: var(--text); }
+  #app { display: flex; height: 100%; }
+  #map { flex: 1; background: #dfe6ee; }
+  #panel { width: 470px; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--linie); padding: 14px 16px 24px; }
+  h1 { font-size: 19px; margin: 0; }
+  .sub { color: var(--leise); font-size: 12.5px; margin: 2px 0 10px; }
+  section { border-top: 1px solid var(--linie); padding: 10px 0 12px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--leise); margin: 0 0 8px; }
+  h2 small { text-transform: none; letter-spacing: 0; font-weight: normal; }
+  .feld { display: grid; grid-template-columns: 42px 1fr; align-items: center; gap: 6px; margin-bottom: 6px; }
+  input[type=text], input[type=number] { width: 100%; padding: 6px 8px; border: 1px solid #cdd2da; border-radius: 6px; font: inherit; }
+  input.fehler { border-color: var(--ziel); background: #fff3f3; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  button { font: inherit; padding: 6px 10px; border: 1px solid #cdd2da; background: #f6f7f9; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #eceef2; }
+  button.primary { background: var(--pfad); border-color: var(--pfad); color: white; }
+  button.primary:hover { filter: brightness(1.07); }
+  button.klein { padding: 4px 9px; min-width: 36px; }
+  #konsole { font: bold 15px/1.35 Consolas, monospace; color: var(--pfad); background: #f3faf6; border-radius: 6px;
+             padding: 8px 10px; margin: 0; white-space: pre-wrap; word-break: break-word; }
+  #konsole.keinweg { color: var(--ziel); background: #fff3f3; }
+  #namen { margin-top: 6px; font-size: 13px; }
+  #laenge { margin-top: 4px; font-weight: 600; }
+  .dauerband { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 2px; font-weight: 400; }
+  .dauerband > div { border: 1px solid var(--rand, #dde1e6); border-radius: 8px; padding: 5px 8px; background: var(--feld, #f7f9fb); }
+  .dauerband > div.real { border-color: #e0a800; background: #fff8e1; }
+  .dauerband span { display: block; font-size: 11px; color: #667; }
+  .dauerband b { display: block; font-size: 15px; }
+  .dauerband small { color: #556; }
+  details.gruende { font-weight: 400; font-size: 12px; margin-top: 4px; }
+  details.gruende ul { margin: 4px 0 2px 18px; padding: 0; }
+  #schrittNr { font-weight: 600; min-width: 130px; }
+  #log { margin-top: 8px; max-height: 190px; overflow-y: auto; font-size: 12.5px; background: #fafbfc;
+         border: 1px solid var(--linie); border-radius: 6px; padding: 4px 6px; }
+  #log div { padding: 2px 4px; color: var(--leise); border-radius: 4px; }
+  #log div.akt { color: var(--text); font-weight: 600; background: #ffecc7; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th { text-align: left; color: var(--leise); font-weight: 600; border-bottom: 1px solid var(--linie); padding: 3px 4px; position: sticky; top: 0; background: white; }
+  td { padding: 3px 4px; border-bottom: 1px solid #f1f2f4; }
+  tr { cursor: pointer; }
+  tr:hover td { background: #f4f7fb; }
+  tr.fertig td { background: #eef3ff; } tr.akt td { background: #ffe9c4; } tr.weg td { background: #def5e7; }
+  #tabelleBox { max-height: 260px; overflow-y: auto; }
+  .hint { color: var(--leise); font-size: 12.5px; margin: 0 0 8px; }
+  #aenderungen { margin-top: 8px; font-size: 12.5px; color: #8a5a00; }
+  label.chk { display: flex; gap: 6px; align-items: center; margin: 3px 0; cursor: pointer; }
+  #banner { position: absolute; z-index: 1000; top: 10px; left: 50%; transform: translateX(-50%); background: #263043; color: white;
+            padding: 8px 14px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.25); display: none; }
+  #status { position: absolute; z-index: 1000; top: 10px; left: 50%; transform: translateX(-50%); min-width: 420px; max-width: 70%;
+            background: rgba(255,255,255,.96); border-radius: 10px; box-shadow: 0 3px 12px rgba(0,0,0,.18); padding: 8px 14px 9px;
+            pointer-events: none; font-size: 13.5px; display: none; }
+  #statusText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #status .balken { height: 5px; background: #e6e9ee; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  #statusBalken { height: 100%; width: 0; background: linear-gradient(90deg, var(--baum), var(--pfad)); transition: width .1s; }
+  #konsole.sucht { color: var(--leise); background: #f4f5f7; font-weight: normal; }
+  .fluss { stroke-dasharray: 10 8; animation: fluss .5s linear infinite; }
+  @keyframes fluss { to { stroke-dashoffset: -18; } }
+  .puls { transform-box: fill-box; transform-origin: center; animation: puls 1s ease-out infinite; }
+  @keyframes puls { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+  .weg-neu { filter: drop-shadow(0 0 4px rgba(31,157,92,.8)); }
+  .d-label { background: none; border: none; }
+  .d-label span { display: inline-block; transform: translate(9px, 7px); white-space: nowrap; font: 600 10.5px Consolas, monospace;
+                  padding: 0 3px; border-radius: 3px; border: 1px solid rgba(0,0,0,.18); }
+  .d-label.entdeckt span { background: #fff3c4; color: #6b4e00; }
+  .d-label.fertig span { background: #dfe9ff; color: #1d3c7a; }
+  .d-label.neu span { background: var(--pruefen); color: white; border-color: var(--pruefen); }
+  .legende i.g { border-radius: 2px; background: rgba(61,127,240,.12); border: 1.5px dashed var(--baum); }
+  #fehlerBox { display: none; background: #fff3f3; border: 1px solid #f3c2c2; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+
+  /* Karte */
+  .stadt-label { background: none; border: none; }
+  .stadt-label span { display: inline-block; transform: translate(9px, -50%); white-space: nowrap; font: 600 12px "Segoe UI", sans-serif;
+                      color: #1f2430; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+  .stadt-label.wichtig span { font-size: 13.5px; }
+  .km-label { background: none; border: none; }
+  .km-label span { display: inline-block; transform: translate(-50%, -50%); background: rgba(255,255,255,.92); border: 1px solid #c9ced6;
+                   border-radius: 4px; padding: 0 4px; font: 600 11px "Segoe UI", sans-serif; color: #3f4654; white-space: nowrap; cursor: pointer; }
+  .km-label.pfad span { border-color: var(--pfad); color: var(--pfad); }
+  .pop b { display: block; margin-bottom: 6px; }
+  .pop label { display: grid; grid-template-columns: 90px 80px auto; gap: 6px; align-items: center; margin: 4px 0; }
+  .pop label.chk { display: flex; }
+  .pop .row { margin-top: 8px; justify-content: flex-end; }
+  .pop .leise { color: var(--leise); font-size: 12px; }
+  .legende { background: rgba(255,255,255,.94); padding: 8px 10px; border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,.2); font-size: 12px; line-height: 1.7; }
+  .legende i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: -2px; margin-right: 6px; border: 1px solid #555; }
+  .legende i.l { width: 22px; height: 0; border-radius: 0; border: none; border-top: 4px solid; vertical-align: 3px; }
+  .legende i.f { width: 22px; height: 0; border-radius: 0; border: none; border-top: 3px dashed var(--kante); vertical-align: 3px; }
+  .modus { display: flex; align-items: center; gap: 6px; margin: 3px 0; cursor: pointer; }
+  .modus i { width: 22px; height: 0; border-top: 4px solid; display: inline-block; }
+  .zeile { display: grid; grid-template-columns: 110px 1fr; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .zeile select, .zeile input { padding: 5px 7px; border: 1px solid #cdd2da; border-radius: 6px; font: inherit; width: 100%; }
+  #paramTab input { width: 62px; padding: 2px 4px; border: 1px solid #cdd2da; border-radius: 4px; font: inherit; font-size: 12px; }
+  #paramTab td, #paramTab th { padding: 2px 3px; font-size: 12px; }
+  details summary { cursor: pointer; color: var(--leise); margin: 6px 0; }
+  .summen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .summen div { background: #f4f6f9; border-radius: 6px; padding: 5px 7px; font-size: 12px; color: var(--leise); }
+  .summen b { display: block; font-size: 14px; color: var(--text); }
+  .etappe-modus { display: inline-block; padding: 0 6px; border-radius: 4px; color: white; font-size: 11.5px; font-weight: 600; }
+  #aufschluesselung th, #aufschluesselung td, #etappen th, #etappen td { font-size: 11.5px; white-space: nowrap; padding: 3px 4px; }
+  #etappen td:first-child { white-space: normal; }
+  tr.warten td { background: #eef4ff; color: #274b8a; font-size: 12px; }
+  .warnung { background: #fff3f3; border: 1px solid #f3c2c2; color: #a12622; border-radius: 6px; padding: 6px 8px; margin-top: 6px; font-size: 12.5px; }
+  .pop a { color: #1565c0; word-break: break-all; }
+  tr.umschlag td { background: #fff7e6; color: #7a5200; font-size: 12px; }
+  #paramTab { display: block; overflow-x: auto; }
+  #vergleichBox table td, #vergleichBox table th { font-size: 12px; }
+  .stadt-label.meer span { font-weight: 400; font-style: italic; color: #1565c0; font-size: 11px; }
+  /* Zeitleiste der Reise */
+  #reise { margin-top: 10px; }
+  .zl { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: #eef0f3; position: relative; cursor: pointer; }
+  .zl-seg { min-width: 2px; border-right: 1px solid rgba(255,255,255,.6); transition: filter .1s; }
+  .zl-seg:hover, .zl-seg.an { filter: brightness(1.25) saturate(1.2); outline: 2px solid #ffb300; outline-offset: -2px; }
+  .zl-seg.zl-w { background: repeating-linear-gradient(45deg, #9fb3d6 0 5px, #c9d6ee 5px 10px) !important; }
+  .zl-seg.zl-u { background: #e0a800 !important; }
+  #zlCursor { position: absolute; top: -3px; bottom: -3px; width: 3px; background: #d32f2f; left: 0; display: none; pointer-events: none; border-radius: 2px; }
+  .zl-achse { display: flex; justify-content: space-between; font-size: 11px; color: var(--leise); margin-top: 2px; }
+  #zlInfo { font-size: 12.5px; min-height: 18px; margin-top: 3px; }
+  .fahrzeug { background: none; border: none; }
+  .fahrzeug div { transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+  .fahrzeug .sym { font-size: 26px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
+  .fahrzeug .dat { background: #263043; color: #fff; font: 600 11.5px "Segoe UI", sans-serif; padding: 1px 6px; border-radius: 5px; white-space: nowrap; margin-top: 2px; }
+  /* Suche auf der Karte */
+  .suche { background: rgba(255,255,255,.96); border-radius: 8px; box-shadow: 0 1px 5px rgba(0,0,0,.25); padding: 4px; display: flex; gap: 4px; }
+  .suche input { width: 210px; padding: 5px 8px; border: 1px solid #cdd2da; border-radius: 6px; font: inherit; }
+  .feld.mitKnopf { grid-template-columns: 42px 1fr 34px; }
+  .kopf { display: flex; align-items: center; gap: 6px; }
+  .kopf h1 { flex: 1; }
+  #griff { display: none; }
+  /* ---------- dunkles Design ---------- */
+  body.dunkel { --text: #e4e7ec; --leise: #9aa3b2; --linie: #343b48; --panel: #1b2028; background: #11151b; }
+  body.dunkel #map { background: #1d2229; }
+  body.dunkel input[type=text], body.dunkel input[type=number], body.dunkel .zeile select, body.dunkel .zeile input, body.dunkel select,
+  body.dunkel #paramTab input, body.dunkel .suche input { background: #252b35; color: var(--text); border-color: #3f4756; }
+  body.dunkel button { background: #2a313c; color: var(--text); border-color: #444c5b; }
+  body.dunkel button:hover { background: #343c49; }
+  body.dunkel button.primary { background: var(--pfad); border-color: var(--pfad); color: #fff; }
+  body.dunkel th { background: var(--panel); }
+  body.dunkel td { border-bottom-color: #2b313b; }
+  body.dunkel tr:hover td { background: #262d38; }
+  body.dunkel tr.fertig td { background: #1f2c44; } body.dunkel tr.akt td { background: #4a3a17; } body.dunkel tr.weg td { background: #173826; }
+  body.dunkel tr.umschlag td { background: #3a2f14; color: #f2c66b; } body.dunkel tr.warten td { background: #1c2940; color: #9ec0f5; }
+  body.dunkel #konsole { background: #15291f; } body.dunkel #konsole.sucht { background: #232831; }
+  body.dunkel #log { background: #20262f; } body.dunkel #log div.akt { background: #4a3a17; }
+  body.dunkel .summen div, body.dunkel .dauerband > div { background: #232a34; border-color: #3a4250; }
+  body.dunkel .dauerband > div.real { background: #3a3114; border-color: #a07b00; }
+  body.dunkel .dauerband span, body.dunkel .dauerband small { color: var(--leise); }
+  body.dunkel .legende, body.dunkel .suche, body.dunkel #status { background: rgba(27,32,40,.95); color: var(--text); }
+  body.dunkel .stadt-label span { color: #eef1f5; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; }
+  body.dunkel .km-label span { background: rgba(30,35,44,.92); color: #d5dae2; border-color: #4a5260; }
+  body.dunkel .leaflet-popup-content-wrapper, body.dunkel .leaflet-popup-tip, body.dunkel .leaflet-tooltip { background: #222831; color: var(--text); }
+  body.dunkel .leaflet-bar a, body.dunkel .leaflet-control-layers { background: #222831; color: var(--text); }
+  body.dunkel .warnung, body.dunkel #fehlerBox { background: #3a1d1d; border-color: #6b2a2a; color: #ffb4b0; }
+  body.dunkel .zl { background: #2a303a; }
+  body.dunkel a { color: #8ab4f8; }
+  /* ---------- Handy: Seitenleiste als Schublade unten ---------- */
+  @media (max-width: 820px) {
+    #app { display: block; }
+    #map { position: fixed; inset: 0; }
+    #panel { position: fixed; left: 0; right: 0; bottom: 0; width: auto; height: 40vh; z-index: 1200; border-left: none;
+             border-radius: 14px 14px 0 0; box-shadow: 0 -4px 18px rgba(0,0,0,.28); transition: height .25s; padding-top: 0; }
+    #panel.offen { height: 88vh; }
+    #griff { display: block; position: sticky; top: 0; z-index: 5; background: var(--panel); padding: 8px 0 6px; margin: 0 -16px 4px; cursor: pointer; text-align: center; }
+    #griff::before { content: ""; display: inline-block; width: 46px; height: 5px; border-radius: 3px; background: #9aa3b2; }
+    #status { min-width: 0; max-width: 94%; top: 56px; }
+    .legende { display: none; }
+    .summen { grid-template-columns: repeat(2, 1fr); }
+    .suche input { width: 150px; }
+    .leaflet-control-scale { margin-bottom: 42vh !important; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="map"><div id="banner"></div><div id="status"><div id="statusText"></div><div class="balken"><div id="statusBalken"></div></div></div></div>
+  <aside id="panel">
+    <div id="griff" title="Größer/kleiner"></div>
+    <div class="kopf"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M14 46 L28 30 L38 38 L50 18" fill="none" stroke="#1f9d5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 46 L24 48 M28 30 L22 20 M38 38 L48 44" stroke="#8fd3ff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><circle cx="14" cy="46" r="5" fill="#fff"/><circle cx="28" cy="30" r="4" fill="#8fd3ff"/><circle cx="38" cy="38" r="4" fill="#8fd3ff"/><circle cx="50" cy="18" r="6" fill="#ff5c8a"/></svg><h1 id="titel">DijkWay · Fracht</h1>
+      <button class="klein" id="teilen" title="Link zu dieser Route kopieren">🔗</button>
+      <button class="klein" id="dunkelKnopf" title="Dunkles / helles Design">🌙</button></div>
+    <div class="row" style="margin:6px 0 2px">
+      <span>Datensatz:</span>
+      <select id="datensatz" style="flex:1;padding:5px;border:1px solid #cdd2da;border-radius:6px;font:inherit">
+        <option value="fracht.txt">Fracht – fracht.txt (See, Straße, Bahn, Luft)</option>
+        <option value="welt.txt">Welt – welt.txt (nur Straße)</option>
+        <option value="staedte.txt">Europa – staedte.txt (nur Straße)</option>
+      </select>
+    </div>
+    <div class="sub" id="info">lade …</div>
+    <div class="sub">Routenplaner mit Dijkstra-Algorithmus · Schulprojekt NWTK</div>
+
+    <div id="fehlerBox">
+      <b>Die Daten konnten nicht automatisch geladen werden.</b><br>
+      Am besten mit <code>python start_fracht.py</code> öffnen – oder die Datei hier auswählen:
+      <div class="row" style="margin-top:6px"><button id="ladenFehler">Datei auswählen…</button></div>
+    </div>
+
+    <section>
+      <h2>Auftrag</h2>
+      <div class="feld mitKnopf"><span>Von</span><input type="text" id="start" list="liste" placeholder="z. B. SHA oder Shanghai"><button class="klein" data-zeige="start" title="Auf der Karte zeigen">📍</button></div>
+      <div class="feld mitKnopf"><span>Nach</span><input type="text" id="ziel" list="liste" placeholder="z. B. BUD oder Budapest"><button class="klein" data-zeige="ziel" title="Auf der Karte zeigen">📍</button></div>
+      <datalist id="liste"></datalist>
+      <div class="zeile"><span>Verkehr</span><select id="profil"><option value="fracht">📦 Güterverkehr (Fracht)</option><option value="reisen">🧳 Personenverkehr (Reisen)</option></select></div>
+      <div class="zeile"><span id="mengeText">Menge (Tonnen)</span><input type="number" id="menge" value="20" min="0.001" step="any"></div>
+      <div class="zeile nurFracht"><span>Ware</span><select id="ware"></select></div>
+      <div id="wareInfo" class="hint nurFracht" style="margin:-2px 0 6px"></div>
+      <div class="zeile"><span>Optimieren nach</span>
+        <select id="kriterium">
+          <option value="kosten">Kosten (günstigster Weg)</option>
+          <option value="zeit">Zeit (schnellster Weg)</option>
+          <option value="co2">CO₂ (umweltfreundlichster Weg)</option>
+          <option value="km">Distanz (kürzester Weg)</option>
+        </select>
+      </div>
+      <div id="modi"></div>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optUmschlag" checked> Umschlag beim Wechsel des Verkehrsmittels (Hafen, Flughafen, Terminal)</label>
+      <label class="chk nurFracht"><input type="checkbox" id="optMaxDauer" checked> Höchstdauer der Ware einhalten</label>
+      <label class="chk nurFracht"><input type="checkbox" id="optFahrplan"> Echte Fahr- und Flugpläne verwenden (Schiff, Flugzeug, China-Züge nur nach Plan)</label>
+      <div class="zeile"><span>Abfahrt am</span><input type="datetime-local" id="abfahrt"></div>
+      <div id="fahrplanInfo" class="hint" style="margin-top:-2px"></div>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optSofort"> ⚡ Sofort berechnen (ohne grafische Suche)</label>
+      <div class="row" style="margin-top:6px"><button id="tauschen">⇅ Tauschen</button><button id="berechnen" class="primary">Route berechnen</button></div>
+      <details><summary>Parameter pro Verkehrsmittel (je Tonne) anpassen</summary>
+        <table id="paramTab"></table>
+        <p class="hint">Werte sind grobe Durchschnittswerte für Güterverkehr. Geschwindigkeit inkl. Pausen und Wartezeiten.
+          Umschlag = Ein-/Ausladen: Beim Wechsel z. B. Schiff → Bahn zählt die Hälfte vom Schiff plus die Hälfte von der Bahn.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Störungen &amp; Sperrungen</h2>
+      <div id="stoerungen"></div>
+      <div id="sperrListe" class="hint" style="margin-top:6px"></div>
+      <p class="hint">Einzelne Strecken oder Orte sperrst du per Klick auf der Karte („Sperren“). Gesperrtes ist rot gestrichelt.</p>
+    </section>
+
+    <section>
+      <h2>Schritt für Schritt</h2>
+      <div class="row">
+        <button class="klein" id="sAnfang" title="Zum Anfang">⏮</button>
+        <button class="klein" id="sZurueck" title="Schritt zurück (←)">◀</button>
+        <button id="sPlay" style="min-width:110px">▶ Abspielen</button>
+        <button class="klein" id="sWeiter" title="Schritt weiter (→)">▶</button>
+        <button class="klein" id="sEnde" title="Zum Ergebnis">⏭</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span id="schrittNr"></span>
+        <span style="margin-left:auto;color:var(--leise)">Tempo</span>
+        <input type="range" id="tempo" min="1" max="100" value="85" style="width:110px">
+      </div>
+      <input type="checkbox" id="optAnimiert" checked hidden>
+      <label class="chk"><input type="checkbox" id="optPruefen" checked> Jede Kanten-Prüfung einzeln zeigen</label>
+      <label class="chk"><input type="checkbox" id="optFolgen"> Karte folgt der aktuellen Stadt</label>
+      <div id="log"></div>
+    </section>
+
+    <section>
+      <h2>Ergebnis (Konsole)</h2>
+      <pre id="konsole">–</pre>
+      <div id="namen"></div>
+      <div id="laenge"></div>
+      <div id="summen" class="summen"></div>
+      <div id="reise"></div>
+      <div id="etappen" style="margin-top:8px"></div>
+      <div id="aufschluesselung" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:8px"><button id="vergleich">Kosten / Zeit / CO₂ / km vergleichen</button></div>
+      <div id="vergleichBox" style="margin-top:6px"></div>
+    </section>
+
+    <section>
+      <h2>Distanztabelle <small>(entdeckte Orte, sortiert)</small></h2>
+      <div id="tabelleBox"><table><thead><tr><th>Ort</th><th id="dKopf">d</th><th>Vorg.</th><th>Status</th></tr></thead><tbody id="tabelle"></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>Strecken bearbeiten</h2>
+      <p class="hint">Klick auf eine Strecke = Distanz ändern oder löschen. Klick auf eine Stadt = Start/Ziel oder neue Strecke.
+        Änderungen gelten nur hier im Browser – die Datei bleibt unverändert.</p>
+      <div class="row">
+        <button id="reset">Zurücksetzen</button>
+        <button id="laden">Datei laden…</button>
+        <button id="speichern">Speichern unter…</button>
+      </div>
+      <input type="file" id="datei" accept=".txt,text/plain" hidden>
+      <div id="aenderungen"></div>
+    </section>
+
+    <section>
+      <h2>Anzeige</h2>
+      <label class="chk"><input type="checkbox" id="optNamen" checked> Alle Städtenamen anzeigen (ab Zoom 7)</label>
+      <label class="chk"><input type="checkbox" id="optKm" checked> Kilometer auf allen Strecken (ab Zoom 8)</label>
+      <label class="chk"><input type="checkbox" id="optD" checked> Werte d an den Orten (ab Zoom 7)</label>
+      <label class="chk"><input type="checkbox" id="optGebiet"> Erforschtes Gebiet einfärben</label>
+      <label class="chk"><input type="checkbox" id="optZoom" checked> Nach der Berechnung passend zoomen</label>
+    </section>
+  </aside>
+</div>
+
+<script id="rechenkern" type="text/plain">
+// ===================== Rechenkern =====================
+// Dijkstra mit Kosten, Umschlag, Wartezeiten und Sperren. Dieser Teil braucht keine Seite (kein DOM):
+// er laeuft im Hintergrund (Web Worker) und, falls das nicht moeglich ist, direkt auf der Seite.
+var KG = null;    // Graph: { n, NM, kanten: [{a, b, km, modus, faehre, sperrKey, fp}], aus: [[ids]], linien: [{modus, roro, bus}] }
+var CFG = null;   // Einstellungen der aktuellen Berechnung
+var K_MODI = ["Straße", "Bahn", "See", "Luft"], K_START = 4;
+function kModusIndex(m) { return K_MODI.indexOf(m); }
+function kModusVonZustand(m) { return m < 4 ? K_MODI[m] : (m === K_START ? null : KG.linien[m - 5].modus); }
+function kZustandFuerKante(e) { return e.fp ? 5 + e.fp.li : kModusIndex(e.modus); }
+// Art fuer den Umschlag: LKW-Faehre zaehlt wie Strasse (LKW faehrt mit), Fernbus als eigenes "Bus"
+function kArtLinie(l) { return l.bus ? "Bus" : l.roro ? "Straße" : l.modus; }
+function kUmschlagModus(m) { return m >= 5 ? kArtLinie(KG.linien[m - 5]) : kModusVonZustand(m); }
+function kKantenArt(e) { return e.fp ? kArtLinie(KG.linien[e.fp.li]) : e.modus; }
+var KHeap = class {      // Prioritaetswarteschlange: liefert immer den Zustand mit dem kleinsten Wert
+  constructor() { this.a = []; }
+  get size() { return this.a.length; }
+  push(p, v) {
+    const a = this.a; a.push([p, v]);
+    for (let i = a.length - 1; i > 0;) { const j = (i - 1) >> 1; if (a[j][0] <= a[i][0]) break; [a[i], a[j]] = [a[j], a[i]]; i = j; }
+  }
+  pop() {
+    const a = this.a, top = a[0], last = a.pop();
+    if (a.length) {
+      a[0] = last;
+      for (let i = 0; ;) {
+        const l = 2 * i + 1, r = l + 1; let m = i;
+        if (l < a.length && a[l][0] < a[m][0]) m = l;
+        if (r < a.length && a[r][0] < a[m][0]) m = r;
+        if (m === i) break;
+        [a[i], a[m]] = [a[m], a[i]]; i = m;
+      }
+    }
+    return top;
+  }
+};
+function kOrtPaar(a, b) { return a < b ? a + "-" + b : b + "-" + a; }
+function kGesperrt(e) {
+  return CFG.gesperrt.has(e.sperrKey) || CFG.gesperrteOrte.has(e.a) || CFG.gesperrteOrte.has(e.b) ||
+         (!!e.fp && e.fp.geoKeys.some(x => CFG.gesperrt.has(x)));
+}
+function kNutzbar(e) {
+  if (CFG.verboten.indexOf(e.modus) >= 0) return false;
+  if (e.fp) {
+    if (!CFG.fahrplan) return false;
+    const l = KG.linien[e.fp.li];
+    if (l.bus ? !CFG.aktiv.Bus : !CFG.aktiv[e.modus]) return false;
+  } else {
+    if (!CFG.aktiv[e.modus]) return false;
+    if (CFG.fahrplan && (e.modus === "See" || e.modus === "Luft")) return false;
+    if (CFG.fahrplan && e.modus === "Bahn" && (CFG.nurFahrplanBahn || CFG.bahnGrenzKeys.has(e.sperrKey))) return false;
+    if (CFG.fahrplan && e.faehre && CFG.roroPaare.has(kOrtPaar(e.a, e.b))) return false;
+  }
+  return !kGesperrt(e);
+}
+function kUmschlagWerte(alt, neu) {   // Wechsel: halber Umschlag des alten + halber des neuen Verkehrsmittels (fuer die ganze Sendung)
+  const A = CFG.modi[alt], B = CFG.modi[neu], f = CFG.umschlagFaktor, T = CFG.tarif[neu];
+  return { h: (A.uh + B.uh) / 2, eur: (A.ueur + B.ueur) / 2 * f * Math.max(CFG.menge, T.minU), co2: (A.uco2 + B.uco2) / 2 * CFG.menge };
+}
+function kUmschlagFuer(m, e) {
+  if (m === K_START || !CFG.umschlag) return null;
+  if (e.fp && m === 5 + e.fp.li) return null;                       // gleiches Schiff/Flugzeug/Zug faehrt weiter
+  const alt = kUmschlagModus(m), neu = kKantenArt(e);
+  if (alt !== neu) return kUmschlagWerte(alt, neu);                  // anderes Verkehrsmittel
+  if (m >= 5 || e.fp) return neu === "Straße" ? null : kUmschlagWerte(neu, neu);   // Umsteigen/Umladen auf andere Linie
+  return null;
+}
+function kWartezeit(t, deps) {   // Stunden bis zur naechsten Abfahrt
+  const jetzt = CFG.startH + t;
+  let best = Infinity;
+  for (const d of deps) { let w = (((d - jetzt) % 168) + 168) % 168; if (w > 167.999) w = 0; if (w < best) best = w; }
+  return best;
+}
+// Kosten einer Kante, wenn die Ware/Person zur Zeit t (Stunden ab Abfahrt) mit Zustand m angekommen ist
+function kKosten(e, m, t) {
+  const art = e.fp && KG.linien[e.fp.li].bus ? "Bus" : e.modus, M = CFG.modi[art], mult = CFG.mult[e.modus] || {};
+  const u = kUmschlagFuer(m, e);
+  const warten = e.fp ? kWartezeit(t + (u ? u.h : 0), e.fp.deps) : 0;
+  const fahrt = e.fp ? e.fp.dauer : e.km / M.v;
+  const T = CFG.tarif[art];
+  // Fahrt: abgerechnete Menge (Kleinmengen-Tarif) bzw. Ticketpreis je Person
+  const fahrEur = e.fp && e.fp.preis != null ? e.fp.preis * CFG.menge : e.km * M.eur * (mult.eur ?? 1) * T.bill;
+  const pausch = kZustandFuerKante(e) !== m ? T.pausch : 0;      // neue Etappe/Buchung: Sendungspauschale
+  return { u, warten, fahrt, pausch, dt: (u ? u.h : 0) + warten + fahrt, km: e.km,
+           eur: fahrEur + pausch + (u ? u.eur : 0), co2: e.km * M.co2 * (mult.co2 ?? 1) * (T.co2m ?? CFG.menge) + (u ? u.co2 : 0) };
+}
+function kBewertung(k, krit) {
+  if (krit === "zeit") return k.dt;
+  if (krit === "kosten") return k.eur + CFG.zeitwert * CFG.menge * k.dt / 24;
+  if (krit === "co2") return k.co2;
+  return k.km;
+}
+// st = Liste fuer die Schritte (oder null = schnell, ohne Aufzeichnung)
+// Neben dem Wert (Kosten/Zeit/CO2/km) merkt sich jeder Zustand die Uhrzeit, um Wartezeiten auf Abfahrten zu berechnen.
+function kSuche(s, z, krit, st) {
+  const NM = KG.NM, N = KG.n * NM, kanten = KG.kanten, aus = KG.aus;
+  const dist = new Float64Array(N).fill(Infinity), zeit = new Float64Array(N).fill(Infinity);
+  const vorK = new Int32Array(N).fill(-1), vorS = new Int32Array(N).fill(-1), fertig = new Uint8Array(N), q = new KHeap();
+  const s0 = s * NM + K_START;
+  dist[s0] = 0; zeit[s0] = 0; q.push(0, s0);
+  if (st) st.push({ t: "start", akt: -1 });
+  let ende = -1;
+  while (q.size) {
+    const [d, zs] = q.pop();
+    if (fertig[zs] || d > dist[zs]) continue;
+    fertig[zs] = 1;
+    const akt = Math.floor(zs / NM), m = zs % NM, t = zeit[zs];
+    if (st) st.push({ t: akt === z ? "ziel" : "fest", akt, zs, d, zeit: t });
+    if (akt === z) { ende = zs; break; }
+    for (const id of aus[akt]) {
+      const e = kanten[id];
+      if (!kNutzbar(e)) continue;
+      const zz = e.b * NM + kZustandFuerKante(e);
+      if (fertig[zz]) continue;
+      const k = kKosten(e, m, t);
+      if (t + k.dt > CFG.maxH) continue;          // waere zu lange unterwegs
+      // winziger Zusatz je Strecke: bei Gleichstand (z. B. wegen Wartezeit) gewinnt der direkte Weg
+      const w = kBewertung(k, krit) + 1e-6 * (1 + k.km / 1000), neu = d + w;
+      if (neu < dist[zz]) {
+        if (st) st.push({ t: "besser", akt, e: id, zs: zz, alt: dist[zz], neu, w, warten: k.warten, u: k.u ? 1 : 0 });
+        dist[zz] = neu; zeit[zz] = t + k.dt; vorK[zz] = id; vorS[zz] = zs; q.push(neu, zz);
+      } else if (st) st.push({ t: "nicht", akt, e: id, zs: zz, alt: dist[zz], neu, w, warten: k.warten, u: k.u ? 1 : 0 });
+    }
+  }
+  if (ende < 0) { if (st) st.push({ t: "keinweg", akt: -1 }); return { p: null, pk: [], l: Infinity }; }
+  const pk = [], p = [z];
+  for (let x = ende; vorS[x] !== -1; x = vorS[x]) { pk.unshift(vorK[x]); p.unshift(kanten[vorK[x]].a); }
+  if (st) st.push({ t: "ergebnis", akt: -1 });
+  return { p, pk, l: dist[ende] };
+}
+</script>
+<script src="daten.js"></script>
+<script>
+"use strict";
+const DATEI = new URLSearchParams(location.search).get("datei") || "fracht.txt";
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const F = {
+  pfad: css("--pfad"), pruefen: css("--pruefen"), baum: css("--baum"), kante: css("--kante"),
+  fertig: css("--fertig"), entdeckt: css("--entdeckt"), aktuell: css("--aktuell"), start: css("--start"), ziel: css("--ziel"),
+};
+
+// ------------------------------------------------------------ Verkehrsmittel ---
+// Werte je Tonne: v = km/h (inkl. Pausen), eur = Euro je t*km, co2 = kg CO2 je t*km, faktor = Umweg gegenueber Luftlinie
+// Umschlag (Ein-/Ausladen in Hafen, Flughafen, Terminal): uh = Stunden, ueur = Euro/t, uco2 = kg CO2/t
+const MODI = {
+  "Straße": { name: "LKW (Straße)", farbe: "#6b7280", v: 45,  eur: 0.09,  co2: 0.075, faktor: 1.2, uh: 1, ueur: 2, uco2: 0.5 },
+  "Bahn":   { name: "Güterzug",     farbe: "#a0522d", v: 30,  eur: 0.045, co2: 0.025, faktor: 1.25, uh: 10, ueur: 8, uco2: 1 },
+  "See":    { name: "Containerschiff", farbe: "#1e88e5", v: 28, eur: 0.008, co2: 0.012, faktor: 1.05, uh: 36, ueur: 15, uco2: 3 },
+  "Luft":   { name: "Frachtflugzeug",  farbe: "#8e44ad", v: 700, eur: 0.50, co2: 0.60, faktor: 1.05, uh: 8, ueur: 60, uco2: 5 },
+};
+const MODUS_NAMEN = Object.keys(MODI);
+const menge = () => Math.max(0.001, +$("menge").value || 0.001);
+// Personenverkehr: Werte je Person (Auto: je Auto, bis 5 Personen). Ticketpreise aus personenverkehr.txt ("Preis ab"), sonst Richtwert je km.
+const MODI_FRACHT = JSON.parse(JSON.stringify(MODI));
+const MODI_REISEN = {
+  "Straße": { name: "Auto",        v: 75,  eur: 0.25, co2: 0.15,  uh: 0.25, ueur: 0, uco2: 0 },
+  "Bahn":   { name: "Zug",         v: 90,  eur: 0.12, co2: 0.03,  uh: 0.25, ueur: 0, uco2: 0 },
+  "See":    { name: "Fähre",       v: 30,  eur: 0.15, co2: 0.12,  uh: 0.75, ueur: 0, uco2: 0 },
+  "Luft":   { name: "Flug",        v: 750, eur: 0.10, co2: 0.20,  uh: 2,    ueur: 0, uco2: 0 },
+};
+const BUS = { name: "Fernbus", v: 70, eur: 0.06, co2: 0.03, uh: 0.25, ueur: 0, uco2: 0 };
+let personenText = "", frachtFpText = "";
+function takt(p) {     // "2 pro Stunde", "stündlich", "alle 2 h", "mehrmals täglich" -> Abfahrtszeiten (Annahme 05–22 Uhr)
+  const zeiten = [...p.matchAll(/(\d{1,2}):(\d{2})/g)].map(x => +x[1] + x[2] / 60);
+  let abst = null;
+  const ps = p.match(/(\d+)\s*pro Stunde/i), al = p.match(/alle\s*(\d+)(?:\s*[–-]\s*(\d+))?\s*h/i);
+  if (ps) abst = 1 / +ps[1];
+  else if (/stündlich/i.test(p)) abst = 1;
+  else if (al) abst = al[2] ? (+al[1] + +al[2]) / 2 : +al[1];
+  else if (/mehrmals täglich/i.test(p) && !zeiten.length) abst = 4;
+  if (abst === null) return p;
+  let h = zeiten.length ? zeiten[0] : 6;
+  while (h - abst >= 5) h -= abst;
+  const liste = [];
+  for (; h <= 22.01; h += abst) liste.push(`${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`);
+  const tage = (p.match(/\b(Mo|Di|Mi|Do|Fr|Sa|So)\b/g) || []);
+  return `${tage.length && !/täglich/i.test(p) ? tage.join(" ") : "täglich"}, Abfahrt ${liste.join(" ")}`;
+}
+function personenAlsFahrplan(text) {
+  const ART = { "Zug": "Bahn", "Nachtzug": "Bahn", "Fernbus": "Straße", "Fähre": "See", "Flug": "Luft" };
+  return text.split(/\r?\n/).map(z => {
+    const k = z.match(/^\[(.+?)\]\s*(.*)$/);
+    if (!k) return z;
+    const teile = k[2].split("|").map(x => x.trim());
+    const mi = teile.findIndex(t => t in ART);
+    if (mi < 0) return "";
+    const art = teile[mi]; teile[mi] = ART[art];
+    const pi = teile.findIndex((t, i) => i !== mi && !/^(Quelle|Preis|Route)/i.test(t) && /(täglich|pro |stündlich|Abfahrt|alle|\b(Mo|Di|Mi|Do|Fr|Sa|So)\b)/i.test(t));
+    if (pi >= 0) teile[pi] = takt(teile[pi]);
+    teile.push("Einheit: Stunden", "Art: " + art);
+    return `[${k[1]}] ${teile.join(" | ")}`;
+  }).join("\n");
+}
+function setzeProfil(pr) {
+  if (pr === PROFIL) return;
+  stoppe(); stoppeFahrt();
+  PROFIL = pr;
+  const quelle = pr === "reisen" ? MODI_REISEN : MODI_FRACHT;
+  for (const m of MODUS_NAMEN) Object.assign(MODI[m], quelle[m]);
+  const r = pr === "reisen";
+  $("profil").value = pr;
+  $("titel").textContent = r ? "DijkWay · Reisen" : "DijkWay · Fracht";
+  document.title = r ? "DijkWay – Reiseplaner" : "DijkWay – Frachtplaner";
+  $("mengeText").textContent = r ? "Personen" : "Menge (Tonnen)";
+  $("menge").value = r ? 1 : 20; $("menge").step = r ? 1 : "any";
+  document.querySelectorAll(".nurFracht").forEach(el => el.style.display = r ? "none" : "");
+  $("kriterium").options[0].text = r ? "Preis (günstigste Reise)" : "Kosten (günstigster Weg)";
+  if (r) $("optFahrplan").checked = true;
+  baueModusAuswahl();
+  uebernimm(originalText, dateiName, r ? personenAlsFahrplan(personenText) : frachtFpText);
+}
+
+// Kleinmengen realistisch: Frachtpreise sind nicht linear. Kleine Sendungen zahlen mehr pro Tonne
+// (Sammelgut/Stueckgut, LCL, Luftfracht-Gewichtsstufen), dazu kommt je Etappe eine feste Pauschale
+// (Abholung/Zustellung, Frachtbrief/B/L/AWB, Buchung) und beim Umschlag eine Mindestgebuehr.
+//   abgerechnete Tonnen = m * (voll / m)^exp  fuer m < voll (m mindestens minT)   – Modellannahmen, Richtwerte
+const TARIF = {
+  "Straße": { voll: 24, exp: 0.5,  minT: 0.03, pausch: 40,  minU: 0.5, text: "Stückgut/Sammelgut, Komplettladung ab 24 t" },
+  "Bahn":   { voll: 25, exp: 0.5,  minT: 1,    pausch: 150, minU: 1,   text: "Sammelcontainer, Wagenladung ab 25 t" },
+  "See":    { voll: 20, exp: 0.25, minT: 1,    pausch: 250, minU: 1,   text: "LCL (mind. 1 t/m³), FCL-Container ab 20 t" },
+  "Luft":   { voll: 5,  exp: 0.1,  minT: 0.045, pausch: 80, minU: 0.3, text: "Gewichtsstufen ab 45 kg, AWB/Sicherheitsgebühr" },
+};
+function reiseCfg() {     // Personenverkehr: keine Ware, Tickets je Person, Auto je Fahrzeug
+  const n = Math.max(1, Math.round(menge())), autos = Math.ceil(n / 5);
+  const modi = {};
+  for (const [m, x] of Object.entries(MODI)) modi[m] = { v: x.v, eur: x.eur, co2: x.co2, uh: x.uh, ueur: 0, uco2: 0 };
+  modi.Bus = { ...BUS };
+  const tarif = { "Straße": { bill: autos, pausch: 0, minU: 0, co2m: autos } };
+  for (const m of ["Bahn", "See", "Luft", "Bus"]) tarif[m] = { bill: n, pausch: 0, minU: 0 };
+  return { modi, tarif, menge: n, verboten: [], fahrplan: true, nurFahrplanBahn: true, maxH: Infinity, zeitwert: 0, mult: {}, umschlagFaktor: 1 };
+}
+function tarifFuer(m, menge) {
+  const T = TARIF[m], x = Math.max(menge, T.minT);
+  return { bill: x < T.voll ? x * Math.pow(T.voll / x, T.exp) : x, pausch: T.pausch, minU: T.minU };
+}
+const aktiv = { "Straße": true, "Bahn": true, "See": true, "Luft": true };
+let PROFIL = "fracht";       // "fracht" oder "reisen" (Personenverkehr)
+aktiv.Bus = true;
+const SYMBOL = { "Straße": "🚚", "Bahn": "🚆", "See": "🚢", "Luft": "✈", "Bus": "🚌" };
+const KRIT = {
+  kosten: { einheit: "€/t", text: "Kosten" }, zeit: { einheit: "h", text: "Zeit" },
+  co2: { einheit: "kg CO₂/t", text: "CO₂" }, km: { einheit: "km", text: "Distanz" },
+};
+const kriterium = () => $("kriterium").value;
+function gewicht(km, modus, krit = kriterium()) {
+  const m = MODI[modus];
+  if (krit === "km") return km;
+  if (krit === "zeit") return km / m.v;
+  if (krit === "kosten") return km * m.eur;
+  return km * m.co2;
+}
+
+// --------------------------------------------------------------- Warenart ---
+// Modellannahmen (grobe Richtwerte): zeitwert = Kapitalbindung in Euro je Tonne und Tag,
+// mult = Aufpreis/Abschlag je Verkehrsmittel, verboten = nicht erlaubte Verkehrsmittel, maxTage = Hoechstdauer
+const KUEHL = { "Straße": { eur: 1.3, co2: 1.3 }, "Bahn": { eur: 1.4, co2: 1.3 }, "See": { eur: 1.8, co2: 1.4 }, "Luft": { eur: 1.15, co2: 1.05 } };
+const WAREN = {
+  standard:   { name: "Stückgut im Container (Standard)", zeitwert: 1, text: "Alle Verkehrsmittel erlaubt, keine Aufpreise." },
+  elektronik: { name: "Elektronik / hochwertige Ware", zeitwert: 40,
+                text: "Hoher Warenwert: Jeder Tag unterwegs bindet Kapital (40 €/t pro Tag) – schnelle Wege lohnen sich eher." },
+  kuehl:      { name: "Kühlware (Kühlcontainer, z. B. Obst)", zeitwert: 5, maxTage: 50, mult: KUEHL,
+                text: "Kühlen kostet Aufpreis und Energie (mehr CO₂). Höchstens 50 Tage unterwegs." },
+  frisch:     { name: "Frischware (Schnittblumen, Fisch, Beeren)", zeitwert: 400, maxTage: 4, mult: KUEHL,
+                text: "Verdirbt schnell: höchstens 4 Tage unterwegs – meist nur mit Flugzeug + LKW möglich." },
+  gefahr:     { name: "Gefahrgut (z. B. Chemikalien)", zeitwert: 2, verboten: ["Luft"], umschlag: 1.5,
+                mult: { "Straße": { eur: 1.35 }, "Bahn": { eur: 1.2 }, "See": { eur: 1.25 } },
+                text: "Im Modell nicht per Flugzeug. Sicherheitsaufschläge, Umschlag 1,5× so teuer." },
+  bulk:       { name: "Massengut (Getreide, Erz, Kohle)", zeitwert: 0.1, verboten: ["Luft"],
+                mult: { "See": { eur: 0.4, co2: 0.7 }, "Bahn": { eur: 0.7, co2: 0.9 } },
+                text: "Lose in Massengutschiffen und Güterwagen: See und Bahn deutlich billiger, kein Flugzeug." },
+};
+const ware = () => WAREN[$("ware").value] || WAREN.standard;
+const modusErlaubt = m => aktiv[m] && !(ware().verboten || []).includes(m);
+
+// --------------------------------------------------------- Fahrplaene (echt) ---
+const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+const TAGE_LANG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+let fahrplanText = "", linien = [];
+const fahrplanAn = () => $("optFahrplan").checked && linien.length > 0;
+
+function parseFahrplaene(text) {
+  const out = [];
+  let akt = null;
+  for (const roh of text.split(/\r?\n/)) {
+    const z = roh.replace(/(^|\s)#.*$/, "").trim();
+    if (!z) continue;
+    const kopf = z.match(/^\[(.+?)\]\s*(.*)$/);
+    if (kopf) {
+      const teile = kopf[2].split("|").map(x => x.trim());
+      const modusT = teile.find(t => /^(See|Luft|Bahn|Straße)$/i.test(t)) || "See";
+      const modus = modusT[0].toUpperCase() + modusT.slice(1).toLowerCase();
+      const quelle = (teile.find(t => /^Quelle/i.test(t)) || "").replace(/^Quelle:\s*/i, "");
+      const route = (teile.find(t => /^Route/i.test(t)) || "").replace(/^Route:\s*/i, "");
+      const plan = teile.find(t => !/^(Quelle|Route|Einheit)/i.test(t) && /(wöchentlich|täglich|pro Woche|Abfahrt|Abflug|\b(Mo|Di|Mi|Do|Fr|Sa|So)\b)/i.test(t)) || "";
+      const proTag = plan.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*(?:[A-Za-zÄÖÜäöü]+\s+)?pro Tag/i);
+      let tage = /täglich|daily/i.test(plan) || proTag ? [0, 1, 2, 3, 4, 5, 6]
+        : TAGE.map((t, i) => new RegExp(`\\b(${t}|${TAGE_LANG[i]})\\b`).test(plan) ? i : -1).filter(i => i >= 0);
+      const annahmen = [];
+      if (!tage.length) {
+        const n = Math.min(7, Math.max(1, +(plan.match(/(\d+)\s*(x|×|mal)?\s*(pro|\/)\s*Woche/i)?.[1] || 1)));
+        tage = Array.from({ length: n }, (_, i) => Math.floor(i * 7 / n));
+        annahmen.push("Abfahrtstag nicht veröffentlicht – " + (n === 1 ? "Montag" : "gleichmäßig verteilt") + " angenommen");
+      }
+      const zeiten = [...plan.matchAll(/(\d{1,2}):(\d{2})/g)].map(x => +x[1] + x[2] / 60);
+      if (!zeiten.length && proTag) {
+        const n = Math.max(1, Math.min(48, +proTag[1]));
+        for (let i = 0; i < n; i++) zeiten.push(i * 24 / n);
+        annahmen.push(`Abfahrtszeiten nicht veröffentlicht – ${n} pro Tag gleichmäßig verteilt angenommen`);
+      }
+      if (!zeiten.length) { zeiten.push(12); annahmen.push("Uhrzeit nicht veröffentlicht – 12:00 angenommen"); }
+      const einheitT = kopf[2].match(/Einheit:\s*(Stunden|Tage)/i);
+      const einheit = einheitT ? (/Stunden/i.test(einheitT[1]) ? 1 : 24) : (modus === "Luft" ? 1 : 24);
+      const namen = teile.filter(t => t !== modusT && t !== plan && !/^(Quelle|Route|Einheit)/i.test(t));
+      akt = { code: kopf[1], name: namen[0] || kopf[1], betreiber: namen[1] || "", modus, tage, zeiten, einheit,
+              roro: modus !== "Straße" && /Fähre|RoRo|Ro-Ro/i.test(kopf[2]), bus: modus === "Straße",
+              art: (kopf[2].match(/Art:\s*([^|]+)/) || [])[1]?.trim() || "",
+              preis: (x => x ? parseFloat(x.replace(/\./g, "").replace(",", ".")) : null)((kopf[2].match(/Preis ab:\s*([\d.,]+)/) || [])[1]),
+              route, quelle, annahme: annahmen.join("; "), stops: [] };
+      out.push(akt);
+    } else if (akt) {
+      const m = z.match(/^([A-Z]{3}):\s*(-?[\d.,]+)(.*)$/);
+      if (m) akt.stops.push({ code: m[1], off: parseFloat(m[2].replace(",", ".")), geschaetzt: /gesch/i.test(m[3]) });
+    }
+  }
+  return out.filter(l => l.stops.length >= 2);
+}
+
+// kuerzester Weg nach km nur ueber bestimmte Verkehrsmittel (fuer die Linienfuehrung der Fahrplan-Strecken)
+function kapSperre() {
+  return new Set([["M57", "M58"], ["M60", "M61"]].filter(([a, b]) => codeIndex.has(a) && codeIndex.has(b))
+                  .map(([a, b]) => paarKey(codeIndex.get(a), codeIndex.get(b), "See")));
+}
+function netzWeg(s, z, modi, ohne = null) {
+  const n = knoten.length, dist = new Float64Array(n).fill(Infinity), vor = new Int32Array(n).fill(-1), q = new KHeap();
+  dist[s] = 0; q.push(0, s);
+  while (q.size) {
+    const [d, u] = q.pop();
+    if (d > dist[u]) continue;
+    if (u === z) break;
+    for (const id of aus[u]) {
+      const e = kanten[id];
+      if (e.fp || !modi.includes(e.modus) || (ohne && ohne.has(e.sperrKey))) continue;
+      if (d + e.km < dist[e.b]) { dist[e.b] = d + e.km; vor[e.b] = id; q.push(d + e.km, e.b); }
+    }
+  }
+  if (dist[z] === Infinity) return null;
+  const ids = [];
+  for (let k = z; vor[k] !== -1; k = kanten[vor[k]].a) ids.unshift(vor[k]);
+  const geo = [pt(s)];
+  ids.forEach(id => geo.push(pt(kanten[id].b)));
+  return { km: Math.round(dist[z]), geo, geoKeys: ids.map(id => kanten[id].sperrKey) };
+}
+
+function fahrplanKanten() {
+  const neu = [];
+  for (const l of linien) {
+    const einheit = l.einheit;     // 1 = Stunden, 24 = Tage
+    const st = l.stops.filter(x => codeIndex.has(x.code));
+    for (let i = 0; i + 1 < st.length; i++) {
+      const a = codeIndex.get(st[i].code), b = codeIndex.get(st[i + 1].code);
+      const dauer = (st[i + 1].off - st[i].off) * einheit;
+      if (a === b || !(dauer > 0)) continue;
+      const deps = l.tage.flatMap(t => l.zeiten.map(h => (((t * 24 + h + st[i].off * einheit) % 168) + 168) % 168));
+      let w = null;
+      // Linien "ums Kap": Linienfuehrung ohne Suezkanal/Rotes Meer berechnen
+      if (l.modus === "See") w = netzWeg(a, b, ["See"], /Kap/i.test(l.route) ? kapSperre() : null);
+      if (l.modus === "Bahn") w = netzWeg(a, b, ["Bahn"]) || netzWeg(a, b, ["Bahn", "Straße"]);
+      if (l.modus === "Straße") w = netzWeg(a, b, ["Straße"]);
+      if (!w) w = { km: Math.round(luftlinie(a, b) * MODI[l.modus].faktor), geo: [pt(a), pt(b)], geoKeys: [] };
+      neu.push({ a, b, km: w.km, modus: l.modus, geo: w.geo,
+                 fp: { li: linien.indexOf(l), roro: l.roro, linie: l.code, name: l.name, betreiber: l.betreiber, route: l.route, quelle: l.quelle, annahme: l.annahme,
+                       deps, dauer, geoKeys: w.geoKeys, geschaetzt: st[i].geschaetzt || st[i + 1].geschaetzt,
+                       preis: l.preis != null ? l.preis * (st[i + 1].off - st[i].off) / (st[st.length - 1].off - st[0].off) : null } });
+    }
+  }
+  return neu;
+}
+
+const startDatum = () => { const d = new Date($("abfahrt").value); return isNaN(d) ? new Date() : d; };
+let startH = 0;   // Abfahrt als Stunde der Woche (Montag 0:00 = 0)
+function aktualisiereStart() { const d = startDatum(); startH = ((d.getDay() + 6) % 7) * 24 + d.getHours() + d.getMinutes() / 60; }
+// Anzeigename einer Fahrplan-Linie: LKW-Faehre bzw. Rollende Landstrasse statt Containerschiff/Gueterzug
+const linienArt = (modus, fp) => PROFIL === "reisen" ? ((fp && linien[fp.li]?.art) || (fp && modus === "Straße" ? "Fernbus" : MODI[modus].name))
+  : fp && fp.roro ? (modus === "Bahn" ? "Rollende Landstraße (LKW auf Zug)" : "LKW-Fähre") : MODI[modus].name;
+const abfahrtenText = deps => deps.length <= 12 ? deps.map(wochenzeit).join(", ")
+  : `${deps.length} pro Woche (${Math.round(deps.length / 7)} pro Tag), z. B. ${deps.slice(0, 4).map(wochenzeit).join(", ")} …`;
+const wochenzeit = h => `${TAGE[Math.floor(h / 24) % 7]} ${String(Math.floor(h % 24)).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`;
+const datum = t => new Date(startDatum().getTime() + t * 3600e3).toLocaleString("de-AT",
+  { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const quellenLink = q => { const u = (q.match(/https?:\/\/[^\s)]+/) || [])[0]; return u ? esc(q).replace(esc(u), `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`) : esc(q); };
+
+// --------------------------------------------------------------- Sperrungen ---
+let gesperrt = new Set(), gesperrteOrte = new Set();
+const STOERUNGEN = [
+  { id: "suez", name: "Suezkanal gesperrt", paare: [["M57", "M58"]] },
+  { id: "rotes", name: "Bab el-Mandeb / Rotes Meer unsicher", paare: [["M60", "M61"]] },
+  { id: "panama", name: "Panamakanal gesperrt (Dürre)", paare: [["PTY", "ONX"]] },
+  { id: "hormus", name: "Straße von Hormus gesperrt", paare: [["M64", "M65"]] },
+  { id: "malakka", name: "Straße von Malakka gesperrt", paare: [["M75", "M77"]] },
+  { id: "bosporus", name: "Bosporus gesperrt", paare: [["IST", "M52"]] },
+];
+function istGesperrt(e) {
+  return gesperrt.has(e.sperrKey) || gesperrteOrte.has(e.a) || gesperrteOrte.has(e.b) ||
+         (!!e.fp && e.fp.geoKeys.some(x => gesperrt.has(x)));
+}
+// Bahn-Grenzuebergaenge China <-> Kasachstan/Russland/Mongolei: mit Fahrplan nur mit echten Zuegen
+const BAHN_GRENZEN = [["YIN", "ALA"], ["NZH", "HTA"], ["ERL", "ULN"], ["ULN", "UUD"]];
+let bahnGrenzKeys = new Set();
+let roroPaare = new Set();      // Ortspaare mit echter Faehre (Fahrplan)
+const ortPaar = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
+// ------------------------------------------------------------------ Daten ---
+let knoten = [];           // {code, name, lat, lon, meer, typ}
+let codeIndex = new Map();
+let kanten = [];           // {id, a, b, km, modus, faehre}
+let aus = [];              // aus[i] = Liste der Kanten-IDs, die bei i beginnen
+let originalText = "", dateiName = DATEI, aenderungen = 0;
+let startI = null, zielI = null;
+let schritte = [], pfad = null, pfadKanten = [], laenge = Infinity, sIdx = 0, timer = null;
+let verbindenVon = null;
+
+const paarKey = (a, b, m) => (a < b ? `${a}-${b}` : `${b}-${a}`) + "-" + m;
+const fmt = x => x === Infinity ? "∞" : String(Math.round(x * 100) / 100);
+const code = i => knoten[i].code;
+const nameVon = i => knoten[i].name;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const einheit = () => KRIT[kriterium()].einheit;
+
+function luftlinie(a, b) {
+  const r = Math.PI / 180, A = knoten[a], B = knoten[b];
+  const h = Math.sin((B.lat - A.lat) * r / 2) ** 2 + Math.cos(A.lat * r) * Math.cos(B.lat * r) * Math.sin((B.lon - A.lon) * r / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+function zeitText(h) {
+  if (h === Infinity) return "∞";
+  if (h < 48) return `${(Math.round(h * 10) / 10).toLocaleString("de-AT")} h`;
+  return `${Math.floor(h / 24)} Tage ${Math.round(h % 24)} h`;
+}
+const euro = x => x.toLocaleString("de-AT", { minimumFractionDigits: x < 100 ? 2 : 0, maximumFractionDigits: x < 100 ? 2 : 0 }) + " €";
+const kg = x => x >= 1000 ? (x / 1000).toLocaleString("de-AT", { maximumFractionDigits: 2 }) + " t CO₂"
+  : x >= 10 ? Math.round(x) + " kg CO₂" : x >= 1 ? x.toLocaleString("de-AT", { maximumFractionDigits: 1 }) + " kg CO₂"
+  : Math.round(x * 1000) + " g CO₂";
+function dText(x) {   // Wert passend zum Kriterium
+  if (x === Infinity) return "∞";
+  const k = kriterium();
+  if (k === "zeit") return zeitText(x);
+  if (k === "kosten") return x.toLocaleString("de-AT", { maximumFractionDigits: 2 }) + " €";
+  if (k === "co2") return x.toLocaleString("de-AT", { maximumFractionDigits: 2 }) + " kg";
+  return Math.round(x) + " km";
+}
+
+function parse(text) {
+  const kn = [], idx = new Map(), ka = [];
+  let abschnitt = null;
+  text.split(/\r?\n/).forEach((roh, nr) => {
+    const [inhalt, ...kommentar] = roh.split("#");
+    const z = inhalt.trim();
+    if (!z) return;
+    const k = z.toLowerCase();
+    if (k.startsWith("knoten")) { abschnitt = "knoten"; return; }
+    if (k.startsWith("wege")) { abschnitt = "wege"; return; }
+    const p = z.indexOf(":");
+    if (p < 0) throw new Error(`Zeile ${nr + 1}: ':' fehlt → ${z}`);
+    const links = z.slice(0, p).trim(), rechts = z.slice(p + 1).trim();
+    if (abschnitt === "knoten") {
+      const t = rechts.split(";").map(s => s.trim());
+      const lat = parseFloat(t[1]), lon = parseFloat(t[2]);
+      if (t.length < 3 || isNaN(lat) || isNaN(lon)) throw new Error(`Zeile ${nr + 1}: erwartet 'KÜRZEL: Name; Breite; Länge'`);
+      const typ = (t[3] || "").split(/\s+/).filter(Boolean);
+      idx.set(links, kn.length);
+      kn.push({ code: links, name: t[0], lat, lon, meer: typ.includes("Meer"), typ });
+    } else if (abschnitt === "wege") {
+      const [a, b] = links.split(",").map(s => s.trim());
+      if (!idx.has(a) || !idx.has(b)) throw new Error(`Zeile ${nr + 1}: unbekannter Ort in '${z}'`);
+      const [kmText, modusText] = rechts.split(";").map(s => s.trim());
+      const km = parseFloat(kmText.replace(",", "."));
+      if (isNaN(km) || km < 0) throw new Error(`Zeile ${nr + 1}: ungültige Distanz in '${z}'`);
+      let modus = "Straße";
+      if (modusText) {
+        modus = MODUS_NAMEN.find(m => m.toLowerCase() === modusText.toLowerCase()) ||
+                (/strasse|lkw|land/i.test(modusText) ? "Straße" : null);
+        if (!modus) throw new Error(`Zeile ${nr + 1}: unbekanntes Verkehrsmittel '${modusText}'`);
+      }
+      ka.push({ id: ka.length, a: idx.get(a), b: idx.get(b), km, modus, faehre: /f(ä|ae)hre/i.test(kommentar.join("#")) });
+    }
+  });
+  if (!kn.length) throw new Error("Keine Knoten gefunden.");
+  return { kn, idx, ka };
+}
+
+function neuIndizieren() {
+  kanten = kanten.filter(Boolean);
+  kanten.forEach((e, i) => e.id = i);
+  aus = knoten.map(() => []);
+  kanten.forEach(e => { aus[e.a].push(e.id); e.sperrKey = paarKey(e.a, e.b, e.modus) + (e.fp ? "-fp-" + e.fp.linie : ""); });
+  // Typen der Orte aus den Kanten ableiten
+  knoten.forEach(k => k.netze = new Set());
+  kanten.forEach(e => { knoten[e.a].netze.add(e.modus); knoten[e.b].netze.add(e.modus); });
+}
+
+function alsText() {
+  const z = ["# Fracht-Netz (exportiert aus fracht.html)", "", "Knoten:"];
+  knoten.forEach(k => z.push(`${k.code}: ${k.name}; ${k.lat}; ${k.lon}${k.typ.length ? "; " + k.typ.join(" ") : ""}`));
+  z.push("", "Wege:");
+  kanten.filter(e => !e.fp).forEach(e => z.push(`${code(e.a)},${code(e.b)}: ${fmt(e.km)}; ${e.modus}${e.faehre ? "  # Fähre" : ""}`));
+  return z.join("\n") + "\n";
+}
+
+// --------------------------------------------------------------- Dijkstra ---
+// Ein Zustand ist (Ort, Verkehrsmittel, mit dem die Ware dort angekommen ist).
+// Index = Ort * 5 + Modus (0..3 = Straße, Bahn, See, Luft; 4 = Start, noch nicht verladen).
+// So weiss Dijkstra, ob beim naechsten Schritt umgeladen werden muss.
+let NM = 5;             // wird beim Laden auf 5 + Anzahl Fahrplan-Linien gesetzt
+const START_M = 4;
+// Verkehrsmittel eines Zustands (null = Start)
+const modusVonZustand = m => m < 4 ? MODUS_NAMEN[m] : (m === START_M ? null : linien[m - 5].modus);
+const zustandFuerKante = e => e.fp ? 5 + e.fp.li : modusIndex(e.modus);
+// LKW-Faehren (RoRo): der LKW faehrt mit aufs Schiff, das zaehlt beim Umschlag wie Strasse
+const umschlagModus = m => m >= 5 && linien[m - 5].roro ? "Straße" : modusVonZustand(m);
+const modusIndex = m => MODUS_NAMEN.indexOf(m);
+
+// ---------------- Rechnen im Hintergrund (Web Worker), mit demselben Rechenkern
+(0, eval)(document.getElementById("rechenkern").textContent);     // Kern auch hier laden (Rueckfall ohne Worker)
+let worker = null, graphGesendet = false, workerNr = 0;
+const offen = new Map();      // id -> {fertig, auftrag}
+function lokalRechnen(a) {
+  if (a.typ === "suche") { const st = a.schritte ? [] : null; return { st, r: kSuche(a.s, a.z, a.krit, st) }; }
+  const out = {};
+  for (const k of a.kriterien) { const r = kSuche(a.s, a.z, k, null); out[k] = r.p ? r.pk : null; }
+  return { out };
+}
+try {
+  const code = document.getElementById("rechenkern").textContent + `
+self.onmessage = e => {
+  const d = e.data;
+  if (d.typ === "graph") { KG = d.graph; return; }
+  CFG = d.cfg;
+  try {
+    if (d.typ === "suche") { const st = d.schritte ? [] : null; self.postMessage({ id: d.id, st, r: kSuche(d.s, d.z, d.krit, st) }); }
+    else { const out = {}; for (const k of d.kriterien) { const r = kSuche(d.s, d.z, k, null); out[k] = r.p ? r.pk : null; } self.postMessage({ id: d.id, out }); }
+  } catch (err) { self.postMessage({ id: d.id, fehler: String(err) }); }
+};`;
+  worker = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" })));
+  worker.onmessage = e => {
+    const o = offen.get(e.data.id);
+    if (!o) return;
+    offen.delete(e.data.id);
+    o.fertig(e.data.fehler ? lokalRechnen(o.auftrag) : e.data);
+  };
+  worker.onerror = () => {      // Worker nicht moeglich: ab jetzt auf der Seite rechnen
+    worker = null;
+    for (const [id, o] of offen) { offen.delete(id); o.fertig(lokalRechnen(o.auftrag)); }
+  };
+} catch (err) { worker = null; }
+function sendeGraph() {
+  KG = {
+    n: knoten.length, NM, aus, linien: linien.map(l => ({ modus: l.modus, roro: !!l.roro, bus: !!l.bus })),
+    kanten: kanten.map(e => ({ a: e.a, b: e.b, km: e.km, modus: e.modus, faehre: !!e.faehre, sperrKey: e.sperrKey,
+      fp: e.fp ? { li: e.fp.li, deps: e.fp.deps, dauer: e.fp.dauer, geoKeys: e.fp.geoKeys, roro: !!e.fp.roro, preis: e.fp.preis ?? null } : null })),
+  };
+  if (worker) { worker.postMessage({ typ: "graph", graph: KG }); graphGesendet = true; }
+}
+function rechne(auftrag) {
+  auftrag.cfg = CFG;
+  if (!worker || !graphGesendet) return Promise.resolve(lokalRechnen(auftrag));
+  return new Promise(fertig => { const id = ++workerNr; offen.set(id, { fertig, auftrag }); worker.postMessage({ ...auftrag, id }); });
+}
+// Einstellungen fuer den Rechenkern sammeln
+function baueCfg() {
+  aktualisiereStart();
+  const w = ware();
+  const modi = {};
+  for (const [m, x] of Object.entries(MODI)) modi[m] = { v: x.v, eur: x.eur, co2: x.co2, uh: x.uh, ueur: x.ueur, uco2: x.uco2 };
+  return {
+    aktiv: { ...aktiv }, verboten: (w.verboten || []).slice(), fahrplan: fahrplanAn(), umschlag: $("optUmschlag").checked,
+    startH, maxH: $("optMaxDauer").checked && w.maxTage ? w.maxTage * 24 : Infinity, zeitwert: w.zeitwert, mult: w.mult || {},
+    umschlagFaktor: w.umschlag ?? 1, modi, gesperrt: new Set(gesperrt), gesperrteOrte: new Set(gesperrteOrte),
+    bahnGrenzKeys, roroPaare, nurFahrplanBahn: false, menge: menge(),
+    tarif: Object.fromEntries(Object.keys(TARIF).map(m => [m, tarifFuer(m, menge())])),
+    ...(PROFIL === "reisen" ? reiseCfg() : {}),
+  };
+}
+
+// Zustand nach Schritt i nachspielen und pro Ort den besten Zustand zusammenfassen
+const Z = { idx: -1, sd: null };
+function zustand(i) {
+  const n = knoten.length;
+  if (!Z.dist || Z.dist.length !== n || i < Z.idx) {
+    Z.dist = new Float64Array(n).fill(Infinity); Z.vorK = new Int32Array(n).fill(-1); Z.fertig = new Uint8Array(n); Z.idx = -1;
+  }
+  // Schritte nachspielen; pro Ort wird gleich der beste Wert ueber alle Zustaende mitgefuehrt
+  for (let j = Z.idx + 1; j <= i; j++) {
+    const s = schritte[j];
+    if (s.t === "start") Z.dist[startI] = 0;
+    else if (s.t === "fest" || s.t === "ziel") Z.fertig[s.akt] = 1;
+    else if (s.t === "besser") {
+      const k = kanten[s.e].b;
+      if (s.neu < Z.dist[k]) { Z.dist[k] = s.neu; Z.vorK[k] = s.e; }
+    }
+  }
+  Z.idx = i;
+  const s = schritte[i];
+  return { dist: Z.dist, vorK: Z.vorK, fertig: Z.fertig, akt: s.akt ?? -1, kante: s.e ?? null, s };
+}
+function resetZustand() { Z.dist = null; Z.idx = -1; }
+
+function schrittText(i) {
+  const s = schritte[i];
+  const C = k => `${code(k)} (${nameVon(k)})`;
+  const per = zs => { const m = zs % NM; return m === START_M ? "" : m >= 5 ? ` (mit Linie ${linien[m - 5].code})` : ` (per ${MODUS_NAMEN[m]})`; };
+  if (s.t === "start") return `Start in ${C(startI)} am ${datum(0)}: d = 0, alle anderen = ∞. Optimiert nach ${KRIT[kriterium()].text}, Ware: ${ware().name}` +
+    `${fahrplanAn() ? ", echte Fahrpläne" : ""}.`;
+  if (s.t === "fest") return `${C(s.akt)}${per(s.zs)} hat den kleinsten vorläufigen Wert (${dText(s.d)}) → wird festgelegt.`;
+  if (s.t === "ziel") return `${C(s.akt)}${per(s.zs)} hat den kleinsten Wert (${dText(s.d)}) → Ziel erreicht!`;
+  if (s.t === "keinweg") return `Kein erreichbarer Ort mehr – ${C(zielI)} ist mit den gewählten Verkehrsmitteln nicht erreichbar.`;
+  if (s.t === "ergebnis") return `Ergebnis: ${konsolenText()} (${dText(laenge)}).`;
+  const e = kanten[s.e];
+  const extra = [e.fp ? `Linie ${e.fp.linie}` : "", s.warten > 0.01 ? `⏳ ${zeitText(s.warten)} warten` : "", s.u ? "⇄ Umschlag" : ""].filter(Boolean).join(", ");
+  const r = `Prüfe ${code(e.a)}→${code(e.b)} (${e.modus}, ${fmt(e.km)} km${extra ? "; " + extra : ""}): ${dText(s.neu - s.w)} + ${dText(s.w)} = ${dText(s.neu)}`;
+  return s.t === "besser" ? `${r} < ${dText(s.alt)} → neuer Wert für ${code(e.b)} per ${e.modus}.` : `${r} ≥ ${dText(s.alt)} → keine Verbesserung.`;
+}
+
+// ------------------------------------------------------------------ Karte ---
+const map = L.map("map", { zoomSnap: 0.5, minZoom: 2, worldCopyJump: false, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1 }).setView([35, 40], 3);
+const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+const basis = {
+  "Grau (ohne Beschriftung)": L.tileLayer(ESRI + "Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+    { noWrap: true, bounds: [[-85, -180], [85, 180]], maxZoom: 16, attribution: "Kacheln &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap-Mitwirkende" }),
+  "OpenStreetMap": L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    { noWrap: true, bounds: [[-85, -180], [85, 180]], maxZoom: 19, attribution: "&copy; OpenStreetMap-Mitwirkende" }),
+  "Straßenkarte (Esri)": L.tileLayer(ESRI + "World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    { noWrap: true, bounds: [[-85, -180], [85, 180]], maxZoom: 19, attribution: "Kacheln &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap-Mitwirkende" }),
+};
+basis["Grau (ohne Beschriftung)"].addTo(map);
+L.control.layers(basis, null, { position: "topright" }).addTo(map);
+L.control.scale({ imperial: false }).addTo(map);
+
+const legende = L.control({ position: "bottomleft" });
+legende.onAdd = () => {
+  const d = L.DomUtil.create("div", "legende");
+  d.innerHTML = MODUS_NAMEN.map(m => `<div><i class="l" style="border-color:${MODI[m].farbe}"></i>${MODI[m].name}</div>`).join("") + `
+    <div><i style="background:#fff;border:3px solid ${F.start}"></i>Start &nbsp; <i style="background:#fff;border:3px solid ${F.ziel}"></i>Ziel</div>
+    <div><i style="background:${F.aktuell}"></i>aktueller Ort (pulsiert)</div>
+    <div><i style="background:${F.fertig}"></i>fertig &nbsp; <i style="background:${F.entdeckt}"></i>entdeckt</div>
+    <div><i class="l" style="border-color:${F.pruefen}"></i>wird geprüft</div>
+    <div><i class="l" style="border-color:${F.pfad}"></i>gefundene Route</div>`;
+  return d;
+};
+legende.addTo(map);
+
+// Ebenen: Netz (eigene schnelle Canvas-Zeichenebene), Route, Animation – alle lassen Mausereignisse zur Karte durch
+for (const [pane, z] of [["netz", 410], ["route", 415], ["animation", 450]]) {
+  map.createPane(pane);
+  map.getPane(pane).style.zIndex = z;
+  map.getPane(pane).style.pointerEvents = "none";
+}
+const routeRenderer = L.svg({ pane: "route", padding: 0.4 });
+const animRenderer = L.svg({ pane: "animation", padding: 0.4 });
+const gebiet = L.polygon([], { renderer: animRenderer, interactive: false, color: F.baum, weight: 1.5, dashArray: "6 5", fillColor: F.baum, fillOpacity: .07 });
+const pruefLinie = L.polyline([], { renderer: animRenderer, interactive: false, color: F.pruefen, weight: 7, className: "fluss" });
+const aktRing = L.circleMarker([0, 0], { renderer: animRenderer, interactive: false, radius: 16, color: F.aktuell, weight: 3, fill: false, className: "puls" });
+const wegLinie = L.polyline([], { renderer: animRenderer, interactive: false, color: F.pfad, weight: 8, className: "weg-neu" });
+const routeGruppe = L.layerGroup().addTo(map);
+let letztesPanel = 0;
+
+// Linie zwischen zwei Punkten; ueber die Datumsgrenze (180°) wird sie geteilt
+function segmente(punkte) {
+  const segs = [[punkte[0]]];
+  for (let i = 1; i < punkte.length; i++) {
+    const [la1, lo1] = punkte[i - 1], [la2, lo2] = punkte[i];
+    if (Math.abs(lo2 - lo1) > 180) {
+      const lo2u = lo2 + (lo2 < lo1 ? 360 : -360);
+      const grenze = lo1 > 0 ? 180 : -180;
+      const t = (grenze - lo1) / (lo2u - lo1), laX = la1 + t * (la2 - la1);
+      segs[segs.length - 1].push([laX, grenze]);
+      segs.push([[laX, -grenze]]);
+    }
+    segs[segs.length - 1].push(punkte[i]);
+  }
+  return segs;
+}
+const pt = i => [knoten[i].lat, knoten[i].lon];
+
+function huelle(punkte) {
+  const p = punkte.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  if (p.length < 3) return p;
+  const kreuz = (o, a, b) => (a[1] - o[1]) * (b[0] - o[0]) - (a[0] - o[0]) * (b[1] - o[1]);
+  const unten = [], oben = [];
+  for (const q of p) { while (unten.length >= 2 && kreuz(unten[unten.length - 2], unten[unten.length - 1], q) <= 0) unten.pop(); unten.push(q); }
+  for (const q of p.reverse()) { while (oben.length >= 2 && kreuz(oben[oben.length - 2], oben[oben.length - 1], q) <= 0) oben.pop(); oben.push(q); }
+  return unten.slice(0, -1).concat(oben.slice(0, -1));
+}
+
+let kantenLayer = [];   // je Paar und Verkehrsmittel: {k, a, b, modus, ids, segs, einfach, s (Stil), label}
+let kantenLayerIndex = new Map();
+let knotenLayer = [];   // je Ort: {label, dLabel} (Beschriftungen werden erst bei Bedarf erzeugt)
+// Darstellung je Ort, wird in zeichne() gesetzt
+let kFill = [], kRand = [], kBreite = new Float32Array(0), kRadius = new Float32Array(0), kSicht = new Uint8Array(0), kEbene = new Uint8Array(0);
+
+// ---------------- Netz-Zeichenebene: alle Strecken und Orte in EINEM Canvas, gleiche Stile in einem Zug gezeichnet
+const RAND = 0.3;   // Zeichenflaeche 30 % groesser als der Ausschnitt, damit beim Verschieben nichts fehlt
+const netz = { c: null, ctx: null, w: 0, h: 0, x0: 0, y0: 0, dpr: 1, X: new Float32Array(0), Y: new Float32Array(0), center: null, zoom: 0 };
+const NetzEbene = L.Layer.extend({
+  onAdd(m) {
+    netz.c = L.DomUtil.create("canvas", "leaflet-zoom-animated");
+    m.getPane("netz").appendChild(netz.c);
+    netz.ctx = netz.c.getContext("2d");
+    m.on("moveend zoomend resize viewreset", netzReset);
+    m.on("zoomanim", e => {      // waehrend der Zoom-Animation das Bild nur skalieren (wie bei Leaflet-Ebenen)
+      const scale = m.getZoomScale(e.zoom, netz.zoom);
+      const halb = m.getSize().multiplyBy(0.5 + RAND);
+      const off = halb.multiplyBy(-scale).add(m.project(netz.center, e.zoom)).subtract(m._getNewPixelOrigin(e.center, e.zoom));
+      L.DomUtil.setTransform(netz.c, off, scale);
+    });
+    netzReset();
+  },
+});
+function netzReset() {
+  if (!netz.c) return;
+  const size = map.getSize(), pad = size.multiplyBy(RAND).round();
+  netz.w = size.x + 2 * pad.x; netz.h = size.y + 2 * pad.y; netz.x0 = pad.x; netz.y0 = pad.y;
+  netz.center = map.getCenter(); netz.zoom = map.getZoom();
+  netz.dpr = window.devicePixelRatio || 1;
+  netz.c.width = Math.round(netz.w * netz.dpr); netz.c.height = Math.round(netz.h * netz.dpr);
+  netz.c.style.width = netz.w + "px"; netz.c.style.height = netz.h + "px";
+  L.DomUtil.setPosition(netz.c, map.containerPointToLayerPoint([-pad.x, -pad.y]).round());
+  projiziere();
+  netzZeichnen();
+}
+// Bildschirmkoordinaten aller Orte (und der Linienfuehrung der Fahrplan-Strecken) einmal je Ausschnitt berechnen
+function projiziere() {
+  const n = knoten.length;
+  if (netz.X.length !== n) { netz.X = new Float32Array(n); netz.Y = new Float32Array(n); }
+  for (let i = 0; i < n; i++) {
+    const q = map.latLngToContainerPoint([knoten[i].lat, knoten[i].lon]);
+    netz.X[i] = q.x + netz.x0; netz.Y[i] = q.y + netz.y0;
+  }
+  for (const k of kantenLayer) {
+    if (k.einfach) continue;
+    k.pp = k.segs.map(seg => {
+      const f = new Float32Array(seg.length * 2);
+      seg.forEach((ll, j) => { const q = map.latLngToContainerPoint(ll); f[2 * j] = q.x + netz.x0; f[2 * j + 1] = q.y + netz.y0; });
+      return f;
+    });
+  }
+}
+let netzGeplant = false;
+function netzNeu() {     // neu zeichnen, hoechstens einmal pro Bildschirmbild
+  if (netzGeplant) return;
+  netzGeplant = true;
+  requestAnimationFrame(() => { netzGeplant = false; netzZeichnen(); });
+}
+function netzZeichnen() {
+  const { ctx, w, h, dpr, X, Y } = netz;
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  // Strecken nach Stil gruppieren
+  const gruppen = new Map();
+  for (const k of kantenLayer) {
+    if (!k.sichtbar || !k.s) continue;
+    if (k.einfach) {
+      const xa = X[k.a], ya = Y[k.a], xb = X[k.b], yb = Y[k.b];
+      if ((xa < 0 && xb < 0) || (xa > w && xb > w) || (ya < 0 && yb < 0) || (ya > h && yb > h)) continue;   // ausserhalb
+    }
+    let g = gruppen.get(k.s.key);
+    if (!g) gruppen.set(k.s.key, g = { s: k.s, l: [] });
+    g.l.push(k);
+  }
+  for (const g of [...gruppen.values()].sort((a, b) => a.s.ebene - b.s.ebene)) {
+    ctx.beginPath();
+    for (const k of g.l) {
+      if (k.einfach) { ctx.moveTo(X[k.a], Y[k.a]); ctx.lineTo(X[k.b], Y[k.b]); }
+      else for (const f of k.pp) { ctx.moveTo(f[0], f[1]); for (let j = 2; j < f.length; j += 2) ctx.lineTo(f[j], f[j + 1]); }
+    }
+    ctx.strokeStyle = g.s.color; ctx.lineWidth = g.s.weight; ctx.globalAlpha = g.s.opacity; ctx.setLineDash(g.s.dash || []);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+  // Orte nach Stil gruppieren (wichtige zuletzt, also obenauf)
+  const og = new Map();
+  for (let i = 0; i < X.length && i < kSicht.length; i++) {
+    if (!kSicht[i]) continue;
+    const r = kRadius[i], x = X[i], y = Y[i];
+    if (x < -r || y < -r || x > w + r || y > h + r) continue;
+    const key = kEbene[i] + kFill[i] + kRand[i] + kBreite[i];
+    let g = og.get(key);
+    if (!g) og.set(key, g = { f: kFill[i], c: kRand[i], b: kBreite[i], e: kEbene[i], l: [] });
+    g.l.push(i);
+  }
+  for (const g of [...og.values()].sort((a, b) => a.e - b.e)) {
+    ctx.beginPath();
+    for (const i of g.l) { ctx.moveTo(X[i] + kRadius[i], Y[i]); ctx.arc(X[i], Y[i], kRadius[i], 0, 2 * Math.PI); }
+    ctx.fillStyle = g.f; ctx.fill();
+    ctx.lineWidth = g.b; ctx.strokeStyle = g.c; ctx.stroke();
+  }
+  // Symbole an Knotenpunkten: Hafen, Flughafen (ab Zoom 5,5), Bahn-Terminal (ab Zoom 7)
+  const zoom = map.getZoom();
+  if (zoom >= 5.5 && hubSym.length) {
+    ctx.font = `${zoom >= 7 ? 13 : 11}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+    const fp = fahrplanAn();
+    for (let i = 0; i < X.length && i < kSicht.length; i++) {
+      if (!kSicht[i]) continue;
+      const x = X[i], y = Y[i];
+      if (x < -20 || y < -20 || x > w + 20 || y > h + 20) continue;
+      const hs = hubSym[i];
+      const t = (fp ? hs.fp : hs.gen) + (zoom >= 7 ? hs.bahn : "");
+      if (t) ctx.fillText(t, x, y - kRadius[i] - 1);
+    }
+  }
+}
+let hubSym = [];
+function baueHubSymbole() {
+  const see = new Set(), luft = new Set(), bahnFp = new Set();
+  for (const e of kanten) if (e.fp) { (e.modus === "See" && !e.fp.roro ? see : e.modus === "Luft" ? luft : e.modus === "Bahn" ? bahnFp : new Set()).add(e.a).add?.(e.b); }
+  hubSym = knoten.map((k, i) => {
+    if (k.meer) return { fp: "", gen: "", bahn: "" };
+    const n = k.netze || new Set();
+    return {
+      fp: (see.has(i) ? "⚓" : "") + (luft.has(i) ? "✈" : ""),
+      gen: (n.has("See") ? "⚓" : "") + (n.has("Luft") ? "✈" : ""),
+      bahn: bahnFp.has(i) || (k.typ.includes("Bahn") && n.has("Bahn")) ? "🚆" : "",
+    };
+  });
+}
+new NetzEbene().addTo(map);
+
+// Treffer fuer Maus: naechster Ort / naechste Strecke in Bildschirm-Pixeln
+function naechsterOrt(cp, maxPx) {
+  const px = cp.x + netz.x0, py = cp.y + netz.y0, X = netz.X, Y = netz.Y;
+  let best = -1, bd = Infinity;
+  for (let i = 0; i < X.length && i < kSicht.length; i++) {
+    if (!kSicht[i]) continue;
+    const dx = X[i] - px, dy = Y[i] - py, d = dx * dx + dy * dy, m = maxPx + kRadius[i];
+    if (d < m * m && d < bd) { bd = d; best = i; }
+  }
+  return best;
+}
+function abstandStrecke(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy;
+  const t = l ? Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l)) : 0;
+  const ex = x1 + t * dx - px, ey = y1 + t * dy - py;
+  return Math.sqrt(ex * ex + ey * ey);
+}
+function naechsteKante(cp, maxPx) {
+  const px = cp.x + netz.x0, py = cp.y + netz.y0, X = netz.X, Y = netz.Y;
+  let best = null, bd = maxPx;
+  for (const k of kantenLayer) {
+    if (!k.sichtbar || !k.s) continue;
+    if (k.einfach) {
+      if (Math.min(X[k.a], X[k.b]) - bd > px || Math.max(X[k.a], X[k.b]) + bd < px ||
+          Math.min(Y[k.a], Y[k.b]) - bd > py || Math.max(Y[k.a], Y[k.b]) + bd < py) continue;
+      const d = abstandStrecke(px, py, X[k.a], Y[k.a], X[k.b], Y[k.b]);
+      if (d < bd) { bd = d; best = k; }
+    } else for (const f of k.pp || []) for (let j = 2; j < f.length; j += 2) {
+      const d = abstandStrecke(px, py, f[j - 2], f[j - 1], f[j], f[j + 1]);
+      if (d < bd) { bd = d; best = k; }
+    }
+  }
+  return best;
+}
+function ortTooltip(i) {
+  const k = knoten[i], st = schritte.length ? zustand(sIdx) : null;
+  const netze = [...k.netze].map(m => MODI[m].name).join(", ");
+  return `<b>${esc(k.name)}</b> (${esc(k.code)})<br>${k.meer ? "Wegpunkt auf See" : esc(netze)}<br>d = ${st ? dText(st.dist[i]) : "–"}`;
+}
+const tip = L.tooltip({ direction: "top", offset: [0, -6] });
+let maus = null, mausGeplant = false;
+map.on("mousemove", e => {
+  maus = e.containerPoint;
+  if (mausGeplant) return;
+  mausGeplant = true;
+  requestAnimationFrame(() => {
+    mausGeplant = false;
+    if (!maus) return;
+    const i = naechsterOrt(maus, 6);
+    if (i >= 0) {
+      tip.setLatLng(pt(i)).setContent(ortTooltip(i));
+      map.openTooltip(tip);
+      map.getContainer().style.cursor = "pointer";
+      return;
+    }
+    map.closeTooltip(tip);
+    map.getContainer().style.cursor = naechsteKante(maus, 5) ? "pointer" : "";
+  });
+});
+map.on("mouseout", () => { maus = null; map.closeTooltip(tip); map.getContainer().style.cursor = ""; });
+map.on("click", e => {
+  const i = naechsterOrt(e.containerPoint, 6);
+  if (i >= 0) { knotenKlick(i, L.latLng(pt(i))); return; }
+  const k = naechsteKante(e.containerPoint, 6);
+  if (k) kantenPopup(k, e.latlng);
+});
+
+function baueKanten() {
+  kantenLayer.forEach(k => { if (k.label) k.label.remove(); });
+  kantenLayer = []; kantenLayerIndex = new Map();
+  for (const e of kanten) {
+    if (e.a === e.b) continue;
+    const k = e.sperrKey;
+    if (kantenLayerIndex.has(k)) { kantenLayerIndex.get(k).ids.push(e.id); continue; }
+    const eintrag = { k, a: e.a, b: e.b, modus: e.modus, ids: [e.id], fp: !!e.fp, s: null, label: null };
+    kantenLayerIndex.set(k, eintrag);
+    kantenLayer.push(eintrag);
+  }
+  for (const k of kantenLayer) {
+    const e0 = kanten[k.ids[0]], g = e0.geo || [pt(k.a), pt(k.b)];
+    k.dash = k.fp ? null : (k.modus === "Luft" ? [3, 6] : (e0.faehre ? [6, 6] : null));
+    k.segs = segmente(g);
+    k.einfach = !e0.geo && k.segs.length === 1;
+    k.mitte = g.length > 2 ? g[Math.floor(g.length / 2)] : [(g[0][0] + g[1][0]) / 2, (g[0][1] + g[1][1]) / 2];
+  }
+  aktualisiereSichtbarkeit();
+  if (netz.c) projiziere();
+}
+function kantenLabel(k) {     // km-Beschriftung erst bei Bedarf erzeugen
+  if (!k.label) {
+    k.label = L.marker(k.mitte, {
+      icon: L.divIcon({ className: "km-label", html: `<span>${esc(kmText(k))}</span>`, iconSize: [0, 0] }), keyboard: false,
+    });
+    k.label.on("click", e => kantenPopup(k, e.latlng));
+  }
+  return k.label;
+}
+
+function kanteSichtbar(k) {
+  if (!modusErlaubt(k.modus)) return false;
+  if (k.fp) return fahrplanAn();
+  return !(fahrplanAn() && (k.modus === "See" || k.modus === "Luft"));
+}
+function aktualisiereSichtbarkeit() {
+  for (const k of kantenLayer) {
+    k.sichtbar = kanteSichtbar(k);
+    k.gesperrt = istGesperrt(kanten[k.ids[0]]);
+    if (!k.sichtbar && k.label) k.label.remove();
+  }
+  netzNeu();
+}
+
+function kmText(k) {
+  const km = k.ids.map(id => kanten[id].km);
+  const sym = { "Straße": "", "Bahn": "🚆 ", "See": "⚓ ", "Luft": "✈ " }[k.modus];
+  if (k.fp) return sym + kanten[k.ids[0]].fp.linie;
+  return sym + (km.every(x => x === km[0]) ? `${fmt(km[0])} km` : km.map(fmt).join(" / ") + " km");
+}
+
+function baueKnoten() {
+  knotenLayer.forEach(o => { if (o.label) o.label.remove(); if (o.dLabel) o.dLabel.remove(); });
+  const n = knoten.length;
+  knotenLayer = knoten.map(() => ({ label: null, dLabel: null }));
+  kFill = new Array(n).fill("#ffffff"); kRand = new Array(n).fill("#4b5563");
+  kBreite = new Float32Array(n).fill(1.5); kRadius = new Float32Array(n).fill(4);
+  kSicht = new Uint8Array(n).fill(1); kEbene = new Uint8Array(n);
+  if (netz.c) projiziere();
+}
+function ortLabel(i) {
+  const o = knotenLayer[i], k = knoten[i];
+  if (!o.label) o.label = L.marker([k.lat, k.lon], {
+    icon: L.divIcon({ className: "stadt-label" + (k.meer ? " meer" : ""), html: `<span>${esc(k.name)}</span>`, iconSize: [0, 0] }),
+    interactive: false, keyboard: false,
+  });
+  return o.label;
+}
+function ortDLabel(i) {
+  const o = knotenLayer[i], k = knoten[i];
+  if (!o.dLabel) o.dLabel = L.marker([k.lat, k.lon], {
+    icon: L.divIcon({ className: "d-label", html: "<span></span>", iconSize: [0, 0] }), interactive: false, keyboard: false,
+  });
+  return o.dLabel;
+}
+
+// Stil-Objekte wiederverwenden (gleicher Stil = gleiche Gruppe beim Zeichnen)
+const stilCache = new Map();
+function stil(color, weight, opacity, dash, ebene) {
+  const key = color + "|" + weight + "|" + opacity + "|" + (dash ? dash.join(",") : "") + "|" + ebene;
+  let s = stilCache.get(key);
+  if (!s) stilCache.set(key, s = { color, weight, opacity, dash, ebene, key });
+  return s;
+}
+
+function zeichne() {
+  if (!schritte.length) return;
+  const st = zustand(sIdx);
+  const letzter = sIdx === schritte.length - 1;
+  const routeKeys = new Set(letzter && pfad ? pfadKanten.map(id => kanten[id].sperrKey) : []);
+  const baum = new Set();
+  st.vorK.forEach(id => { if (id >= 0) baum.add(kanten[id].sperrKey); });
+  const pruef = st.kante !== null ? kanten[st.kante].sperrKey : null;
+  const zoom = map.getZoom();
+  const duenn = zoom < 4 ? 0.8 : zoom < 6 ? 1.1 : 1.5;         // Strichstaerke passend zum Zoom
+  const gedimmt = routeKeys.size ? .6 : 1;
+
+  for (const k of kantenLayer) {
+    if (!k.sichtbar) continue;
+    const farbe = MODI[k.modus].farbe;
+    if (k.gesperrt) k.s = stil("#e53935", 2.5, .95, [5, 5], 4);
+    else if (k.k === pruef) k.s = stil(F.pruefen, 5, 1, k.dash, 5);
+    else if (baum.has(k.k)) k.s = stil(farbe, 3, .95, k.dash, 3);
+    else if (k.fp) k.s = stil(farbe, 2, routeKeys.size ? .35 : .6, null, 2);
+    else if (k.modus === "Luft") k.s = stil(farbe, 1, .2 * gedimmt, k.dash, 0);
+    else k.s = stil(farbe, duenn, .4 * gedimmt, k.dash, 1);
+  }
+
+  const pfadKnoten = new Set(letzter && pfad ? pfad : []);
+  // Punktgroesse passend zum Zoom; Wegpunkte auf See erst beim Hineinzoomen zeigen
+  const groesse = zoom < 3 ? .38 : zoom < 4 ? .5 : zoom < 5 ? .68 : zoom < 6 ? .85 : 1;
+  const randFern = zoom < 5 ? "#8a919c" : "#4b5563";          // weit weg: hellere, feinere Umrandung
+  for (let i = 0; i < knoten.length; i++) {
+    const kn = knoten[i];
+    let fill = "#ffffff", r = kn.meer ? 2.5 : 5, ebene = 0;
+    if (pfadKnoten.has(i)) { fill = F.pfad; r = kn.meer ? 3.5 : 6.5; ebene = 2; }
+    else if (i === st.akt) { fill = F.aktuell; r = 8; ebene = 2; }
+    else if (st.fertig[i]) { fill = F.fertig; ebene = 1; }
+    else if (st.dist[i] < Infinity) { fill = F.entdeckt; ebene = 1; }
+    let rand = kn.meer ? "#1e88e5" : (ebene ? "#4b5563" : randFern), w = kn.meer ? 1 : 1.5;
+    if (i === startI) { rand = F.start; w = 4; r = Math.max(r, 8); ebene = 3; }
+    else if (i === zielI) { rand = F.ziel; w = 4; r = Math.max(r, 8); ebene = 3; }
+    const grossBleiben = i === startI || i === zielI || i === st.akt;
+    kSicht[i] = !kn.meer || zoom >= 4.5 || pfadKnoten.has(i) || i === st.akt ? 1 : 0;
+    kFill[i] = fill; kRand[i] = rand; kEbene[i] = ebene;
+    kBreite[i] = grossBleiben ? w : w * Math.max(groesse, .45);
+    kRadius[i] = grossBleiben ? r : r * groesse;
+  }
+  netzNeu();
+  zeichneRoute(letzter);
+  aktualisiereLabels();
+  zeichneAnimation(st, letzter);
+  // Seitenleiste nur aktualisieren, wenn sich der Schritt geaendert hat (beim Abspielen hoechstens alle 150 ms)
+  const jetzt = performance.now();
+  if (sIdx !== panelIdx && (!timer || jetzt - letztesPanel > 150)) { panel(st, letzter); letztesPanel = jetzt; panelIdx = sIdx; }
+}
+let panelIdx = -1;
+
+let routeGezeichnet = null;
+function zeichneRoute(letzter) {
+  const sig = letzter && pfad ? pfadKanten.join(",") : "";
+  if (sig === routeGezeichnet) return;
+  routeGezeichnet = sig;
+  routeGruppe.clearLayers();
+  if (!sig) return;
+  for (const id of pfadKanten) {
+    const e = kanten[id], segs = segmente(e.geo || [pt(e.a), pt(e.b)]);
+    L.polyline(segs, { renderer: routeRenderer, interactive: false, color: "#1f2430", weight: 10, opacity: .55 }).addTo(routeGruppe);
+    L.polyline(segs, { renderer: routeRenderer, interactive: false, color: MODI[e.modus].farbe, weight: 6, opacity: 1,
+                       dashArray: e.modus === "Luft" ? "10 6" : null }).addTo(routeGruppe);
+  }
+}
+
+function zeichneAnimation(st, letzter) {
+  if ($("optGebiet").checked) {
+    const punkte = [];
+    st.fertig.forEach((f, i) => { if (f) punkte.push(pt(i)); });
+    const h = huelle(punkte);
+    if (h.length >= 3) { gebiet.setLatLngs(h); if (!map.hasLayer(gebiet)) gebiet.addTo(map); } else gebiet.remove();
+  } else gebiet.remove();
+
+  if (st.akt >= 0 && !letzter) {
+    aktRing.setLatLng(pt(st.akt));
+    if (!map.hasLayer(aktRing)) aktRing.addTo(map);
+    if ($("optFolgen").checked && timer) map.panTo(pt(st.akt), { animate: true, duration: .3 });
+  } else aktRing.remove();
+
+  if (st.kante !== null) {
+    const e = kanten[st.kante];
+    pruefLinie.setLatLngs(segmente(e.geo || [pt(e.a), pt(e.b)]));
+    if (!map.hasLayer(pruefLinie)) pruefLinie.addTo(map);
+  } else pruefLinie.remove();
+
+  let nFertig = 0, nEntdeckt = 0;
+  st.dist.forEach((d, i) => { if (st.fertig[i]) nFertig++; else if (d < Infinity) nEntdeckt++; });
+  let text;
+  if (letzter && pfad) text = `✅ Route gefunden: <b>${dText(laenge)}</b> · ${nFertig} von ${knoten.length} Orten festgelegt`;
+  else if (letzter) text = `❌ Kein Weg: ${esc(nameVon(zielI))} ist von ${esc(nameVon(startI))} aus mit den gewählten Verkehrsmitteln nicht erreichbar`;
+  else if (st.akt >= 0) text = `🔍 Schritt ${sIdx + 1}/${schritte.length} · aktuell: <b>${esc(nameVon(st.akt))}</b> (${dText(st.dist[st.akt])}) · ${nFertig} fertig · ${nEntdeckt} entdeckt`;
+  else text = `🚩 Start in <b>${esc(nameVon(startI))}</b> – Ziel: <b>${esc(nameVon(zielI))}</b> – optimiert nach ${KRIT[kriterium()].text}`;
+  $("statusText").innerHTML = text;
+  $("statusBalken").style.width = `${((sIdx + 1) / schritte.length) * 100}%`;
+  $("status").style.display = "block";
+}
+
+function aktualisiereLabels() {
+  const z = map.getZoom();
+  const st = schritte.length ? zustand(sIdx) : null;
+  const letzter = sIdx === schritte.length - 1;
+  const wichtig = new Set([startI, zielI, st ? st.akt : -1]);
+  if (letzter && pfad && z >= 3.5) pfad.forEach(i => { if (!knoten[i].meer || z >= 5) wichtig.add(i); });
+  if (st && st.kante !== null && z >= 4) wichtig.add(kanten[st.kante].b);
+  const alle = $("optNamen").checked && z >= 7, alleD = $("optD").checked && z >= 7;
+  const sicht = map.getBounds().pad(0.15);      // nur Beschriftungen im sichtbaren Ausschnitt
+  for (let i = 0; i < knotenLayer.length; i++) {
+    const o = knotenLayer[i], kn = knoten[i];
+    const imBild = (alle || alleD) && sicht.contains([kn.lat, kn.lon]);
+    const zeigen = (alle && imBild && (!kn.meer || z >= 8)) || wichtig.has(i);
+    if (zeigen) {
+      const l = ortLabel(i);
+      if (!map.hasLayer(l)) l.addTo(map);
+      const el = l.getElement();
+      if (el) el.classList.toggle("wichtig", wichtig.has(i));
+    } else if (o.label && map.hasLayer(o.label)) o.label.remove();
+    const d = st ? st.dist[i] : Infinity;
+    const dZeigen = d < Infinity && ((alleD && imBild) || wichtig.has(i)) && !(kn.meer && !wichtig.has(i));
+    if (dZeigen) {
+      const l = ortDLabel(i);
+      if (!map.hasLayer(l)) l.addTo(map);
+      const de = l.getElement();
+      if (de) {
+        de.firstChild.textContent = dText(d);
+        de.classList.toggle("fertig", !!st.fertig[i]);
+        de.classList.toggle("entdeckt", !st.fertig[i]);
+        de.classList.toggle("neu", !!(st.kante !== null && kanten[st.kante].b === i && st.vorK[i] === st.kante && !letzter));
+      }
+    } else if (o.dLabel && map.hasLayer(o.dLabel)) o.dLabel.remove();
+  }
+  const kmZeigen = $("optKm").checked && z >= 8;
+  const routeKeys = new Set(letzter && pfad ? pfadKanten.map(id => kanten[id].sperrKey) : []);
+  for (const k of kantenLayer) {
+    const zeigen = k.sichtbar && ((kmZeigen && sicht.contains(k.mitte)) || (routeKeys.has(k.k) && z >= 5));
+    if (zeigen) {
+      const l = kantenLabel(k);
+      if (!map.hasLayer(l)) { l.addTo(map); l.getElement().classList.toggle("pfad", routeKeys.has(k.k)); }
+    } else if (k.label && map.hasLayer(k.label)) k.label.remove();
+  }
+}
+map.on("zoomend", () => { aktualisiereLabels(); if (schritte.length) zeichne(); });
+map.on("moveend", () => { if (schritte.length) aktualisiereLabels(); });
+
+// --------------------------------------------------------------- Seitenleiste ---
+function panel(st, letzter) {
+  $("schrittNr").textContent = `Schritt ${sIdx + 1} / ${schritte.length}`;
+  $("dKopf").textContent = `d (${einheit()})`;
+  const von = Math.max(0, sIdx - 100);
+  let html = von > 0 ? `<div>… ${von} frühere Schritte</div>` : "";
+  for (let i = von; i <= sIdx; i++) html += `<div class="${i === sIdx ? "akt" : ""}">${i + 1}. ${esc(schrittText(i))}</div>`;
+  const log = $("log");
+  log.innerHTML = html;
+  log.scrollTop = log.scrollHeight;
+  zeigeErgebnis(letzter);
+
+  const pf = new Set(letzter && pfad ? pfad : []);
+  const zeilen = [];
+  st.dist.forEach((d, i) => { if (d < Infinity) zeilen.push(i); });
+  zeilen.sort((a, b) => st.dist[a] - st.dist[b]);
+  $("tabelle").innerHTML = zeilen.slice(0, 300).map(i => {
+    let status = "entdeckt", cls = "";
+    if (pf.has(i)) { status = "Route"; cls = "weg"; }
+    else if (i === st.akt) { status = "aktuell"; cls = "akt"; }
+    else if (st.fertig[i]) { status = "fertig"; cls = "fertig"; }
+    const v = st.vorK[i] >= 0 ? kanten[st.vorK[i]] : null;
+    return `<tr class="${cls}" data-i="${i}"><td>${esc(code(i))} ${esc(nameVon(i))}</td><td>${dText(st.dist[i])}</td>` +
+           `<td>${v ? esc(code(v.a)) + " " + { "Straße": "🚚", "Bahn": "🚆", "See": "🚢", "Luft": "✈" }[v.modus] : "–"}</td><td>${status}</td></tr>`;
+  }).join("") || `<tr><td colspan="4">–</td></tr>`;
+}
+$("tabelle").addEventListener("click", e => {
+  const tr = e.target.closest("tr[data-i]");
+  if (tr) map.panTo(pt(+tr.dataset.i));
+});
+
+// Route in Etappen (gleiches Verkehrsmittel zusammengefasst), Wegpunkte auf See ausgelassen
+function modusIndexVorher(x) {   // Verkehrsmittel vor einer Etappe (fuer die Umschlag-Zeile)
+  const i = pfadKanten.findIndex(id => kanten[id].a === x.von && kanten[id].modus === x.modus);
+  return i > 0 ? modusIndex(kanten[pfadKanten[i - 1]].modus) : START_M;
+}
+// Reise entlang der Route nachspielen: Abfahrt, Ankunft, Wartezeit, Umschlag je Kante
+function reiseplan(pk) {
+  if (!CFG) CFG = baueCfg();
+  let m = START_M, t = 0;
+  const rows = [];
+  for (const id of pk) {
+    const e = kanten[id], k = kKosten(KG.kanten[id], m, t);
+    rows.push({ e, ...k, start: t, ab: t + (k.u ? k.u.h : 0) + k.warten, an: t + k.dt });
+    t += k.dt; m = zustandFuerKante(e);
+  }
+  return { rows, t };
+}
+// Etappen: gleiche Verkehrsmittel/Linie ohne Umsteigen zusammengefasst, Wegpunkte auf See ausgelassen
+function etappen(pk) {
+  const et = [];
+  for (const r of reiseplan(pk).rows) {
+    const last = et[et.length - 1], linie = r.e.fp ? r.e.fp.linie : null;
+    if (last && last.modus === r.e.modus && last.linie === linie && !r.u && r.warten < 0.01) {
+      last.bis = r.e.b; last.km += r.km; last.an = r.an; last.fahrt += r.fahrt;
+    } else et.push({ von: r.e.a, bis: r.e.b, modus: r.e.modus, linie, fp: r.e.fp, km: r.km, ab: r.ab, an: r.an,
+                     u: r.u, warten: r.warten, fahrt: r.fahrt, start: r.start });
+  }
+  return et;
+}
+function summen(pk) {
+  const mg = CFG.menge, p = reiseplan(pk);
+  let km = 0, eur = 0, co2 = 0, uh = 0, wh = 0, anzahlU = 0;
+  for (const r of p.rows) { km += r.km; eur += r.eur; co2 += r.co2; wh += r.warten; if (r.u) { uh += r.u.h; anzahlU++; } }
+  return { km, h: p.t, eur, co2, zeitwert: ware().zeitwert * p.t / 24 * mg, menge: mg, anzahlU, uh, wh };
+}
+
+// ----------------------------------------------- Dauer: planmaessig vs. realistisch ---
+// Dijkstra rechnet mit Fahrplan und Durchschnittstempo = optimistisch (alles klappt).
+// Realistisch: die Route wird noch einmal nachgespielt, mit Erfahrungswerten fuer Verspaetungen.
+// Kommt man dadurch zu spaet zum Anschluss, wartet man auf die naechste echte Abfahrt (Anschluss verpasst).
+// Eis und Hafenstau nur dort, wo sie wirklich regelmaessig auftreten.
+const EISGEBIETE = [   // Haefen mit regelmaessiger Eisbrecher-Assistenz im Winter (Monate 1..12)
+  { name: "Finnischer Meerbusen / Bottnischer Meerbusen", lat: [59.5, 66.5], lon: [17, 31], monate: [1, 2, 3], h: 12, nurNord: lat => lat > 60 },
+  { name: "Sankt-Lorenz-Strom", lat: [45, 50], lon: [-75, -64], monate: [1, 2, 3], h: 12 },
+];
+const PUFFER = {
+  fracht: {
+    seeFaktor: 1.06, seeLeg: 24, hafenstau: 12, roroLeg: 1, luftLeg: 4, bahnFp: 1.2, bahn: 1.15, umschlag: 1.5,
+    lkw: true, text: "Fahrplantreue der Containerlinien ~55–65 % (Ø ein Tag+ Verspätung), Wartezeit vor großen Containerhäfen, Lenk- und Ruhezeiten (EU: max. 9 h Lenkzeit/Tag, 11 h Ruhe), Grenze/Spurwechsel bei China-Zügen, Luftfracht-Umbuchungen",
+  },
+  reisen: {
+    seeFaktor: 1.03, seeLeg: 0.5, hafenstau: 0, roroLeg: 0.5, luftLeg: 0.75, bahnFp: 1.08, bahn: 1.1, umschlag: 1.3,
+    lkw: false, text: "typische Verspätungen (Bahn ~ +8 %, Flug ~ +45 min, Fähre ~ +30 min), Stau auf der Straße, längere Umstiege",
+  },
+};
+function imEis(i, t) {
+  const k = knoten[i], mon = new Date(startDatum().getTime() + t * 3600e3).getMonth() + 1;
+  return EISGEBIETE.find(g => g.monate.includes(mon) && k.lat >= g.lat[0] && k.lat <= g.lat[1] && k.lon >= g.lon[0] && k.lon <= g.lon[1] && (!g.nurNord || g.nurNord(k.lat)));
+}
+function realistisch(pk) {
+  const P = PUFFER[PROFIL], rows = reiseplan(pk).rows, gruende = new Map();
+  const plus = (grund, h) => { if (h > 0.01) gruende.set(grund, (gruende.get(grund) || 0) + h); };
+  let t = 0, m = START_M, verpasst = 0, lkwKm = 0, lkwPlan = 0;
+  const lkwEnde = () => {     // zusammenhaengende LKW-/Autofahrt abschliessen
+    if (!lkwPlan) return;
+    let real = lkwPlan * 1.1;          // Verkehr, Baustellen
+    if (P.lkw) {                       // ein Fahrer: Lenkzeit max. 9 h/Tag, 45 min Pause je 4,5 h, 11 h Ruhezeit
+      const lenk = lkwKm / 65;
+      real = Math.max(real, lenk * 1.1 + Math.floor(lenk / 4.5) * 0.75 + Math.floor((lenk - 1e-9) / 9) * 11);
+    }
+    plus(P.lkw ? "Straße: Verkehr, Lenk- und Ruhezeiten (ein Fahrer)" : "Straße: Verkehr, Pausen", real - lkwPlan);
+    t += real; lkwKm = 0; lkwPlan = 0;
+  };
+  for (const r of rows) {
+    const e = r.e, zs = zustandFuerKante(e), neuLeg = zs !== m;
+    const lkw = !e.fp && e.modus === "Straße";
+    if (!lkw) lkwEnde();
+    if (r.u) {
+      t += r.u.h * P.umschlag; plus("Umschlag/Umsteigen dauert länger", r.u.h * (P.umschlag - 1));
+      const container = x => x >= 5 ? linien[x - 5].modus === "See" && !linien[x - 5].roro : x === 2;
+      if (P.hafenstau && (container(m) || (e.fp && e.modus === "See" && !e.fp.roro))) { t += P.hafenstau; plus("Wartezeit vor dem Containerhafen", P.hafenstau); }
+    }
+    if (e.fp) {
+      const w = neuLeg ? kWartezeit(t, e.fp.deps) : r.warten;   // gleiches Schiff/Zug faehrt weiter: ist mit verspaetet
+      if (neuLeg && w > r.warten + 24 && r.start > 0) verpasst++;
+      t += w;
+      if (w > r.warten) plus("Anschluss verpasst → nächste Abfahrt", w - r.warten);
+    }
+    if (lkw) { lkwKm += r.km; lkwPlan += r.fahrt; m = zs; continue; }
+    let fahrt = r.fahrt;
+    if (e.modus === "See" && e.fp && e.fp.roro) { if (neuLeg) { fahrt += P.roroLeg; plus("Fähre verspätet", P.roroLeg); } }
+    else if (e.modus === "See") { fahrt *= P.seeFaktor; plus("Schiff: Fahrplantreue/Verspätung", fahrt - r.fahrt); if (neuLeg) { fahrt += P.seeLeg; plus("Schiff: Fahrplantreue/Verspätung", P.seeLeg); } }
+    else if (e.modus === "Luft") { if (neuLeg) { fahrt += P.luftLeg; plus("Flug: Verspätung, Umbuchung", P.luftLeg); } }
+    else if (e.modus === "Bahn") { const f = e.fp && !e.fp.roro ? P.bahnFp : P.bahn; fahrt *= f; plus("Bahn: Verspätung, Grenze", fahrt - r.fahrt); }
+    else fahrt *= 1.1, plus("Straße: Verkehr", r.fahrt * 0.1);
+    t += fahrt;
+    if (e.modus === "See" && !knoten[e.b].meer) {
+      const eis = imEis(e.b, t);
+      if (eis) { t += eis.h; plus(`Eis: ${eis.name} (Eisbrecher-Konvoi)`, eis.h); }
+    }
+    m = zs;
+  }
+  lkwEnde();
+  return { t, gruende, verpasst };
+}
+
+// Aufschluesselung je Verkehrsmittel + Umschlag + Warten + Zeitwert + gesamt
+function aufschluesselung(pk) {
+  const menge = CFG.menge, p = reiseplan(pk), zeilen = new Map();
+  const U = { name: "Umschlag", farbe: "#b7791f", km: 0, h: 0, eur: 0, co2: 0, n: 0 };
+  const P = { name: "Pauschalen", farbe: "#c0a060", km: 0, h: 0, eur: 0, co2: 0, n: 0 };
+  let warten = 0;
+  for (const r of p.rows) {
+    const m = MODI[r.e.modus];
+    const z = zeilen.get(r.e.modus) || { name: m.name, farbe: m.farbe, km: 0, h: 0, eur: 0, co2: 0 };
+    z.km += r.km; z.h += r.fahrt;
+    z.eur += r.eur - (r.u ? r.u.eur : 0) - r.pausch; z.co2 += r.co2 - (r.u ? r.u.co2 : 0);
+    zeilen.set(r.e.modus, z);
+    if (r.u) { U.n++; U.h += r.u.h; U.eur += r.u.eur; U.co2 += r.u.co2; }
+    if (r.pausch) { P.n++; P.eur += r.pausch; }
+    warten += r.warten;
+  }
+  const liste = [...zeilen.values()];
+  if (U.n) liste.push({ ...U, name: `Umschlag (${U.n}×)` });
+  if (P.n) liste.push({ ...P, name: PROFIL === "reisen" ? `Buchungen (${P.n}×)` : `Sendungspauschalen (${P.n}×: Abholung, Papiere, Buchung)` });
+  if (warten > 0.01) liste.push({ name: "Warten auf Abfahrt", farbe: "#5b7db1", km: 0, h: warten, eur: 0, co2: 0 });
+  const zw = ware().zeitwert * p.t / 24 * menge;
+  if (zw >= 0.5) liste.push({ name: `Zeitwert der Ware (${fmt(ware().zeitwert)} €/t·Tag)`, farbe: "#888", km: 0, h: 0, eur: zw, co2: 0 });
+  const ges = liste.reduce((a, z) => ({ km: a.km + z.km, h: a.h + z.h, eur: a.eur + z.eur, co2: a.co2 + z.co2 }), { km: 0, h: 0, eur: 0, co2: 0 });
+  const proKm = (x, km) => km > 0 ? (x / km).toLocaleString("de-AT", { maximumFractionDigits: 2 }) : "–";
+  const zeile = (z, fett) => `<tr${fett ? ' style="font-weight:700;border-top:2px solid #cdd2da"' : ""}>` +
+    `<td style="white-space:normal">${fett ? "" : `<span class="etappe-modus" style="background:${z.farbe}">&nbsp;</span> `}${esc(z.name)}</td>` +
+    `<td>${z.km ? Math.round(z.km).toLocaleString("de-AT") : "–"}</td><td>${z.h ? zeitText(z.h) : "–"}</td>` +
+    `<td>${z.km && z.h ? Math.round(z.km / z.h) : "–"}</td><td>${z.eur ? euro(z.eur) : "–"}</td><td>${proKm(z.eur, z.km)}</td>` +
+    `<td>${z.co2 ? kg(z.co2) : "–"}</td><td>${menge > 0 && z.eur ? (z.eur / menge).toLocaleString("de-AT", { maximumFractionDigits: 2 }) : "–"}</td></tr>`;
+  return `<h2 style="margin:10px 0 6px">Aufschlüsselung (${mengeText(menge)}${PROFIL === "reisen" ? "" : ", " + esc(ware().name)})</h2><div style="overflow-x:auto"><table>` +
+    `<thead><tr><th>Posten</th><th>km</th><th>Dauer</th><th>Ø km/h</th><th>Kosten</th><th>€/km</th><th>CO₂</th><th>${PROFIL === "reisen" ? "€/Pers." : "€/t"}</th></tr></thead><tbody>` +
+    liste.map(z => zeile(z, false)).join("") + zeile({ name: "Gesamt", ...ges }, true) + `</tbody></table></div>` +
+    `<p class="hint">Ø km/h gesamt = Strecke ÷ Gesamtdauer (inkl. Umschlag und Warten). Zeitwert = Kapitalbindung der Ware während der Reise. ` +
+    (menge < 20 ? `Kleinmengen-Tarif: kleine Sendungen zahlen mehr pro Tonne (${Object.entries(TARIF).filter(([m]) => p.rows.some(r => r.e.modus === m)).map(([m, T]) => `${MODI[m].name}: ${T.text}`).join("; ")}). ` : "") +
+    `Pro Tonne und km: ${ges.km ? (ges.eur / Math.max(menge, 1e-9) / ges.km).toLocaleString("de-AT", { maximumFractionDigits: 3 }) : "–"} €/t·km, ` +
+    `${ges.km ? (ges.co2 / Math.max(menge, 1e-9) / ges.km * 1000).toLocaleString("de-AT", { maximumFractionDigits: 0 }) : "–"} g CO₂/t·km.</p>`;
+}
+
+// ------------------------------------------------ Reise: Zeitleiste und Fahrzeug ---
+function reiseStuecke(pk) {
+  const st = [];
+  for (const r of reiseplan(pk).rows) {
+    const e = r.e, zs = zustandFuerKante(e);
+    if (r.u) st.push({ typ: "u", t0: r.start, t1: r.start + r.u.h, ort: e.a });
+    if (r.warten > 0.01) st.push({ typ: "w", t0: r.ab - r.warten, t1: r.ab, ort: e.a, linie: e.fp ? e.fp.linie : null });
+    const pts = (e.geo || [pt(e.a), pt(e.b)]).map(x => L.latLng(x));
+    const last = st[st.length - 1];
+    if (last && last.typ === "f" && last.zs === zs && !r.u && r.warten <= 0.01) {
+      last.t1 = r.an; last.pts.push(...pts.slice(1)); last.bis = e.b; last.km += r.km;
+    } else st.push({ typ: "f", t0: r.ab, t1: r.an, zs, modus: e.modus, fp: e.fp, von: e.a, bis: e.b, pts, km: r.km });
+  }
+  return st;
+}
+function stueckSymbol(x) {
+  if (x.typ === "u") return "🏗";
+  if (x.typ === "w") return "⏳";
+  if (x.fp && x.fp.roro) return x.modus === "Bahn" ? "🚛" : "⛴";
+  if (PROFIL === "reisen" && x.modus === "Straße") return x.fp ? "🚌" : "🚗";
+  if (PROFIL === "reisen" && x.modus === "See") return "⛴";
+  return SYMBOL[x.modus];
+}
+function stueckText(x) {
+  const dauer = `${datum(x.t0)} → ${datum(x.t1)} (${zeitText(x.t1 - x.t0)})`;
+  if (x.typ === "u") return `🏗 ${PROFIL === "reisen" ? "Umsteigen" : "Umschlag"} in ${esc(nameVon(x.ort))}: ${dauer}`;
+  if (x.typ === "w") return `⏳ Warten in ${esc(nameVon(x.ort))}${x.linie ? ` auf ${esc(x.linie)}` : ""}: ${dauer}`;
+  return `${stueckSymbol(x)} ${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))} · ${esc(x.fp ? x.fp.linie + " (" + linienArt(x.modus, x.fp) + ")" : MODI[x.modus].name)} · ${Math.round(x.km).toLocaleString("de-AT")} km · ${dauer}`;
+}
+const hervorGruppe = L.layerGroup().addTo(map);
+function hebeHervor(x) {
+  hervorGruppe.clearLayers();
+  if (!x) return;
+  if (x.typ === "f") {
+    const segs = segmente(x.pts.map(p => [p.lat, p.lng]));
+    L.polyline(segs, { renderer: animRenderer, interactive: false, color: "#ffb300", weight: 14, opacity: .55 }).addTo(hervorGruppe);
+    L.polyline(segs, { renderer: animRenderer, interactive: false, color: MODI[x.modus].farbe, weight: 6 }).addTo(hervorGruppe);
+  } else L.circleMarker(pt(x.ort), { renderer: animRenderer, interactive: false, radius: 14, color: "#ffb300", weight: 4, fillOpacity: .25 }).addTo(hervorGruppe);
+}
+let reiseDaten = null;
+function zeigeReise() {
+  const box = $("reise");
+  if (!pfad || !pfadKanten.length) { box.innerHTML = ""; reiseDaten = null; return; }
+  const st = reiseStuecke(pfadKanten), T = st.length ? st[st.length - 1].t1 : 0;
+  reiseDaten = { st, T };
+  const farbe = x => x.typ === "f" ? MODI[x.modus].farbe : "";
+  box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:4px"><b style="font-size:13px">Reiseverlauf</b>` +
+    `<button id="fahrtKnopf" class="klein">▶ Fahrt abspielen</button></div>` +
+    `<div class="zl" id="zl">${st.map((x, i) => `<div class="zl-seg zl-${x.typ}" data-i="${i}" style="flex:${Math.max(x.t1 - x.t0, T * 0.006)};background:${farbe(x)}"></div>`).join("")}<div id="zlCursor"></div></div>` +
+    `<div class="zl-achse"><span>${datum(0)}</span><span>${zeitText(T)}</span><span>${datum(T)}</span></div><div id="zlInfo" class="hint">Fahre mit der Maus über die Leiste – der Abschnitt leuchtet auf der Karte.</div>`;
+  box.querySelectorAll(".zl-seg").forEach(el => {
+    const x = st[+el.dataset.i];
+    el.onmouseenter = () => { hebeHervor(x); $("zlInfo").innerHTML = stueckText(x); };
+    el.onmouseleave = () => { if (!fahrt) hebeHervor(null); };
+    el.onclick = () => {
+      if (x.typ === "f") map.fitBounds(L.latLngBounds(x.pts), { padding: [60, 60], maxZoom: 8 });
+      else map.setView(pt(x.ort), Math.max(map.getZoom(), 7));
+    };
+  });
+  $("fahrtKnopf").onclick = () => fahrt ? stoppeFahrt() : starteFahrt();
+}
+// Fahrzeug faehrt die Route ab, Datum laeuft mit (Zeit massstabsgetreu, ca. 16 s fuer die ganze Reise)
+let fahrt = null;
+function positionBei(x, anteil) {
+  const p = x.pts;
+  if (p.length < 2) return p[0];
+  const d = [0];
+  for (let i = 1; i < p.length; i++) { let dl = p[i].lng - p[i - 1].lng; if (dl > 180) dl -= 360; if (dl < -180) dl += 360; d.push(d[i - 1] + Math.hypot(p[i].lat - p[i - 1].lat, dl)); }
+  const ziel = anteil * d[d.length - 1];
+  let i = 1; while (i < d.length - 1 && d[i] < ziel) i++;
+  const f = d[i] > d[i - 1] ? (ziel - d[i - 1]) / (d[i] - d[i - 1]) : 0;
+  let dl = p[i].lng - p[i - 1].lng; if (dl > 180) dl -= 360; if (dl < -180) dl += 360;
+  let lng = p[i - 1].lng + dl * f; if (lng > 180) lng -= 360; if (lng < -180) lng += 360;
+  return L.latLng(p[i - 1].lat + (p[i].lat - p[i - 1].lat) * f, lng);
+}
+function starteFahrt() {
+  if (!reiseDaten || !reiseDaten.T) return;
+  stoppeFahrt();
+  const { st, T } = reiseDaten;
+  const marker = L.marker(pt(pfad[0]), { pane: "animation", interactive: false,
+    icon: L.divIcon({ className: "fahrzeug", html: `<div><span class="sym"></span><span class="dat"></span></div>`, iconSize: [0, 0] }) }).addTo(map);
+  const dauer = Math.min(20000, Math.max(8000, st.length * 1200));
+  fahrt = { marker, t0: performance.now(), dauer, raf: 0 };
+  $("fahrtKnopf").textContent = "⏸ Stopp";
+  $("zlCursor").style.display = "block";
+  const schritt = () => {
+    if (!fahrt) return;
+    const a = Math.min(1, (performance.now() - fahrt.t0) / fahrt.dauer), t = a * T;
+    let x = st.find(y => t <= y.t1) || st[st.length - 1];
+    const pos = x.typ === "f" ? positionBei(x, x.t1 > x.t0 ? (t - x.t0) / (x.t1 - x.t0) : 1) : L.latLng(pt(x.ort));
+    marker.setLatLng(pos);
+    const el = marker.getElement();
+    if (el) { el.querySelector(".sym").textContent = stueckSymbol(x); el.querySelector(".dat").textContent = datum(t); }
+    $("zlCursor").style.left = `calc(${a * 100}% - 1px)`;
+    document.querySelectorAll(".zl-seg").forEach(s => s.classList.toggle("an", st[+s.dataset.i] === x));
+    if (fahrt.x !== x) { fahrt.x = x; hebeHervor(x); $("zlInfo").innerHTML = stueckText(x); }
+    if (!map.getBounds().pad(-0.1).contains(pos)) map.panTo(pos, { animate: true, duration: 0.4 });
+    if (a < 1) fahrt.raf = requestAnimationFrame(schritt);
+    else setTimeout(stoppeFahrt, 1500);
+  };
+  fahrt.raf = requestAnimationFrame(schritt);
+}
+function stoppeFahrt() {
+  if (!fahrt) return;
+  cancelAnimationFrame(fahrt.raf); fahrt.marker.remove(); fahrt = null;
+  hebeHervor(null);
+  if ($("fahrtKnopf")) $("fahrtKnopf").textContent = "▶ Fahrt abspielen";
+  if ($("zlCursor")) $("zlCursor").style.display = "none";
+  document.querySelectorAll(".zl-seg.an").forEach(s => s.classList.remove("an"));
+}
+
+const mengeText = m => PROFIL === "reisen" ? `${Math.round(m)} ${Math.round(m) === 1 ? "Person" : "Personen"}` : `${fmt(m)} t`;
+function konsolenText() {
+  if (!pfad) return "";
+  const et = etappen(pfadKanten);
+  if (!et.length) return code(pfad[0]);
+  return code(et[0].von) + et.map(x => ` -[${x.modus}${x.linie ? ": " + x.linie : ""}]-> ${code(x.bis)}`).join("");
+}
+
+function zeigeErgebnis(fertig = true) {
+  const kon = $("konsole");
+  kon.classList.remove("sucht", "keinweg");
+  $("summen").innerHTML = ""; $("etappen").innerHTML = ""; $("aufschluesselung").innerHTML = "";
+  stoppeFahrt(); if (!fertig || !pfad) { $("reise").innerHTML = ""; reiseDaten = null; }
+  if (!fertig) {
+    kon.textContent = `… Dijkstra sucht (Schritt ${sIdx + 1} von ${schritte.length})`;
+    kon.classList.add("sucht");
+    $("namen").textContent = ""; $("laenge").textContent = "";
+  } else if (pfad) {
+    kon.textContent = pfad.filter(i => !knoten[i].meer).map(code).join("->") + "\n" + konsolenText();
+    $("namen").textContent = pfad.filter(i => !knoten[i].meer).map(nameVon).join(" → ");
+    const s = summen(pfadKanten), real = realistisch(pfadKanten);
+    const w = ware();
+    const gruende = [...real.gruende].sort((a, b) => b[1] - a[1]).map(([g, h]) => `<li>${esc(g)}: +${zeitText(h)}</li>`).join("");
+    $("laenge").innerHTML = `Optimiert nach ${KRIT[kriterium()].text}: ${dText(laenge)} · Abfahrt ${datum(0)}` +
+      `<div class="dauerband"><div><span>optimistisch (planmäßig)</span><b>${zeitText(s.h)}</b><small>Ankunft ${datum(s.h)}</small></div>` +
+      `<div class="real"><span>realistisch</span><b>${zeitText(real.t)}</b><small>Ankunft ${datum(real.t)}</small></div></div>` +
+      (gruende ? `<details class="gruende"><summary>Warum realistisch +${zeitText(real.t - s.h)}?${real.verpasst ? ` (${real.verpasst}× Anschluss verpasst)` : ""}</summary><ul>${gruende}</ul>` +
+        `<p class="hint">Erfahrungswerte: ${esc(PUFFER[PROFIL].text)}. Eis nur im Winter in Häfen mit regelmäßigem Eisbrecher-Einsatz.</p></details>` : "") +
+      (w.maxTage && s.h > w.maxTage * 24 ? `<div class="warnung">⚠ ${esc(w.name)} darf höchstens ${w.maxTage} Tage unterwegs sein – diese Route dauert ${zeitText(s.h)}.</div>` : "");
+    $("summen").innerHTML = `<div>Strecke<b>${Math.round(s.km).toLocaleString("de-AT")} km</b></div><div>Dauer${s.anzahlU || s.wh > 0.01 ? " (inkl. Umschlag/Warten)" : ""}<b>${zeitText(s.h)} – ${zeitText(real.t)}</b></div>` +
+      `<div>${PROFIL === "reisen" ? "Preis" : "Kosten"} (${mengeText(s.menge)})<b>${euro(s.eur)}</b></div><div>CO₂ (${mengeText(s.menge)})<b>${kg(s.co2)}</b></div>`;
+    zeigeReise();
+    $("etappen").innerHTML = `<table><thead><tr><th>Etappe</th><th>mit</th><th>km</th><th>Abfahrt → Ankunft</th></tr></thead><tbody>` +
+      etappen(pfadKanten).map(x => {
+        const vorher = MODI[MODUS_NAMEN[modusIndexVorher(x)]]?.name || "";
+        const u = x.u ? `<tr class="umschlag"><td>⇄ ${vorher === MODI[x.modus].name ? "Umladen" : "Umschlag"} in ${esc(nameVon(x.von))}</td><td>${vorher} → ${MODI[x.modus].name}</td>` +
+                        `<td>${euro(x.u.eur)}</td><td>${zeitText(x.u.h)}</td></tr>` : "";
+        const w = x.warten > 0.01 ? `<tr class="warten"><td>⏳ Warten in ${esc(nameVon(x.von))}</td><td>auf ${x.linie ? "Linie " + esc(x.linie) : "Abfahrt"}</td>` +
+                        `<td>–</td><td>${zeitText(x.warten)}</td></tr>` : "";
+        const mit = `<span class="etappe-modus" style="background:${MODI[x.modus].farbe}">${linienArt(x.modus, x.fp)}</span>` +
+                    (x.fp ? `<br><small>${esc(x.linie)} · ${esc(x.fp.name)}${x.fp.geschaetzt ? " (Zeit teils geschätzt)" : ""}</small>` : "");
+        return u + w + `<tr><td>${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))}</td><td style="white-space:normal">${mit}</td>` +
+          `<td>${Math.round(x.km).toLocaleString("de-AT")}</td><td style="white-space:normal">${datum(x.ab)} →<br>${datum(x.an)}</td></tr>`;
+      }).join("") + `</tbody></table>`;
+    $("aufschluesselung").innerHTML = aufschluesselung(pfadKanten);
+  } else {
+    kon.textContent = `Kein Weg von ${code(startI)} nach ${code(zielI)}`;
+    kon.classList.add("keinweg");
+    const st = zustand(schritte.length - 1);
+    const erreichbar = st.fertig.reduce((a, b) => a + b, 0);
+    $("namen").textContent = `${nameVon(zielI)} ist von ${nameVon(startI)} aus mit den gewählten Verkehrsmitteln nicht erreichbar. ` +
+      `Dijkstra hat alle ${erreichbar} erreichbaren Orte abgesucht. Tipp: Schiff oder Flugzeug zulassen.`;
+    $("laenge").textContent = "";
+  }
+}
+
+// ------------------------------------------------------------- Berechnen ---
+function findeStadt(text) {
+  const t = text.split(" – ")[0].trim();
+  if (!t) return null;
+  if (codeIndex.has(t.toUpperCase())) return codeIndex.get(t.toUpperCase());
+  if (codeIndex.has(t)) return codeIndex.get(t);
+  const klein = t.toLowerCase();
+  let i = knoten.findIndex(k => k.name.toLowerCase() === klein);
+  if (i >= 0) return i;
+  const treffer = knoten.map((k, j) => [k, j]).filter(([k]) => !k.meer && k.name.toLowerCase().startsWith(klein));
+  return treffer.length === 1 ? treffer[0][1] : null;
+}
+function setzeFeld(feld, i) { $(feld).value = `${code(i)} – ${nameVon(i)}`; $(feld).classList.remove("fehler"); }
+
+let rechenNr = 0;
+async function berechne(zoomen = true, animieren = true) {
+  stoppe();
+  const s = findeStadt($("start").value), z = findeStadt($("ziel").value);
+  $("start").classList.toggle("fehler", s === null);
+  $("ziel").classList.toggle("fehler", z === null);
+  if (s === null || z === null) return;
+  startI = s; zielI = z;
+  setzeFeld("start", s); setzeFeld("ziel", z);
+  CFG = baueCfg();
+  const nr = ++rechenNr;
+  $("statusText").innerHTML = "⏳ Dijkstra rechnet im Hintergrund …";
+  $("status").style.display = "block";
+  const t0 = performance.now();
+  const antwort = await rechne({ typ: "suche", s, z, krit: kriterium(), schritte: true });
+  if (nr !== rechenNr) return;          // inzwischen wurde neu gestartet
+  rechenZeit = performance.now() - t0;
+  const r = antwort.r;
+  schritte = antwort.st; pfad = r.p; pfadKanten = r.pk; laenge = r.l;
+  resetZustand(); routeGezeichnet = null; panelIdx = -1;
+  $("vergleichBox").innerHTML = ""; vergleichGruppe.clearLayers();
+  sIdx = schritte.length - 1;
+  console.log(`Eingabe: ${code(s)}, ${code(z)}  ->  ${pfad ? konsolenText() : "kein Weg"}  (${Math.round(rechenZeit)} ms)`);
+  aktualisiereLink();
+  if (!$("optSofort").checked && schritte.length > 2) {
+    if (zoomen && $("optZoom").checked) {
+      const ende = zustand(schritte.length - 1), pts = [];
+      ende.fertig.forEach((f, i) => { if (f) pts.push(pt(i)); });
+      pts.push(pt(z));
+      map.fitBounds(L.latLngBounds(pts), { padding: [70, 40], maxZoom: 7 });
+    }
+    sIdx = 0;
+    abspielen();
+  } else {
+    zeichne();
+    if (zoomen && pfad && $("optZoom").checked) map.fitBounds(L.latLngBounds(pfad.map(pt)), { padding: [60, 60], maxZoom: 8 });
+  }
+}
+let rechenZeit = 0;
+let aktualisiereLink = () => {};   // wird unten (Teilen-Link) ersetzt
+
+// Vergleich: beste Route je Kriterium, alle gleichzeitig auf der Karte in eigenen Farben
+const VERGLEICH_FARBEN = { kosten: "#2e7d32", zeit: "#d32f2f", co2: "#00897b", km: "#7b1fa2" };
+const VERGLEICH_STRICH = { kosten: null, zeit: "10 7", co2: "2 7", km: "14 5 2 5" };
+const vergleichGruppe = L.layerGroup().addTo(map);
+async function vergleiche() {
+  if (startI === null) return;
+  $("vergleichBox").innerHTML = "⏳ rechne vier Routen im Hintergrund …";
+  CFG = baueCfg();
+  const { out } = await rechne({ typ: "vergleich", s: startI, z: zielI, kriterien: Object.keys(KRIT) });
+  vergleichGruppe.clearLayers();
+  const grenzen = [];
+  const zeilen = Object.keys(KRIT).map((k, nr) => {
+    const pk = out[k];
+    const farbe = VERGLEICH_FARBEN[k];
+    if (!pk) return `<tr><td><span class="etappe-modus" style="background:${farbe}">&nbsp;</span> ${KRIT[k].text}</td><td colspan="4">kein Weg</td></tr>`;
+    // Route auf der Karte: leicht versetzt, damit sich gleiche Abschnitte nicht ganz verdecken
+    for (const id of pk) {
+      const e = kanten[id], segs = segmente(e.geo || [pt(e.a), pt(e.b)]);
+      L.polyline(segs, { renderer: routeRenderer, interactive: false, color: farbe, weight: 5 - nr * .8, opacity: .9,
+                         dashArray: VERGLEICH_STRICH[k], lineCap: "round" }).addTo(vergleichGruppe);
+      segs.forEach(sg => sg.forEach(x => grenzen.push(x)));
+    }
+    const s = summen(pk), mittel = [...new Set(pk.map(id => kanten[id].modus))].map(m => SYMBOL[m]).join("");
+    return `<tr><td><button class="klein" data-k="${k}" title="Diese Route anzeigen"><span class="etappe-modus" style="background:${farbe}">&nbsp;</span> ${KRIT[k].text}</button></td><td>${mittel}</td>` +
+      `<td>${Math.round(s.km).toLocaleString("de-AT")} km<br>${zeitText(s.h)}</td><td>${euro(s.eur)}</td><td>${kg(s.co2)}</td></tr>`;
+  });
+  $("vergleichBox").innerHTML = `<table><thead><tr><th>optimiert</th><th>mit</th><th>Strecke / Dauer</th><th>${PROFIL === "reisen" ? "Preis" : "Kosten"}</th><th>CO₂</th></tr></thead>` +
+    `<tbody>${zeilen.join("")}</tbody></table><p class="hint">Alle vier Routen sind auf der Karte eingezeichnet (Farbe wie links). Klick auf ein Kriterium zeigt die Route im Detail.</p>`;
+  $("vergleichBox").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => { $("kriterium").value = b.dataset.k; berechne(true, false); });
+  if (grenzen.length) map.fitBounds(L.latLngBounds(grenzen), { padding: [60, 60], maxZoom: 8 });
+}
+
+// ---------------------------------------------------- Schritt fuer Schritt ---
+function gehe(i) { stoppe(); if (!schritte.length) return; sIdx = Math.max(0, Math.min(i, schritte.length - 1)); zeichne(); }
+function stoppe() {
+  const lief = timer !== null;
+  if (timer) { clearTimeout(timer); timer = null; }
+  wegLinie.remove();
+  $("sPlay").textContent = "▶ Abspielen";
+  if (lief && schritte.length) zeichne();
+}
+const verzoegerung = () => 4 + 700 * (1 - $("tempo").value / 100) ** 2;
+function abspielen() {
+  if (timer) { stoppe(); return; }
+  if (sIdx >= schritte.length - 1) sIdx = 0;
+  $("sPlay").textContent = "⏸ Pause";
+  zeichne();
+  timer = setTimeout(tick, 400);
+}
+let bildDauer = 0;   // gemessene Zeichenzeit eines Bildes (ms)
+function tick() {
+  const t0 = performance.now();
+  const ende = schritte.length - 1;
+  // bei vielen Orten dauert ein Bild laenger: dann mehrere Schritte pro Bild, damit alles in ca. 25 s abgespielt ist
+  const proTick = Math.max(+$("tempo").value > 95 ? 4 : 1, Math.ceil(schritte.length * Math.max(verzoegerung(), bildDauer) / 25000));
+  for (let k = 0; k < proTick && sIdx < ende; k++) {
+    sIdx++;
+    if (!$("optPruefen").checked) while (sIdx < ende && schritte[sIdx].e !== undefined) sIdx++;
+  }
+  if (pfad && sIdx >= ende - 1) { sIdx = ende - 1; zeichne(); wegAnimation(); return; }
+  zeichne();
+  bildDauer = 0.7 * bildDauer + 0.3 * (performance.now() - t0 + 6);    // + ca. Zeit fuers Neuzeichnen der Karte
+  if (sIdx >= ende) { stoppe(); return; }
+  timer = setTimeout(tick, verzoegerung());
+}
+function wegAnimation() {
+  const pts = [pt(pfad[0])];
+  pfadKanten.forEach(id => { const e = kanten[id]; (e.geo ? e.geo.slice(1) : [pt(e.b)]).forEach(x => pts.push(x)); });
+  if (pts.length < 2) { timer = null; sIdx = schritte.length - 1; stoppe(); zeichne(); return; }
+  wegLinie.setLatLngs([pts[0]]).addTo(map);
+  $("statusText").innerHTML = `🏁 Ziel erreicht – zeichne die Route über die Vorgänger …`;
+  let i = 0;
+  const pause = Math.min(220, Math.max(40, 2500 / pts.length));
+  const weiter = () => {
+    i++;
+    wegLinie.setLatLngs(segmente(pts.slice(0, i + 1)));
+    if (i < pts.length - 1) { timer = setTimeout(weiter, pause); return; }
+    timer = setTimeout(() => { sIdx = schritte.length - 1; stoppe(); zeichne(); }, 350);
+  };
+  timer = setTimeout(weiter, 300);
+}
+$("sAnfang").onclick = () => gehe(0);
+$("sZurueck").onclick = () => gehe(sIdx - 1);
+$("sWeiter").onclick = () => gehe(sIdx + 1);
+$("sEnde").onclick = () => gehe(schritte.length - 1);
+$("sPlay").onclick = abspielen;
+document.addEventListener("keydown", e => {
+  if (["INPUT", "SELECT"].includes(e.target.tagName)) return;
+  if (e.key === "ArrowRight") gehe(sIdx + 1);
+  else if (e.key === "ArrowLeft") gehe(sIdx - 1);
+  else if (e.key === " ") { e.preventDefault(); abspielen(); }
+  else if (e.key === "Escape") beendeVerbinden();
+});
+
+// ------------------------------------------------------- Klicks auf Karte ---
+function knotenKlick(i, latlng) {
+  if (verbindenVon !== null) { verbinde(i); return; }
+  const k = knoten[i], st = schritte.length ? zustand(sIdx) : null;
+  const netze = k.meer ? "Wegpunkt auf See" : [...k.netze].map(m => MODI[m].name).join(", ");
+  const html = `<div class="pop"><b>${esc(k.name)} (${esc(k.code)})</b>
+    <div class="leise">${k.lat.toFixed(2)}°, ${k.lon.toFixed(2)}° · ${esc(netze)}${st ? ` · d = ${dText(st.dist[i])}` : ""}</div>
+    <div class="row"><button id="pStart">Als Start</button><button id="pZiel" class="primary">Als Ziel</button></div>
+    <div class="row"><button id="pNeu">Neue Strecke von hier…</button><button id="pOrtSperren">${gesperrteOrte.has(i) ? "Ort freigeben" : "Ort sperren"}</button></div></div>`;
+  L.popup({ offset: [0, -4] }).setLatLng(latlng).setContent(html).openOn(map);
+  $("pStart").onclick = () => { map.closePopup(); setzeFeld("start", i); berechne(); };
+  $("pOrtSperren").onclick = () => { map.closePopup(); gesperrteOrte.has(i) ? gesperrteOrte.delete(i) : gesperrteOrte.add(i); nachSperre(); };
+  $("pZiel").onclick = () => { map.closePopup(); setzeFeld("ziel", i); berechne(); };
+  $("pNeu").onclick = () => {
+    map.closePopup(); verbindenVon = i;
+    $("banner").textContent = `Neue Strecke von ${k.name}: jetzt auf den Zielort klicken (Esc = Abbrechen)`;
+    $("banner").style.display = "block";
+  };
+}
+function beendeVerbinden() { verbindenVon = null; $("banner").style.display = "none"; }
+function verbinde(j) {
+  const i = verbindenVon;
+  beendeVerbinden();
+  if (i === j) return;
+  const html = `<div class="pop"><b>Neue Strecke ${esc(nameVon(i))} ↔ ${esc(nameVon(j))}</b>
+    <label>Verkehrsmittel<select id="nModus">${MODUS_NAMEN.map(m => `<option>${m}</option>`).join("")}</select></label>
+    <label>Distanz<input type="number" id="nKm" min="0" step="any">km</label>
+    <div class="row"><button id="nOk" class="primary">Anlegen (beide Richtungen)</button></div></div>`;
+  L.popup({ minWidth: 260 }).setLatLng(pt(j)).setContent(html).openOn(map);
+  const vorschlag = () => { $("nKm").value = Math.round(luftlinie(i, j) * MODI[$("nModus").value].faktor); };
+  $("nModus").onchange = vorschlag; vorschlag();
+  $("nOk").onclick = () => {
+    const km = parseFloat($("nKm").value), modus = $("nModus").value;
+    if (isNaN(km) || km < 0) { alert("Bitte eine Zahl ≥ 0 eingeben."); return; }
+    kanten.push({ a: i, b: j, km, modus }, { a: j, b: i, km, modus });
+    map.closePopup(); geaendert();
+  };
+}
+
+function kantenPopup(k, latlng) {
+  const e0 = kanten[k.ids[0]];
+  if (e0.fp) {
+    const f = e0.fp;
+    const html = `<div class="pop"><b>${linienArt(e0.modus, f)}: ${esc(f.linie)}</b>
+      <div class="leise">${esc(f.name)}${f.betreiber ? " · " + esc(f.betreiber) : ""}${f.route ? " · Route: " + esc(f.route) : ""}</div>
+      <div style="margin-top:4px">${esc(nameVon(e0.a))} → ${esc(nameVon(e0.b))}: <b>${zeitText(f.dauer)}</b>, ca. ${Math.round(e0.km).toLocaleString("de-AT")} km${f.geschaetzt ? " (Zeit teils geschätzt)" : ""}</div>
+      <div>Abfahrten: ${abfahrtenText(f.deps)}</div>
+      ${f.annahme ? `<div class="leise">⚠ ${esc(f.annahme)}</div>` : ""}
+      <div class="leise" style="margin-top:4px">Quelle: ${quellenLink(f.quelle || "–")}</div>
+      <div class="row"><button id="pSperren">${gesperrt.has(k.k) ? "Freigeben" : "Diese Verbindung sperren"}</button></div></div>`;
+    L.popup({ minWidth: 280, maxWidth: 360 }).setLatLng(latlng).setContent(html).openOn(map);
+    $("pSperren").onclick = () => { map.closePopup(); sperreUmschalten(k.k); };
+    return;
+  }
+  const finde = (a, b) => kanten.find(e => e && e.a === a && e.b === b && e.modus === k.modus);
+  const ab = finde(k.a, k.b), ba = finde(k.b, k.a);
+  const html = `<div class="pop"><b>${esc(nameVon(k.a))} ↔ ${esc(nameVon(k.b))}</b>
+    <div class="leise">${MODI[k.modus].name} · Luftlinie ${Math.round(luftlinie(k.a, k.b))} km</div>
+    <label>${esc(code(k.a))} → ${esc(code(k.b))}<input type="number" id="pAB" min="0" step="any" value="${ab ? ab.km : ""}">km</label>
+    <label>${esc(code(k.b))} → ${esc(code(k.a))}<input type="number" id="pBA" min="0" step="any" value="${ba ? ba.km : ""}">km</label>
+    <label class="chk"><input type="checkbox" id="pGleich" ${ab && ba && ab.km === ba.km ? "checked" : ""}> In beide Richtungen gleich</label>
+    <div class="leise">Leer = keine Verbindung in diese Richtung.</div>
+    <div class="row"><button id="pSperren">${gesperrt.has(k.k) ? "Freigeben" : "Sperren"}</button><button id="pLoeschen">Strecke löschen</button><button id="pOk" class="primary">Übernehmen</button></div></div>`;
+  L.popup({ minWidth: 260 }).setLatLng(latlng).setContent(html).openOn(map);
+  $("pSperren").onclick = () => { map.closePopup(); sperreUmschalten(k.k); };
+  const eAB = $("pAB"), eBA = $("pBA"), gleich = $("pGleich");
+  const spiegeln = () => { eBA.disabled = gleich.checked; if (gleich.checked) eBA.value = eAB.value; };
+  eAB.oninput = spiegeln; gleich.onchange = spiegeln; spiegeln();
+  eAB.focus(); eAB.select();
+  const lies = v => { v = v.trim().replace(",", "."); if (!v) return null; const x = parseFloat(v); if (isNaN(x) || x < 0) throw 0; return x; };
+  const setze = (alt, a, b, w) => {
+    if (w === null) { if (alt) kanten[alt.id] = null; }
+    else if (alt) alt.km = w;
+    else kanten.push({ a, b, km: w, modus: k.modus });
+  };
+  $("pOk").onclick = () => {
+    let w1, w2;
+    try { w1 = lies(eAB.value); w2 = gleich.checked ? w1 : lies(eBA.value); } catch { alert("Bitte eine Zahl ≥ 0 eingeben."); return; }
+    setze(ab, k.a, k.b, w1); setze(ba, k.b, k.a, w2);
+    map.closePopup(); geaendert();
+  };
+  $("pLoeschen").onclick = () => { setze(ab, k.a, k.b, null); setze(ba, k.b, k.a, null); map.closePopup(); geaendert(); };
+}
+
+function geaendert() {
+  aenderungen++;
+  $("aenderungen").textContent = `${aenderungen} Änderung(en) – nur im Browser. Mit „Speichern unter…“ als neue Datei sichern.`;
+  neuIndizieren(); sendeGraph(); baueKanten(); aktualisiereInfo();
+  berechne(false, false);
+}
+
+// ------------------------------------------------- Verkehrsmittel & Parameter ---
+function baueModusAuswahl() {
+  $("modi").innerHTML = MODUS_NAMEN.map(m => `<label class="modus"><input type="checkbox" data-m="${m}" ${aktiv[m] ? "checked" : ""}>` +
+    `<i style="border-color:${MODI[m].farbe}"></i>${MODI[m].name}</label>`).join("");
+  $("modi").querySelectorAll("input").forEach(cb => cb.onchange = () => {
+    aktiv[cb.dataset.m] = cb.checked;
+    aktualisiereSichtbarkeit();
+    berechne(false, false);
+  });
+  const felder = [["v", "km/h"], ["eur", "€/t·km"], ["co2", "kg CO₂/t·km"], ["uh", "Umschlag h"], ["ueur", "Umschlag €/t"], ["uco2", "Umschlag kg/t"]];
+  $("paramTab").innerHTML = `<tr><th></th>${felder.map(f => `<th>${f[1]}</th>`).join("")}</tr>` +
+    MODUS_NAMEN.map(m => `<tr><td>${MODI[m].name}</td>${felder.map(f => `<td><input type="number" step="any" min="0" data-m="${m}" data-f="${f[0]}" value="${MODI[m][f[0]]}"></td>`).join("")}</tr>`).join("");
+  $("paramTab").querySelectorAll("input").forEach(inp => inp.onchange = () => {
+    const x = parseFloat(inp.value);
+    if (!(x > 0 || (x === 0 && inp.dataset.f !== "v"))) { inp.value = MODI[inp.dataset.m][inp.dataset.f]; return; }
+    MODI[inp.dataset.m][inp.dataset.f] = x;
+    berechne(false, false);
+  });
+}
+baueModusAuswahl();
+
+function baueWarenAuswahl() {
+  $("ware").innerHTML = Object.entries(WAREN).map(([k, w]) => `<option value="${k}">${esc(w.name)}</option>`).join("");
+  const info = () => {
+    const w = ware();
+    $("wareInfo").textContent = w.text + (w.maxTage ? ` Höchstdauer: ${w.maxTage} Tage.` : "") + " (Modellannahmen)";
+  };
+  $("ware").onchange = () => { info(); aktualisiereSichtbarkeit(); berechne(false, false); };
+  info();
+}
+baueWarenAuswahl();
+
+function sperreUmschalten(key) { gesperrt.has(key) ? gesperrt.delete(key) : gesperrt.add(key); nachSperre(); }
+function nachSperre() { aktualisiereSichtbarkeit(); zeigeSperrListe(); berechne(false, false); }
+function stoerungKeys(st) {
+  return st.paare.filter(([a, b]) => codeIndex.has(a) && codeIndex.has(b)).map(([a, b]) => paarKey(codeIndex.get(a), codeIndex.get(b), "See"));
+}
+function baueStoerungen() {
+  $("stoerungen").innerHTML = STOERUNGEN.map(st => `<label class="chk"><input type="checkbox" data-s="${st.id}"> ${esc(st.name)}</label>`).join("") +
+    `<div class="row" style="margin-top:4px"><button id="alleFrei" class="klein">Alle Sperrungen aufheben</button></div>`;
+  $("stoerungen").querySelectorAll("input").forEach(cb => cb.onchange = () => {
+    const keys = stoerungKeys(STOERUNGEN.find(x => x.id === cb.dataset.s));
+    keys.forEach(k => cb.checked ? gesperrt.add(k) : gesperrt.delete(k));
+    nachSperre();
+  });
+  $("alleFrei").onclick = () => {
+    gesperrt.clear(); gesperrteOrte.clear();
+    $("stoerungen").querySelectorAll("input").forEach(cb => cb.checked = false);
+    nachSperre();
+  };
+}
+baueStoerungen();
+function zeigeSperrListe() {
+  const vordef = new Set(STOERUNGEN.flatMap(stoerungKeys));
+  const eigene = [...gesperrt].filter(k => !vordef.has(k)).map(k => {
+    const l = kantenLayerIndex.get(k);
+    return l ? `${esc(code(l.a))}–${esc(code(l.b))} (${l.modus}${l.fp ? " " + esc(kanten[l.ids[0]].fp.linie) : ""})` : esc(k);
+  });
+  const orte = [...gesperrteOrte].map(i => esc(nameVon(i)));
+  $("sperrListe").innerHTML = eigene.length || orte.length ? `Gesperrt: ${[...eigene, ...orte].join(", ")}` : "";
+}
+
+function zeigeFahrplanInfo() {
+  if (!linien.length) { $("fahrplanInfo").textContent = "Keine Fahrpläne geladen (fahrplaene.txt fehlt)."; $("optFahrplan").disabled = true; return; }
+  $("optFahrplan").disabled = false;
+  const n = {}; linien.forEach(l => { const art = linienArt(l.modus, l); n[art] = (n[art] || 0) + 1; });
+  $("fahrplanInfo").textContent = `${linien.length} echte Linien aus fahrplaene.txt (` +
+    Object.entries(n).map(([m, c]) => `${c} ${m}`).join(", ") + "). Klick auf eine Linie zeigt Abfahrten und Quelle." +
+    (fahrplanAn() ? " Schiff und Flugzeug fahren jetzt nur nach Plan." : "");
+}
+(() => { const d = new Date(); const p = x => String(x).padStart(2, "0");
+         $("abfahrt").value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T08:00`; })();
+$("optFahrplan").onchange = () => { aktualisiereSichtbarkeit(); zeigeFahrplanInfo(); berechne(false, false); };
+$("abfahrt").onchange = () => berechne(false, false);
+$("optMaxDauer").onchange = () => berechne(false, false);
+
+// ---------------------------------------------------------------- Dateien ---
+function uebernimm(text, name, fpText = fahrplanText) {
+  const g = parse(text);
+  knoten = g.kn; codeIndex = g.idx; kanten = g.ka;
+  neuIndizieren();
+  fahrplanText = fpText || "";
+  linien = fahrplanText ? parseFahrplaene(fahrplanText) : [];
+  NM = 5 + linien.length;
+  if (linien.length) { kanten.push(...fahrplanKanten()); neuIndizieren(); }
+  roroPaare = new Set(kanten.filter(e => e.fp && e.fp.roro).map(e => ortPaar(e.a, e.b)));
+  sendeGraph();
+  bahnGrenzKeys = new Set(BAHN_GRENZEN.filter(([a, b]) => codeIndex.has(a) && codeIndex.has(b))
+                             .map(([a, b]) => paarKey(codeIndex.get(a), codeIndex.get(b), "Bahn")));
+  gesperrt.clear(); gesperrteOrte.clear();
+  $("stoerungen").querySelectorAll("input").forEach(cb => cb.checked = false);
+  zeigeFahrplanInfo();
+  originalText = text; dateiName = name; aenderungen = 0;
+  $("aenderungen").textContent = "";
+  $("fehlerBox").style.display = "none";
+  baueHubSymbole();
+  $("liste").innerHTML = knoten.map((k, i) => k.meer ? "" : `<option value="${esc(k.code)} – ${esc(k.name)}" label="${hubSym[i].gen}${hubSym[i].bahn}">`).join("");
+  routeGruppe.clearLayers(); routeGezeichnet = null; resetZustand();
+  baueKanten(); baueKnoten(); baueHubSymbole(); aktualisiereInfo(); zeigeSperrListe();
+  const alt = [$("start").value, $("ziel").value].map(findeStadt);
+  setzeFeld("start", alt[0] ?? codeIndex.get("SHA") ?? codeIndex.get("FRA") ?? 0);
+  setzeFeld("ziel", alt[1] ?? codeIndex.get("BUD") ?? codeIndex.get("MAD") ?? knoten.length - 1);
+  map.fitBounds(L.latLngBounds(knoten.map(k => [k.lat, k.lon])), { padding: [20, 20] });
+  const ausLink = urlOffen;
+  urlEinstellungenAnwenden();
+  berechne(ausLink, false);
+}
+function aktualisiereInfo() {
+  const n = {}; kanten.forEach(e => n[e.modus] = (n[e.modus] || 0) + 1);
+  const orte = knoten.filter(k => !k.meer).length;
+  const nFp = kanten.filter(e => e.fp).length;
+  kanten.forEach(e => { if (e.fp) n[e.modus]--; });
+  $("info").textContent = `${dateiName}: ${orte} Städte` + (orte < knoten.length ? ` + ${knoten.length - orte} Wegpunkte auf See` : "") +
+    " · " + MODUS_NAMEN.filter(m => n[m]).map(m => `${n[m] / 2} ${m}`).join(" · ") + (nFp ? ` · ${linien.length} Fahrplan-Linien` : "");
+}
+
+$("berechnen").onclick = () => berechne();
+["start", "ziel"].forEach(f => $(f).addEventListener("change", () => berechne()));
+["start", "ziel"].forEach(f => $(f).addEventListener("keydown", e => { if (e.key === "Enter") berechne(); }));
+["start", "ziel"].forEach(f => $(f).addEventListener("focus", e => e.target.select()));
+$("kriterium").onchange = () => berechne();
+$("optUmschlag").onchange = () => berechne(false, false);
+$("menge").onchange = () => { if (startI !== null) berechne(false, false); };   // Menge aendert Tarif und evtl. die Route
+$("vergleich").onclick = vergleiche;
+$("tauschen").onclick = () => { const s = $("start").value; $("start").value = $("ziel").value; $("ziel").value = s; berechne(); };
+$("optNamen").onchange = $("optKm").onchange = $("optD").onchange = aktualisiereLabels;
+$("optGebiet").onchange = () => zeichne();
+$("reset").onclick = () => { try { uebernimm(originalText, dateiName, fahrplanText); } catch (e) { alert(e.message); } };
+$("laden").onclick = $("ladenFehler").onclick = () => $("datei").click();
+$("datei").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const t = await f.text();
+    if (/^\s*\[/m.test(t) && !/^\s*Knoten/im.test(t)) uebernimm(originalText, dateiName, t);   // eine Fahrplan-Datei
+    else uebernimm(t, f.name);
+  } catch (err) { alert("Fehler beim Lesen:\n" + err.message); }
+  e.target.value = "";
+};
+$("speichern").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([alsText()], { type: "text/plain;charset=utf-8" }));
+  a.download = "fracht_geaendert.txt";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+function holeText(datei) {
+  const eingebettet = (window.EINGEBETTETE_DATEN || {})[datei];
+  return fetch(datei, { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .catch(err => {
+      // Seite per Doppelklick geoeffnet (file://): Daten aus daten.js nehmen
+      if (eingebettet !== undefined) return eingebettet;
+      throw err;
+    });
+}
+function ladeDatensatz(datei) {
+  stoppe();
+  $("info").textContent = `lade ${datei} …`;
+  const fr = datei === "fracht.txt";
+  Promise.all([holeText(datei), fr ? holeText("fahrplaene.txt").catch(() => "") : "", fr ? holeText("personenverkehr.txt").catch(() => "") : ""])
+    .then(([t, fp, pv]) => {
+      frachtFpText = fp; personenText = pv;
+      $("profil").disabled = !pv;
+      if (PROFIL === "reisen" && !pv) setzeProfil("fracht");
+      uebernimm(t, datei, PROFIL === "reisen" ? personenAlsFahrplan(pv) : fp);
+    })
+    .catch(err => { console.warn(err); $("info").textContent = "Keine Daten geladen."; $("fehlerBox").style.display = "block"; });
+}
+// ---------------------------------------------------------- Ort suchen ---
+const sucheCtl = L.control({ position: "topleft" });
+sucheCtl.onAdd = () => {
+  const d = L.DomUtil.create("div", "suche");
+  d.innerHTML = `<input type="text" id="ortSuche" list="liste" placeholder="🔍 Ort suchen …">`;
+  L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+  return d;
+};
+sucheCtl.addTo(map);
+const markierung = L.layerGroup().addTo(map);
+function zeigeOrt(i) {
+  if (i === null || i === undefined) return;
+  map.flyTo(pt(i), Math.max(map.getZoom(), 7), { duration: 0.8 });
+  markierung.clearLayers();
+  const m = L.circleMarker(pt(i), { renderer: animRenderer, interactive: false, radius: 18, color: "#ff6f00", weight: 4, fillOpacity: 0, className: "puls" }).addTo(markierung);
+  setTimeout(() => markierung.removeLayer(m), 4000);
+  map.once("moveend", () => knotenKlick(i, L.latLng(pt(i))));
+}
+$("ortSuche").addEventListener("change", e => { const i = findeStadt(e.target.value); if (i !== null) { zeigeOrt(i); e.target.blur(); } });
+$("ortSuche").addEventListener("keydown", e => { if (e.key === "Enter") { const i = findeStadt(e.target.value); if (i !== null) zeigeOrt(i); } });
+document.querySelectorAll("[data-zeige]").forEach(b => b.onclick = () => zeigeOrt(findeStadt($(b.dataset.zeige).value)));
+
+// --------------------------------------------------------- dunkles Design ---
+const dunkelKacheln = L.tileLayer(ESRI + "Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+  { noWrap: true, bounds: [[-85, -180], [85, 180]], maxZoom: 16, attribution: "Kacheln &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap-Mitwirkende" });
+function setzeDunkel(an) {
+  document.body.classList.toggle("dunkel", an);
+  $("dunkelKnopf").textContent = an ? "☀" : "🌙";
+  try { localStorage.setItem("frachtDunkel", an ? "1" : "0"); } catch (e) {}
+  const hell = basis["Grau (ohne Beschriftung)"];
+  if (an && map.hasLayer(hell)) { map.removeLayer(hell); dunkelKacheln.addTo(map); }
+  if (!an && map.hasLayer(dunkelKacheln)) { map.removeLayer(dunkelKacheln); hell.addTo(map); }
+  if (knoten.length) zeichne();
+}
+$("dunkelKnopf").onclick = () => setzeDunkel(!document.body.classList.contains("dunkel"));
+try { if (localStorage.getItem("frachtDunkel") === "1" || (localStorage.getItem("frachtDunkel") === null && matchMedia("(prefers-color-scheme: dark)").matches)) setzeDunkel(true); } catch (e) {}
+
+// ------------------------------------------------------ Link zum Teilen ---
+// Alle Einstellungen stehen in der Adresse: ?von=SHA&nach=BUD&krit=kosten&t=20&ware=standard&fp=1&ab=...&ohne=Luft&sperr=suez
+aktualisiereLink = function () {
+  if (startI === null || zielI === null) return;
+  const q = new URLSearchParams();
+  if (DATEI !== "fracht.txt") q.set("datei", DATEI);
+  if (PROFIL !== "fracht") q.set("profil", PROFIL);
+  q.set("von", code(startI)); q.set("nach", code(zielI)); q.set("krit", kriterium());
+  q.set("t", $("menge").value); q.set("ware", $("ware").value);
+  if (fahrplanAn()) q.set("fp", "1");
+  q.set("ab", $("abfahrt").value);
+  const ohne = Object.keys(aktiv).filter(m => !aktiv[m]); if (ohne.length) q.set("ohne", ohne.join(","));
+  const sp = [...$("stoerungen").querySelectorAll("input:checked")].map(c => c.dataset.s); if (sp.length) q.set("sperr", sp.join(","));
+  try { history.replaceState(null, "", "?" + q.toString()); } catch (e) {}
+};
+$("teilen").onclick = async () => {
+  aktualisiereLink();
+  try { await navigator.clipboard.writeText(location.href); $("teilen").textContent = "✔"; }
+  catch (e) { $("teilen").title = location.href; }
+  setTimeout(() => $("teilen").textContent = "🔗", 1500);
+};
+const URLP = new URLSearchParams(location.search);
+let urlOffen = URLP.has("von");
+function urlEinstellungenAnwenden() {     // einmal nach dem ersten Laden
+  if (!urlOffen) return;
+  urlOffen = false;
+  if (URLP.get("profil") === "reisen" && personenText && PROFIL !== "reisen") { urlOffen = true; setzeProfil("reisen"); return; }
+  const g = k => URLP.get(k);
+  if (g("von")) $("start").value = g("von");
+  if (g("nach")) $("ziel").value = g("nach");
+  if (g("krit") && KRIT[g("krit")]) $("kriterium").value = g("krit");
+  if (g("t")) $("menge").value = g("t");
+  if (g("ware") && WAREN[g("ware")]) { $("ware").value = g("ware"); $("ware").dispatchEvent(new Event("change")); }
+  if (g("ab")) $("abfahrt").value = g("ab");
+  $("optFahrplan").checked = g("fp") === "1" && linien.length > 0;
+  (g("ohne") || "").split(",").filter(m => m in aktiv).forEach(m => { aktiv[m] = false; const cb = document.querySelector(`#modi input[data-m="${m}"]`); if (cb) cb.checked = false; });
+  (g("sperr") || "").split(",").forEach(id => {
+    const st = STOERUNGEN.find(x => x.id === id), cb = document.querySelector(`#stoerungen input[data-s="${id}"]`);
+    if (st && cb) { cb.checked = true; stoerungKeys(st).forEach(k => gesperrt.add(k)); }
+  });
+  aktualisiereSichtbarkeit(); zeigeFahrplanInfo(); zeigeSperrListe();
+}
+
+// ------------------------------------------------------- Handy-Schublade ---
+$("griff").onclick = () => { $("panel").classList.toggle("offen"); setTimeout(() => map.invalidateSize(), 300); };
+addEventListener("resize", () => map.invalidateSize());
+
+$("profil").onchange = e => setzeProfil(e.target.value);
+$("datensatz").onchange = e => ladeDatensatz(e.target.value);
+try { $("optSofort").checked = localStorage.getItem("dijkSofort") === "1"; } catch (e) {}
+$("optSofort").onchange = () => { try { localStorage.setItem("dijkSofort", $("optSofort").checked ? "1" : "0"); } catch (e) {} if ($("optSofort").checked) gehe(schritte.length - 1); };
+$("datensatz").value = DATEI;
+ladeDatensatz(DATEI);
+</script>
+</body>
+</html>

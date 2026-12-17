@@ -1,0 +1,785 @@
+# Echte Fahr- und Flugpläne für den Fracht-Planer (fracht.html)
+#
+# Recherche am 17.12.2026 aus öffentlichen Quellen (Quelle steht bei jeder Linie).
+# Format einer Linie:
+#   [CODE] Name | Betreiber | Luft/See/Bahn | Abfahrtstage, Abfahrt/Abflug HH:MM | Route: ... | Quelle: URL (Stand)
+#   ORT: Zeit seit Abfahrt am ersten Ort   (Luft: in Stunden, See und Bahn: in Tagen)
+#   "(geschätzt)" = Wert nicht veröffentlicht, sondern geschätzt.
+#
+# Hinweise:
+#  - Abflugzeiten sind Ortszeit am ersten Ort; das Modell rechnet ohne Zeitzonen mit einer gemeinsamen Uhr.
+#  - Ist kein Wochentag veröffentlicht, nimmt der Planer gleichmäßig verteilte Tage an und zeigt das an.
+#  - Pläne ändern sich laufend (Sommer-/Winterflugplan, Umleitungen ums Kap). Stand jeweils bei der Quelle.
+
+# ====================================================================== LUFTFRACHT
+# Cargolux, Winterflugplan Februar 2026 ("All times are local times"):
+# https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf
+
+[CV4802] Cargolux | Luft | Di, Abflug 08:15 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+DOH: 6.1
+HKG: 15.75
+
+[CV9933] Cargolux | Luft | Mi, Abflug 10:10 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+HKG: 0
+BUD: 14.25
+LUX: 17.9
+
+[CV9362] Cargolux | Luft | Di, Abflug 20:55 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+GYD: 4.75
+TPE: 17.6
+
+[CV7213] Cargolux | Luft | Mi, Abflug 06:50 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+PEK: 10.8
+
+[CV998x] Cargolux (CV9981 u. a.) | Luft | täglich, Abflug 21:00 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026; dienstags 22:30)
+LUX: 0
+SHA: 17.75
+
+[CV7601] Cargolux | Luft | Mo, Abflug 08:50 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+CGO: 11.2
+
+[CV2601] Cargolux (CV2601/2603/2606) | Luft | Mo Mi Sa, Abflug 06:00 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+JNB: 10.7
+NBO: 16.8
+
+[CV6443] Cargolux | Luft | Mi, Abflug 14:10 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+CHI: 9.4
+
+[CV6085] Cargolux | Luft | Fr, Abflug 16:40 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+LAX: 11.8
+
+[CV6822] Cargolux | Luft | Di, Abflug 21:00 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+SAO: 11.6
+
+[CV9521] Cargolux | Luft | Mo, Abflug 06:15 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+KUL: 12.7
+HKG: 18.5
+
+[CV7544] Cargolux | Luft | Do, Abflug 20:50 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+DXB: 6.4
+SIN: 17.25
+KUL: 20.6
+
+[CV9005] Cargolux | Luft | Fr, Abflug 06:05 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+ICN: 12.1
+
+[CV7623] Cargolux | Luft | Mi, Abflug 08:00 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+HNO: 15.1
+HKG: 18.9
+
+[CV7332] Cargolux | Luft | Di, Abflug 20:10 | Quelle: https://www-v2.cargolux.com/media/0wupvh2i/cargolux-schedule-worldwide-february-2026.pdf (Stand Feb 2026)
+LUX: 0
+TYO: 13.3
+HKG: 20.5
+
+[LH8402] Lufthansa Cargo | Luft | So, Abflug 07:30 | Quelle: https://www.aeroroutes.com/eng/261123-lhcdec26urc (gültig ab 07.12.2026)
+FRA: 0
+SHA: 11.8
+
+[LH8403] Lufthansa Cargo | Luft | Mo, Abflug 04:50 | Quelle: https://www.aeroroutes.com/eng/261123-lhcdec26urc (gültig ab 07.12.2026)
+SHA: 0
+URC: 5.2
+FRA: 15.0
+
+[CX3184] Cathay Cargo | Luft | Di, Abflug 02:40 | Quelle: https://info.flightmapper.net/flight/Cathay_Pacific_CX_3184 (gültig 10.–24.03.2026, inzwischen abgelaufen)
+HKG: 0
+ANH: 9.5
+CHI: 16.5
+
+[EK9230] Emirates SkyCargo (EK9230/9231/9232) | Luft | Di, Abflug 09:00 | Quelle: https://www.aeroroutes.com/eng/260318-ekcjul26pen (ab 07.07.2026)
+DXB: 0
+HNO: 11.7
+ANH: 24.7
+CHI: 32.2
+DXB: 48.7
+
+[EK9878] Emirates SkyCargo | Luft | Mo, Abflug 12:55 | Quelle: https://info.flightmapper.net/flight/Emirates_EK_9878 (gültig ab 02.03.2026)
+DXB: 0
+SHA: 7.7
+
+[EK9879] Emirates SkyCargo | Luft | Di Fr | Quelle: https://info.flightmapper.net/flight/Emirates_EK_9878 (Rückflug, Abflugzeit nicht angegeben)
+SHA: 0
+DXB: 9.83
+
+[EK9389] Emirates SkyCargo | Luft | Di, Abflug 20:15 | Quelle: https://info.flightmapper.net/flight/Emirates_EK_9389 (gültig ab 27.10.2026)
+DXB: 0
+MAD: 8.9
+
+[KE249] Korean Air Cargo | Luft | Mo Do Sa, Abflug 05:40 | Quelle: https://info.flightmapper.net/route/Korean_Air_KE_PVG_ANC (gültig ab 09.03.2026)
+SHA: 0
+ANH: 8.7
+
+[KE259] Korean Air Cargo | Luft | So, Abflug 05:35 | Quelle: https://info.flightmapper.net/route/Korean_Air_KE_PVG_ANC (gültig ab 09.03.2026)
+SHA: 0
+ANH: 8.7
+
+[CK-BUD] China Cargo Airlines | Luft | 3 pro Woche | Quelle: https://english.pudong.gov.cn/2024-07/18/c_1007284.htm (Stand 18.07.2024; Tage und Uhrzeit nicht veröffentlicht)
+SHA: 0
+BUD: 12
+
+[QR-LIE] Qatar Airways Cargo | Luft | 2 pro Woche | Quelle: https://www.stattimes.com/air-cargo/qatar-airways-cargo-expands-winter-freighter-network-1361002 (Winter 2026; Flugzeiten geschätzt)
+DOH: 0
+LIE: 6.5   (geschätzt)
+DFW: 17.5  (geschätzt)
+
+[LA-LIM] LATAM Cargo | Luft | Di Mi So | Quelle: https://thelogisticsworld.com/actualidad-logistica/latam-cargo-incrementa-sus-vuelos-a-ecuador-peru-y-republica-dominicana (Aug 2026; Flugzeit geschätzt)
+MIA: 0
+LMA: 5.5   (geschätzt)
+
+# ====================================================================== BAHN (China–Europa)
+# Für die Züge sind nur Start und Ziel mit Gesamtfahrzeit veröffentlicht (keine Zwischenzeiten).
+
+[XIY-BUD] Xi'an–Budapest (fester Fahrplan) | Xi'an Free Trade Port Construction and Operation Co. | Bahn | 1 pro Woche | Route: über Kasachstan–Russland–Belarus | Quelle: https://en.shaanxi.gov.cn/news/pn/202511/t20251127_3589448.html (Stand 27.11.2025; 10 Tage 23 h)
+XIY: 0
+BUD: 11
+
+[RCG-XBE] Xi'an–Budapest Express | Rail Cargo Group (ÖBB) | Bahn | 1 pro Woche | Route: über Dostyk–Ukraine–Záhony | Quelle: https://www.railcargo.com/en/network/eurasia/xian-budapest-express (ohne Datum; 11–15 Tage, Mittelwert)
+XIY: 0
+BUD: 13
+
+[CKG-BUD] Chongqing–Budapest (fester Fahrplan) | China Railway Chengdu Group | Bahn | 1 pro Woche | Route: über Alashankou–Kasachstan–Polen–Tschechien–Slowakei | Quelle: https://en.people.cn/n3/2025/1201/c90000-20396978.html (Stand 01.12.2025; Häufigkeit nicht veröffentlicht)
+CKG: 0
+BUD: 11
+
+[XIY-DUS] Xi'an–Duisburg (fester Fahrplan) | Betreiber nicht genannt | Bahn | 1 pro Woche | Quelle: https://railfreight.com/beltandroad/2022/11/09/new-silk-road-record-xian-duisburg-in-10-days-with-fixed-timetable (Stand 09.11.2022; normal ca. 2 Wochen)
+XIY: 0
+DUS: 14    (Duisburg; im Netz als DUS Düsseldorf)
+
+[CKG-DUS] Chongqing–Duisburg (Yuxinou) | Betreiber nicht genannt | Bahn | 1 pro Woche | Route: über Kasachstan–Russland–Belarus–Polen | Quelle: https://www.railfreight.com/?p=8291 (Stand 2024; 12–18 Tage, Mittelwert; Häufigkeit nicht veröffentlicht)
+CKG: 0
+DUS: 15    (Duisburg; im Netz als DUS Düsseldorf)
+
+[XIY-GYD] Xi'an–Baku (Mittlerer Korridor) | Betreiber nicht genannt | Bahn | 2 pro Woche | Route: über Kasachstan–Kaspisches Meer–Aserbaidschan | Quelle: https://www.trend.az/business/4145509.html (Stand 24.01.2026; Durchschnitt Jan. 2026)
+XIY: 0
+GYD: 16
+
+# ====================================================================== CONTAINERSCHIFFE (Linienverkehr)
+# Evergreen/ShipmentLink "Long Term Sailing Schedule" (echte Ankunfts-/Abfahrtsdaten Sep 2026 – Apr 2027, abgerufen 17.12.2026):
+#   Menü https://ss.shipmentlink.com/tvs2/jsp/TVS2_LongTermMenu.jsp?type=L , Datei je Dienst unter /tvs2/download_txt/<CODE>_<W|E|S>.txt
+# Tageswerte = häufigstes Muster der letzten 6 Reisen, Tag 0 = Ankunft im ersten Hafen (kein offizieller Pro-forma-Fahrplan).
+# Wochentag = Ankunftstag der Beispielreise im ersten Hafen. Häfen, die es im Netz nicht gibt, sind weggelassen.
+# Zuordnung: Felixstowe/London Gateway -> LON, Yantian/Shekou -> SZX, Koper/Triest -> TRS, Tacoma -> SEA, Long Beach -> LAX, Colón -> ONX.
+# "Kap" = Fahrplan ohne Suezkanal und lange Seefahrt Singapur–Europa (abgeleitet); "Suez" = Suezkanal steht im Fahrplan.
+# Golf-Dienste (Dubai, Dammam) fehlen absichtlich: laut Hapag-Lloyd wegen der Lage in der Straße von Hormus teils ausgesetzt.
+
+[CEM] China-Europe-Mediterranean Service | Ocean Alliance (Evergreen) | See | wöchentlich, Abfahrt Sa | Route: Kap | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/CEM_W.txt (Stand 17.12.2026)
+KHH: 0
+TAO: 4
+SHA: 7
+NGB: 10
+SZX: 14
+SIN: 19
+ROT: 46
+LON: 50
+HAM: 54
+
+[CES] China-Europe Shuttle Service | Ocean Alliance (Evergreen) | See | wöchentlich, Abfahrt Mi | Route: Kap | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/CES_W.txt (Stand 17.12.2026)
+TSN: 0
+NGB: 4
+SHA: 6
+SZX: 11
+SIN: 16
+CMB: 22
+LON: 48
+ANT: 50
+HAM: 53
+ROT: 57
+
+[FAL3] French Asia Line 3 | CMA CGM / Ocean Alliance | See | wöchentlich, Abfahrt So | Route: Suez | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/FAL3_W.txt (Stand 17.12.2026)
+NGB: 0
+SHA: 4
+SZX: 9
+SIN: 14
+LEH: 37
+ROT: 40
+HAM: 44
+ANT: 48
+
+[FAL1] French Asia Line 1 | CMA CGM / Ocean Alliance | See | wöchentlich, Abfahrt Sa | Route: Suez | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/FAL1_W.txt (Stand 17.12.2026)
+NGB: 0
+SHA: 4
+SZX: 7
+SIN: 12
+SOU: 44
+LEH: 57
+
+[NE1] North Europe Service 1 | Ocean Alliance (OOCL) | See | wöchentlich, Abfahrt Do | Route: Kap | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NE1_W.txt (Stand 17.12.2026)
+TAO: 0
+SHA: 3
+NGB: 5
+XMN: 8
+SZX: 10
+SIN: 14
+LON: 44
+GDN: 55
+
+[NE3] North Europe Service 3 | Ocean Alliance (COSCO) | See | wöchentlich, Abfahrt Fr | Route: Kap | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NE3_W.txt (Stand 17.12.2026)
+TSN: 0
+DLC: 3
+TAO: 5
+SHA: 8
+NGB: 10
+SIN: 16
+ROT: 46
+HAM: 50
+ANT: 54
+
+[NE7] North Europe Service 7 | Ocean Alliance (COSCO/CSCL) | See | wöchentlich, Abfahrt Fr | Route: Kap | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NE7_W.txt (Stand 17.12.2026)
+SHA: 0
+XMN: 3
+HKG: 6
+SZX: 7
+SGN: 11
+SIN: 14
+LON: 45
+ROT: 50
+GDN: 59
+
+[MD2] Mediterranean Services 2 | Ocean Alliance (COSCO) | See | wöchentlich, Abfahrt Mo | Route: Suez | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/MD2_W.txt (Stand 17.12.2026)
+TAO: 0
+SHA: 2
+NGB: 4
+KHH: 7
+HKG: 9
+SZX: 10
+SIN: 15
+ATH: 38
+GOA: 44
+MRS: 49
+VLC: 52
+
+[MEX1] Mediterranean Express Service 1 | CMA CGM / Ocean Alliance | See | wöchentlich, Abfahrt Mi | Route: Suez | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/MEX1_W.txt (Stand 17.12.2026)
+TAO: 0
+NGB: 7
+XMN: 10
+SZX: 12
+SIN: 21
+VLC: 43
+BCN: 46
+MRS: 49
+
+[BEX2] Phoenician Express Service (Adria) | CMA CGM / Ocean Alliance | See | wöchentlich, Abfahrt Sa | Route: Suez | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/BEX2_W.txt (Stand 17.12.2026)
+SHA: 0
+PUS: 3
+NGB: 8
+SZX: 11
+SIN: 17
+ALY: 33
+TRS: 48    (Koper; Triest an Tag 51)
+
+[BEX] Bosphorus Express Service | Ocean Alliance (COSCO/CSCL/Evergreen) | See | wöchentlich, Abfahrt So | Route: Suez | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/BEX_W.txt (Stand 17.12.2026)
+SHA: 0
+NGB: 2
+XMN: 5
+SZX: 7
+SGN: 13
+SIN: 15
+ATH: 36
+IST: 41
+MER: 44
+
+[SEA3] South China – US Southwest Coast | Ocean Alliance (OOCL/CSCL) | See | wöchentlich, Abfahrt Do | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/SEA3_E.txt (Stand 17.12.2026)
+XMN: 0
+HKG: 2
+SZX: 3
+LAX: 19
+
+[PCC1] Pacific China Central 1 | Ocean Alliance (OOCL/COSCO) | See | wöchentlich, Abfahrt Sa | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/PCC1_E.txt (Stand 17.12.2026; Start Yangpu nicht im Netz)
+HPH: 2
+NGB: 6
+SHA: 8
+PUS: 11
+LAX: 23
+
+[TPN] Transpacific Northwest Service | Evergreen | See | wöchentlich, Abfahrt Di | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/TPN_E.txt (Stand 17.12.2026)
+KHH: 0
+SZX: 2
+SHA: 6
+NGB: 7
+SEA: 21
+YVR: 26
+
+[PE2] Pendulum Express 2 | Ocean Alliance (COSCO) | See | wöchentlich, Abfahrt Do | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/PE2_E.txt (Stand 17.12.2026; ±2 Tage)
+HPH: 0
+HKG: 5
+SHA: 8
+NGB: 10
+YVR: 27
+SEA: 29
+
+[NUE] North Asia – US East Coast Service | Evergreen | See | wöchentlich, Abfahrt Do | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NUE_E.txt (Stand 17.12.2026)
+TAO: 0
+SHA: 3
+NGB: 5
+PUS: 9
+ONX: 30
+SAV: 36
+NYC: 40
+
+[AUE] Asia – US East Coast Service | Evergreen | See | wöchentlich, Abfahrt Do | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/AUE_E.txt (Stand 17.12.2026)
+PKG: 0
+SGN: 3
+HPH: 7
+HKG: 9
+KHH: 11
+SZX: 14
+ONX: 40
+SAV: 46
+NYC: 50
+
+[CBX] Chesapeake Bay Express | CMA CGM / APL | See | wöchentlich, Abfahrt Mi | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/CBX_E.txt (Stand 17.12.2026)
+PKG: 0
+SGN: 5
+SZX: 8
+SHA: 14
+PUS: 17
+NYC: 49
+SAV: 58
+
+[SAX] South Atlantic Express | Ocean Alliance (OOCL) | See | wöchentlich, Abfahrt Mi | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/SAX_E.txt (Stand 17.12.2026)
+BKK: 0
+SGN: 4
+HKG: 9
+SZX: 10
+XMN: 12
+SHA: 14
+NYC: 41
+SAV: 46
+
+[TAE] Trans-Atlantic Express (westwärts) | APL/CMA CGM/ONE/Evergreen | See | wöchentlich, Abfahrt Do | Route: Atlantik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/TAE_W.txt (Stand 17.12.2026)
+SOU: 0
+ANT: 2
+ROT: 5
+BRE: 7
+LEH: 13
+NYC: 24
+SAV: 34
+
+[TAE-O] Trans-Atlantic Express (ostwärts) | APL/CMA CGM/ONE/Evergreen | See | wöchentlich, Abfahrt Do | Route: Atlantik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/TAE_E.txt (Stand 17.12.2026; Wochentag der Ostrichtung nicht ausgewertet)
+NYC: 0
+SAV: 10
+SOU: 25
+ANT: 27
+ROT: 30
+BRE: 32
+LEH: 38
+
+[TAE3] North Europe – US Gulf | ONE/OOCL/APL/CMA CGM | See | wöchentlich, Abfahrt Sa | Route: Atlantik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/TAE3_W.txt (Stand 17.12.2026)
+SOU: 0
+ROT: 3
+ANT: 5
+BRE: 9
+HOU: 33
+MSY: 37
+
+[ESA] Far East – South America East Coast | Evergreen/COSCO/PIL | See | wöchentlich, Abfahrt Mo | Route: Kap | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/ESA_W.txt (Stand 17.12.2026)
+SHA: 0
+NGB: 4
+SZX: 8
+HKG: 9
+SIN: 14
+RIO: 37
+SSZ: 39
+BUE: 48
+
+[WSA] Asia – South America West Coast | Evergreen | See | wöchentlich, Abfahrt Mo | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/WSA_E.txt (Stand 17.12.2026; "Manzanillo" vermutlich Mexiko)
+HKG: 0
+SZX: 1
+KHH: 3
+SHA: 5
+NGB: 6
+ZLO: 28
+PTY: 36
+LMA: 44
+VAP: 49
+
+[SAF] Far East – South Africa Express | Evergreen/PIL | See | wöchentlich, Abfahrt Fr | Route: Indischer Ozean | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/SAF_W.txt (Stand 17.12.2026)
+SHA: 0
+NGB: 3
+KHH: 6
+SZX: 8
+SIN: 13
+DBN: 28
+CPT: 34
+
+[AEF] Asia – East Africa Service | Evergreen/X-Press Feeders | See | wöchentlich, Abfahrt Mo | Route: Indischer Ozean | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/AEF_W.txt (Stand 17.12.2026)
+TAO: 0
+SHA: 2
+NGB: 4
+SIN: 12
+MBA: 27
+
+[NEAX] North East Asia Australia Express | Evergreen | See | wöchentlich, Abfahrt Mi | Route: direkt | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NEAX_S.txt (Stand 17.12.2026)
+PUS: 0
+TAO: 3
+SHA: 5
+NGB: 8
+SZX: 10
+SYD: 25
+MEL: 30
+BNE: 35
+
+[CAT] China – Australia | Evergreen (u. a. Yang Ming) | See | wöchentlich, Abfahrt Sa | Route: direkt | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/CAT_S.txt (Stand 17.12.2026)
+SHA: 0
+NGB: 1
+SZX: 4
+KHH: 6
+MEL: 19
+SYD: 23
+BNE: 26
+
+# Hapag-Lloyd: Hafenfolge echt (Service Explorer), Tageswerte NICHT veröffentlicht -> geschätzt (ca. 16 Knoten + Liegezeit)
+[AWA] Asia – West Africa | Hapag-Lloyd | See | wöchentlich | Route: Kap | Quelle: https://www.hapag-lloyd.com/solutions/service-explorer/ (Stand 17.12.2026)
+SHA: 0
+NGB: 2   (geschätzt)
+SIN: 10   (geschätzt)
+PNR: 29   (geschätzt)
+LAD: 35   (geschätzt)
+WVB: 39   (geschätzt)
+
+[WWA] North Europe – West Africa | Hapag-Lloyd | See | wöchentlich | Route: Atlantik | Quelle: https://www.hapag-lloyd.com/solutions/service-explorer/ (Stand 17.12.2026)
+ROT: 0
+ANT: 2   (geschätzt)
+LEH: 4   (geschätzt)
+TNG: 9   (geschätzt)
+ACC: 16   (geschätzt)
+PNR: 20   (geschätzt)
+LAD: 22   (geschätzt)
+
+[ECX] Europe – East Coast South America | Hapag-Lloyd | See | wöchentlich | Route: Atlantik | Quelle: https://www.hapag-lloyd.com/solutions/service-explorer/ (Stand 17.12.2026)
+LON: 0
+ROT: 2   (geschätzt)
+HAM: 4   (geschätzt)
+BRE: 5   (geschätzt)
+ANT: 7   (geschätzt)
+LEH: 9   (geschätzt)
+RIO: 24   (geschätzt)
+SSZ: 26   (geschätzt)
+BUE: 30   (geschätzt)
+
+# ====================================================================== LKW-FÄHREN (RoRo, "Fähre" = der LKW fährt mit, kein Umschlag)
+# Zeiten in Stunden (Einheit: Stunden), Zeitzonen in den Fahrzeiten eingerechnet, Abfahrt = Ortszeit.
+# "Rückfahrt" ohne veröffentlichte Zeiten: Häufigkeit wie Hinfahrt angenommen, Uhrzeiten gleichmäßig verteilt (wird angezeigt).
+# Zuordnung: Hoek van Holland/Europoort -> ROT, Harwich -> LON, Dunkerque -> CAL, Cairnryan -> GLA, Birkenhead -> LIV,
+#            Travemünde -> LBC, Trelleborg -> MMX, Świnoujście -> SZZ, Naantali -> TKU, Kapellskär -> STO, Piräus -> ATH.
+
+[F01] Dover–Calais | P&O Ferries | Fähre | See | Einheit: Stunden | täglich, Abfahrt 03:30 06:15 08:15 09:45 11:30 13:40 15:05 16:40 18:50 20:45 23:55 | Quelle: https://www.poferries.com/en/routes/dover-to-calais/timetables (Stand 12/2026)
+DOV: 0
+CAL: 1.5
+[F01-R] Calais–Dover | P&O Ferries | Fähre | See | Einheit: Stunden | täglich, 11 pro Tag | Quelle: https://www.poferries.com/en/routes/dover-to-calais/timetables (Rückfahrt bis 11/Tag, Zeiten nicht gelistet)
+CAL: 0
+DOV: 1.5
+
+[F02] Dover–Dunkerque | DFDS | Fähre | See | Einheit: Stunden | täglich, 22 pro Tag | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/dover-dunkirk (Stand 12/2026; Zeiten nur dynamisch)
+DOV: 0
+CAL: 2
+[F02-R] Dunkerque–Dover | DFDS | Fähre | See | Einheit: Stunden | täglich, 22 pro Tag | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/dover-dunkirk (Stand 12/2026)
+CAL: 0
+DOV: 2
+
+[F03] Hull–Rotterdam | P&O Ferries | Fähre | See | Einheit: Stunden | täglich, Abfahrt 19:30 | Quelle: https://www.poferries.com/en/routes/hull-to-rotterdam/timetables (Stand 12/2026)
+HUY: 0
+ROT: 12.5
+[F03-R] Rotterdam–Hull | P&O Ferries | Fähre | See | Einheit: Stunden | täglich | Quelle: https://www.poferries.com/en/routes/hull-to-rotterdam/timetables (Rückfahrt, Uhrzeit nicht ausgewertet)
+ROT: 0
+HUY: 12.5
+
+[F04] Hoek van Holland–Harwich | Stena Line | Fähre | See | Einheit: Stunden | täglich, 2 pro Tag | Quelle: https://stenalinefreight.com/routes/hoek-van-holland-harwich/ (Stand 12/2026)
+ROT: 0
+LON: 7.5
+[F04-R] Harwich–Hoek van Holland | Stena Line | Fähre | See | Einheit: Stunden | täglich, 2 pro Tag | Quelle: https://stenalinefreight.com/routes/hoek-van-holland-harwich/ (Stand 12/2026)
+LON: 0
+ROT: 7.5
+
+[F06] Holyhead–Dublin | Stena Line | Fähre | See | Einheit: Stunden | täglich, 4 pro Tag | Quelle: https://stenalinefreight.com/routes/dublin-holyhead/ (Stand 12/2026; je Richtung)
+HOL: 0
+DUB: 3.25
+[F06-R] Dublin–Holyhead | Stena Line | Fähre | See | Einheit: Stunden | täglich, 4 pro Tag | Quelle: https://stenalinefreight.com/routes/dublin-holyhead/ (Stand 12/2026)
+DUB: 0
+HOL: 3.25
+
+[F07] Cairnryan–Belfast | Stena Line | Fähre | See | Einheit: Stunden | täglich, 6 pro Tag | Quelle: https://stenalinefreight.com/routes/belfast-cairnryan/ (Stand 12/2026)
+GLA: 0
+BEL: 2.25
+[F07-R] Belfast–Cairnryan | Stena Line | Fähre | See | Einheit: Stunden | täglich, 6 pro Tag | Quelle: https://stenalinefreight.com/routes/belfast-cairnryan/ (Stand 12/2026)
+BEL: 0
+GLA: 2.25
+
+[F08] Belfast–Liverpool | Stena Line | Fähre | See | Einheit: Stunden | täglich, 2 pro Tag | Quelle: https://stenalinefreight.com/routes/belfast-liverpool/ (Stand 12/2026)
+BEL: 0
+LIV: 7
+[F08-R] Liverpool–Belfast | Stena Line | Fähre | See | Einheit: Stunden | täglich, 2 pro Tag | Quelle: https://stenalinefreight.com/routes/belfast-liverpool/ (Stand 12/2026)
+LIV: 0
+BEL: 7
+
+[F09] Dublin–Liverpool | Stena Line | Fähre | See | Einheit: Stunden | täglich, 2 pro Tag | Quelle: https://stenalinefreight.com/routes/dublin-liverpool/ (Stand 12/2026)
+DUB: 0
+LIV: 8
+[F09-R] Liverpool–Dublin | Stena Line | Fähre | See | Einheit: Stunden | täglich, 2 pro Tag | Quelle: https://stenalinefreight.com/routes/dublin-liverpool/ (Stand 12/2026)
+LIV: 0
+DUB: 8
+
+[F10] Kiel–Göteborg | Stena Line | Fähre | See | Einheit: Stunden | täglich, Abfahrt 17:45 | Quelle: https://portofkiel.com/ferry-schedules.html (Stand 12/2026)
+KIE: 0
+GOT: 15.5
+[F10-R] Göteborg–Kiel | Stena Line | Fähre | See | Einheit: Stunden | täglich | Quelle: https://portofkiel.com/ferry-schedules.html (Rückfahrt, Uhrzeit nicht ausgewertet)
+GOT: 0
+KIE: 15.5
+
+[F11] Kiel–Oslo | Color Line | Fähre | See | Einheit: Stunden | täglich, Abfahrt 14:00 | Quelle: https://portofkiel.com/ferry-schedules.html (Stand 12/2026)
+KIE: 0
+OSL: 20
+[F11-R] Oslo–Kiel | Color Line | Fähre | See | Einheit: Stunden | täglich | Quelle: https://portofkiel.com/ferry-schedules.html (Rückfahrt, Uhrzeit nicht ausgewertet)
+OSL: 0
+KIE: 20
+
+[F12a] Kiel–Klaipėda | DFDS | Fähre | See | Einheit: Stunden | Mo, Abfahrt 20:00 | Quelle: https://portofkiel.com/ferry-schedules.html (Stand 12/2026)
+KIE: 0
+KLJ: 20.5
+[F12b] Kiel–Klaipėda | DFDS | Fähre | See | Einheit: Stunden | Di, Abfahrt 21:30 | Quelle: https://portofkiel.com/ferry-schedules.html (Stand 12/2026)
+KIE: 0
+KLJ: 20.5
+[F12c] Kiel–Klaipėda | DFDS | Fähre | See | Einheit: Stunden | Mi, Abfahrt 22:00 | Quelle: https://portofkiel.com/ferry-schedules.html (Stand 12/2026)
+KIE: 0
+KLJ: 20.5
+[F12d] Kiel–Klaipėda | DFDS | Fähre | See | Einheit: Stunden | Do, Abfahrt 22:30 | Quelle: https://portofkiel.com/ferry-schedules.html (Stand 12/2026)
+KIE: 0
+KLJ: 20.5
+[F12e] Kiel–Klaipėda | DFDS | Fähre | See | Einheit: Stunden | Fr, Abfahrt 23:00 | Quelle: https://portofkiel.com/ferry-schedules.html (Stand 12/2026)
+KIE: 0
+KLJ: 20.5
+[F12f] Kiel–Klaipėda | DFDS | Fähre | See | Einheit: Stunden | Sa, Abfahrt 23:59 | Quelle: https://portofkiel.com/ferry-schedules.html (Stand 12/2026)
+KIE: 0
+KLJ: 20.5
+[F12-R] Klaipėda–Kiel | DFDS | Fähre | See | Einheit: Stunden | 6 pro Woche | Quelle: https://portofkiel.com/ferry-schedules.html (Rückfahrt, Zeiten nicht ausgewertet)
+KLJ: 0
+KIE: 20.5
+
+[F13] Travemünde–Helsinki | Finnlines | Fähre | See | Einheit: Stunden | täglich, Abfahrt 02:00 | Quelle: https://www.finnlines.com/ferry-trips/services-board (Stand 12/2026; samstags 02:30)
+LBC: 0
+HEL: 30
+[F13-R] Helsinki–Travemünde | Finnlines | Fähre | See | Einheit: Stunden | täglich, Abfahrt 15:00 | Quelle: https://www.finnlines.com/ferry-trips/services-board (Stand 12/2026)
+HEL: 0
+LBC: 31
+
+[F14a] Travemünde–Malmö | Finnlines | Fähre | See | Einheit: Stunden | Di Mi Do Fr, Abfahrt 03:00 10:00 22:00 | Quelle: https://www.finnlines.com/routes/malmo-travemunde/ (Stand 12/2026)
+LBC: 0
+MMX: 9
+[F14b] Travemünde–Malmö | Finnlines | Fähre | See | Einheit: Stunden | Mo, Abfahrt 03:00 22:00 | Quelle: https://www.finnlines.com/routes/malmo-travemunde/ (Stand 12/2026)
+LBC: 0
+MMX: 9
+[F14c] Travemünde–Malmö | Finnlines | Fähre | See | Einheit: Stunden | Sa, Abfahrt 03:00 11:00 22:00 | Quelle: https://www.finnlines.com/routes/malmo-travemunde/ (Stand 12/2026)
+LBC: 0
+MMX: 9
+[F14d] Travemünde–Malmö | Finnlines | Fähre | See | Einheit: Stunden | So, Abfahrt 01:00 22:00 | Quelle: https://www.finnlines.com/routes/malmo-travemunde/ (Stand 12/2026)
+LBC: 0
+MMX: 9
+[F14-R] Malmö–Travemünde | Finnlines | Fähre | See | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 10:00 16:00 22:00 | Quelle: https://www.finnlines.com/routes/malmo-travemunde/ (Stand 12/2026; werktags)
+MMX: 0
+LBC: 9
+
+[F15] Travemünde–Trelleborg | TT-Line | Fähre | See | Einheit: Stunden | täglich, Abfahrt 02:30 09:30 21:30 | Quelle: https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_tra.pdf (Sommerplan 2026, Beispiel Dienstag)
+LBC: 0
+MMX: 8.75
+
+[F16] Rostock–Trelleborg | TT-Line | Fähre | See | Einheit: Stunden | täglich, Abfahrt 07:30 14:00 23:30 | Quelle: https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_ros.pdf (Standardfahrplan 2026, Beispiel Di–Do)
+ROS: 0
+MMX: 6.5
+[F17] Rostock–Trelleborg | Stena Line | Fähre | See | Einheit: Stunden | täglich, 4 pro Tag | Quelle: https://www.stenalinefreight.com/routes/trelleborg-rostock/ (Stand 12/2026)
+ROS: 0
+MMX: 5.75
+[F17-R] Trelleborg–Rostock | Stena Line | Fähre | See | Einheit: Stunden | täglich, 4 pro Tag | Quelle: https://www.stenalinefreight.com/routes/trelleborg-rostock/ (Stand 12/2026)
+MMX: 0
+ROS: 5.75
+
+[F18] Świnoujście–Malmö | Finnlines | Fähre | See | Einheit: Stunden | täglich, Abfahrt 21:30 | Quelle: https://www.finnlines.com/routes/swinoujscie-malmo/ (Stand 12/2026)
+SZZ: 0
+MMX: 9.25
+[F18-R] Malmö–Świnoujście | Finnlines | Fähre | See | Einheit: Stunden | Di Mi Do Fr Sa, Abfahrt 11:00 | Quelle: https://www.finnlines.com/routes/swinoujscie-malmo/ (Stand 12/2026; Mo und So 10:15)
+MMX: 0
+SZZ: 8.25
+
+[F19] Świnoujście–Trelleborg | TT-Line | Fähre | See | Einheit: Stunden | täglich, Abfahrt 01:00 08:30 16:00 | Quelle: https://www.ttline.com/globalassets/freight/images/pdf-timetable/standard-timetable-2026_swi.pdf (Standardfahrplan 2026, Beispiel Montag)
+SZZ: 0
+MMX: 7
+
+[F20] Helsinki–Tallinn | Tallink (Megastar/MyStar) | Fähre | See | Einheit: Stunden | täglich, Abfahrt 07:30 10:30 13:30 16:30 19:30 22:30 | Quelle: https://image.tallink.com/image/upload/cargo/terms-and-conditions/timetables-cargo-2026.pdf (Stand 08.06.2026)
+HEL: 0
+TLL: 2
+[F20-R] Tallinn–Helsinki | Tallink (Megastar/MyStar) | Fähre | See | Einheit: Stunden | täglich, Abfahrt 07:30 10:30 13:30 16:30 19:30 22:30 | Quelle: https://image.tallink.com/image/upload/cargo/terms-and-conditions/timetables-cargo-2026.pdf (Stand 08.06.2026)
+TLL: 0
+HEL: 2
+
+[F21] Tallinn–Stockholm | Tallink (Baltic Queen) | Fähre | See | Einheit: Stunden | 4 pro Woche, Abfahrt 18:00 | Quelle: https://image.tallink.com/image/upload/cargo/terms-and-conditions/timetables-cargo-2026.pdf (jeden 2. Tag)
+TLL: 0
+STO: 17.5
+[F21-R] Stockholm–Tallinn | Tallink (Baltic Queen) | Fähre | See | Einheit: Stunden | 4 pro Woche, Abfahrt 17:30 | Quelle: https://image.tallink.com/image/upload/cargo/terms-and-conditions/timetables-cargo-2026.pdf (jeden 2. Tag)
+STO: 0
+TLL: 16.5
+
+[F22] Turku–Stockholm | Tallink Silja (Baltic Princess) | Fähre | See | Einheit: Stunden | täglich, Abfahrt 19:30 | Quelle: https://image.tallink.com/image/upload/cargo/terms-and-conditions/timetables-cargo-2026.pdf (ab 17.08.2026)
+TKU: 0
+STO: 11.67
+[F22-R] Stockholm–Turku | Tallink Silja (Baltic Princess) | Fähre | See | Einheit: Stunden | täglich, Abfahrt 07:00 | Quelle: https://image.tallink.com/image/upload/cargo/terms-and-conditions/timetables-cargo-2026.pdf (ab 17.08.2026)
+STO: 0
+TKU: 10.5
+
+[F23] Naantali–Kapellskär | Finnlines (Finnlink) | Fähre | See | Einheit: Stunden | täglich, Abfahrt 10:00 22:45 | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/ (Stand 12/2026; Mo/Di 10:45)
+TKU: 0
+STO: 8.6
+
+[F24] Helsinki–Stockholm | Tallink Silja (Silja Symphony/Serenade) | Fähre | See | Einheit: Stunden | täglich, Abfahrt 16:45 | Quelle: https://image.tallink.com/image/upload/cargo/terms-and-conditions/timetables-cargo-2026.pdf (Stand 08.06.2026)
+HEL: 0
+STO: 18.25
+[F24-R] Stockholm–Helsinki | Tallink Silja (Silja Symphony/Serenade) | Fähre | See | Einheit: Stunden | täglich, Abfahrt 16:30 | Quelle: https://image.tallink.com/image/upload/cargo/terms-and-conditions/timetables-cargo-2026.pdf (Stand 08.06.2026)
+STO: 0
+HEL: 17
+
+[F25] Kopenhagen–Oslo | DFDS | Fähre | See | Einheit: Stunden | täglich, Abfahrt 16:30 | Quelle: https://www.dfds.com/en/passenger-ferries/passenger-information/terminals/oslo (Ankunft 10:00 nur laut Ferryhopper)
+CPH: 0
+OSL: 17.5
+
+[F26] Piräus–Heraklion | Minoan Lines | Fähre | See | Einheit: Stunden | täglich, Abfahrt 21:00 | Quelle: https://www.gtp.gr/ferries/piraeusport/heraklioport (Stand 16.12.2026)
+ATH: 0
+HER: 9.5
+[F26b] Piräus–Heraklion | Blue Star Ferries | Fähre | See | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 21:00 | Quelle: https://www.gtp.gr/ferries/piraeusport/heraklioport (Stand 16.12.2026)
+ATH: 0
+HER: 9.83
+
+[F27] Patras–Ancona | Anek-Superfast | Fähre | See | Einheit: Stunden | Mo Di Mi Fr Sa So, Abfahrt 18:00 | Quelle: https://www.gtp.gr/ferries/patraport/anconaport (Stand 07.12.2026; genaue Zeiten je Tag 15:30–19:30)
+PAT: 0
+ANC: 22.5
+
+[F28] Patras–Bari | Anek-Superfast | Fähre | See | Einheit: Stunden | Mo Di Mi Sa So, Abfahrt 17:00 | Quelle: https://www.gtp.gr/ferries/patraport/bariport (Stand 01.12.2026)
+PAT: 0
+BAR: 17
+
+[F29] Algeciras–Tanger Med | DFDS | Fähre | See | Einheit: Stunden | täglich, 8 pro Tag | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/algeciras-tanger-ro-pax-route (Stand 06/2026)
+AGC: 0
+TNG: 1.5
+[F29-R] Tanger Med–Algeciras | DFDS | Fähre | See | Einheit: Stunden | täglich, 8 pro Tag | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/algeciras-tanger-ro-pax-route (Stand 06/2026)
+TNG: 0
+AGC: 1.5
+
+[F30] Neapel–Palermo | Grimaldi Lines | Fähre | See | Einheit: Stunden | Mo Di Mi Fr, Abfahrt 22:30 | Quelle: https://www.grimaldi-lines.com/en/route/naples-palermo/ (Stand 12/2026)
+NAP: 0
+PMO: 8.5
+[F30-R] Palermo–Neapel | Grimaldi Lines | Fähre | See | Einheit: Stunden | Di Mi, Abfahrt 11:00 | Quelle: https://www.grimaldi-lines.com/en/route/naples-palermo/ (Stand 12/2026; Do/Sa 20:30, 10,5 h)
+PMO: 0
+NAP: 8.5
+
+[F31] Livorno–Olbia | Moby/CIN | Fähre | See | Einheit: Stunden | täglich, Abfahrt 22:00 | Quelle: https://www.grimaldi-lines.com/en/route/livorno-olbia/ (Fahrplan Dez. 2026; Di–Fr auch 10:00)
+LVN: 0
+OLB: 9
+
+# ====================================================================== WEITERE FRACHTFLÜGE
+# Meist aus FlightMapper (info.flightmapper.net, Datenbank gemeldeter Flugpläne), sonst Fachpresse.
+
+[QR8257] Qatar Airways Cargo | Luft | So, Abflug 10:05 | Quelle: https://info.flightmapper.net/flight/Qatar_Airways_QR_8257 (gültig ab 25.10.2026)
+DOH: 0
+LIE: 7.58
+
+[ET-Mo] Ethiopian Cargo | Luft | Mo, Abflug 00:20 03:35 19:00 | Quelle: https://info.flightmapper.net/route/Ethiopian_Airlines_ET_ADD_LGG (gültig ab 26.10.2026)
+ADD: 0
+LIE: 8.4
+[ET-Di] Ethiopian Cargo | Luft | Di, Abflug 00:15 20:55 | Quelle: https://info.flightmapper.net/route/Ethiopian_Airlines_ET_ADD_LGG (gültig ab 26.10.2026)
+ADD: 0
+LIE: 8.4
+[ET-Mi] Ethiopian Cargo | Luft | Mi, Abflug 19:15 22:30 | Quelle: https://info.flightmapper.net/route/Ethiopian_Airlines_ET_ADD_LGG (gültig ab 26.10.2026)
+ADD: 0
+LIE: 8.4
+[ET-Do] Ethiopian Cargo | Luft | Do, Abflug 22:20 | Quelle: https://info.flightmapper.net/route/Ethiopian_Airlines_ET_ADD_LGG (gültig ab 26.10.2026)
+ADD: 0
+LIE: 8.4
+[ET-Fr] Ethiopian Cargo | Luft | Fr, Abflug 21:40 23:15 | Quelle: https://info.flightmapper.net/route/Ethiopian_Airlines_ET_ADD_LGG (gültig ab 26.10.2026)
+ADD: 0
+LIE: 8.4
+
+[TK6505] Turkish Cargo | Luft | 1 pro Woche, Abflug 14:20 | Quelle: https://www.aeroroutes.com/eng/261123-tkcnw26lhrcph (ab 17.11.2026; Wochentag nicht genannt)
+IST: 0
+LON: 3.67
+CPH: 7.83
+IST: 12.92
+
+[AC7298] Air Canada Cargo | Luft | 2 pro Woche, Abflug 19:30 | Quelle: https://www.aeroroutes.com/eng/261123-accnw26ams (ab 29.10.2026; Tage nicht genannt)
+YYZ: 0
+AMS: 7.42
+[AC7299] Air Canada Cargo | Luft | 2 pro Woche, Abflug 13:15 | Quelle: https://www.aeroroutes.com/eng/261123-accnw26ams (ab 29.10.2026; Tage nicht genannt)
+AMS: 0
+YYZ: 8.58
+
+[MS5084] EgyptAir Cargo | Luft | Di, Abflug 07:30 | Quelle: https://www.aeroroutes.com/eng/260917-mscnw26 (ab 27.10.2026; Tagescode als Dienstag gedeutet)
+CAI: 0
+HNO: 10
+BKK: 13.75
+CAI: 25
+
+[SQ7372] Singapore Airlines Cargo | Luft | So, Abflug 07:10 | Quelle: https://info.flightmapper.net/route/Singapore_Airlines_SQ_SIN_AMS (gültig ab 25.10.2026; Zwischenstopp nicht genannt)
+SIN: 0
+AMS: 17.5
+[SQ7396] Singapore Airlines Cargo | Luft | Do, Abflug 04:45 | Quelle: https://info.flightmapper.net/route/Singapore_Airlines_SQ_SIN_AMS (gültig ab 25.10.2026)
+SIN: 0
+AMS: 17.5
+
+[CK205] China Cargo Airlines | Luft | täglich, Abflug 10:30 | Quelle: https://info.flightmapper.net/route/China_Cargo_Airlines_CK_PVG_AMS (gültig ab 25.10.2026)
+SHA: 0
+AMS: 12.1
+[CK209] China Cargo Airlines (CK209/CK217) | Luft | Di Mi Fr So, Abflug 04:50 | Quelle: https://info.flightmapper.net/route/China_Cargo_Airlines_CK_PVG_AMS (gültig ab 25.10.2026)
+SHA: 0
+AMS: 12.1
+
+[BR668] EVA Air Cargo | Luft | Sa, Abflug 10:00 | Quelle: https://info.flightmapper.net/route/EVA_Air_BR_TPE_ATL (gültig ab 14.03.2026; 1 Zwischenstopp)
+TPE: 0
+ATL: 16.42
+
+# ====================================================================== GÜTERZÜGE EUROPA (Kombiverkehr, ROLA)
+# Betreiber veröffentlichen Annahmeschluss und Bereitstellung: "Abfahrt" = Annahmeschluss, Zeit bis Bereitstellung.
+# Achtung: Die ROLA Freiburg–Novara (RAlpin) wurde im Dezember 2025 eingestellt und ist deshalb nicht enthalten.
+
+[R01] TransFER Wien–Verona | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Do, Abfahrt 12:00 | Quelle: https://www.railcargo.com/hu/dms/factsheets/factsheet-transfer-vienna-verona-en.pdf (Stand 01/2026, gültig bis 31.12.2026)
+WIE: 0
+VRN: 19
+[R01-R] TransFER Verona–Wien | Rail Cargo Group | Bahn | Einheit: Stunden | Di, Abfahrt 12:00 | Quelle: https://www.railcargo.com/hu/dms/factsheets/factsheet-transfer-vienna-verona-en.pdf (Stand 01/2026; Freitagszug 67 h)
+VRN: 0
+WIE: 19
+
+[R02] TransFER Verona–Duisburg | Rail Cargo Group | Bahn | Einheit: Stunden | 10 pro Woche | Quelle: https://www.railcargo.com/en/dms/factsheets/factsheet-transfer-verona-duisburg-en (Stand 01/2026; Spanne 29–37 h; Zeiten aus PDF-Layout, unsicher)
+VRN: 0
+DUS: 33    (Duisburg; im Netz als DUS)
+[R02-R] TransFER Duisburg–Verona | Rail Cargo Group | Bahn | Einheit: Stunden | 10 pro Woche | Quelle: https://www.railcargo.com/en/dms/factsheets/factsheet-transfer-verona-duisburg-en (Stand 01/2026; z. B. Mo 14:00, 30,5 h)
+DUS: 0
+VRN: 30.5
+
+[R03] TransFER Wien–Triest | Rail Cargo Group | Bahn | Einheit: Stunden | Mi, Abfahrt 18:00 | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-vienna-trieste-en.pdf (Stand 01/2026, gültig bis 31.12.2026)
+WIE: 0
+TRS: 18.5
+[R03-R] TransFER Triest–Wien | Rail Cargo Group | Bahn | Einheit: Stunden | Di, Abfahrt 12:00 | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-vienna-trieste-en.pdf (Stand 01/2026; Samstagszug 44 h)
+TRS: 0
+WIE: 24
+
+[R04] TransFER Hamburg–Wien | Rail Cargo Group | Bahn | Einheit: Stunden | Di Mi Do Sa So Mo, Abfahrt 12:00 | Quelle: https://www.railcargo.com/sl/dms/factsheets/factsheet-transfer-vienna-hamburg-bremerhaven-en.pdf (gültig 13.12.2026–11.12.2027; Uhrzeit nur für Di belegt)
+HAM: 0
+WIE: 44
+
+[R05] TransFER Wien–Budapest | Rail Cargo Group | Bahn | Einheit: Stunden | Mo, Abfahrt 13:00 | Quelle: https://www.railcargo.com/bs/dms/factsheets/factsheet-transfer-wels-vienna-budapest-en.pdf (Stand 11/2026; Freitagszug 65 h; Layout unsicher)
+WIE: 0
+BUD: 17
+
+[R06] ROLA Wörgl–Trento | Rail Cargo Operator Austria (ÖBB) | Fähre | Bahn | Einheit: Stunden | So Mo Di Mi Do Fr, Abfahrt 17:15 | Quelle: https://www.railcargo.com/de/dam/jcr:a984064f-3c6e-4bef-8ea9-123a0785b434/rola-woergl-trento-de-2026.pdf (gültig ab 14.12.2025; Wörgl als INN; LKW fährt auf den Zug)
+INN: 0
+TRT: 6.25
+[R06-R] ROLA Trento–Wörgl | Rail Cargo Operator Austria (ÖBB) | Fähre | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 20:50 | Quelle: https://www.railcargo.com/de/dam/jcr:a984064f-3c6e-4bef-8ea9-123a0785b434/rola-woergl-trento-de-2026.pdf (gültig ab 14.12.2025; Sa 10:50)
+TRT: 0
+INN: 5.67
