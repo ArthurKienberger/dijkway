@@ -287,3 +287,1050 @@ JNB: 10.83
 # Nicht gefunden / offen: Nightjet Wien–Paris (im Netzplan 2027 nicht mehr enthalten), Zwischenhalte mehrerer Nightjets,
 # genaue Abfahrten Wien–Salzburg/Graz/Klagenfurt, Zürich–Mailand, Madrid–Barcelona, Paris–London; Flugpreise.
 # Orte ohne Projekt-Code: Bozen, Hannover, Rotterdam (Personenverkehr), Mariehamn, Udine, Villach.
+
+
+# ============================================================ FLUG (Ergänzung 18.12.2026)
+
+[LH1105] Lufthansa Salzburg–Frankfurt | Lufthansa | Flug | täglich, Abflug 14:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_FRA (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+FRA: 1.08
+
+[LH1107] Lufthansa Salzburg–Frankfurt | Lufthansa | Flug | Mi So, Abflug 18:35 | Quelle: https://info.flightmapper.net/route/YY_SZG_FRA (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+FRA: 1.08
+
+[TK1384] Turkish Airlines Salzburg–Istanbul | Turkish Airlines | Flug | Mo Mi Fr So, Abflug 19:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_IST (Stand 18.12.2026)
+SZG: 0
+IST: 2.58
+
+[TK1382] Turkish Airlines Salzburg–Istanbul | Turkish Airlines | Flug | Di Do Sa, Abflug 09:45 | Quelle: https://info.flightmapper.net/route/YY_SZG_IST (Stand 18.12.2026)
+SZG: 0
+IST: 2.58
+
+[EW4338] Eurowings Salzburg–Düsseldorf | Eurowings | Flug | Mo Di Mi Do, Abflug 17:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_DUS (Stand 18.12.2026)
+SZG: 0
+DUS: 1.17
+
+[EW4334] Eurowings Salzburg–Düsseldorf | Eurowings | Flug | Mo Sa, Abflug 06:45 | Quelle: https://info.flightmapper.net/route/YY_SZG_DUS (Stand 18.12.2026)
+SZG: 0
+DUS: 1.17
+
+[EW4342] Eurowings Salzburg–Berlin | Eurowings | Flug | Fr So, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_BER (Stand 18.12.2026)
+SZG: 0
+BER: 1.17
+
+[EW4354] Eurowings Salzburg–Hamburg | Eurowings | Flug | Mo Di Mi Do, Abflug 07:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_HAM (Stand 18.12.2026)
+SZG: 0
+HAM: 1.33
+
+[EW7275] Eurowings Salzburg–Hamburg | Eurowings | Flug | Fr So, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_HAM (Stand 18.12.2026)
+SZG: 0
+HAM: 1.33
+
+[HV6592] Transavia Salzburg–Amsterdam | Transavia | Flug | Mo Di Mi Do Fr Sa, Abflug 09:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_AMS (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+AMS: 1.75
+
+[HV6006] Transavia Salzburg–Amsterdam | Transavia | Flug | Sa So, Abflug 09:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_AMS (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+AMS: 1.75
+
+[BA683] British Airways Salzburg–London Heathrow | British Airways | Flug | Fr Sa So, Abflug 12:40 | Quelle: https://info.flightmapper.net/route/YY_SZG_LHR (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+LON: 2.08
+
+[BA685] British Airways Salzburg–London Heathrow | British Airways | Flug | Sa, Abflug 17:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_LHR (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+LON: 2
+
+[BA2625] British Airways Salzburg–London Gatwick | British Airways | Flug | Mi Fr, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_LGW (Stand 18.12.2026)
+SZG: 0
+LON: 2.08
+
+[BA2629] British Airways Salzburg–London Gatwick | British Airways | Flug | Mo, Abflug 18:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_LGW (Stand 18.12.2026)
+SZG: 0
+LON: 2.08
+
+[FR305] Ryanair Salzburg–London Stansted | Ryanair | Flug | Mo Do Fr So, Abflug 10:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_STN (Stand 18.12.2026)
+SZG: 0
+LON: 1.92
+
+[FR309] Ryanair Salzburg–London Stansted | Ryanair | Flug | Fr So, Abflug 16:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_STN (Stand 18.12.2026)
+SZG: 0
+LON: 1.92
+
+[U22640] EasyJet Salzburg–London Luton | EasyJet | Flug | Sa So, Abflug 14:30 | Quelle: https://info.flightmapper.net/route/YY_SZG_LTN (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+LON: 2.08
+
+[FR1738] Ryanair Salzburg–Manchester | Ryanair | Flug | Mo Sa, Abflug 10:10 | Quelle: https://info.flightmapper.net/route/YY_SZG_MAN (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+MCR: 2.17
+
+[LS890] Jet2 Salzburg–Manchester | Jet2 | Flug | Sa, Abflug 11:40 | Quelle: https://info.flightmapper.net/route/YY_SZG_MAN (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+MCR: 2.33
+
+[FZ1450] Flydubai Salzburg–Dubai | Flydubai | Flug | Di Do Sa, Abflug 13:50 | Quelle: https://info.flightmapper.net/route/YY_SZG_DXB (Stand 18.12.2026)
+SZG: 0
+DXB: 6.08
+
+[SK2624] SAS Salzburg–Kopenhagen | SAS | Flug | Do Sa So, Abflug 19:55 | Quelle: https://info.flightmapper.net/route/YY_SZG_CPH (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+CPH: 1.67
+
+[D83595] Norwegian Air Sweden Salzburg–Kopenhagen | Norwegian Air Sweden | Flug | Mi Sa, Abflug 21:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_CPH (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+CPH: 1.58
+
+[AY1502] Finnair Salzburg–Helsinki | Finnair | Flug | Sa, Abflug 16:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_HEL (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+HEL: 2.5
+
+[SK2916] SAS Salzburg–Stockholm | SAS | Flug | Sa, Abflug 17:10 | Quelle: https://info.flightmapper.net/route/YY_SZG_ARN (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+STO: 2.17
+
+[D84472] Norwegian Air Sweden Salzburg–Stockholm | Norwegian Air Sweden | Flug | Mi, Abflug 13:25 | Quelle: https://info.flightmapper.net/route/YY_SZG_ARN (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+STO: 2.08
+
+[DY1643] Norwegian Salzburg–Oslo | Norwegian | Flug | Sa, Abflug 14:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_OSL (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+OSL: 2.25
+
+[FR1411] Ryanair Salzburg–Dublin | Ryanair | Flug | Sa So, Abflug 11:30 | Quelle: https://info.flightmapper.net/route/YY_SZG_DUB (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+DUB: 2.5
+
+[FR1420] Ryanair Salzburg–Dublin | Ryanair | Flug | Sa, Abflug 14:30 | Quelle: https://info.flightmapper.net/route/YY_SZG_DUB (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+DUB: 2.5
+
+[EW4398] Eurowings Salzburg–Barcelona | Eurowings | Flug | Mo, Abflug 11:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_BCN (Stand 18.12.2026)
+SZG: 0
+BCN: 2.17
+
+[EW4368] Eurowings Salzburg–Palma | Eurowings | Flug | Mi Fr So, Abflug 06:35 | Quelle: https://info.flightmapper.net/route/YY_SZG_PMI (Stand 18.12.2026)
+SZG: 0
+PMI: 2
+
+[EW6821] Eurowings Salzburg–Palma | Eurowings | Flug | Mo, Abflug 17:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_PMI (Stand 18.12.2026)
+SZG: 0
+PMI: 2
+
+[LY5194] El Al Salzburg–Tel Aviv | El Al | Flug | Do So, Abflug 19:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_TLV (Stand 18.12.2026; Muster Winter 2025/26)
+SZG: 0
+TLV: 3.5
+
+[LH492] Lufthansa Frankfurt–Vancouver | Lufthansa | Flug | täglich, Abflug 10:40 | Quelle: https://info.flightmapper.net/route/YY_FRA_YVR (Stand 18.12.2026)
+FRA: 0
+YVR: 10.58
+
+[LH470] Lufthansa Frankfurt–Toronto | Lufthansa | Flug | täglich, Abflug 13:40 | Quelle: https://info.flightmapper.net/route/YY_FRA_YYZ (Stand 18.12.2026)
+FRA: 0
+YYZ: 8.58
+
+[AC845] Air Canada Frankfurt–Montreal | Air Canada | Flug | täglich, Abflug 09:45 | Quelle: https://info.flightmapper.net/route/YY_FRA_YUL (Stand 18.12.2026)
+FRA: 0
+YUL: 8.25
+
+[LH404] Lufthansa Frankfurt–New York JFK | Lufthansa | Flug | täglich, Abflug 17:15 | Quelle: https://info.flightmapper.net/route/YY_FRA_JFK (Stand 18.12.2026)
+FRA: 0
+NYC: 8.92
+
+[UA43] United Airlines Frankfurt–New York Newark | United Airlines | Flug | täglich, Abflug 11:05 | Quelle: https://info.flightmapper.net/route/YY_FRA_EWR (Stand 18.12.2026)
+FRA: 0
+NYC: 8.92
+
+[LH430] Lufthansa Frankfurt–Chicago | Lufthansa | Flug | täglich, Abflug 10:50 | Quelle: https://info.flightmapper.net/route/YY_FRA_ORD (Stand 18.12.2026)
+FRA: 0
+CHI: 9.33
+
+[LH418] Lufthansa Frankfurt–Washington | Lufthansa | Flug | täglich, Abflug 12:55 | Quelle: https://info.flightmapper.net/route/YY_FRA_IAD (Stand 18.12.2026)
+FRA: 0
+WAS: 8.92
+
+[LH422] Lufthansa Frankfurt–Boston | Lufthansa | Flug | täglich, Abflug 11:05 | Quelle: https://info.flightmapper.net/route/YY_FRA_BOS (Stand 18.12.2026)
+FRA: 0
+BOS: 8.08
+
+[LH456] Lufthansa Frankfurt–Los Angeles | Lufthansa | Flug | täglich, Abflug 10:25 | Quelle: https://info.flightmapper.net/route/YY_FRA_LAX (Stand 18.12.2026)
+FRA: 0
+LAX: 11.67
+
+[UA59] United Airlines Frankfurt–San Francisco | United Airlines | Flug | täglich, Abflug 13:20 | Quelle: https://info.flightmapper.net/route/YY_FRA_SFO (Stand 18.12.2026)
+FRA: 0
+SFO: 11.58
+
+[LH462] Lufthansa Frankfurt–Miami | Lufthansa | Flug | täglich, Abflug 10:15 | Quelle: https://info.flightmapper.net/route/YY_FRA_MIA (Stand 18.12.2026)
+FRA: 0
+MIA: 10.42
+
+[UA181] United Airlines Frankfurt–Denver | United Airlines | Flug | täglich, Abflug 11:10 | Quelle: https://info.flightmapper.net/route/YY_FRA_DEN (Stand 18.12.2026)
+FRA: 0
+DEN: 10.5
+
+[LH490] Lufthansa Frankfurt–Seattle | Lufthansa | Flug | täglich, Abflug 10:20 | Quelle: https://info.flightmapper.net/route/YY_FRA_SEA (Stand 18.12.2026)
+FRA: 0
+SEA: 10.83
+
+[DL15] Delta Air Lines Frankfurt–Atlanta | Delta Air Lines | Flug | täglich, Abflug 09:50 | Quelle: https://info.flightmapper.net/route/YY_FRA_ATL (Stand 18.12.2026)
+FRA: 0
+ATL: 10.42
+
+[UA47] United Airlines Frankfurt–Houston | United Airlines | Flug | täglich, Abflug 13:50 | Quelle: https://info.flightmapper.net/route/YY_FRA_IAH (Stand 18.12.2026)
+FRA: 0
+HOU: 11.42
+
+[AA71] American Airlines Frankfurt–Dallas | American Airlines | Flug | täglich, Abflug 10:15 | Quelle: https://info.flightmapper.net/route/YY_FRA_DFW (Stand 18.12.2026)
+FRA: 0
+DFW: 11.08
+
+[4Y76] Discover Airlines Frankfurt–Calgary | Discover Airlines | Flug | täglich, Abflug 13:30 | Quelle: https://info.flightmapper.net/route/YY_FRA_YYC (Stand 18.12.2026)
+FRA: 0
+YYC: 9.92
+
+[CA932] Air China Frankfurt–Peking | Air China | Flug | täglich, Abflug 19:15 | Quelle: https://info.flightmapper.net/route/YY_FRA_PEK (Stand 18.12.2026)
+FRA: 0
+PEK: 9.21
+
+[MU220] China Eastern Frankfurt–Shanghai | China Eastern | Flug | täglich, Abflug 13:35 | Quelle: https://info.flightmapper.net/route/YY_FRA_PVG (Stand 18.12.2026)
+FRA: 0
+SHA: 10.83
+
+[CX288] Cathay Pacific Frankfurt–Hongkong | Cathay Pacific | Flug | täglich, Abflug 12:05 | Quelle: https://info.flightmapper.net/route/YY_FRA_HKG (Stand 18.12.2026)
+FRA: 0
+HKG: 11.83
+
+[NH204] ANA Frankfurt–Tokio Haneda | ANA | Flug | täglich, Abflug 11:35 | Quelle: https://info.flightmapper.net/route/YY_FRA_HND (Stand 18.12.2026)
+FRA: 0
+TYO: 13.17
+
+[TW404] T'way Air Frankfurt–Seoul | T'way Air | Flug | täglich, Abflug 18:50 | Quelle: https://info.flightmapper.net/route/YY_FRA_ICN (Stand 18.12.2026)
+FRA: 0
+SEL: 11.17
+
+[SQ25] Singapore Airlines Frankfurt–Singapur | Singapore Airlines | Flug | täglich, Abflug 11:25 | Quelle: https://info.flightmapper.net/route/YY_FRA_SIN (Stand 18.12.2026)
+FRA: 0
+SIN: 12.42
+
+[TG921] Thai Airways Frankfurt–Bangkok | Thai Airways | Flug | täglich, Abflug 13:45 | Quelle: https://info.flightmapper.net/route/YY_FRA_BKK (Stand 18.12.2026)
+FRA: 0
+BKK: 10.67
+
+[LH760] Lufthansa Frankfurt–Delhi | Lufthansa | Flug | täglich, Abflug 13:20 | Quelle: https://info.flightmapper.net/route/YY_FRA_DEL (Stand 18.12.2026)
+FRA: 0
+DEL: 7.67
+
+[LH756] Lufthansa Frankfurt–Mumbai | Lufthansa | Flug | täglich, Abflug 12:30 | Quelle: https://info.flightmapper.net/route/YY_FRA_BOM (Stand 18.12.2026)
+FRA: 0
+BOM: 8.08
+
+[LH572] Lufthansa Frankfurt–Johannesburg | Lufthansa | Flug | täglich, Abflug 22:00 | Quelle: https://info.flightmapper.net/route/YY_FRA_JNB (Stand 18.12.2026)
+FRA: 0
+JNB: 10.5
+
+[LH590] Lufthansa Frankfurt–Nairobi | Lufthansa | Flug | täglich, Abflug 11:35 | Quelle: https://info.flightmapper.net/route/YY_FRA_NBO (Stand 18.12.2026)
+FRA: 0
+NBO: 8.08
+
+[LH584] Lufthansa Frankfurt–Kairo | Lufthansa | Flug | täglich, Abflug 15:55 | Quelle: https://info.flightmapper.net/route/YY_FRA_CAI (Stand 18.12.2026)
+FRA: 0
+CAI: 4.17
+
+[LH568] Lufthansa Frankfurt–Lagos | Lufthansa | Flug | Mo Di Mi Fr So, Abflug 11:15 | Quelle: https://info.flightmapper.net/route/YY_FRA_LOS (Stand 18.12.2026)
+FRA: 0
+LOS: 6.25
+
+[LH506] Lufthansa Frankfurt–São Paulo | Lufthansa | Flug | täglich, Abflug 21:55 | Quelle: https://info.flightmapper.net/route/YY_FRA_GRU (Stand 18.12.2026)
+FRA: 0
+SAO: 11.92
+
+[LH510] Lufthansa Frankfurt–Buenos Aires | Lufthansa | Flug | täglich, Abflug 22:05 | Quelle: https://info.flightmapper.net/route/YY_FRA_EZE (Stand 18.12.2026)
+FRA: 0
+BUE: 13.83
+
+[LH542] Lufthansa Frankfurt–Bogotá | Lufthansa | Flug | Mo Di Do Fr Sa, Abflug 13:55 | Quelle: https://info.flightmapper.net/route/YY_FRA_BOG (Stand 18.12.2026)
+FRA: 0
+BOG: 11.5
+
+[LH2] Lufthansa Frankfurt–Hamburg | Lufthansa | Flug | täglich, Abflug 06:30 | Quelle: https://info.flightmapper.net/route/YY_FRA_HAM (Stand 18.12.2026)
+FRA: 0
+HAM: 1.08
+
+[LH172] Lufthansa Frankfurt–Berlin | Lufthansa | Flug | täglich, Abflug 06:45 | Quelle: https://info.flightmapper.net/route/YY_FRA_BER (Stand 18.12.2026)
+FRA: 0
+BER: 1.08
+
+[LH900] Lufthansa Frankfurt–London Heathrow | Lufthansa | Flug | täglich, Abflug 08:05 | Quelle: https://info.flightmapper.net/route/YY_FRA_LHR (Stand 18.12.2026)
+FRA: 0
+LON: 1.67
+
+[AF1019] Air France Frankfurt–Paris CDG | Air France | Flug | täglich, Abflug 07:05 | Quelle: https://info.flightmapper.net/route/YY_FRA_CDG (Stand 18.12.2026; Muster Winter 2025/26)
+FRA: 0
+PAR: 1.5
+
+[LH992] Lufthansa Frankfurt–Amsterdam | Lufthansa | Flug | Mo Di Mi Do Fr So, Abflug 06:50 | Quelle: https://info.flightmapper.net/route/YY_FRA_AMS (Stand 18.12.2026)
+FRA: 0
+AMS: 1.17
+
+[LH230] Lufthansa Frankfurt–Rom | Lufthansa | Flug | täglich, Abflug 07:05 | Quelle: https://info.flightmapper.net/route/YY_FRA_FCO (Stand 18.12.2026)
+FRA: 0
+ROM: 1.83
+
+[LH1112] Lufthansa Frankfurt–Madrid | Lufthansa | Flug | täglich, Abflug 10:20 | Quelle: https://info.flightmapper.net/route/YY_FRA_MAD (Stand 18.12.2026)
+FRA: 0
+MAD: 2.67
+
+[LH1124] Lufthansa Frankfurt–Barcelona | Lufthansa | Flug | täglich, Abflug 07:10 | Quelle: https://info.flightmapper.net/route/YY_FRA_BCN (Stand 18.12.2026)
+FRA: 0
+BCN: 2
+
+[LH94] Lufthansa Frankfurt–München | Lufthansa | Flug | täglich, Abflug 07:15 | Quelle: https://info.flightmapper.net/route/YY_FRA_MUC (Stand 18.12.2026)
+FRA: 0
+MUC: 0.92
+
+[OS200] Austrian Frankfurt–Wien | Austrian | Flug | täglich, Abflug 08:20 | Quelle: https://info.flightmapper.net/route/YY_FRA_VIE (Stand 18.12.2026; Muster Winter 2025/26)
+FRA: 0
+WIE: 1.42
+
+[LX1069] Swiss Frankfurt–Zürich | Swiss | Flug | täglich, Abflug 09:10 | Quelle: https://info.flightmapper.net/route/YY_FRA_ZRH (Stand 18.12.2026)
+FRA: 0
+ZUR: 1
+
+[LH476] Lufthansa München–Vancouver | Lufthansa | Flug | Di Fr So, Abflug 12:20 | Quelle: https://info.flightmapper.net/route/YY_MUC_YVR (Stand 18.12.2026)
+MUC: 0
+YVR: 10.5
+
+[AC837] Air Canada München–Toronto | Air Canada | Flug | täglich, Abflug 11:50 | Quelle: https://info.flightmapper.net/route/YY_MUC_YYZ (Stand 18.12.2026; Muster Winter 2025/26)
+MUC: 0
+YYZ: 9
+
+[LH474] Lufthansa München–Montreal | Lufthansa | Flug | Mo Mi Sa So, Abflug 16:05 | Quelle: https://info.flightmapper.net/route/YY_MUC_YUL (Stand 18.12.2026)
+MUC: 0
+YUL: 8.25
+
+[LH410] Lufthansa München–New York JFK | Lufthansa | Flug | täglich, Abflug 12:45 | Quelle: https://info.flightmapper.net/route/YY_MUC_JFK (Stand 18.12.2026; Muster Winter 2025/26)
+MUC: 0
+NYC: 8.92
+
+[UA31] United Airlines München–New York Newark | United Airlines | Flug | täglich, Abflug 09:20 | Quelle: https://info.flightmapper.net/route/YY_MUC_EWR (Stand 18.12.2026)
+MUC: 0
+NYC: 9.33
+
+[LH434] Lufthansa München–Chicago | Lufthansa | Flug | täglich, Abflug 15:30 | Quelle: https://info.flightmapper.net/route/YY_MUC_ORD (Stand 18.12.2026)
+MUC: 0
+CHI: 9.92
+
+[UA109] United Airlines München–Washington | United Airlines | Flug | täglich, Abflug 12:10 | Quelle: https://info.flightmapper.net/route/YY_MUC_IAD (Stand 18.12.2026)
+MUC: 0
+WAS: 9.42
+
+[LH424] Lufthansa München–Boston | Lufthansa | Flug | täglich, Abflug 16:00 | Quelle: https://info.flightmapper.net/route/YY_MUC_BOS (Stand 18.12.2026; Muster Winter 2025/26)
+MUC: 0
+BOS: 8.58
+
+[LH452] Lufthansa München–Los Angeles | Lufthansa | Flug | täglich, Abflug 12:15 | Quelle: https://info.flightmapper.net/route/YY_MUC_LAX (Stand 18.12.2026)
+MUC: 0
+LAX: 12
+
+[UA195] United Airlines München–San Francisco | United Airlines | Flug | täglich, Abflug 11:50 | Quelle: https://info.flightmapper.net/route/YY_MUC_SFO (Stand 18.12.2026)
+MUC: 0
+SFO: 12
+
+[LH460] Lufthansa München–Miami | Lufthansa | Flug | täglich, Abflug 11:50 | Quelle: https://info.flightmapper.net/route/YY_MUC_MIA (Stand 18.12.2026)
+MUC: 0
+MIA: 11.08
+
+[LH480] Lufthansa München–Denver | Lufthansa | Flug | täglich, Abflug 11:50 | Quelle: https://info.flightmapper.net/route/YY_MUC_DEN (Stand 18.12.2026)
+MUC: 0
+DEN: 10.75
+
+[LH488] Lufthansa München–Seattle | Lufthansa | Flug | Mi Fr So, Abflug 11:40 | Quelle: https://info.flightmapper.net/route/YY_MUC_SEA (Stand 18.12.2026)
+MUC: 0
+SEA: 10.67
+
+[LH726] Lufthansa München–Shanghai | Lufthansa | Flug | täglich, Abflug 22:15 | Quelle: https://info.flightmapper.net/route/YY_MUC_PVG (Stand 18.12.2026)
+MUC: 0
+SHA: 11.58
+
+[CA962] Air China München–Peking | Air China | Flug | täglich, Abflug 12:50 | Quelle: https://info.flightmapper.net/route/YY_MUC_PEK (Stand 18.12.2026)
+MUC: 0
+PEK: 9.67
+
+[NH218] ANA München–Tokio Haneda | ANA | Flug | täglich, Abflug 10:25 | Quelle: https://info.flightmapper.net/route/YY_MUC_HND (Stand 18.12.2026)
+MUC: 0
+TYO: 12.5
+
+[LH718] Lufthansa München–Seoul | Lufthansa | Flug | Di Do Fr Sa So, Abflug 16:00 | Quelle: https://info.flightmapper.net/route/YY_MUC_ICN (Stand 18.12.2026; Muster Winter 2025/26)
+MUC: 0
+SEL: 11.25
+
+[LH772] Lufthansa München–Bangkok | Lufthansa | Flug | täglich, Abflug 22:20 | Quelle: https://info.flightmapper.net/route/YY_MUC_BKK (Stand 18.12.2026)
+MUC: 0
+BKK: 10.5
+
+[LH762] Lufthansa München–Delhi | Lufthansa | Flug | täglich, Abflug 12:10 | Quelle: https://info.flightmapper.net/route/YY_MUC_DEL (Stand 18.12.2026)
+MUC: 0
+DEL: 7.42
+
+[LH766] Lufthansa München–Mumbai | Lufthansa | Flug | täglich, Abflug 11:40 | Quelle: https://info.flightmapper.net/route/YY_MUC_BOM (Stand 18.12.2026)
+MUC: 0
+BOM: 7.75
+
+[LH578] Lufthansa München–Johannesburg | Lufthansa | Flug | Mo Mi Sa, Abflug 19:30 | Quelle: https://info.flightmapper.net/route/YY_MUC_JNB (Stand 18.12.2026)
+MUC: 0
+JNB: 10.58
+
+[LH2054] Lufthansa München–Hamburg | Lufthansa | Flug | Mo Di Mi Do Fr So, Abflug 07:45 | Quelle: https://info.flightmapper.net/route/YY_MUC_HAM (Stand 18.12.2026)
+MUC: 0
+HAM: 1.33
+
+[LH1928] Lufthansa München–Berlin | Lufthansa | Flug | Mo Di Mi Do Sa, Abflug 07:00 | Quelle: https://info.flightmapper.net/route/YY_MUC_BER (Stand 18.12.2026; Muster Winter 2025/26)
+MUC: 0
+BER: 1.17
+
+[BA945] British Airways München–London Heathrow | British Airways | Flug | Di Mi Do, Abflug 11:00 | Quelle: https://info.flightmapper.net/route/YY_MUC_LHR (Stand 18.12.2026)
+MUC: 0
+LON: 2.17
+
+[AF1123] Air France München–Paris CDG | Air France | Flug | täglich, Abflug 07:05 | Quelle: https://info.flightmapper.net/route/YY_MUC_CDG (Stand 18.12.2026)
+MUC: 0
+PAR: 1.92
+
+[KL1848] KLM München–Amsterdam | KLM | Flug | täglich, Abflug 07:00 | Quelle: https://info.flightmapper.net/route/YY_MUC_AMS (Stand 18.12.2026)
+MUC: 0
+AMS: 1.75
+
+[LH1866] Lufthansa München–Rom | Lufthansa | Flug | Do Fr Sa So, Abflug 09:30 | Quelle: https://info.flightmapper.net/route/YY_MUC_FCO (Stand 18.12.2026)
+MUC: 0
+ROM: 1.5
+
+[IB1314] Iberia München–Madrid | Iberia | Flug | täglich, Abflug 19:15 | Quelle: https://info.flightmapper.net/route/YY_MUC_MAD (Stand 18.12.2026)
+MUC: 0
+MAD: 2.83
+
+[VL1808] Lufthansa City Airlines München–Barcelona | Lufthansa City Airlines | Flug | Mo Di Mi Do Sa, Abflug 06:20 | Quelle: https://info.flightmapper.net/route/YY_MUC_BCN (Stand 18.12.2026)
+MUC: 0
+BCN: 2.08
+
+[LH95] Lufthansa München–Frankfurt | Lufthansa | Flug | täglich, Abflug 09:00 | Quelle: https://info.flightmapper.net/route/YY_MUC_FRA (Stand 18.12.2026)
+MUC: 0
+FRA: 1
+
+[OS182] Austrian München–Wien | Austrian | Flug | täglich, Abflug 08:00 | Quelle: https://info.flightmapper.net/route/YY_MUC_VIE (Stand 18.12.2026)
+MUC: 0
+WIE: 1.08
+
+[LX1111] Swiss München–Zürich | Swiss | Flug | täglich, Abflug 20:50 | Quelle: https://info.flightmapper.net/route/YY_MUC_ZRH (Stand 18.12.2026)
+MUC: 0
+ZUR: 0.92
+
+[LX14] Swiss Zürich–New York JFK | Swiss | Flug | täglich, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_ZRH_JFK (Stand 18.12.2026)
+ZUR: 0
+NYC: 9.42
+
+[LX18] Swiss Zürich–New York Newark | Swiss | Flug | täglich, Abflug 17:15 | Quelle: https://info.flightmapper.net/route/YY_ZRH_EWR (Stand 18.12.2026)
+ZUR: 0
+NYC: 9.25
+
+[LX8] Swiss Zürich–Chicago | Swiss | Flug | täglich, Abflug 13:10 | Quelle: https://info.flightmapper.net/route/YY_ZRH_ORD (Stand 18.12.2026)
+ZUR: 0
+CHI: 10.17
+
+[UA53] United Airlines Zürich–Washington | United Airlines | Flug | täglich, Abflug 10:45 | Quelle: https://info.flightmapper.net/route/YY_ZRH_IAD (Stand 18.12.2026)
+ZUR: 0
+WAS: 9.75
+
+[LX52] Swiss Zürich–Boston | Swiss | Flug | täglich, Abflug 17:30 | Quelle: https://info.flightmapper.net/route/YY_ZRH_BOS (Stand 18.12.2026)
+ZUR: 0
+BOS: 8.83
+
+[LX40] Swiss Zürich–Los Angeles | Swiss | Flug | täglich, Abflug 13:10 | Quelle: https://info.flightmapper.net/route/YY_ZRH_LAX (Stand 18.12.2026)
+ZUR: 0
+LAX: 12.42
+
+[LX38] Swiss Zürich–San Francisco | Swiss | Flug | täglich, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_ZRH_SFO (Stand 18.12.2026)
+ZUR: 0
+SFO: 12.25
+
+[LX64] Swiss Zürich–Miami | Swiss | Flug | täglich, Abflug 12:50 | Quelle: https://info.flightmapper.net/route/YY_ZRH_MIA (Stand 18.12.2026)
+ZUR: 0
+MIA: 10.67
+
+[LX86] Swiss Zürich–Montreal | Swiss | Flug | täglich, Abflug 12:40 | Quelle: https://info.flightmapper.net/route/YY_ZRH_YUL (Stand 18.12.2026; Muster Winter 2025/26)
+ZUR: 0
+YUL: 8.5
+
+[AC881] Air Canada Zürich–Toronto | Air Canada | Flug | Mo Mi Do Fr Sa So, Abflug 13:20 | Quelle: https://info.flightmapper.net/route/YY_ZRH_YYZ (Stand 18.12.2026)
+ZUR: 0
+YYZ: 9.08
+
+[LX176] Swiss Zürich–Singapur | Swiss | Flug | täglich, Abflug 22:40 | Quelle: https://info.flightmapper.net/route/YY_ZRH_SIN (Stand 18.12.2026)
+ZUR: 0
+SIN: 12.33
+
+[LX180] Swiss Zürich–Bangkok | Swiss | Flug | täglich, Abflug 18:00 | Quelle: https://info.flightmapper.net/route/YY_ZRH_BKK (Stand 18.12.2026)
+ZUR: 0
+BKK: 10.75
+
+[LX138] Swiss Zürich–Hongkong | Swiss | Flug | täglich, Abflug 22:40 | Quelle: https://info.flightmapper.net/route/YY_ZRH_HKG (Stand 18.12.2026)
+ZUR: 0
+HKG: 12.08
+
+[LX160] Swiss Zürich–Tokio Narita | Swiss | Flug | Mo Mi Fr Sa So, Abflug 13:00 | Quelle: https://info.flightmapper.net/route/YY_ZRH_NRT (Stand 18.12.2026)
+ZUR: 0
+TYO: 13.25
+
+[LX188] Swiss Zürich–Shanghai | Swiss | Flug | täglich, Abflug 13:20 | Quelle: https://info.flightmapper.net/route/YY_ZRH_PVG (Stand 18.12.2026)
+ZUR: 0
+SHA: 12.33
+
+[LX154] Swiss Zürich–Mumbai | Swiss | Flug | täglich, Abflug 09:45 | Quelle: https://info.flightmapper.net/route/YY_ZRH_BOM (Stand 18.12.2026; Muster Winter 2025/26)
+ZUR: 0
+BOM: 8.42
+
+[LX146] Swiss Zürich–Delhi | Swiss | Flug | täglich, Abflug 12:00 | Quelle: https://info.flightmapper.net/route/YY_ZRH_DEL (Stand 18.12.2026)
+ZUR: 0
+DEL: 7.75
+
+[LX92] Swiss Zürich–São Paulo | Swiss | Flug | täglich, Abflug 22:45 | Quelle: https://info.flightmapper.net/route/YY_ZRH_GRU (Stand 18.12.2026; Muster Winter 2025/26)
+ZUR: 0
+SAO: 12
+
+[LX1050] Swiss Zürich–Hamburg | Swiss | Flug | täglich, Abflug 07:25 | Quelle: https://info.flightmapper.net/route/YY_ZRH_HAM (Stand 18.12.2026)
+ZUR: 0
+HAM: 1.58
+
+[LX962] Swiss Zürich–Berlin | Swiss | Flug | täglich, Abflug 21:05 | Quelle: https://info.flightmapper.net/route/YY_ZRH_BER (Stand 18.12.2026)
+ZUR: 0
+BER: 1.42
+
+[LX316] Swiss Zürich–London Heathrow | Swiss | Flug | täglich, Abflug 07:05 | Quelle: https://info.flightmapper.net/route/YY_ZRH_LHR (Stand 18.12.2026)
+ZUR: 0
+LON: 2
+
+[LX632] Swiss Zürich–Paris CDG | Swiss | Flug | täglich, Abflug 07:25 | Quelle: https://info.flightmapper.net/route/YY_ZRH_CDG (Stand 18.12.2026)
+ZUR: 0
+PAR: 1.58
+
+[LX724] Swiss Zürich–Amsterdam | Swiss | Flug | täglich, Abflug 07:15 | Quelle: https://info.flightmapper.net/route/YY_ZRH_AMS (Stand 18.12.2026)
+ZUR: 0
+AMS: 1.75
+
+[AZ573] ITA Airways Zürich–Rom | ITA Airways | Flug | täglich, Abflug 19:15 | Quelle: https://info.flightmapper.net/route/YY_ZRH_FCO (Stand 18.12.2026; Muster Winter 2025/26)
+ZUR: 0
+ROM: 1.5
+
+[IB628] Iberia Zürich–Madrid | Iberia | Flug | täglich, Abflug 11:55 | Quelle: https://info.flightmapper.net/route/YY_ZRH_MAD (Stand 18.12.2026)
+ZUR: 0
+MAD: 2.42
+
+[LX1950] Swiss Zürich–Barcelona | Swiss | Flug | täglich, Abflug 21:10 | Quelle: https://info.flightmapper.net/route/YY_ZRH_BCN (Stand 18.12.2026)
+ZUR: 0
+BCN: 1.83
+
+[LX1068] Swiss Zürich–Frankfurt | Swiss | Flug | täglich, Abflug 07:05 | Quelle: https://info.flightmapper.net/route/YY_ZRH_FRA (Stand 18.12.2026)
+ZUR: 0
+FRA: 1.17
+
+[LX1110] Swiss Zürich–München | Swiss | Flug | täglich, Abflug 19:05 | Quelle: https://info.flightmapper.net/route/YY_ZRH_MUC (Stand 18.12.2026)
+ZUR: 0
+MUC: 0.92
+
+[OS132] Austrian Zürich–Wien | Austrian | Flug | täglich, Abflug 09:10 | Quelle: https://info.flightmapper.net/route/YY_ZRH_VIE (Stand 18.12.2026)
+ZUR: 0
+WIE: 1.33
+
+[OS35] Austrian Wien–New York JFK | Austrian | Flug | Di Mi Do Sa, Abflug 10:50 | Quelle: https://info.flightmapper.net/route/YY_VIE_JFK (Stand 18.12.2026)
+WIE: 0
+NYC: 9.42
+
+[OS37] Austrian Wien–New York Newark | Austrian | Flug | täglich, Abflug 10:30 | Quelle: https://info.flightmapper.net/route/YY_VIE_EWR (Stand 18.12.2026)
+WIE: 0
+NYC: 9.42
+
+[OS45] Austrian Wien–Chicago | Austrian | Flug | Mo Mi Fr Sa, Abflug 10:55 | Quelle: https://info.flightmapper.net/route/YY_VIE_ORD (Stand 18.12.2026)
+WIE: 0
+CHI: 10.08
+
+[OS41] Austrian Wien–Washington | Austrian | Flug | täglich, Abflug 10:35 | Quelle: https://info.flightmapper.net/route/YY_VIE_IAD (Stand 18.12.2026)
+WIE: 0
+WAS: 9.58
+
+[AI187] Air India Wien–Toronto | Air India | Flug | täglich, Abflug 08:00 | Quelle: https://info.flightmapper.net/route/YY_VIE_YYZ (Stand 18.12.2026)
+WIE: 0
+YYZ: 7.83
+
+[NH206] ANA Wien–Tokio Haneda | ANA | Flug | täglich, Abflug 10:35 | Quelle: https://info.flightmapper.net/route/YY_VIE_HND (Stand 18.12.2026)
+WIE: 0
+TYO: 12.33
+
+[KE938] Korean Air Wien–Seoul | Korean Air | Flug | Mi Fr So, Abflug 19:15 | Quelle: https://info.flightmapper.net/route/YY_VIE_ICN (Stand 18.12.2026)
+WIE: 0
+SEL: 11
+
+[CA842] Air China Wien–Peking | Air China | Flug | Mo Di Do Sa So, Abflug 13:00 | Quelle: https://info.flightmapper.net/route/YY_VIE_PEK (Stand 18.12.2026)
+WIE: 0
+PEK: 9.67
+
+[AI154] Air India Wien–Delhi | Air India | Flug | Di Do Sa So, Abflug 20:30 | Quelle: https://info.flightmapper.net/route/YY_VIE_DEL (Stand 18.12.2026; Muster Winter 2025/26)
+WIE: 0
+DEL: 8.08
+
+[OS251] Austrian Wien–Hamburg | Austrian | Flug | täglich, Abflug 07:20 | Quelle: https://info.flightmapper.net/route/YY_VIE_HAM (Stand 18.12.2026)
+WIE: 0
+HAM: 1.58
+
+[OS223] Austrian Wien–Berlin | Austrian | Flug | Mo Di Mi Do Fr Sa, Abflug 07:10 | Quelle: https://info.flightmapper.net/route/YY_VIE_BER (Stand 18.12.2026)
+WIE: 0
+BER: 1.25
+
+[OS361] Austrian Wien–Paris CDG | Austrian | Flug | täglich, Abflug 07:10 | Quelle: https://info.flightmapper.net/route/YY_VIE_CDG (Stand 18.12.2026)
+WIE: 0
+PAR: 2.08
+
+[OS311] Austrian Wien–Amsterdam | Austrian | Flug | täglich, Abflug 07:15 | Quelle: https://info.flightmapper.net/route/YY_VIE_AMS (Stand 18.12.2026)
+WIE: 0
+AMS: 1.92
+
+[OS553] Austrian Wien–Rom | Austrian | Flug | täglich, Abflug 12:55 | Quelle: https://info.flightmapper.net/route/YY_VIE_FCO (Stand 18.12.2026)
+WIE: 0
+ROM: 1.58
+
+[IB792] Iberia Wien–Madrid | Iberia | Flug | täglich, Abflug 12:20 | Quelle: https://info.flightmapper.net/route/YY_VIE_MAD (Stand 18.12.2026; Muster Winter 2025/26)
+WIE: 0
+MAD: 3.17
+
+[FR13] Ryanair Wien–Barcelona | Ryanair | Flug | Mo Di Mi Do Fr So, Abflug 05:55 | Quelle: https://info.flightmapper.net/route/YY_VIE_BCN (Stand 18.12.2026)
+WIE: 0
+BCN: 2.5
+
+[OS181] Austrian Wien–München | Austrian | Flug | täglich, Abflug 06:10 | Quelle: https://info.flightmapper.net/route/YY_VIE_MUC (Stand 18.12.2026)
+WIE: 0
+MUC: 1
+
+[OS131] Austrian Wien–Zürich | Austrian | Flug | täglich, Abflug 07:00 | Quelle: https://info.flightmapper.net/route/YY_VIE_ZRH (Stand 18.12.2026)
+WIE: 0
+ZUR: 1.42
+
+[BA85] British Airways London Heathrow–Vancouver | British Airways | Flug | täglich, Abflug 17:25 | Quelle: https://info.flightmapper.net/route/YY_LHR_YVR (Stand 18.12.2026)
+LON: 0
+YVR: 9.83
+
+[BA93] British Airways London Heathrow–Toronto | British Airways | Flug | täglich, Abflug 11:40 | Quelle: https://info.flightmapper.net/route/YY_LHR_YYZ (Stand 18.12.2026)
+LON: 0
+YYZ: 8.17
+
+[BA95] British Airways London Heathrow–Montreal | British Airways | Flug | täglich, Abflug 16:10 | Quelle: https://info.flightmapper.net/route/YY_LHR_YUL (Stand 18.12.2026)
+LON: 0
+YUL: 7.58
+
+[DL2] Delta Air Lines London Heathrow–New York JFK | Delta Air Lines | Flug | täglich, Abflug 10:10 | Quelle: https://info.flightmapper.net/route/YY_LHR_JFK (Stand 18.12.2026)
+LON: 0
+NYC: 8.25
+
+[AA47] American Airlines London Heathrow–Chicago | American Airlines | Flug | täglich, Abflug 12:35 | Quelle: https://info.flightmapper.net/route/YY_LHR_ORD (Stand 18.12.2026)
+LON: 0
+CHI: 8.92
+
+[VS7] Virgin Atlantic London Heathrow–Los Angeles | Virgin Atlantic | Flug | täglich, Abflug 11:20 | Quelle: https://info.flightmapper.net/route/YY_LHR_LAX (Stand 18.12.2026)
+LON: 0
+LAX: 11.25
+
+[VS19] Virgin Atlantic London Heathrow–San Francisco | Virgin Atlantic | Flug | täglich, Abflug 11:40 | Quelle: https://info.flightmapper.net/route/YY_LHR_SFO (Stand 18.12.2026)
+LON: 0
+SFO: 11
+
+[DL21] Delta Air Lines London Heathrow–Seattle | Delta Air Lines | Flug | täglich, Abflug 12:20 | Quelle: https://info.flightmapper.net/route/YY_LHR_SEA (Stand 18.12.2026)
+LON: 0
+SEA: 10.5
+
+[WS1] WestJet London Heathrow–Calgary | WestJet | Flug | täglich, Abflug 14:50 | Quelle: https://info.flightmapper.net/route/YY_LHR_YYC (Stand 18.12.2026)
+LON: 0
+YYC: 9.08
+
+[VS21] Virgin Atlantic London Heathrow–Washington | Virgin Atlantic | Flug | täglich, Abflug 16:50 | Quelle: https://info.flightmapper.net/route/YY_LHR_IAD (Stand 18.12.2026)
+LON: 0
+WAS: 8.67
+
+[VS11] Virgin Atlantic London Heathrow–Boston | Virgin Atlantic | Flug | täglich, Abflug 12:55 | Quelle: https://info.flightmapper.net/route/YY_LHR_BOS (Stand 18.12.2026)
+LON: 0
+BOS: 7.92
+
+[AA39] American Airlines London Heathrow–Miami | American Airlines | Flug | täglich, Abflug 11:15 | Quelle: https://info.flightmapper.net/route/YY_LHR_MIA (Stand 18.12.2026)
+LON: 0
+MIA: 10
+
+[QF2] Qantas London Heathrow–Singapur | Qantas | Flug | täglich, Abflug 20:10 | Quelle: https://info.flightmapper.net/route/YY_LHR_SIN (Stand 18.12.2026)
+LON: 0
+SIN: 13.5
+
+[BA31] British Airways London Heathrow–Hongkong | British Airways | Flug | täglich, Abflug 17:55 | Quelle: https://info.flightmapper.net/route/YY_LHR_HKG (Stand 18.12.2026)
+LON: 0
+HKG: 12.92
+
+[AI112] Air India London Heathrow–Delhi | Air India | Flug | täglich, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_LHR_DEL (Stand 18.12.2026)
+LON: 0
+DEL: 8.92
+
+[AI128] Air India London Heathrow–Mumbai | Air India | Flug | täglich, Abflug 13:00 | Quelle: https://info.flightmapper.net/route/YY_LHR_BOM (Stand 18.12.2026)
+LON: 0
+BOM: 8.67
+
+[BA55] British Airways London Heathrow–Johannesburg | British Airways | Flug | täglich, Abflug 18:30 | Quelle: https://info.flightmapper.net/route/YY_LHR_JNB (Stand 18.12.2026)
+LON: 0
+JNB: 11.08
+
+[KL681] KLM Amsterdam–Vancouver | KLM | Flug | Mo Mi Sa, Abflug 13:10 | Quelle: https://info.flightmapper.net/route/YY_AMS_YVR (Stand 18.12.2026)
+AMS: 0
+YVR: 10
+
+[KL691] KLM Amsterdam–Toronto | KLM | Flug | täglich, Abflug 13:25 | Quelle: https://info.flightmapper.net/route/YY_AMS_YYZ (Stand 18.12.2026)
+AMS: 0
+YYZ: 8.25
+
+[DL47] Delta Air Lines Amsterdam–New York JFK | Delta Air Lines | Flug | täglich, Abflug 08:55 | Quelle: https://info.flightmapper.net/route/YY_AMS_JFK (Stand 18.12.2026)
+AMS: 0
+NYC: 8.42
+
+[KL601] KLM Amsterdam–Los Angeles | KLM | Flug | täglich, Abflug 09:40 | Quelle: https://info.flightmapper.net/route/YY_AMS_LAX (Stand 18.12.2026)
+AMS: 0
+LAX: 11.08
+
+[KL605] KLM Amsterdam–San Francisco | KLM | Flug | täglich, Abflug 09:50 | Quelle: https://info.flightmapper.net/route/YY_AMS_SFO (Stand 18.12.2026)
+AMS: 0
+SFO: 11
+
+[DL143] Delta Air Lines Amsterdam–Seattle | Delta Air Lines | Flug | täglich, Abflug 10:15 | Quelle: https://info.flightmapper.net/route/YY_AMS_SEA (Stand 18.12.2026)
+AMS: 0
+SEA: 10.58
+
+[UA908] United Airlines Amsterdam–Chicago | United Airlines | Flug | täglich, Abflug 11:40 | Quelle: https://info.flightmapper.net/route/YY_AMS_ORD (Stand 18.12.2026)
+AMS: 0
+CHI: 9.5
+
+[AF374] Air France Paris CDG–Vancouver | Air France | Flug | Mo Di Do Fr So, Abflug 10:20 | Quelle: https://info.flightmapper.net/route/YY_CDG_YVR (Stand 18.12.2026; Muster Winter 2025/26)
+PAR: 0
+YVR: 10.08
+
+[AF356] Air France Paris CDG–Toronto | Air France | Flug | täglich, Abflug 14:05 | Quelle: https://info.flightmapper.net/route/YY_CDG_YYZ (Stand 18.12.2026)
+PAR: 0
+YYZ: 8.33
+
+[TS111] Air Transat Paris CDG–Montreal | Air Transat | Flug | täglich, Abflug 10:50 | Quelle: https://info.flightmapper.net/route/YY_CDG_YUL (Stand 18.12.2026)
+PAR: 0
+YUL: 7.83
+
+[AF2] Air France Paris CDG–New York JFK | Air France | Flug | täglich, Abflug 08:30 | Quelle: https://info.flightmapper.net/route/YY_CDG_JFK (Stand 18.12.2026)
+PAR: 0
+NYC: 8.25
+
+[AF22] Air France Paris CDG–Los Angeles | Air France | Flug | täglich, Abflug 10:20 | Quelle: https://info.flightmapper.net/route/YY_CDG_LAX (Stand 18.12.2026)
+PAR: 0
+LAX: 11.83
+
+[AF80] Air France Paris CDG–San Francisco | Air France | Flug | täglich, Abflug 10:35 | Quelle: https://info.flightmapper.net/route/YY_CDG_SFO (Stand 18.12.2026)
+PAR: 0
+SFO: 11.83
+
+[AF66] Air France Paris CDG–Chicago | Air France | Flug | täglich, Abflug 13:10 | Quelle: https://info.flightmapper.net/route/YY_CDG_ORD (Stand 18.12.2026)
+PAR: 0
+CHI: 9
+
+[TK54] Turkish Airlines Istanbul–Singapur | Turkish Airlines | Flug | täglich, Abflug 01:50 | Quelle: https://info.flightmapper.net/route/YY_IST_SIN (Stand 18.12.2026)
+IST: 0
+SIN: 10.75
+
+[TK58] Turkish Airlines Istanbul–Bangkok | Turkish Airlines | Flug | täglich, Abflug 15:25 | Quelle: https://info.flightmapper.net/route/YY_IST_BKK (Stand 18.12.2026)
+IST: 0
+BKK: 8.83
+
+[TK70] Turkish Airlines Istanbul–Hongkong | Turkish Airlines | Flug | täglich, Abflug 01:55 | Quelle: https://info.flightmapper.net/route/YY_IST_HKG (Stand 18.12.2026)
+IST: 0
+HKG: 10.17
+
+[TK50] Turkish Airlines Istanbul–Tokio Narita | Turkish Airlines | Flug | täglich, Abflug 15:25 | Quelle: https://info.flightmapper.net/route/YY_IST_NRT (Stand 18.12.2026)
+IST: 0
+TYO: 11.33
+
+[TK90] Turkish Airlines Istanbul–Seoul | Turkish Airlines | Flug | täglich, Abflug 02:15 | Quelle: https://info.flightmapper.net/route/YY_IST_ICN (Stand 18.12.2026)
+IST: 0
+SEL: 10.08
+
+[TK88] Turkish Airlines Istanbul–Peking | Turkish Airlines | Flug | täglich, Abflug 02:05 | Quelle: https://info.flightmapper.net/route/YY_IST_PEK (Stand 18.12.2026)
+IST: 0
+PEK: 9.17
+
+[6E12] IndiGo Istanbul–Delhi | IndiGo | Flug | täglich, Abflug 19:15 | Quelle: https://info.flightmapper.net/route/YY_IST_DEL (Stand 18.12.2026)
+IST: 0
+DEL: 6.92
+
+[TK42] Turkish Airlines Istanbul–Johannesburg | Turkish Airlines | Flug | Mo Mi Fr So, Abflug 02:05 | Quelle: https://info.flightmapper.net/route/YY_IST_JNB (Stand 18.12.2026)
+IST: 0
+JNB: 9.75
+
+[TK607] Turkish Airlines Istanbul–Nairobi | Turkish Airlines | Flug | täglich, Abflug 20:30 | Quelle: https://info.flightmapper.net/route/YY_IST_NBO (Stand 18.12.2026)
+IST: 0
+NBO: 6.58
+
+[TK686] Turkish Airlines Istanbul–Kairo | Turkish Airlines | Flug | Di Mi Do Fr Sa So, Abflug 22:25 | Quelle: https://info.flightmapper.net/route/YY_IST_CAI (Stand 18.12.2026)
+IST: 0
+CAI: 2.42
+
+[TK625] Turkish Airlines Istanbul–Lagos | Turkish Airlines | Flug | täglich, Abflug 15:20 | Quelle: https://info.flightmapper.net/route/YY_IST_LOS (Stand 18.12.2026)
+IST: 0
+LOS: 7.17
+
+[TK15] Turkish Airlines Istanbul–São Paulo | Turkish Airlines | Flug | täglich, Abflug 10:00 | Quelle: https://info.flightmapper.net/route/YY_IST_GRU (Stand 18.12.2026)
+IST: 0
+SAO: 13.75
+
+[TK800] Turkish Airlines Istanbul–Bogotá | Turkish Airlines | Flug | Mi Fr So, Abflug 08:00 | Quelle: https://info.flightmapper.net/route/YY_IST_BOG (Stand 18.12.2026)
+IST: 0
+BOG: 13.67
+
+[TK1] Turkish Airlines Istanbul–New York JFK | Turkish Airlines | Flug | täglich, Abflug 14:50 | Quelle: https://info.flightmapper.net/route/YY_IST_JFK (Stand 18.12.2026)
+IST: 0
+NYC: 10.92
+
+[TK17] Turkish Airlines Istanbul–Toronto | Turkish Airlines | Flug | Mo Di Mi Do Fr So, Abflug 15:20 | Quelle: https://info.flightmapper.net/route/YY_IST_YYZ (Stand 18.12.2026)
+IST: 0
+YYZ: 10.92
+
+[EK412] Emirates Dubai–Sydney | Emirates | Flug | täglich, Abflug 10:15 | Quelle: https://info.flightmapper.net/route/YY_DXB_SYD (Stand 18.12.2026)
+DXB: 0
+SYD: 13.75
+
+[EK404] Emirates Dubai–Melbourne | Emirates | Flug | täglich, Abflug 21:50 | Quelle: https://info.flightmapper.net/route/YY_DXB_MEL (Stand 18.12.2026)
+DXB: 0
+MEL: 13.42
+
+[EK314] Emirates Dubai–Singapur | Emirates | Flug | täglich, Abflug 21:00 | Quelle: https://info.flightmapper.net/route/YY_DXB_SIN (Stand 18.12.2026)
+DXB: 0
+SIN: 7.5
+
+[EK370] Emirates Dubai–Bangkok | Emirates | Flug | täglich, Abflug 08:55 | Quelle: https://info.flightmapper.net/route/YY_DXB_BKK (Stand 18.12.2026)
+DXB: 0
+BKK: 6.17
+
+[EK380] Emirates Dubai–Hongkong | Emirates | Flug | täglich, Abflug 10:40 | Quelle: https://info.flightmapper.net/route/YY_DXB_HKG (Stand 18.12.2026)
+DXB: 0
+HKG: 7.17
+
+[EK761] Emirates Dubai–Johannesburg | Emirates | Flug | täglich, Abflug 04:10 | Quelle: https://info.flightmapper.net/route/YY_DXB_JNB (Stand 18.12.2026)
+DXB: 0
+JNB: 8.25
+
+[KQ311] Kenya Airways Dubai–Nairobi | Kenya Airways | Flug | täglich, Abflug 02:20 | Quelle: https://info.flightmapper.net/route/YY_DXB_NBO (Stand 18.12.2026)
+DXB: 0
+NBO: 5.08
+
+[MS902] EgyptAir Dubai–Kairo | EgyptAir | Flug | täglich, Abflug 10:40 | Quelle: https://info.flightmapper.net/route/YY_DXB_CAI (Stand 18.12.2026)
+DXB: 0
+CAI: 4.08
+
+[EK783] Emirates Dubai–Lagos | Emirates | Flug | täglich, Abflug 10:30 | Quelle: https://info.flightmapper.net/route/YY_DXB_LOS (Stand 18.12.2026)
+DXB: 0
+LOS: 8.67
+
+[EK261] Emirates Dubai–São Paulo | Emirates | Flug | täglich, Abflug 09:05 | Quelle: https://info.flightmapper.net/route/YY_DXB_GRU (Stand 18.12.2026; Muster Winter 2025/26)
+DXB: 0
+SAO: 15.5
+
+[EK203] Emirates Dubai–New York JFK | Emirates | Flug | täglich, Abflug 02:35 | Quelle: https://info.flightmapper.net/route/YY_DXB_JFK (Stand 18.12.2026)
+DXB: 0
+NYC: 14.25
+
+[EK215] Emirates Dubai–Los Angeles | Emirates | Flug | täglich, Abflug 08:30 | Quelle: https://info.flightmapper.net/route/YY_DXB_LAX (Stand 18.12.2026)
+DXB: 0
+LAX: 16.33
+
+[AC57] Air Canada Dubai–Toronto | Air Canada | Flug | täglich, Abflug 01:30 | Quelle: https://info.flightmapper.net/route/YY_DXB_YYZ (Stand 18.12.2026)
+DXB: 0
+YYZ: 15.33
+
+[EK500] Emirates Dubai–Mumbai | Emirates | Flug | täglich, Abflug 21:40 | Quelle: https://info.flightmapper.net/route/YY_DXB_BOM (Stand 18.12.2026)
+DXB: 0
+BOM: 3.08
+
+[EK510] Emirates Dubai–Delhi | Emirates | Flug | täglich, Abflug 04:20 | Quelle: https://info.flightmapper.net/route/YY_DXB_DEL (Stand 18.12.2026)
+DXB: 0
+DEL: 3.08
+
+[EK306] Emirates Dubai–Peking | Emirates | Flug | täglich, Abflug 03:20 | Quelle: https://info.flightmapper.net/route/YY_DXB_PEK (Stand 18.12.2026)
+DXB: 0
+PEK: 7.42
+
+[EK302] Emirates Dubai–Shanghai | Emirates | Flug | täglich, Abflug 03:10 | Quelle: https://info.flightmapper.net/route/YY_DXB_PVG (Stand 18.12.2026)
+DXB: 0
+SHA: 7.92
+
+[EK318] Emirates Dubai–Tokio Narita | Emirates | Flug | täglich, Abflug 02:55 | Quelle: https://info.flightmapper.net/route/YY_DXB_NRT (Stand 18.12.2026; Muster Winter 2025/26)
+DXB: 0
+TYO: 9.42
+
+[EK322] Emirates Dubai–Seoul | Emirates | Flug | täglich, Abflug 03:30 | Quelle: https://info.flightmapper.net/route/YY_DXB_ICN (Stand 18.12.2026)
+DXB: 0
+SEL: 8.33
+
+[EK448] Emirates Dubai–Auckland | Emirates | Flug | täglich, Abflug 10:05 | Quelle: https://info.flightmapper.net/route/YY_DXB_AKL (Stand 18.12.2026)
+DXB: 0
+AKL: 16.17
+
+[EK420] Emirates Dubai–Perth | Emirates | Flug | täglich, Abflug 02:45 | Quelle: https://info.flightmapper.net/route/YY_DXB_PER (Stand 18.12.2026; Muster Winter 2025/26)
+DXB: 0
+PTH: 10.58
+
+[EK430] Emirates Dubai–Brisbane | Emirates | Flug | täglich, Abflug 02:50 | Quelle: https://info.flightmapper.net/route/YY_DXB_BNE (Stand 18.12.2026)
+DXB: 0
+BNE: 13.83
+
+[VA2] Virgin Australia Doha–Sydney | Virgin Australia | Flug | täglich, Abflug 08:40 | Quelle: https://info.flightmapper.net/route/YY_DOH_SYD (Stand 18.12.2026)
+DOH: 0
+SYD: 14.17
+
+[VA8] Virgin Australia Doha–Melbourne | Virgin Australia | Flug | täglich, Abflug 01:50 | Quelle: https://info.flightmapper.net/route/YY_DOH_MEL (Stand 18.12.2026)
+DOH: 0
+MEL: 13.5
+
+[QR942] Qatar Airways Doha–Singapur | Qatar Airways | Flug | täglich, Abflug 19:55 | Quelle: https://info.flightmapper.net/route/YY_DOH_SIN (Stand 18.12.2026; Muster Winter 2025/26)
+DOH: 0
+SIN: 7.83
+
+[QR826] Qatar Airways Doha–Bangkok | Qatar Airways | Flug | täglich, Abflug 08:50 | Quelle: https://info.flightmapper.net/route/YY_DOH_BKK (Stand 18.12.2026)
+DOH: 0
+BKK: 6.58
+
+[QR816] Qatar Airways Doha–Hongkong | Qatar Airways | Flug | täglich, Abflug 08:55 | Quelle: https://info.flightmapper.net/route/YY_DOH_HKG (Stand 18.12.2026)
+DOH: 0
+HKG: 7.75
+
+[QR1363] Qatar Airways Doha–Johannesburg | Qatar Airways | Flug | täglich, Abflug 01:10 | Quelle: https://info.flightmapper.net/route/YY_DOH_JNB (Stand 18.12.2026)
+DOH: 0
+JNB: 8.5
+
+[QR1335] Qatar Airways Doha–Nairobi | Qatar Airways | Flug | täglich, Abflug 02:10 | Quelle: https://info.flightmapper.net/route/YY_DOH_NBO (Stand 18.12.2026)
+DOH: 0
+NBO: 5.08
+
+[MS938] EgyptAir Doha–Kairo | EgyptAir | Flug | täglich, Abflug 04:20 | Quelle: https://info.flightmapper.net/route/YY_DOH_CAI (Stand 18.12.2026)
+DOH: 0
+CAI: 3.5
+
+[QR1407] Qatar Airways Doha–Lagos | Qatar Airways | Flug | täglich, Abflug 01:20 | Quelle: https://info.flightmapper.net/route/YY_DOH_LOS (Stand 18.12.2026)
+DOH: 0
+LOS: 8.42
+
+[QR773] Qatar Airways Doha–São Paulo | Qatar Airways | Flug | täglich, Abflug 07:45 | Quelle: https://info.flightmapper.net/route/YY_DOH_GRU (Stand 18.12.2026)
+DOH: 0
+SAO: 15.17
+
+[QR701] Qatar Airways Doha–New York JFK | Qatar Airways | Flug | täglich, Abflug 08:20 | Quelle: https://info.flightmapper.net/route/YY_DOH_JFK (Stand 18.12.2026)
+DOH: 0
+NYC: 14.67
+
+[QR570] Qatar Airways Doha–Delhi | Qatar Airways | Flug | täglich, Abflug 02:25 | Quelle: https://info.flightmapper.net/route/YY_DOH_DEL (Stand 18.12.2026)
+DOH: 0
+DEL: 3.5
+
+[QR556] Qatar Airways Doha–Mumbai | Qatar Airways | Flug | täglich, Abflug 20:30 | Quelle: https://info.flightmapper.net/route/YY_DOH_BOM (Stand 18.12.2026)
+DOH: 0
+BOM: 3.58
+
+[QR806] Qatar Airways Doha–Tokio Narita | Qatar Airways | Flug | täglich, Abflug 02:15 | Quelle: https://info.flightmapper.net/route/YY_DOH_NRT (Stand 18.12.2026)
+DOH: 0
+TYO: 9.67
+
+[TR2] Scoot Singapur–Sydney | Scoot | Flug | täglich, Abflug 02:10 | Quelle: https://info.flightmapper.net/route/YY_SIN_SYD (Stand 18.12.2026)
+SIN: 0
+SYD: 7.92
+
+[QF36] Qantas Singapur–Melbourne | Qantas | Flug | täglich, Abflug 19:40 | Quelle: https://info.flightmapper.net/route/YY_SIN_MEL (Stand 18.12.2026)
+SIN: 0
+MEL: 7.58
+
+[TR8] Scoot Singapur–Perth | Scoot | Flug | täglich, Abflug 11:15 | Quelle: https://info.flightmapper.net/route/YY_SIN_PER (Stand 18.12.2026)
+SIN: 0
+PTH: 5.25
+
+[TG402] Thai Airways Singapur–Bangkok | Thai Airways | Flug | täglich, Abflug 08:15 | Quelle: https://info.flightmapper.net/route/YY_SIN_BKK (Stand 18.12.2026)
+SIN: 0
+BKK: 2.33
+
+[B6123] JetBlue New York JFK–Los Angeles | JetBlue | Flug | Mo Di Mi Do Fr, Abflug 06:00 | Quelle: https://info.flightmapper.net/route/YY_JFK_LAX (Stand 18.12.2026)
+NYC: 0
+LAX: 6.3
+
+[B615] JetBlue New York JFK–San Francisco | JetBlue | Flug | Mo Di Mi Do Fr So, Abflug 06:50 | Quelle: https://info.flightmapper.net/route/YY_JFK_SFO (Stand 18.12.2026)
+NYC: 0
+SFO: 6.47
+
+[AA475] American Airlines New York JFK–Miami | American Airlines | Flug | täglich, Abflug 17:23 | Quelle: https://info.flightmapper.net/route/YY_JFK_MIA (Stand 18.12.2026; Muster Winter 2025/26)
+NYC: 0
+MIA: 3.42
+
+[B6519] JetBlue New York JFK–Atlanta | JetBlue | Flug | täglich, Abflug 08:30 | Quelle: https://info.flightmapper.net/route/YY_JFK_ATL (Stand 18.12.2026)
+NYC: 0
+ATL: 2.72
+
+[UA622] United Airlines New York LaGuardia–Chicago | United Airlines | Flug | täglich, Abflug 08:15 | Quelle: https://info.flightmapper.net/route/YY_LGA_ORD (Stand 18.12.2026; Muster Winter 2025/26)
+NYC: 0
+CHI: 2.8
+
+[AC33] Air Canada Toronto–Vancouver | Air Canada | Flug | täglich, Abflug 18:00 | Quelle: https://info.flightmapper.net/route/YY_YYZ_YVR (Stand 18.12.2026)
+YYZ: 0
+YVR: 5.12
+
+[PD111] Porter Airlines Toronto–Montreal | Porter Airlines | Flug | täglich, Abflug 07:55 | Quelle: https://info.flightmapper.net/route/YY_YYZ_YUL (Stand 18.12.2026; Muster Winter 2025/26)
+YYZ: 0
+YUL: 1.42
+
+[AC131] Air Canada Toronto–Calgary | Air Canada | Flug | täglich, Abflug 06:15 | Quelle: https://info.flightmapper.net/route/YY_YYZ_YYC (Stand 18.12.2026)
+YYZ: 0
+YYC: 4.4
+
+[UA246] United Airlines Chicago–San Francisco | United Airlines | Flug | täglich, Abflug 06:25 | Quelle: https://info.flightmapper.net/route/YY_ORD_SFO (Stand 18.12.2026)
+CHI: 0
+SFO: 4.85
+
+[UA530] United Airlines Chicago–Los Angeles | United Airlines | Flug | täglich, Abflug 09:00 | Quelle: https://info.flightmapper.net/route/YY_ORD_LAX (Stand 18.12.2026; Muster Winter 2025/26)
+CHI: 0
+LAX: 4.95
+
+[UA325] United Airlines Los Angeles–Seattle | United Airlines | Flug | täglich, Abflug 13:05 | Quelle: https://info.flightmapper.net/route/YY_LAX_SEA (Stand 18.12.2026)
+LAX: 0
+SEA: 2.97
+
+[WS104] WestJet Vancouver–Calgary | WestJet | Flug | täglich, Abflug 07:00 | Quelle: https://info.flightmapper.net/route/YY_YVR_YYC (Stand 18.12.2026)
+YVR: 0
+YYC: 1.58
+
+[AS2042] Alaska Airlines Vancouver–Seattle | Alaska Airlines | Flug | täglich, Abflug 07:55 | Quelle: https://info.flightmapper.net/route/YY_YVR_SEA (Stand 18.12.2026; Muster Winter 2025/26)
+YVR: 0
+SEA: 1.04
+
+[UA405] United Airlines Denver–Los Angeles | United Airlines | Flug | täglich, Abflug 09:42 | Quelle: https://info.flightmapper.net/route/YY_DEN_LAX (Stand 18.12.2026; Muster Winter 2025/26)
+DEN: 0
+LAX: 2.71
+
+[QF405] Qantas Sydney–Melbourne | Qantas | Flug | täglich, Abflug 06:25 | Quelle: https://info.flightmapper.net/route/YY_SYD_MEL (Stand 18.12.2026)
+SYD: 0
+MEL: 1.67
+
+[6E354] IndiGo Delhi–Mumbai | IndiGo | Flug | täglich, Abflug 19:00 | Quelle: https://info.flightmapper.net/route/YY_DEL_BOM (Stand 18.12.2026)
+DEL: 0
+BOM: 2.42
+
+[UO110] HK Express Hongkong–Taipeh | HK Express | Flug | täglich, Abflug 11:25 | Quelle: https://info.flightmapper.net/route/YY_HKG_TPE (Stand 18.12.2026)
+HKG: 0
+TPE: 1.75
+
+[CA1883] Air China Peking–Shanghai | Air China | Flug | täglich, Abflug 21:00 | Quelle: https://info.flightmapper.net/route/YY_PEK_PVG (Stand 18.12.2026)
+PEK: 0
+SHA: 2.33
+
+[OZ106] Asiana Airlines Seoul–Tokio Narita | Asiana Airlines | Flug | täglich, Abflug 15:35 | Quelle: https://info.flightmapper.net/route/YY_ICN_NRT (Stand 18.12.2026)
+SEL: 0
+TYO: 2.33

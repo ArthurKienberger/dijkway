@@ -117,6 +117,11 @@
   .etappe-modus { display: inline-block; padding: 0 6px; border-radius: 4px; color: white; font-size: 11.5px; font-weight: 600; }
   #aufschluesselung th, #aufschluesselung td, #etappen th, #etappen td { font-size: 11.5px; white-space: nowrap; padding: 3px 4px; }
   #etappen td:first-child { white-space: normal; }
+  .etappenTab th.r, .etappenTab td.r { text-align: right; }
+  .etappenTab .zr { color: var(--leise); font-size: 11px; font-weight: 400; margin-top: 2px; }
+  .etappenTab td:nth-child(2) { max-width: 125px; white-space: normal; }
+  .etappenTab td:nth-child(2) small { font-size: 10.5px; }
+  .etappenTab tr.fahrt td { border-top: 1px solid var(--linie); }
   tr.warten td { background: #eef4ff; color: #274b8a; font-size: 12px; }
   .warnung { background: #fff3f3; border: 1px solid #f3c2c2; color: #a12622; border-radius: 6px; padding: 6px 8px; margin-top: 6px; font-size: 12.5px; }
   .pop a { color: #1565c0; word-break: break-all; }
@@ -145,6 +150,32 @@
   .kopf { display: flex; align-items: center; gap: 6px; }
   .kopf h1 { flex: 1; }
   #griff { display: none; }
+  /* Erklaerungen (i) */
+  .tip { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #e3ecfa; color: #1d4f9c;
+         font: 700 11px/1 "Segoe UI", sans-serif; cursor: help; position: relative; vertical-align: 1px; margin-left: 3px; font-style: normal; text-transform: none; letter-spacing: 0; }
+  .tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; z-index: 3000; bottom: 135%; right: -12px; width: 260px; background: #263043; color: #fff;
+         font: 400 12.5px/1.4 "Segoe UI", sans-serif; padding: 8px 10px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.3); white-space: normal; text-align: left; }
+  body.dunkel .tip { background: #2a3b57; color: #bcd4ff; }
+  /* Startbildschirm */
+  #intro { position: fixed; inset: 0; z-index: 5000; background: rgba(10,37,64,.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  #intro .karte { background: #fff; color: #1f2430; border-radius: 16px; max-width: 560px; width: 100%; padding: 26px 26px 20px; box-shadow: 0 12px 40px rgba(0,0,0,.35); max-height: 92vh; overflow-y: auto; }
+  #intro h2 { font-size: 30px; text-transform: none; letter-spacing: 0; color: #0a2540; margin: 6px 0 6px; }
+  #intro p { font-size: 16px; line-height: 1.5; margin: 0 0 14px; }
+  #intro .wahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 10px; }
+  #intro .wahl button { padding: 14px 8px; font-size: 15px; border-radius: 12px; border: 2px solid #d7dde6; background: #f6f8fb; line-height: 1.3; }
+  #intro .wahl button:hover { border-color: #1f9d5c; background: #eefaf3; }
+  #intro .wahl button b { display: block; font-size: 26px; margin-bottom: 4px; }
+  #intro .klein-text { font-size: 13px; color: #667; }
+  #introDijkstra { display: none; background: #f3f7fc; border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; margin-bottom: 10px; }
+  #introDijkstra ol { margin: 6px 0 0 18px; padding: 0; }
+  @media (max-width: 560px) { #intro .wahl { grid-template-columns: 1fr; } #intro h2 { font-size: 24px; } }
+  /* Tour */
+  .tour-ziel { outline: 3px solid #ffb300 !important; outline-offset: 3px; border-radius: 6px; position: relative; z-index: 4001; }
+  #tourBlase { position: fixed; z-index: 4002; max-width: 300px; background: #263043; color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45;
+               box-shadow: 0 8px 26px rgba(0,0,0,.35); }
+  #tourBlase .row { margin-top: 10px; justify-content: space-between; }
+  #tourBlase button { padding: 5px 12px; }
+  #tourBlase .nr { color: #9fb3d6; font-size: 12px; }
   /* ---------- dunkles Design ---------- */
   body.dunkel { --text: #e4e7ec; --leise: #9aa3b2; --linie: #343b48; --panel: #1b2028; background: #11151b; }
   body.dunkel #map { background: #1d2229; }
@@ -189,11 +220,35 @@
 </style>
 </head>
 <body>
+<div id="intro" style="display:none"><div class="karte">
+  <div style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M14 46 L28 30 L38 38 L50 18" fill="none" stroke="#1f9d5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="46" r="5" fill="#fff"/><circle cx="28" cy="30" r="4" fill="#8fd3ff"/><circle cx="38" cy="38" r="4" fill="#8fd3ff"/><circle cx="50" cy="18" r="6" fill="#ff5c8a"/></svg><h2>DijkWay</h2></div>
+  <p><b>DijkWay sucht den besten Weg rund um die Welt</b> – für Waren (mit Schiff, Zug, LKW, Flugzeug) oder für dich als Reisende/r (mit Zug, Bus, Fähre, Flug, Auto).
+     Du sagst, was dir wichtig ist: <b>billig, schnell oder umweltfreundlich</b>. Der Computer probiert dann mit dem <b>Dijkstra-Algorithmus</b> systematisch alle Wege durch – und du schaust ihm auf der Karte dabei zu.</p>
+  <div class="wahl">
+    <button data-intro="fracht"><b>📦</b>Ware verschicken</button>
+    <button data-intro="reisen"><b>🧳</b>Reise planen</button>
+    <button data-intro="dijkstra"><b>🎓</b>Wie funktioniert Dijkstra?</button>
+  </div>
+  <div id="introDijkstra">
+    <b>Dijkstra in 4 Schritten</b> (Edsger Dijkstra, 1956):
+    <ol>
+      <li>Am Start ist der Wert 0, alle anderen Orte sind „unendlich weit“ weg.</li>
+      <li>Nimm den Ort mit dem <b>kleinsten</b> Wert, der noch nicht fertig ist – sein Wert steht jetzt fest.</li>
+      <li>Prüfe alle Strecken von dort: Wird ein Nachbar so <b>billiger/schneller</b> erreicht als bisher? Dann merk dir den neuen Wert und woher man kommt.</li>
+      <li>Wiederhole, bis das Ziel fertig ist. Rückwärts über die gemerkten Vorgänger ergibt sich der beste Weg.</li>
+    </ol>
+    <p class="klein-text" style="margin:8px 0 0">Auf der Karte: <span style="color:#ff8f00">orange</span> = wird gerade geprüft, <span style="color:#b38f00">gelb</span> = entdeckt, <span style="color:#3d7ff0">blau</span> = fertig, <span style="color:#1f9d5c">grün</span> = bester Weg.</p>
+    <div class="row" style="margin-top:10px"><button class="primary" data-intro="fracht">Los geht's – mit einem Beispiel</button></div>
+  </div>
+  <label class="chk klein-text"><input type="checkbox" id="introNie"> Diesen Startbildschirm nicht mehr zeigen (❓ oben rechts öffnet ihn wieder)</label>
+</div></div>
+<div id="tourBlase" style="display:none"></div>
 <div id="app">
   <div id="map"><div id="banner"></div><div id="status"><div id="statusText"></div><div class="balken"><div id="statusBalken"></div></div></div></div>
   <aside id="panel">
     <div id="griff" title="Größer/kleiner"></div>
     <div class="kopf"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M14 46 L28 30 L38 38 L50 18" fill="none" stroke="#1f9d5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 46 L24 48 M28 30 L22 20 M38 38 L48 44" stroke="#8fd3ff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><circle cx="14" cy="46" r="5" fill="#fff"/><circle cx="28" cy="30" r="4" fill="#8fd3ff"/><circle cx="38" cy="38" r="4" fill="#8fd3ff"/><circle cx="50" cy="18" r="6" fill="#ff5c8a"/></svg><h1 id="titel">DijkWay · Fracht</h1>
+      <button class="klein" id="hilfeKnopf" title="Erklärung und Tour">❓</button>
       <button class="klein" id="teilen" title="Link zu dieser Route kopieren">🔗</button>
       <button class="klein" id="dunkelKnopf" title="Dunkles / helles Design">🌙</button></div>
     <div class="row" style="margin:6px 0 2px">
@@ -219,10 +274,10 @@
       <div class="feld mitKnopf"><span>Nach</span><input type="text" id="ziel" list="liste" placeholder="z. B. BUD oder Budapest"><button class="klein" data-zeige="ziel" title="Auf der Karte zeigen">📍</button></div>
       <datalist id="liste"></datalist>
       <div class="zeile"><span>Verkehr</span><select id="profil"><option value="fracht">📦 Güterverkehr (Fracht)</option><option value="reisen">🧳 Personenverkehr (Reisen)</option></select></div>
-      <div class="zeile"><span id="mengeText">Menge (Tonnen)</span><input type="number" id="menge" value="20" min="0.001" step="any"></div>
+      <div class="zeile"><span><span id="mengeText">Menge (Tonnen)</span><i class="tip" tabindex="0" data-tip="Bei Fracht in Tonnen (0,1 = 100 kg), bei Reisen die Anzahl der Personen. Kleine Mengen sind pro Tonne teurer – wie beim Paket im Vergleich zur LKW-Ladung.">i</i></span><input type="number" id="menge" value="20" min="0.001" step="any"></div>
       <div class="zeile nurFracht"><span>Ware</span><select id="ware"></select></div>
       <div id="wareInfo" class="hint nurFracht" style="margin:-2px 0 6px"></div>
-      <div class="zeile"><span>Optimieren nach</span>
+      <div class="zeile"><span>Optimieren nach<i class="tip" tabindex="0" data-tip="Was dir am wichtigsten ist. Dijkstra findet genau für dieses Ziel den besten Weg: Kosten = billigster, Zeit = schnellster, CO₂ = umweltfreundlichster, Distanz = kürzester Weg.">i</i></span>
         <select id="kriterium">
           <option value="kosten">Kosten (günstigster Weg)</option>
           <option value="zeit">Zeit (schnellster Weg)</option>
@@ -231,12 +286,12 @@
         </select>
       </div>
       <div id="modi"></div>
-      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optUmschlag" checked> Umschlag beim Wechsel des Verkehrsmittels (Hafen, Flughafen, Terminal)</label>
-      <label class="chk nurFracht"><input type="checkbox" id="optMaxDauer" checked> Höchstdauer der Ware einhalten</label>
-      <label class="chk nurFracht"><input type="checkbox" id="optFahrplan"> Echte Fahr- und Flugpläne verwenden (Schiff, Flugzeug, China-Züge nur nach Plan)</label>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optUmschlag" checked> Umschlag beim Wechsel des Verkehrsmittels (Hafen, Flughafen, Terminal)<i class="tip" tabindex="0" data-tip="Umschlag = die Ware wird umgeladen, z. B. vom Schiff auf den Zug. Das kostet Zeit und Geld (Kran, Lager, Zoll). Bei Reisen heißt das Umsteigen.">i</i></label>
+      <label class="chk nurFracht"><input type="checkbox" id="optMaxDauer" checked> Höchstdauer der Ware einhalten<i class="tip" tabindex="0" data-tip="Manche Waren verderben, z. B. Blumen oder frisches Obst. Wege, die länger dauern als erlaubt, werden dann nicht genommen.">i</i></label>
+      <label class="chk nurFracht"><input type="checkbox" id="optFahrplan"> Echte Fahr- und Flugpläne verwenden (Schiff, Flugzeug, China-Züge nur nach Plan)<i class="tip" tabindex="0" data-tip="Dann fahren Schiffe, Flugzeuge und China-Züge nur zu echten Abfahrtszeiten echter Linien (Quellen in fahrplaene.txt). Wartezeit auf die nächste Abfahrt wird mitgerechnet.">i</i></label>
       <div class="zeile"><span>Abfahrt am</span><input type="datetime-local" id="abfahrt"></div>
       <div id="fahrplanInfo" class="hint" style="margin-top:-2px"></div>
-      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optSofort"> ⚡ Sofort berechnen (ohne grafische Suche)</label>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optSofort"> ⚡ Sofort berechnen (ohne grafische Suche)<i class="tip" tabindex="0" data-tip="Normalerweise siehst du Schritt für Schritt, wie Dijkstra sucht. Mit Häkchen kommt gleich das Ergebnis.">i</i></label>
       <div class="row" style="margin-top:6px"><button id="tauschen">⇅ Tauschen</button><button id="berechnen" class="primary">Route berechnen</button></div>
       <details><summary>Parameter pro Verkehrsmittel (je Tonne) anpassen</summary>
         <table id="paramTab"></table>
@@ -287,7 +342,7 @@
 
     <section>
       <h2>Distanztabelle <small>(entdeckte Orte, sortiert)</small></h2>
-      <div id="tabelleBox"><table><thead><tr><th>Ort</th><th id="dKopf">d</th><th>Vorg.</th><th>Status</th></tr></thead><tbody id="tabelle"></tbody></table></div>
+      <div id="tabelleBox"><table><thead><tr><th>Ort</th><th><span id="dKopf">d</span><i class="tip" tabindex="0" data-tip="d = bisher bester gefundener Wert (Kosten, Zeit, CO₂ oder km) vom Start bis zu diesem Ort. Fertige Orte haben ihren endgültigen Wert.">i</i></th><th>Vorg.</th><th>Status</th></tr></thead><tbody id="tabelle"></tbody></table></div>
     </section>
 
     <section>
@@ -524,6 +579,7 @@ function setzeProfil(pr) {
   $("kriterium").options[0].text = r ? "Preis (günstigste Reise)" : "Kosten (günstigster Weg)";
   if (r) $("optFahrplan").checked = true;
   baueModusAuswahl();
+  legende.remove(); legende.addTo(map);     // Legende mit den neuen Namen (Auto, Zug, Fähre, Flug)
   uebernimm(originalText, dateiName, r ? personenAlsFahrplan(personenText) : frachtFpText);
 }
 
@@ -552,6 +608,21 @@ function tarifFuer(m, menge) {
 }
 const aktiv = { "Straße": true, "Bahn": true, "See": true, "Luft": true };
 let PROFIL = "fracht";       // "fracht" oder "reisen" (Personenverkehr)
+const GLOSSAR = {
+  optimistisch: "Wenn alles nach Plan läuft: pünktliche Abfahrten, kein Stau, keine Wartezeit im Hafen.",
+  realistisch: "Mit Erfahrungswerten: Verspätungen, Stau, Pausen der Fahrer, Wartezeit vor Häfen, im Winter Eis – und wer zu spät kommt, wartet auf die nächste Abfahrt.",
+  umschlag: "Umladen von einem Verkehrsmittel aufs nächste (z. B. Schiff → Zug). Kostet Zeit und Geld für Kran, Lager und Papiere.",
+  umsteigen: "Umsteigen: Zeit zum Gehen, Einchecken oder Sicherheitskontrolle (am Flughafen ca. 2 h).",
+  warten: "Schiffe, Züge und Flugzeuge fahren nur zu festen Zeiten. Bis zur nächsten Abfahrt muss gewartet werden.",
+  pauschale: "Feste Gebühr pro Sendung und Etappe, egal wie schwer: Abholung, Frachtbrief/Papiere, Buchung.",
+  zeitwert: "Während die Ware unterwegs ist, ist Geld darin gebunden (sie kann noch nicht verkauft werden). Das wird als Kosten pro Tag mitgerechnet.",
+  co2: "CO₂ = Treibhausgas, das beim Transport entsteht. Schiff und Zug verursachen pro Tonne viel weniger als LKW und Flugzeug.",
+  fahre: "Der LKW fährt samt Ladung aufs Schiff (RoRo = „roll on, roll off“) – die Ware wird nicht umgeladen.",
+  rola: "Rollende Landstraße: Der ganze LKW fährt auf einem Zug mit, der Fahrer im Schlafwagen.",
+  d: "d = bisher bester gefundener Wert (Kosten, Zeit, CO₂ oder km) vom Start bis zu diesem Ort. Fertige Orte haben ihren endgültigen Wert.",
+  kmh: "Durchschnittstempo inklusive Warten und Umladen – deshalb oft viel langsamer als das Fahrzeug selbst.",
+};
+const erkl = k => `<i class="tip" tabindex="0" data-tip="${GLOSSAR[k].replace(/"/g, "&quot;")}">i</i>`;
 aktiv.Bus = true;
 const SYMBOL = { "Straße": "🚚", "Bahn": "🚆", "See": "🚢", "Luft": "✈", "Bus": "🚌" };
 const KRIT = {
@@ -1496,9 +1567,9 @@ function etappen(pk) {
   for (const r of reiseplan(pk).rows) {
     const last = et[et.length - 1], linie = r.e.fp ? r.e.fp.linie : null;
     if (last && last.modus === r.e.modus && last.linie === linie && !r.u && r.warten < 0.01) {
-      last.bis = r.e.b; last.km += r.km; last.an = r.an; last.fahrt += r.fahrt;
+      last.bis = r.e.b; last.km += r.km; last.an = r.an; last.fahrt += r.fahrt; last.eur += r.eur - (r.u ? r.u.eur : 0);
     } else et.push({ von: r.e.a, bis: r.e.b, modus: r.e.modus, linie, fp: r.e.fp, km: r.km, ab: r.ab, an: r.an,
-                     u: r.u, warten: r.warten, fahrt: r.fahrt, start: r.start });
+                     u: r.u, warten: r.warten, fahrt: r.fahrt, start: r.start, eur: r.eur - (r.u ? r.u.eur : 0) });
   }
   return et;
 }
@@ -1596,20 +1667,20 @@ function aufschluesselung(pk) {
     warten += r.warten;
   }
   const liste = [...zeilen.values()];
-  if (U.n) liste.push({ ...U, name: `Umschlag (${U.n}×)` });
-  if (P.n) liste.push({ ...P, name: PROFIL === "reisen" ? `Buchungen (${P.n}×)` : `Sendungspauschalen (${P.n}×: Abholung, Papiere, Buchung)` });
-  if (warten > 0.01) liste.push({ name: "Warten auf Abfahrt", farbe: "#5b7db1", km: 0, h: warten, eur: 0, co2: 0 });
+  if (U.n) liste.push({ ...U, name: `${PROFIL === "reisen" ? "Umsteigen" : "Umschlag"} (${U.n}×)`, tipp: PROFIL === "reisen" ? "umsteigen" : "umschlag" });
+  if (P.n) liste.push({ ...P, name: PROFIL === "reisen" ? `Buchungen (${P.n}×)` : `Sendungspauschalen (${P.n}×)`, tipp: "pauschale" });
+  if (warten > 0.01) liste.push({ name: "Warten auf Abfahrt", farbe: "#5b7db1", km: 0, h: warten, eur: 0, co2: 0, tipp: "warten" });
   const zw = ware().zeitwert * p.t / 24 * menge;
-  if (zw >= 0.5) liste.push({ name: `Zeitwert der Ware (${fmt(ware().zeitwert)} €/t·Tag)`, farbe: "#888", km: 0, h: 0, eur: zw, co2: 0 });
+  if (zw >= 0.5) liste.push({ name: `Zeitwert der Ware (${fmt(ware().zeitwert)} €/t·Tag)`, farbe: "#888", km: 0, h: 0, eur: zw, co2: 0, tipp: "zeitwert" });
   const ges = liste.reduce((a, z) => ({ km: a.km + z.km, h: a.h + z.h, eur: a.eur + z.eur, co2: a.co2 + z.co2 }), { km: 0, h: 0, eur: 0, co2: 0 });
   const proKm = (x, km) => km > 0 ? (x / km).toLocaleString("de-AT", { maximumFractionDigits: 2 }) : "–";
   const zeile = (z, fett) => `<tr${fett ? ' style="font-weight:700;border-top:2px solid #cdd2da"' : ""}>` +
-    `<td style="white-space:normal">${fett ? "" : `<span class="etappe-modus" style="background:${z.farbe}">&nbsp;</span> `}${esc(z.name)}</td>` +
+    `<td style="white-space:normal">${fett ? "" : `<span class="etappe-modus" style="background:${z.farbe}">&nbsp;</span> `}${esc(z.name)}${z.tipp ? erkl(z.tipp) : ""}</td>` +
     `<td>${z.km ? Math.round(z.km).toLocaleString("de-AT") : "–"}</td><td>${z.h ? zeitText(z.h) : "–"}</td>` +
     `<td>${z.km && z.h ? Math.round(z.km / z.h) : "–"}</td><td>${z.eur ? euro(z.eur) : "–"}</td><td>${proKm(z.eur, z.km)}</td>` +
     `<td>${z.co2 ? kg(z.co2) : "–"}</td><td>${menge > 0 && z.eur ? (z.eur / menge).toLocaleString("de-AT", { maximumFractionDigits: 2 }) : "–"}</td></tr>`;
   return `<h2 style="margin:10px 0 6px">Aufschlüsselung (${mengeText(menge)}${PROFIL === "reisen" ? "" : ", " + esc(ware().name)})</h2><div style="overflow-x:auto"><table>` +
-    `<thead><tr><th>Posten</th><th>km</th><th>Dauer</th><th>Ø km/h</th><th>Kosten</th><th>€/km</th><th>CO₂</th><th>${PROFIL === "reisen" ? "€/Pers." : "€/t"}</th></tr></thead><tbody>` +
+    `<thead><tr><th>Posten</th><th>km</th><th>Dauer</th><th>Ø km/h${erkl("kmh")}</th><th>Kosten</th><th>€/km</th><th>CO₂${erkl("co2")}</th><th>${PROFIL === "reisen" ? "€/Pers." : "€/t"}</th></tr></thead><tbody>` +
     liste.map(z => zeile(z, false)).join("") + zeile({ name: "Gesamt", ...ges }, true) + `</tbody></table></div>` +
     `<p class="hint">Ø km/h gesamt = Strecke ÷ Gesamtdauer (inkl. Umschlag und Warten). Zeitwert = Kapitalbindung der Ware während der Reise. ` +
     (menge < 20 ? `Kleinmengen-Tarif: kleine Sendungen zahlen mehr pro Tonne (${Object.entries(TARIF).filter(([m]) => p.rows.some(r => r.e.modus === m)).map(([m, T]) => `${MODI[m].name}: ${T.text}`).join("; ")}). ` : "") +
@@ -1752,26 +1823,29 @@ function zeigeErgebnis(fertig = true) {
     const w = ware();
     const gruende = [...real.gruende].sort((a, b) => b[1] - a[1]).map(([g, h]) => `<li>${esc(g)}: +${zeitText(h)}</li>`).join("");
     $("laenge").innerHTML = `Optimiert nach ${KRIT[kriterium()].text}: ${dText(laenge)} · Abfahrt ${datum(0)}` +
-      `<div class="dauerband"><div><span>optimistisch (planmäßig)</span><b>${zeitText(s.h)}</b><small>Ankunft ${datum(s.h)}</small></div>` +
-      `<div class="real"><span>realistisch</span><b>${zeitText(real.t)}</b><small>Ankunft ${datum(real.t)}</small></div></div>` +
+      `<div class="dauerband"><div><span>optimistisch (planmäßig)${erkl("optimistisch")}</span><b>${zeitText(s.h)}</b><small>Ankunft ${datum(s.h)}</small></div>` +
+      `<div class="real"><span>realistisch${erkl("realistisch")}</span><b>${zeitText(real.t)}</b><small>Ankunft ${datum(real.t)}</small></div></div>` +
       (gruende ? `<details class="gruende"><summary>Warum realistisch +${zeitText(real.t - s.h)}?${real.verpasst ? ` (${real.verpasst}× Anschluss verpasst)` : ""}</summary><ul>${gruende}</ul>` +
         `<p class="hint">Erfahrungswerte: ${esc(PUFFER[PROFIL].text)}. Eis nur im Winter in Häfen mit regelmäßigem Eisbrecher-Einsatz.</p></details>` : "") +
       (w.maxTage && s.h > w.maxTage * 24 ? `<div class="warnung">⚠ ${esc(w.name)} darf höchstens ${w.maxTage} Tage unterwegs sein – diese Route dauert ${zeitText(s.h)}.</div>` : "");
     $("summen").innerHTML = `<div>Strecke<b>${Math.round(s.km).toLocaleString("de-AT")} km</b></div><div>Dauer${s.anzahlU || s.wh > 0.01 ? " (inkl. Umschlag/Warten)" : ""}<b>${zeitText(s.h)} – ${zeitText(real.t)}</b></div>` +
       `<div>${PROFIL === "reisen" ? "Preis" : "Kosten"} (${mengeText(s.menge)})<b>${euro(s.eur)}</b></div><div>CO₂ (${mengeText(s.menge)})<b>${kg(s.co2)}</b></div>`;
     zeigeReise();
-    $("etappen").innerHTML = `<table><thead><tr><th>Etappe</th><th>mit</th><th>km</th><th>Abfahrt → Ankunft</th></tr></thead><tbody>` +
+    // Etappen-Tabelle: jede Spalte hat genau eine Bedeutung (km, Dauer, Kosten, Zeitraum)
+    const zeit2 = (a, b) => `<div class="zr">${datum(a)} → ${datum(b)}</div>`;
+    $("etappen").innerHTML = `<div style="overflow-x:auto"><table class="etappenTab"><thead><tr><th>Abschnitt</th><th>Verkehrsmittel</th><th class="r">km</th><th class="r">Dauer</th><th class="r">${PROFIL === "reisen" ? "Preis" : "Kosten"}</th></tr></thead><tbody>` +
       etappen(pfadKanten).map(x => {
         const vorher = MODI[MODUS_NAMEN[modusIndexVorher(x)]]?.name || "";
-        const u = x.u ? `<tr class="umschlag"><td>⇄ ${vorher === MODI[x.modus].name ? "Umladen" : "Umschlag"} in ${esc(nameVon(x.von))}</td><td>${vorher} → ${MODI[x.modus].name}</td>` +
-                        `<td>${euro(x.u.eur)}</td><td>${zeitText(x.u.h)}</td></tr>` : "";
-        const w = x.warten > 0.01 ? `<tr class="warten"><td>⏳ Warten in ${esc(nameVon(x.von))}</td><td>auf ${x.linie ? "Linie " + esc(x.linie) : "Abfahrt"}</td>` +
-                        `<td>–</td><td>${zeitText(x.warten)}</td></tr>` : "";
+        const uName = PROFIL === "reisen" ? "Umsteigen" : vorher === MODI[x.modus].name ? "Umladen" : "Umschlag";
+        const u = x.u ? `<tr class="umschlag"><td>⇄ ${uName} in ${esc(nameVon(x.von))}${erkl(PROFIL === "reisen" ? "umsteigen" : "umschlag")}${zeit2(x.start, x.start + x.u.h)}</td><td>${vorher} → ${MODI[x.modus].name}</td>` +
+                        `<td class="r">–</td><td class="r">${zeitText(x.u.h)}</td><td class="r">${euro(x.u.eur)}</td></tr>` : "";
+        const w = x.warten > 0.01 ? `<tr class="warten"><td>⏳ Warten in ${esc(nameVon(x.von))}${erkl("warten")}${zeit2(x.ab - x.warten, x.ab)}</td><td>auf ${x.linie ? esc(x.linie) : "Abfahrt"}</td>` +
+                        `<td class="r">–</td><td class="r">${zeitText(x.warten)}</td><td class="r">–</td></tr>` : "";
         const mit = `<span class="etappe-modus" style="background:${MODI[x.modus].farbe}">${linienArt(x.modus, x.fp)}</span>` +
                     (x.fp ? `<br><small>${esc(x.linie)} · ${esc(x.fp.name)}${x.fp.geschaetzt ? " (Zeit teils geschätzt)" : ""}</small>` : "");
-        return u + w + `<tr><td>${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))}</td><td style="white-space:normal">${mit}</td>` +
-          `<td>${Math.round(x.km).toLocaleString("de-AT")}</td><td style="white-space:normal">${datum(x.ab)} →<br>${datum(x.an)}</td></tr>`;
-      }).join("") + `</tbody></table>`;
+        return u + w + `<tr class="fahrt"><td><b>${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))}</b>${zeit2(x.ab, x.an)}</td><td style="white-space:normal">${mit}</td>` +
+          `<td class="r">${Math.round(x.km).toLocaleString("de-AT")}</td><td class="r">${zeitText(x.an - x.ab)}</td><td class="r">${euro(x.eur)}</td></tr>`;
+      }).join("") + `</tbody></table></div>`;
     $("aufschluesselung").innerHTML = aufschluesselung(pfadKanten);
   } else {
     kon.textContent = `Kein Weg von ${code(startI)} nach ${code(zielI)}`;
@@ -2273,6 +2347,64 @@ function urlEinstellungenAnwenden() {     // einmal nach dem ersten Laden
   });
   aktualisiereSichtbarkeit(); zeigeFahrplanInfo(); zeigeSperrListe();
 }
+
+// ------------------------------------------------ Startbildschirm und Tour ---
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+function zeigeIntro() { $("intro").style.display = "flex"; $("introDijkstra").style.display = "none"; $("introNie").checked = lsGet("dijkIntroNie") === "1"; }
+function schliesseIntro(wahl) {
+  $("intro").style.display = "none";
+  lsSet("dijkIntroNie", $("introNie").checked ? "1" : "0");
+  if (wahl === "reisen") { setzeProfil("reisen"); $("start").value = "SZG"; $("ziel").value = "ROM"; $("kriterium").value = "zeit"; }
+  else if (wahl === "fracht") { if (PROFIL !== "fracht") setzeProfil("fracht"); $("start").value = "SHA"; $("ziel").value = "WIE"; $("kriterium").value = "kosten"; $("menge").value = 20; }
+  berechne(true, true);
+  if (lsGet("dijkTourFertig") !== "1") setTimeout(starteTour, 600);
+}
+document.querySelectorAll("[data-intro]").forEach(b => b.onclick = () => {
+  if (b.dataset.intro === "dijkstra") { $("introDijkstra").style.display = "block"; $("introDijkstra").scrollIntoView({ block: "nearest" }); return; }
+  schliesseIntro(b.dataset.intro);
+});
+$("intro").addEventListener("click", e => { if (e.target.id === "intro") schliesseIntro(null); });
+$("hilfeKnopf").onclick = () => { lsSet("dijkTourFertig", "0"); zeigeIntro(); };
+const TOUR = [
+  ["#start", "Hier gibst du ein, <b>wo es losgeht</b> – Stadtname oder Kürzel, z. B. „Salzburg“ oder „SZG“. Beim Tippen kommen Vorschläge."],
+  ["#ziel", "Und hier, <b>wohin</b> es gehen soll."],
+  ["#profil", "Hier wählst du: <b>Ware verschicken</b> oder <b>selbst reisen</b>."],
+  ["#menge", "Wie viel? Bei Fracht in <b>Tonnen</b> (0,1 = 100 kg), bei Reisen die Anzahl <b>Personen</b>."],
+  ["#kriterium", "Was ist dir wichtig? <b>Billig, schnell, wenig CO₂</b> oder kürzeste Strecke. Je nachdem findet Dijkstra einen anderen Weg."],
+  ["#berechnen", "Klick hier – der Computer sucht. Auf der Karte siehst du live, <b>wie Dijkstra Ort für Ort prüft</b>. Mit „⚡ Sofort berechnen“ geht es ohne Animation."],
+  ["#map", "Die Karte: <span style='color:#ffb74d'>orange</span> = wird gerade geprüft, <span style='color:#ffe082'>gelb</span> = entdeckt, <span style='color:#9cbcff'>blau</span> = fertig, <span style='color:#7ee2a8'>grün</span> = bester Weg. Mausrad = zoomen, Klick auf einen Ort = Details."],
+  ["#reise", "Das Ergebnis: Dauer (optimistisch und realistisch), Preis, CO₂ und der Reiseverlauf. <b>▶ Fahrt abspielen</b> zeigt die Reise als Animation. Die kleinen <i class='tip' style='pointer-events:none'>i</i> erklären Fachbegriffe."],
+];
+let tourNr = -1;
+function starteTour() { tourNr = 0; zeigeTourSchritt(); }
+function beendeTour() {
+  document.querySelectorAll(".tour-ziel").forEach(el => el.classList.remove("tour-ziel"));
+  $("tourBlase").style.display = "none"; tourNr = -1; lsSet("dijkTourFertig", "1");
+}
+function zeigeTourSchritt() {
+  document.querySelectorAll(".tour-ziel").forEach(el => el.classList.remove("tour-ziel"));
+  if (tourNr < 0 || tourNr >= TOUR.length) { beendeTour(); return; }
+  const [sel, text] = TOUR[tourNr], el = document.querySelector(sel);
+  if (!el) { tourNr++; zeigeTourSchritt(); return; }
+  if (innerWidth <= 820 && sel !== "#map") $("panel").classList.add("offen");
+  el.scrollIntoView({ block: "center", behavior: "smooth" });
+  el.classList.add("tour-ziel");
+  const b = $("tourBlase");
+  b.innerHTML = `<div class="nr">Tour ${tourNr + 1} von ${TOUR.length}</div>${text}<div class="row"><button id="tourAus">Überspringen</button>` +
+    `<button id="tourWeiter" class="primary">${tourNr === TOUR.length - 1 ? "Fertig" : "Weiter →"}</button></div>`;
+  b.style.display = "block";
+  setTimeout(() => {      // Blase neben das Element setzen (nach dem Scrollen)
+    const r = el.getBoundingClientRect(), bw = b.offsetWidth, bh = b.offsetHeight;
+    let x = sel === "#map" ? r.left + r.width / 2 - bw / 2 : r.left - bw - 16, y = sel === "#map" ? r.top + 90 : r.top + r.height / 2 - bh / 2;
+    if (x < 8) { x = Math.min(innerWidth - bw - 8, Math.max(8, r.left)); y = r.bottom + 10; if (y + bh > innerHeight - 8) y = r.top - bh - 10; }
+    b.style.left = Math.max(8, x) + "px"; b.style.top = Math.max(8, Math.min(innerHeight - bh - 8, y)) + "px";
+  }, 350);
+  $("tourAus").onclick = beendeTour;
+  $("tourWeiter").onclick = () => { tourNr++; zeigeTourSchritt(); };
+}
+// Erster Aufruf: Startbildschirm (nicht bei geteilten Links mit Route)
+if (!URLP.has("von") && lsGet("dijkIntroNie") !== "1") zeigeIntro();
 
 // ------------------------------------------------------- Handy-Schublade ---
 $("griff").onclick = () => { $("panel").classList.toggle("offen"); setTimeout(() => map.invalidateSize(), 300); };
