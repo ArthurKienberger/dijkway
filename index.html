@@ -151,6 +151,31 @@
   .kopf { display: flex; align-items: center; gap: 6px; }
   .kopf h1 { flex: 1; }
   #griff { display: none; }
+  /* ---------- Farbwelt: Dunkelblau aus dem Logo ---------- */
+  body { --akzent: #163a63; --akzent-hell: #eaf0f8; --akzent-hover: #1f4b7e; }
+  body.dunkel { --akzent: #8fb6ea; --akzent-hell: #1e2a3b; --akzent-hover: #a9c7f0; }
+  button.primary, body.dunkel button.primary { background: var(--akzent) !important; border-color: var(--akzent) !important; color: #fff !important; box-shadow: 0 1px 2px rgba(16,24,40,.2); }
+  body.dunkel button.primary { color: #0f1722 !important; }
+  button.primary:hover { background: var(--akzent-hover) !important; filter: none; }
+  .tabs button.an { background: var(--akzent-hell) !important; color: var(--akzent) !important; }
+  .tabs button .neu, .punkt.ok { background: var(--akzent); }
+  .routeLinie { filter: drop-shadow(0 1px 1.5px rgba(16,24,40,.45)); }
+  #konsole { color: var(--text) !important; background: #f4f6f9 !important; font: 600 13.5px/1.45 "JetBrains Mono", Consolas, monospace !important;
+             border: 1px solid var(--linie); border-radius: 8px !important; padding: 9px 11px !important; }
+  body.dunkel #konsole { background: #20262f !important; }
+  #konsole.keinweg { color: #b42318 !important; background: #fef3f2 !important; border-color: #fecdca; }
+  #statusBalken { background: var(--akzent) !important; }
+  /* Abspiel-Leiste */
+  .spieler { display: flex !important; gap: 6px; align-items: center; }
+  .spieler button.ikon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; color: #344054; flex: none; }
+  .spieler #sPlay { flex: 1; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; }
+  body.dunkel .spieler button.ikon { color: #d5dae2; }
+  #sRegler { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; outline: none; margin: 14px 0 6px !important; cursor: pointer;
+             background: linear-gradient(to right, var(--akzent) var(--p, 0%), #dfe4ec var(--p, 0%)); accent-color: auto; }
+  #sRegler::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--akzent); box-shadow: 0 1px 3px rgba(16,24,40,.25); }
+  #sRegler::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--akzent); }
+  .jetzt { border-left-color: var(--akzent) !important; background: var(--akzent-hell) !important; }
+  #modi .modus:has(input:checked) { font-weight: 500; }
   .jetzt { background: #f3f7fc; border-left: 4px solid #3d7ff0; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.45; margin: 4px 0 10px; min-height: 64px; }
   body.dunkel .jetzt { background: #1c2533; }
   .spieler { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; }
@@ -433,14 +458,14 @@
       <h2>So sucht Dijkstra</h2>
       <div id="jetzt" class="jetzt">Noch keine Suche – im Reiter „Planen“ auf „Route berechnen“ klicken.</div>
       <div class="spieler">
-        <button id="sZurueck" title="Einen Schritt zurück (Pfeil links)">‹ Zurück</button>
-        <button id="sPlay" class="primary">▶ Abspielen</button>
-        <button id="sWeiter" title="Einen Schritt vor (Pfeil rechts)">Vor ›</button>
-        <button id="sEnde" title="Direkt zum Ergebnis">Zum Ergebnis »</button>
+        <button id="sAnfang" class="ikon" title="Von vorne"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14M18 6l-8 6 8 6z" fill="currentColor"/></svg></button>
+        <button id="sZurueck" class="ikon" title="Einen Schritt zurück (Pfeil links)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button id="sPlay" class="primary"></button>
+        <button id="sWeiter" class="ikon" title="Einen Schritt vor (Pfeil rechts)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button id="sEnde" class="ikon" title="Direkt zum Ergebnis"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14M6 6l8 6-8 6z" fill="currentColor"/></svg></button>
       </div>
       <input type="range" id="sRegler" min="0" max="0" value="0" title="Zu einem Schritt springen">
-      <div class="row" style="justify-content:space-between;margin-top:2px"><span id="schrittNr" class="hint" style="margin:0"></span>
-        <button class="klein" id="sAnfang" title="Zum Anfang">Von vorne</button></div>
+      <div id="schrittNr" class="hint" style="margin:0;text-align:right"></div>
       <div class="block"><div class="titel">Tempo</div>
         <div class="seg" id="tempoSeg">
           <button type="button" data-t="langsam">Langsam<small>jede Prüfung</small></button>
@@ -1693,8 +1718,7 @@ function zeichneRoute(letzter) {
   const dunkel = document.body.classList.contains("dunkel");
   for (const st of stuecke) {
     const segs = segmente(st.pts);
-    L.polyline(segs, { renderer: routeRenderer, interactive: false, color: dunkel ? "#11151b" : "#ffffff", weight: 11, opacity: .95, lineJoin: "round", lineCap: "round" }).addTo(routeGruppe);
-    L.polyline(segs, { renderer: routeRenderer, interactive: false, color: MODI[st.modus].farbe, weight: 6, opacity: 1, lineJoin: "round", lineCap: "round",
+    L.polyline(segs, { renderer: routeRenderer, interactive: false, color: MODI[st.modus].farbe, weight: 5, opacity: 1, lineJoin: "round", lineCap: "round", className: "routeLinie",
                        dashArray: st.modus === "Luft" ? "10 8" : null }).addTo(routeGruppe);
   }
 }
@@ -1799,6 +1823,7 @@ function panel(st, letzter) {
   $("schrittNr").textContent = `Schritt ${sIdx + 1} von ${schritte.length}`;
   $("jetzt").innerHTML = einfachText(sIdx);
   $("sRegler").max = Math.max(0, schritte.length - 1); $("sRegler").value = sIdx;
+  $("sRegler").style.setProperty("--p", (schritte.length > 1 ? sIdx / (schritte.length - 1) * 100 : 0) + "%");
   $("dKopf").textContent = `d (${einheit()})`;
   const von = Math.max(0, sIdx - 100);
   let html = von > 0 ? `<div>… ${von} frühere Schritte</div>` : "";
@@ -2313,8 +2338,11 @@ function stoppe() {
   if (timer) { clearTimeout(timer); timer = null; }
   wegLinie.remove();
   $("status").classList.remove("laeuft");
-  $("sPlay").textContent = "▶ Abspielen";
+  setzePlay(false);
   if (lief && schritte.length) zeichne();
+}
+function setzePlay(laeuft) {
+  $("sPlay").innerHTML = laeuft ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg> Pause` : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg> Abspielen`;
 }
 const TEMPO = {   // Pause je Bild (ms), Ziel-Laufzeit der ganzen Suche (ms), jede Kanten-Pruefung zeigen?
   langsam: { pause: 420, dauer: Infinity, pruefen: true },
@@ -2335,7 +2363,7 @@ function abspielen() {
   if (timer) { stoppe(); return; }
   $("status").classList.add("laeuft");
   if (sIdx >= schritte.length - 1) sIdx = 0;
-  $("sPlay").textContent = "⏸ Pause";
+  setzePlay(true);
   zeichne();
   timer = setTimeout(tick, tempo === "langsam" ? 400 : 100);
 }
@@ -2380,6 +2408,7 @@ $("sZurueck").onclick = () => gehe(sIdx - 1);
 $("sWeiter").onclick = () => gehe(sIdx + 1);
 $("sEnde").onclick = () => gehe(schritte.length - 1);
 $("sPlay").onclick = abspielen;
+setzePlay(false);
 $("sRegler").oninput = e => gehe(+e.target.value);
 document.querySelectorAll("#tempoSeg button").forEach(b => b.onclick = () => setzeTempo(b.dataset.t));
 setzeTempo(tempo);
