@@ -153,8 +153,8 @@
   /* Erklaerungen (i) */
   .tip { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #e3ecfa; color: #1d4f9c;
          font: 700 11px/1 "Segoe UI", sans-serif; cursor: help; position: relative; vertical-align: 1px; margin-left: 3px; font-style: normal; text-transform: none; letter-spacing: 0; }
-  .tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; z-index: 3000; bottom: 135%; right: -12px; width: 260px; background: #263043; color: #fff;
-         font: 400 12.5px/1.4 "Segoe UI", sans-serif; padding: 8px 10px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.3); white-space: normal; text-align: left; }
+  #tipBox { position: fixed; z-index: 6000; max-width: 270px; background: #263043; color: #fff; font: 400 12.5px/1.4 "Segoe UI", sans-serif;
+            padding: 8px 10px; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.3); pointer-events: none; display: none; }
   body.dunkel .tip { background: #2a3b57; color: #bcd4ff; }
   /* Startbildschirm */
   #intro { position: fixed; inset: 0; z-index: 5000; background: rgba(10,37,64,.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
@@ -242,7 +242,7 @@
   </div>
   <label class="chk klein-text"><input type="checkbox" id="introNie"> Diesen Startbildschirm nicht mehr zeigen (❓ oben rechts öffnet ihn wieder)</label>
 </div></div>
-<div id="tourBlase" style="display:none"></div>
+<div id="tourBlase" style="display:none"></div><div id="tipBox"></div>
 <div id="app">
   <div id="map"><div id="banner"></div><div id="status"><div id="statusText"></div><div class="balken"><div id="statusBalken"></div></div></div></div>
   <aside id="panel">
@@ -289,6 +289,7 @@
       <label class="chk" style="margin-top:4px"><input type="checkbox" id="optUmschlag" checked> Umschlag beim Wechsel des Verkehrsmittels (Hafen, Flughafen, Terminal)<i class="tip" tabindex="0" data-tip="Umschlag = die Ware wird umgeladen, z. B. vom Schiff auf den Zug. Das kostet Zeit und Geld (Kran, Lager, Zoll). Bei Reisen heißt das Umsteigen.">i</i></label>
       <label class="chk nurFracht"><input type="checkbox" id="optMaxDauer" checked> Höchstdauer der Ware einhalten<i class="tip" tabindex="0" data-tip="Manche Waren verderben, z. B. Blumen oder frisches Obst. Wege, die länger dauern als erlaubt, werden dann nicht genommen.">i</i></label>
       <label class="chk nurFracht"><input type="checkbox" id="optFahrplan"> Echte Fahr- und Flugpläne verwenden (Schiff, Flugzeug, China-Züge nur nach Plan)<i class="tip" tabindex="0" data-tip="Dann fahren Schiffe, Flugzeuge und China-Züge nur zu echten Abfahrtszeiten echter Linien (Quellen in fahrplaene.txt). Wartezeit auf die nächste Abfahrt wird mitgerechnet.">i</i></label>
+      <label class="chk" id="hybridZeile"><input type="checkbox" id="optHybrid" checked> Fahrpläne bevorzugen – Lücken mit geschätzten Verbindungen füllen<i class="tip" tabindex="0" data-tip="Wo es echte Linien gibt, werden sie genutzt. Wo keine echte Schiffs- oder Fluglinie bekannt ist, nimmt DijkWay eine geschätzte Verbindung (Schiff ca. 1× pro Woche, Flug täglich) – so ist jede Stadt erreichbar. Solche Abschnitte sind als „geschätzt“ markiert.">i</i></label>
       <div class="zeile"><span>Abfahrt am</span><input type="datetime-local" id="abfahrt"></div>
       <div id="fahrplanInfo" class="hint" style="margin-top:-2px"></div>
       <label class="chk" style="margin-top:4px"><input type="checkbox" id="optSofort"> ⚡ Sofort berechnen (ohne grafische Suche)<i class="tip" tabindex="0" data-tip="Normalerweise siehst du Schritt für Schritt, wie Dijkstra sucht. Mit Häkchen kommt gleich das Ergebnis.">i</i></label>
@@ -418,7 +419,7 @@ function kNutzbar(e) {
     if (l.bus ? !CFG.aktiv.Bus : !CFG.aktiv[e.modus]) return false;
   } else {
     if (!CFG.aktiv[e.modus]) return false;
-    if (CFG.fahrplan && (e.modus === "See" || e.modus === "Luft")) return false;
+    if (CFG.fahrplan && !CFG.hybrid && (e.modus === "See" || e.modus === "Luft")) return false;
     if (CFG.fahrplan && e.modus === "Bahn" && (CFG.nurFahrplanBahn || CFG.bahnGrenzKeys.has(e.sperrKey))) return false;
     if (CFG.fahrplan && e.faehre && CFG.roroPaare.has(kOrtPaar(e.a, e.b))) return false;
   }
@@ -446,7 +447,9 @@ function kWartezeit(t, deps) {   // Stunden bis zur naechsten Abfahrt
 function kKosten(e, m, t) {
   const art = e.fp && KG.linien[e.fp.li].bus ? "Bus" : e.modus, M = CFG.modi[art], mult = CFG.mult[e.modus] || {};
   const u = kUmschlagFuer(m, e);
-  const warten = e.fp ? kWartezeit(t + (u ? u.h : 0), e.fp.deps) : 0;
+  // Fahrplaene bevorzugen: geschaetzte Schiffs-/Flugverbindung ohne echte Linie -> angenommene Wartezeit (Schiff 1x/Woche, Flug 1x/Tag im Mittel)
+  const geschaetzt = CFG.fahrplan && CFG.hybrid && !e.fp && (e.modus === "See" || e.modus === "Luft") && kZustandFuerKante(e) !== m;
+  const warten = e.fp ? kWartezeit(t + (u ? u.h : 0), e.fp.deps) : geschaetzt ? (e.modus === "See" ? 84 : 12) : 0;
   const fahrt = e.fp ? e.fp.dauer : e.km / M.v;
   const T = CFG.tarif[art];
   // Fahrt: abgerechnete Menge (Kleinmengen-Tarif) bzw. Ticketpreis je Person
@@ -962,7 +965,7 @@ function baueCfg() {
     aktiv: { ...aktiv }, verboten: (w.verboten || []).slice(), fahrplan: fahrplanAn(), umschlag: $("optUmschlag").checked,
     startH, maxH: $("optMaxDauer").checked && w.maxTage ? w.maxTage * 24 : Infinity, zeitwert: w.zeitwert, mult: w.mult || {},
     umschlagFaktor: w.umschlag ?? 1, modi, gesperrt: new Set(gesperrt), gesperrteOrte: new Set(gesperrteOrte),
-    bahnGrenzKeys, roroPaare, nurFahrplanBahn: false, menge: menge(),
+    bahnGrenzKeys, roroPaare, nurFahrplanBahn: false, menge: menge(), hybrid: $("optHybrid").checked,
     tarif: Object.fromEntries(Object.keys(TARIF).map(m => [m, tarifFuer(m, menge())])),
     ...(PROFIL === "reisen" ? reiseCfg() : {}),
   };
@@ -1839,9 +1842,11 @@ function zeigeErgebnis(fertig = true) {
         const uName = PROFIL === "reisen" ? "Umsteigen" : vorher === MODI[x.modus].name ? "Umladen" : "Umschlag";
         const u = x.u ? `<tr class="umschlag"><td>⇄ ${uName} in ${esc(nameVon(x.von))}${erkl(PROFIL === "reisen" ? "umsteigen" : "umschlag")}${zeit2(x.start, x.start + x.u.h)}</td><td>${vorher} → ${MODI[x.modus].name}</td>` +
                         `<td class="r">–</td><td class="r">${zeitText(x.u.h)}</td><td class="r">${euro(x.u.eur)}</td></tr>` : "";
-        const w = x.warten > 0.01 ? `<tr class="warten"><td>⏳ Warten in ${esc(nameVon(x.von))}${erkl("warten")}${zeit2(x.ab - x.warten, x.ab)}</td><td>auf ${x.linie ? esc(x.linie) : "Abfahrt"}</td>` +
+        const w = x.warten > 0.01 ? `<tr class="warten"><td>⏳ Warten in ${esc(nameVon(x.von))}${erkl("warten")}${zeit2(x.ab - x.warten, x.ab)}</td><td>auf ${x.linie ? esc(x.linie) : CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft") ? "geschätzte Abfahrt" : "Abfahrt"}</td>` +
                         `<td class="r">–</td><td class="r">${zeitText(x.warten)}</td><td class="r">–</td></tr>` : "";
+        const geschaetzt = !x.fp && CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft");
         const mit = `<span class="etappe-modus" style="background:${MODI[x.modus].farbe}">${linienArt(x.modus, x.fp)}</span>` +
+                    (geschaetzt ? `<br><small style="color:#b26a00">geschätzt – keine echte Linie bekannt</small>` : "") +
                     (x.fp ? `<br><small>${esc(x.linie)} · ${esc(x.fp.name)}${x.fp.geschaetzt ? " (Zeit teils geschätzt)" : ""}</small>` : "");
         return u + w + `<tr class="fahrt"><td><b>${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))}</b>${zeit2(x.ab, x.an)}</td><td style="white-space:normal">${mit}</td>` +
           `<td class="r">${Math.round(x.km).toLocaleString("de-AT")}</td><td class="r">${zeitText(x.an - x.ab)}</td><td class="r">${euro(x.eur)}</td></tr>`;
@@ -1852,9 +1857,23 @@ function zeigeErgebnis(fertig = true) {
     kon.classList.add("keinweg");
     const st = zustand(schritte.length - 1);
     const erreichbar = st.fertig.reduce((a, b) => a + b, 0);
-    $("namen").textContent = `${nameVon(zielI)} ist von ${nameVon(startI)} aus mit den gewählten Verkehrsmitteln nicht erreichbar. ` +
-      `Dijkstra hat alle ${erreichbar} erreichbaren Orte abgesucht. Tipp: Schiff oder Flugzeug zulassen.`;
-    $("laenge").textContent = "";
+    const zk = knoten[zielI], netze = [...(zk.netze || [])].map(m => MODI[m].name);
+    const echteLinie = kanten.some(e => e.fp && (e.a === zielI || e.b === zielI));
+    let grund = `Dijkstra hat alle ${erreichbar} erreichbaren Orte abgesucht, ${nameVon(zielI)} war nicht dabei. `;
+    if (CFG.fahrplan && !CFG.hybrid && !echteLinie && !netze.includes(MODI["Straße"].name))
+      grund += `Grund: ${nameVon(zielI)} hat keine Straße und keine echte Schiffs-/Fluglinie im Fahrplan.`;
+    else if (CFG.fahrplan && !CFG.hybrid) grund += `Grund: Mit „nur echten Fahrplänen“ gibt es keine durchgehende Verbindung (Inseln und kleine Häfen haben oft keine bekannte Linie).`;
+    else grund += `Grund: Mit den gewählten Verkehrsmitteln (oder wegen Sperrungen) gibt es keine Verbindung. ${nameVon(zielI)} hat: ${netze.join(", ") || "keine Verbindungen"}.`;
+    $("namen").textContent = grund;
+    const knopf = CFG.fahrplan && !CFG.hybrid ? ["hybrid", "Lücken mit geschätzten Verbindungen füllen"]
+      : CFG.fahrplan && PROFIL !== "reisen" ? ["ohneFp", "Ohne Fahrpläne berechnen"] : ["alle", "Alle Verkehrsmittel erlauben"];
+    $("laenge").innerHTML = `<div class="row" style="margin-top:6px"><button class="primary" id="keinWegKnopf">${knopf[1]}</button></div>`;
+    $("keinWegKnopf").onclick = () => {
+      if (knopf[0] === "hybrid") $("optHybrid").checked = true;
+      else if (knopf[0] === "ohneFp") { $("optFahrplan").checked = false; aktualisiereSichtbarkeit(); zeigeFahrplanInfo(); }
+      else { MODUS_NAMEN.forEach(m => aktiv[m] = true); baueModusAuswahl(); aktualisiereSichtbarkeit(); }
+      berechne(false, false);
+    };
   }
 }
 
@@ -1873,7 +1892,13 @@ function findeStadt(text) {
 function setzeFeld(feld, i) { $(feld).value = `${code(i)} – ${nameVon(i)}`; $(feld).classList.remove("fehler"); }
 
 let rechenNr = 0;
+let gestartet = false;     // erst rechnen, wenn jemand aktiv auf "Route berechnen" drueckt
+function warteAufStart() {
+  $("konsole").textContent = "▶ Start und Ziel wählen, dann auf „Route berechnen“ klicken.";
+  $("konsole").className = "sucht";
+}
 async function berechne(zoomen = true, animieren = true) {
+  if (!gestartet) { warteAufStart(); return; }
   stoppe();
   const s = findeStadt($("start").value), z = findeStadt($("ziel").value);
   $("start").classList.toggle("fehler", s === null);
@@ -2173,6 +2198,7 @@ function zeigeFahrplanInfo() {
 $("optFahrplan").onchange = () => { aktualisiereSichtbarkeit(); zeigeFahrplanInfo(); berechne(false, false); };
 $("abfahrt").onchange = () => berechne(false, false);
 $("optMaxDauer").onchange = () => berechne(false, false);
+$("optHybrid").onchange = () => berechne(false, false);
 
 // ---------------------------------------------------------------- Dateien ---
 function uebernimm(text, name, fpText = fahrplanText) {
@@ -2214,9 +2240,9 @@ function aktualisiereInfo() {
     " · " + MODUS_NAMEN.filter(m => n[m]).map(m => `${n[m] / 2} ${m}`).join(" · ") + (nFp ? ` · ${linien.length} Fahrplan-Linien` : "");
 }
 
-$("berechnen").onclick = () => berechne();
+$("berechnen").onclick = () => { gestartet = true; berechne(); };
 ["start", "ziel"].forEach(f => $(f).addEventListener("change", () => berechne()));
-["start", "ziel"].forEach(f => $(f).addEventListener("keydown", e => { if (e.key === "Enter") berechne(); }));
+["start", "ziel"].forEach(f => $(f).addEventListener("keydown", e => { if (e.key === "Enter") { gestartet = true; berechne(); } }));
 ["start", "ziel"].forEach(f => $(f).addEventListener("focus", e => e.target.select()));
 $("kriterium").onchange = () => berechne();
 $("optUmschlag").onchange = () => berechne(false, false);
@@ -2357,7 +2383,7 @@ function schliesseIntro(wahl) {
   lsSet("dijkIntroNie", $("introNie").checked ? "1" : "0");
   if (wahl === "reisen") { setzeProfil("reisen"); $("start").value = "SZG"; $("ziel").value = "ROM"; $("kriterium").value = "zeit"; }
   else if (wahl === "fracht") { if (PROFIL !== "fracht") setzeProfil("fracht"); $("start").value = "SHA"; $("ziel").value = "WIE"; $("kriterium").value = "kosten"; $("menge").value = 20; }
-  berechne(true, true);
+  if (gestartet) berechne(true, true); else { setzeFeld("start", findeStadt($("start").value)); setzeFeld("ziel", findeStadt($("ziel").value)); warteAufStart(); }
   if (lsGet("dijkTourFertig") !== "1") setTimeout(starteTour, 600);
 }
 document.querySelectorAll("[data-intro]").forEach(b => b.onclick = () => {
@@ -2405,6 +2431,22 @@ function zeigeTourSchritt() {
 }
 // Erster Aufruf: Startbildschirm (nicht bei geteilten Links mit Route)
 if (!URLP.has("von") && lsGet("dijkIntroNie") !== "1") zeigeIntro();
+
+// Erklaer-Blasen: immer ganz im sichtbaren Bereich (nicht von Tabellen oder Rand abgeschnitten)
+function zeigeTip(el) {
+  const b = $("tipBox"), r = el.getBoundingClientRect();
+  b.textContent = el.dataset.tip; b.style.display = "block";
+  const w = b.offsetWidth, h = b.offsetHeight;
+  let x = r.left + r.width / 2 - w / 2, y = r.top - h - 8;
+  if (y < 6) y = r.bottom + 8;
+  b.style.left = Math.max(6, Math.min(innerWidth - w - 6, x)) + "px"; b.style.top = Math.min(innerHeight - h - 6, y) + "px";
+}
+const versteckeTip = () => $("tipBox").style.display = "none";
+document.addEventListener("mouseover", e => { const t = e.target.closest?.(".tip"); if (t && t.dataset.tip) zeigeTip(t); });
+document.addEventListener("mouseout", e => { if (e.target.closest?.(".tip")) versteckeTip(); });
+document.addEventListener("focusin", e => { if (e.target.classList?.contains("tip")) zeigeTip(e.target); });
+document.addEventListener("focusout", versteckeTip);
+document.addEventListener("scroll", versteckeTip, true);
 
 // ------------------------------------------------------- Handy-Schublade ---
 $("griff").onclick = () => { $("panel").classList.toggle("offen"); setTimeout(() => map.invalidateSize(), 300); };
