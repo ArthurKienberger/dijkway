@@ -783,3 +783,377 @@ TRT: 6.25
 [R06-R] ROLA Trento–Wörgl | Rail Cargo Operator Austria (ÖBB) | Fähre | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 20:50 | Quelle: https://www.railcargo.com/de/dam/jcr:a984064f-3c6e-4bef-8ea9-123a0785b434/rola-woergl-trento-de-2026.pdf (gültig ab 14.12.2025; Sa 10:50)
 TRT: 0
 INN: 5.67
+
+
+# ============================================================ ERGÄNZUNG 18.12.2026 (Evergreen, Eimskip, FESCO)
+# Neue Seelinien (recherchiert 18.12.2026)
+# Format wie fahrplaene.txt: Versatz in TAGEN ab erstem Hafen. Werte aus Evergreen-Fahrplänen = Median über alle gelisteten Abfahrten.
+# Nicht im Netz (fracht.txt) vorhandene Häfen wurden weggelassen; jeweils als Kommentar vermerkt.
+# Panamakanal-Durchfahrt ("PANAMA CANAL") ist kein Hafen und wurde nicht übernommen.
+
+# ===================== Evergreen / ShipmentLink =====================
+
+[AEF2] Asia-East Africa Service 2 | Evergreen | See | wöchentlich | Route: Indischer Ozean | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/AEF2_W.txt (Stand 18.12.2026)
+# Nansha = Guangzhou (CAN); Shanghai und Ningbo werden abwechselnd angelaufen
+TAO: 0
+SHA: 2
+NGB: 3
+CAN: 6
+PKG: 13
+DAR: 29
+
+[AEF3] Asia-East Africa Service 3 | Evergreen | See | wöchentlich, Abfahrt Sa | Route: Indischer Ozean | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/AEF3_W.txt (Stand 18.12.2026; nur 4 Abfahrten gelistet)
+TAO: 0
+NGB: 2.5
+CAN: 6
+PKG: 12
+MBA: 25
+
+[AEF4] Asia-East Africa Service 4 (Indien–Ostafrika) | Evergreen | See | wöchentlich, Abfahrt Do | Route: Indischer Ozean | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/AEF4_W.txt (Stand 18.12.2026)
+# Nhava Sheva = Mumbai (BOM)
+BOM: 0
+MUD: 3
+MBA: 17
+DAR: 24
+
+[AEF5] Asia-East Africa Service 5 | Evergreen | See | wöchentlich, Abfahrt Do | Route: Indischer Ozean | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/AEF5_W.txt (Stand 18.12.2026)
+SHA: 0
+NGB: 3
+CAN: 7
+PKG: 13
+DAR: 25.5
+MPM: 30.5
+
+[CEN] North China – US Southwest Coast Express (westwärts) | Evergreen | See | wöchentlich, Abfahrt So | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/CEN_W.txt (Stand 18.12.2026)
+# Xingang = Tianjin (TSN)
+LGB: 0
+YPR: 8
+TSN: 27.5
+TAO: 30.5
+SHA: 34.5
+
+[CPS] China – South US West Coast Service (ostwärts) | Evergreen | See | wöchentlich, Abfahrt Mi | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/CPS_E.txt (Stand 18.12.2026)
+TSN: 0
+TAO: 3
+SHA: 5
+NGB: 7
+LAX: 22
+OAK: 31
+
+[CPS-W] China – South US West Coast Service (westwärts) | Evergreen | See | wöchentlich, Abfahrt Di | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/CPS_W.txt (Stand 18.12.2026)
+LAX: 0
+OAK: 9
+TSN: 27
+TAO: 30
+SHA: 32
+NGB: 34
+
+[ESA3] Far East – South America East Coast Service 3 | Evergreen | See | wöchentlich | Route: Kap | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/ESA3_W.txt (Stand 18.12.2026)
+# Shekou = Shenzhen (SZX); weggelassen: Itapoá, Navegantes (nicht im Netz)
+TAO: 0
+SHA: 2.5
+NGB: 4
+SZX: 8
+SIN: 14
+RIO: 42
+SSZ: 43.5
+PNG: 46
+
+[GME] Gulf of Mexico Express (ostwärts) | Evergreen | See | wöchentlich | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/GME_E.txt (Stand 18.12.2026)
+# Yantian = Shenzhen (SZX)
+SHA: 0
+NGB: 2
+XMN: 4
+SZX: 6
+HOU: 33
+MOB: 37
+TPA: 39
+
+[GME-W] Gulf of Mexico Express (westwärts) | Evergreen | See | wöchentlich, Abfahrt So | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/GME_W.txt (Stand 18.12.2026)
+HOU: 0
+MOB: 4
+TPA: 6
+SHA: 36
+NGB: 38
+XMN: 40.5
+SZX: 42
+
+[HTW] Asia – US Southwest Coast Express (ostwärts) | Evergreen | See | wöchentlich, Abfahrt Mi | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/HTW_E.txt (Stand 18.12.2026)
+# Cai Mep = Ho-Chi-Minh-Stadt (SGN), Taipei (Hafen) = TPE
+LCB: 0
+SGN: 3
+TPE: 7
+KHH: 9
+SZX: 12
+LAX: 28
+OAK: 34
+
+[HTW-W] Asia – US Southwest Coast Express (westwärts) | Evergreen | See | wöchentlich | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/HTW_W.txt (Stand 18.12.2026)
+LAX: 0
+OAK: 6
+KHH: 22
+LCB: 31.5
+SGN: 34
+TPE: 38
+SZX: 43
+
+[NUE2] North Asia – US East Coast Service 2 (westwärts) | Evergreen | See | wöchentlich | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NUE2_W.txt (Stand 18.12.2026)
+NYC: 0
+ORF: 4
+SAV: 8
+TSN: 38
+TAO: 39
+NGB: 41.5
+SHA: 43.5
+PUS: 46.5
+
+[PEX3] Pacific Express 3 (US Golf/Florida – Asien) | Evergreen / Ocean Alliance | See | wöchentlich, Abfahrt Mi | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/PEX3_W.txt (Stand 18.12.2026)
+HOU: 0
+MOB: 4
+MIA: 7
+SIN: 45
+SGN: 49
+SZX: 53
+NGB: 56
+SHA: 59
+PUS: 62
+
+[PNW1] North Pacific West Coast 1 (westwärts) | Evergreen | See | wöchentlich, Abfahrt Do | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/PNW1_W.txt (Stand 18.12.2026)
+YVR: 0
+SEA: 4
+KHH: 21
+HKG: 23
+SZX: 24
+
+[SEA] Southeast Asia – US Southwest Coast (westwärts) | Evergreen | See | wöchentlich | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/SEA_W.txt (Stand 18.12.2026)
+LGB: 0
+LCB: 29
+SGN: 32
+HPH: 36
+XMN: 39
+NGB: 41
+
+[WSA2] Asia – South America West Coast 2 (westwärts) | Evergreen | See | wöchentlich, Abfahrt Do | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/WSA2_W.txt (Stand 18.12.2026)
+# Manzanillo = Mexiko (ZLO)
+LZC: 0
+PQZ: 3
+CLL: 10
+GYE: 13
+ZLO: 22
+KHH: 41
+SZX: 43
+HKG: 45
+NGB: 48
+SHA: 50
+
+[WSA3] Asia – South America West Coast 3 (westwärts) | Evergreen | See | wöchentlich | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/WSA3_W.txt (Stand 18.12.2026)
+# weggelassen: Chancay (Peru, nicht im Netz; erster Hafen, San Antonio 8 Tage später). Nansha = Guangzhou (CAN)
+SNN: 0
+ZLO: 13
+SHA: 34
+XMN: 37
+HKG: 44
+CAN: 45
+TAO: 50.5
+
+[WSA6] Asia – South America West Coast 6 (westwärts) | Evergreen | See | wöchentlich, Abfahrt Sa | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/WSA6_W.txt (Stand 18.12.2026)
+ESE: 0
+ZLO: 5
+LZC: 9
+PQZ: 13
+BUN: 17
+CLL: 22
+SNN: 27
+NGB: 54
+SHA: 57
+TAO: 59
+PUS: 62
+
+# ===================== Nordatlantik: Eimskip =====================
+# Versatz hier ab Abfahrt im ersten Hafen bis Ankunft (aus Reise DET-2649 bzw. HFS-2648).
+
+[EIM-RED] Eimskip Red Line (Grönland–Island–Färöer–Nordeuropa) | Eimskip / Royal Arctic Line (VSA) | See | wöchentlich, Abfahrt Fr | Quelle: https://www.eimskip.com/sailing-schedule/red-line/ (Stand 18.12.2026, Reise DET-2649)
+# weggelassen: Reyðarfjörður (Island, nicht im Netz; zwischen REK und FAE)
+GOH: 0
+REK: 3.8
+FAE: 7.5
+BRR: 9.9
+HLG: 12.1
+AAR: 13
+
+[EIM-RED-R] Eimskip Red Line (Rückweg Aarhus–Reykjavík–Nuuk) | Eimskip / Royal Arctic Line (VSA) | See | wöchentlich, Abfahrt Do | Quelle: https://www.eimskip.com/sailing-schedule/red-line/ (Stand 18.12.2026, Reise DET-2649)
+AAR: 0
+REK: 3.3
+GOH: 7.8
+
+[EIM-ORA] Eimskip Orange Line (Nordnorwegen–England, südwärts) | Eimskip | See | wöchentlich, Abfahrt Mo | Quelle: https://www.eimskip.com/sailing-schedule/orange-line/ (Stand 18.12.2026, Reise HFS-2648)
+# weggelassen: Båtsfjord (Start), Sortland, Velsen/IJmuiden (NL), Immingham (direkt neben Grimsby) – nicht im Netz. Grimsby nicht bei jeder Abfahrt.
+TOS: 0
+AES: 3
+GRY: 9
+
+[EIM-ORA-R] Eimskip Orange Line (England–Nordnorwegen, nordwärts) | Eimskip | See | wöchentlich, Abfahrt Do | Quelle: https://www.eimskip.com/sailing-schedule/orange-line/ (Stand 18.12.2026, Reise HFS-2648)
+GRY: 0
+AES: 3
+TOS: 7
+
+[EIM-YEL] Eimskip Yellow Line (Island–Färöer–England–Polen–Dänemark) | Eimskip | See | wöchentlich, Abfahrt Mi | Quelle: https://www.eimskip.com/sailing-schedule/yellow-line/ (Stand 18.12.2026, Reise PER-2649)
+# Immingham -> GRY (Grimsby, Nachbarhafen). Szczecin und Fredrikstad (FRK, 1.4 Tage nach Immingham) jeweils 14-täglich im Wechsel.
+REK: 0
+FAE: 1.7
+GRY: 4.1
+SZZ: 6.7
+AAR: 8.2
+
+[EIM-YEL-R] Eimskip Yellow Line (Rückweg Aarhus–Tórshavn–Reykjavík) | Eimskip | See | wöchentlich, Abfahrt Fr | Quelle: https://www.eimskip.com/sailing-schedule/yellow-line/ (Stand 18.12.2026, Reise PER-2649)
+# zeitweise zusätzlich Vestmannaeyjar (nicht im Netz)
+AAR: 0
+FAE: 2.1
+REK: 6.6
+
+[EIM-GRN] Eimskip Green Line (Island–Nordamerika) | Eimskip | See | wöchentlich, Abfahrt Di | Route: Atlantik | Quelle: https://www.eimskip.com/sailing-schedule/green-line/ (Stand 18.12.2026, Reise BAK-2649)
+# weggelassen: Argentia (Neufundland, nicht im Netz; 2.3 Tage nach Halifax)
+REK: 0
+PWM: 7.5
+YHZ: 10.4
+
+[EIM-GRN-R] Eimskip Green Line (Halifax–Reykjavík) | Eimskip | See | wöchentlich, Abfahrt So | Route: Atlantik | Quelle: https://www.eimskip.com/sailing-schedule/green-line/ (Stand 18.12.2026, Reise BAK-2649)
+YHZ: 0
+REK: 7.2
+
+[EIM-BLU] Eimskip Blue Line (Island–Rotterdam–England) | Eimskip | See | wöchentlich, Abfahrt Do | Quelle: https://www.eimskip.com/sailing-schedule/blue-line/ (Stand 18.12.2026, Reise HER-2649)
+# Teesport -> MIE (Middlesbrough). weggelassen: Grundartangi (bei Reykjavík)
+REK: 0
+ROT: 3
+MIE: 7
+
+[EIM-BLU-R] Eimskip Blue Line (Teesport–Reykjavík) | Eimskip | See | wöchentlich, Abfahrt Fr | Quelle: https://www.eimskip.com/sailing-schedule/blue-line/ (Stand 18.12.2026, Reise HER-2649)
+MIE: 0
+REK: 2.2
+
+[EIM-PUR] Eimskip Purple Line (Rotterdam–Ålesund–Färöer) | Eimskip | See | wöchentlich, Abfahrt Fr | Quelle: https://www.eimskip.com/sailing-schedule/purple-line/ (Stand 18.12.2026, Reise SKO-2650)
+# jede 2. Woche Fredrikstad (FRK) statt Ålesund
+ROT: 0
+AES: 2.2
+FAE: 3.5
+
+[EIM-PUR-R] Eimskip Purple Line (Tórshavn–Rotterdam) | Eimskip | See | wöchentlich, Abfahrt Di | Quelle: https://www.eimskip.com/sailing-schedule/purple-line/ (Stand 18.12.2026, Reise SKO-2650)
+FAE: 0
+ROT: 2.1
+
+# ===================== FESCO (Russland Fernost / Ostsee) =====================
+# FESCO veröffentlicht je Linie die Fahrzeit jedes Hafens bis Wladiwostok ("Schedule Destination ... N days"); daraus die Versätze.
+
+[FVDL] FESCO Vietnam Direct Line (= FCDL-1) | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/fvdl/ (Stand 18.12.2026; Wochentag nicht veröffentlicht)
+# Nansha = Guangzhou (CAN); Hinweg Wladiwostok -> Ho-Chi-Minh-Stadt ohne Fahrzeitangabe
+SGN: 0
+HPH: 2
+CAN: 5
+VVO: 10
+
+[FCDL-2] FESCO China Direct Line 2 (Nordchina–Wladiwostok) | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/fcdl/ (Stand 18.12.2026; Kapazität 3400 TEU/Woche über alle FCDL-Schleifen, Wochentag nicht veröffentlicht)
+# Xingang = Tianjin (TSN)
+TSN: 0
+DLC: 1
+RZO: 4
+LYG: 4.5 (geschätzt)
+VVO: 7
+
+[FCDL-3] FESCO China Direct Line 3 (Südchina–Wladiwostok) | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/fcdl/ (Stand 18.12.2026; Wochentag nicht veröffentlicht)
+# Yantian = Shenzhen (SZX)
+SZX: 0
+SWA: 1
+XMN: 2
+NGB: 5
+VVO: 8
+
+[FCDL-5] FESCO China Direct Line 5 (Shanghai-Shuttle) | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/fcdl/ (Stand 18.12.2026; Wochentag nicht veröffentlicht)
+SHA: 0
+VVO: 3
+
+[JTSL] FESCO Japan Trans-Siberian Line | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/jtsl/ (Stand 18.12.2026; Häufigkeit nicht veröffentlicht)
+# Toyama = Toyama-Shinko
+SDJ: 0
+YOK: 2
+NGO: 3
+UKB: 4
+TOA: 8
+VVO: 10
+
+[KSDL] FESCO Korea Soviet Direct Line | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/ksdl/ (Stand 18.12.2026; Häufigkeit nicht veröffentlicht)
+PUS: 0
+VVO: 2
+
+[FML] FESCO Magadan Line | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/fml/ ("depart once a week, transit time is from 4 to 6 days"; Stand 18.12.2026)
+# auch ab Wostotschny (Hafen bei Nachodka, NHK)
+VVO: 0
+GDX: 5
+
+[FML-R] FESCO Magadan Line (Rückweg) | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/fml/ (Stand 18.12.2026; Fahrzeit Magadan–Wladiwostok 4 Tage)
+GDX: 0
+VVO: 4
+
+[FPKL] FESCO Petropavlovsk-Kamchatskiy Line | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/fpkl/ ("depart once a week, transit time is 5 days"; Stand 18.12.2026)
+VVO: 0
+PKC: 5
+
+[FPKL-R] FESCO Petropavlovsk-Kamchatskiy Line (Rückweg) | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/fpkl/ (Stand 18.12.2026)
+PKC: 0
+VVO: 5
+
+[FBOL] FESCO Baltorient Line (Asien–Indien–St. Petersburg) | FESCO | See | wöchentlich | Quelle: https://www.fesco.ru/en/clients/container/line/fbol/ (Stand 18.12.2026; Häufigkeit nicht veröffentlicht – ggf. seltener)
+# Hinweg St. Petersburg -> Nhava Sheva (Mumbai) -> Qingdao ohne Fahrzeitangabe; Yantian = Shenzhen, Ho Chi Minh = SGN
+TAO: 0
+LYG: 1
+SHA: 2
+NGB: 3
+SZX: 5
+SGN: 14
+MUD: 17
+LED: 39
+
+[FSKL] FESCO Saint-Petersburg Kaliningrad Line | FESCO | See | 2 pro Woche | Quelle: https://www.fesco.ru/en/clients/container/line/fskl/ ("2 flights per week", 2 Tage; Stand 18.12.2026)
+LED: 0
+KGD: 2
+
+[FSKL-R] FESCO Kaliningrad Saint-Petersburg Line | FESCO | See | 2 pro Woche | Quelle: https://www.fesco.ru/en/clients/container/line/fskl/ (Stand 18.12.2026)
+KGD: 0
+LED: 2
+
+# Nicht aufgenommen: FESCO Korsakov Direct Line (FKDL, Wladiwostok–Korsakow 2 Tage, wöchentlich) – Korsakow nicht im Netz;
+#   FESCO Anadyr Direct Line (FADL) – nur Juni–Oktober, Anadyr nur als Flughafen im Netz.
+
+# ===================== Evergreen – Gegenrichtungen =====================
+
+[WSA6-O] Asia – South America West Coast 6 (ostwärts) | Evergreen | See | wöchentlich, Abfahrt Do | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/WSA6_E.txt (Stand 18.12.2026)
+NGB: 0
+SHA: 3
+TAO: 5
+PUS: 8
+ESE: 23
+ZLO: 28
+LZC: 32
+PQZ: 36
+BUN: 40
+CLL: 45
+SNN: 50
+
+[NUE2-O] North Asia – US East Coast Service 2 (ostwärts) | Evergreen | See | wöchentlich | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NUE2_E.txt (Stand 18.12.2026)
+# Xingang = Tianjin (TSN)
+TSN: 0
+TAO: 3
+NGB: 5.5
+SHA: 10.5
+PUS: 11
+NYC: 38
+ORF: 42
+SAV: 45
+
+[PNW1-O] North Pacific West Coast 1 (ostwärts) | Evergreen | See | wöchentlich, Abfahrt Do | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/PNW1_E.txt (Stand 18.12.2026)
+# Yantian = Shenzhen (SZX)
+HKG: 0
+SZX: 1
+KHH: 3
+YVR: 19
+SEA: 23
+

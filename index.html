@@ -289,7 +289,7 @@
       <label class="chk" style="margin-top:4px"><input type="checkbox" id="optUmschlag" checked> Umschlag beim Wechsel des Verkehrsmittels (Hafen, Flughafen, Terminal)<i class="tip" tabindex="0" data-tip="Umschlag = die Ware wird umgeladen, z. B. vom Schiff auf den Zug. Das kostet Zeit und Geld (Kran, Lager, Zoll). Bei Reisen heißt das Umsteigen.">i</i></label>
       <label class="chk nurFracht"><input type="checkbox" id="optMaxDauer" checked> Höchstdauer der Ware einhalten<i class="tip" tabindex="0" data-tip="Manche Waren verderben, z. B. Blumen oder frisches Obst. Wege, die länger dauern als erlaubt, werden dann nicht genommen.">i</i></label>
       <label class="chk nurFracht"><input type="checkbox" id="optFahrplan"> Echte Fahr- und Flugpläne verwenden (Schiff, Flugzeug, China-Züge nur nach Plan)<i class="tip" tabindex="0" data-tip="Dann fahren Schiffe, Flugzeuge und China-Züge nur zu echten Abfahrtszeiten echter Linien (Quellen in fahrplaene.txt). Wartezeit auf die nächste Abfahrt wird mitgerechnet.">i</i></label>
-      <label class="chk" id="hybridZeile"><input type="checkbox" id="optHybrid" checked> Fahrpläne bevorzugen – Lücken mit geschätzten Verbindungen füllen<i class="tip" tabindex="0" data-tip="Wo es echte Linien gibt, werden sie genutzt. Wo keine echte Schiffs- oder Fluglinie bekannt ist, nimmt DijkWay eine geschätzte Verbindung (Schiff ca. 1× pro Woche, Flug täglich) – so ist jede Stadt erreichbar. Solche Abschnitte sind als „geschätzt“ markiert.">i</i></label>
+      <label class="chk" id="hybridZeile"><input type="checkbox" id="optHybrid" checked> Fahrpläne bevorzugen – Lücken mit geschätzten Verbindungen füllen<i class="tip" tabindex="0" data-tip="Wo es echte Linien gibt, werden sie genutzt. Wo keine echte Schiffs- oder Fluglinie bekannt ist, nimmt DijkWay eine geschätzte Verbindung (Zubringer: Schiff ca. alle 14 Tage, Flug alle 2 Tage, 30 % langsamer und teurer) – so ist jede Stadt erreichbar. Solche Abschnitte sind als „geschätzt“ markiert.">i</i></label>
       <div class="zeile"><span>Abfahrt am</span><input type="datetime-local" id="abfahrt"></div>
       <div id="fahrplanInfo" class="hint" style="margin-top:-2px"></div>
       <label class="chk" style="margin-top:4px"><input type="checkbox" id="optSofort"> ⚡ Sofort berechnen (ohne grafische Suche)<i class="tip" tabindex="0" data-tip="Normalerweise siehst du Schritt für Schritt, wie Dijkstra sucht. Mit Häkchen kommt gleich das Ergebnis.">i</i></label>
@@ -419,7 +419,12 @@ function kNutzbar(e) {
     if (l.bus ? !CFG.aktiv.Bus : !CFG.aktiv[e.modus]) return false;
   } else {
     if (!CFG.aktiv[e.modus]) return false;
-    if (CFG.fahrplan && !CFG.hybrid && (e.modus === "See" || e.modus === "Luft")) return false;
+    if (CFG.fahrplan && (e.modus === "See" || e.modus === "Luft")) {
+      if (!CFG.hybrid) return false;
+      // Fahrplaene bevorzugen: geschaetzt nur an Orten OHNE echte Linie dieses Verkehrsmittels
+      const S = KG.fpOrte[e.modus];
+      if (S.has(e.a) || S.has(e.b)) return false;
+    }
     if (CFG.fahrplan && e.modus === "Bahn" && (CFG.nurFahrplanBahn || CFG.bahnGrenzKeys.has(e.sperrKey))) return false;
     if (CFG.fahrplan && e.faehre && CFG.roroPaare.has(kOrtPaar(e.a, e.b))) return false;
   }
@@ -448,12 +453,16 @@ function kKosten(e, m, t) {
   const art = e.fp && KG.linien[e.fp.li].bus ? "Bus" : e.modus, M = CFG.modi[art], mult = CFG.mult[e.modus] || {};
   const u = kUmschlagFuer(m, e);
   // Fahrplaene bevorzugen: geschaetzte Schiffs-/Flugverbindung ohne echte Linie -> angenommene Wartezeit (Schiff 1x/Woche, Flug 1x/Tag im Mittel)
-  const geschaetzt = CFG.fahrplan && CFG.hybrid && !e.fp && (e.modus === "See" || e.modus === "Luft") && kZustandFuerKante(e) !== m;
-  const warten = e.fp ? kWartezeit(t + (u ? u.h : 0), e.fp.deps) : geschaetzt ? (e.modus === "See" ? 84 : 12) : 0;
-  const fahrt = e.fp ? e.fp.dauer : e.km / M.v;
+  // Geschaetzte Verbindung (keine echte Linie): Zubringer/Charter – seltener (Schiff ~ alle 14 Tage, Flug ~ alle 2 Tage),
+  // langsamer und teurer als eine echte Linie. So gewinnen echte Linien, wo es sie gibt.
+  const ohneLinie = CFG.fahrplan && CFG.hybrid && !e.fp && (e.modus === "See" || e.modus === "Luft");
+  const geschaetzt = ohneLinie && kZustandFuerKante(e) !== m;
+  const warten = e.fp ? kWartezeit(t + (u ? u.h : 0), e.fp.deps) : geschaetzt ? (e.modus === "See" ? 168 : 24) : 0;
+  const zuschlag = ohneLinie ? 1.3 : 1;
+  const fahrt = e.fp ? e.fp.dauer : e.km / M.v * zuschlag;
   const T = CFG.tarif[art];
   // Fahrt: abgerechnete Menge (Kleinmengen-Tarif) bzw. Ticketpreis je Person
-  const fahrEur = e.fp && e.fp.preis != null ? e.fp.preis * CFG.menge : e.km * M.eur * (mult.eur ?? 1) * T.bill;
+  const fahrEur = e.fp && e.fp.preis != null ? e.fp.preis * CFG.menge : e.km * M.eur * (mult.eur ?? 1) * T.bill * zuschlag;
   const pausch = kZustandFuerKante(e) !== m ? T.pausch : 0;      // neue Etappe/Buchung: Sendungspauschale
   return { u, warten, fahrt, pausch, dt: (u ? u.h : 0) + warten + fahrt, km: e.km,
            eur: fahrEur + pausch + (u ? u.eur : 0), co2: e.km * M.co2 * (mult.co2 ?? 1) * (T.co2m ?? CFG.menge) + (u ? u.co2 : 0) };
@@ -945,6 +954,8 @@ self.onmessage = e => {
 function sendeGraph() {
   KG = {
     n: knoten.length, NM, aus, linien: linien.map(l => ({ modus: l.modus, roro: !!l.roro, bus: !!l.bus })),
+    fpOrte: { See: new Set(kanten.filter(e => e.fp && e.modus === "See" && !e.fp.roro).flatMap(e => [e.a, e.b])),
+              Luft: new Set(kanten.filter(e => e.fp && e.modus === "Luft").flatMap(e => [e.a, e.b])) },
     kanten: kanten.map(e => ({ a: e.a, b: e.b, km: e.km, modus: e.modus, faehre: !!e.faehre, sperrKey: e.sperrKey,
       fp: e.fp ? { li: e.fp.li, deps: e.fp.deps, dauer: e.fp.dauer, geoKeys: e.fp.geoKeys, roro: !!e.fp.roro, preis: e.fp.preis ?? null } : null })),
   };
