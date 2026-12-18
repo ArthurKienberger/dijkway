@@ -1508,7 +1508,7 @@ function zeichne() {
     else if (st.fertig[i]) { fill = F.fertig; ebene = 1; }
     else if (st.dist[i] < Infinity) { fill = F.entdeckt; ebene = 1; }
     let rand = kn.meer ? "#1e88e5" : (ebene ? "#4b5563" : randFern), w = kn.meer ? 1 : 1.5;
-    if (!ebene && !kn.meer && zoom < 5) { fill = dunkel ? "#c9d1dc" : "#3f4a5a"; rand = fill; w = 0.5; r = 3.4; }
+    if (!ebene && !kn.meer) { fill = dunkel ? "#c9d1dc" : "#3f4a5a"; rand = fill; w = 0.5; r = zoom < 5 ? 3.4 : zoom < 7 ? 3.6 : 4.2; }
     if (i === startI) { rand = F.start; w = 4; r = Math.max(r, 8); ebene = 3; }
     else if (i === zielI) { rand = F.ziel; w = 4; r = Math.max(r, 8); ebene = 3; }
     else if (viaI.includes(i)) { rand = "#7b1fa2"; w = 4; r = Math.max(r, 7.5); ebene = 3; }
