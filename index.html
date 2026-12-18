@@ -276,7 +276,11 @@
     #panel.offen { height: 88vh; }
     #griff { display: block; position: sticky; top: 0; z-index: 5; background: var(--panel); padding: 8px 0 6px; margin: 0 -16px 4px; cursor: pointer; text-align: center; }
     #griff::before { content: ""; display: inline-block; width: 46px; height: 5px; border-radius: 3px; background: #9aa3b2; }
-    #status { min-width: 0; max-width: 94%; top: 56px; }
+    #status { min-width: 0; width: 92%; max-width: 92%; top: auto; bottom: calc(40vh + 12px); }
+    #panel { display: flex; flex-direction: column; }
+    #panel > * { flex: none; }
+    #panel > #griff { order: 0; } #panel > .kopf { order: 1; } #panel > #fehlerBox { order: 2; } #panel > section { order: 3; }
+    #panel > .row, #panel > .sub { order: 4; }
     .legende { display: none; }
     .summen { grid-template-columns: repeat(2, 1fr); }
     .suche input { width: 150px; }
@@ -1258,6 +1262,7 @@ function netzZeichnen() {
   const og = new Map(), z0 = map.getZoom();
   const zelle = z0 < 3 ? 26 : z0 < 4 ? 20 : z0 < 5 ? 15 : z0 < 6 ? 10 : z0 < 7 ? 6 : 0;
   const belegt = new Set();
+  if (kGezeichnet.length !== X.length) kGezeichnet = new Uint8Array(X.length); else kGezeichnet.fill(0);
   for (const i of ortOrdnung) {
     if (i >= X.length || !kSicht[i]) continue;
     const r = kRadius[i], x = X[i], y = Y[i];
@@ -1267,6 +1272,7 @@ function netzZeichnen() {
       if (belegt.has(key)) continue;
       belegt.add(key);
     }
+    kGezeichnet[i] = 1;
     const key = kEbene[i] + kFill[i] + kRand[i] + kBreite[i];
     let g = og.get(key);
     if (!g) og.set(key, g = { f: kFill[i], c: kRand[i], b: kBreite[i], e: kEbene[i], l: [] });
@@ -1294,7 +1300,7 @@ function netzZeichnen() {
     }
   }
 }
-let hubSym = [], ortOrdnung = [];
+let hubSym = [], ortOrdnung = [], kGezeichnet = new Uint8Array(0);   // kGezeichnet: wirklich gezeichnete Orte (fuer Maus)
 // Wichtigkeit eines Ortes: echte Linie, grosse Stadt aus welt.txt (stehen am Anfang der Datei), Hafen/Flughafen
 function baueOrtOrdnung() {
   const fpOrt = new Set(kanten.filter(e => e.fp).flatMap(e => [e.a, e.b]));
@@ -1322,7 +1328,7 @@ function naechsterOrt(cp, maxPx) {
   const px = cp.x + netz.x0, py = cp.y + netz.y0, X = netz.X, Y = netz.Y;
   let best = -1, bd = Infinity;
   for (let i = 0; i < X.length && i < kSicht.length; i++) {
-    if (!kSicht[i]) continue;
+    if (!kSicht[i] || (kGezeichnet.length === X.length && !kGezeichnet[i])) continue;
     const dx = X[i] - px, dy = Y[i] - py, d = dx * dx + dy * dy, m = maxPx + kRadius[i];
     if (d < m * m && d < bd) { bd = d; best = i; }
   }
@@ -1741,6 +1747,7 @@ function realistisch(pk) {
       t += w;
       if (w > r.warten) plus("Anschluss verpasst → nächste Abfahrt", w - r.warten);
     }
+    else if (r.warten) t += r.warten;         // geschaetzte Verbindung: angenommene Wartezeit gilt auch realistisch
     if (lkw) { lkwKm += r.km; lkwPlan += r.fahrt; m = zs; continue; }
     let fahrt = r.fahrt;
     if (e.modus === "See" && e.fp && e.fp.roro) { if (neuLeg) { fahrt += P.roroLeg; plus("Fähre verspätet", P.roroLeg); } }
@@ -2009,6 +2016,35 @@ function neuesZwischenziel(wert = "") {
   $("zwischen").appendChild(d);
   return d.querySelector("input");
 }
+// Route ueber alle Halte: Dijkstra je Etappe; die naechste Etappe startet zur Ankunftszeit der vorigen.
+// Gibt null zurueck, wenn inzwischen neu gestartet wurde.
+async function routeUeber(halte, krit, mitSchritten, nr) {
+  const basis = CFG;
+  let st = [], pk = [], pp = [halte[0]], ll = 0, ok = true, tAbs = 0;
+  try {
+    for (let k = 0; k + 1 < halte.length; k++) {
+      CFG = { ...basis, startH: (basis.startH + tAbs) % 168 };
+      const a = await rechne({ typ: "suche", s: halte[k], z: halte[k + 1], krit, schritte: mitSchritten });
+      if (nr !== undefined && nr !== rechenNr) return null;
+      if (mitSchritten) { a.st[0].s = halte[k]; a.st[0].leg = k; a.st[0].legs = halte.length - 1; st = st.concat(a.st); }
+      if (!a.r.p) { ok = false; break; }
+      pk = pk.concat(a.r.pk); pp = pp.concat(a.r.p.slice(1)); ll += a.r.l;
+      tAbs += reiseplan(a.r.pk).t;
+    }
+  } finally { CFG = basis; }
+  return { st, ok, p: ok ? pp : null, pk: ok ? pk : [], l: ok ? ll : Infinity };
+}
+// Eingabe fehlerhaft: altes Ergebnis wegraeumen, damit nichts Veraltetes stehen bleibt
+function leereErgebnis(meldung) {
+  stoppe(); stoppeFahrt();
+  schritte = []; pfad = null; pfadKanten = []; laenge = Infinity; sIdx = 0; resetZustand();
+  routeGruppe.clearLayers(); routeGezeichnet = null; vergleichGruppe.clearLayers(); hervorGruppe.clearLayers();
+  ["summen", "etappen", "aufschluesselung", "reise", "vergleichBox", "namen", "laenge"].forEach(id => $(id).innerHTML = "");
+  $("konsole").textContent = meldung; $("konsole").className = "keinweg";
+  $("status").style.display = "none";
+  teilLink = "";
+  zeichne();
+}
 let rechenNr = 0;
 let gestartet = false;     // erst rechnen, wenn jemand aktiv auf "Route berechnen" drueckt
 function warteAufStart() {
@@ -2022,33 +2058,26 @@ async function berechne(zoomen = true, animieren = true) {
   const s = findeStadt($("start").value), z = findeStadt($("ziel").value);
   $("start").classList.toggle("fehler", s === null);
   $("ziel").classList.toggle("fehler", z === null);
-  if (s === null || z === null) return;
+  const unbekannt = [];
+  if (s === null) unbekannt.push($("start").value.trim() || "(Von ist leer)");
+  if (z === null) unbekannt.push($("ziel").value.trim() || "(Nach ist leer)");
   const zw = [...document.querySelectorAll(".zwFeld")].filter(x => x.value.trim());
-  const via = zw.map(x => { const i = findeStadt(x.value); x.classList.toggle("fehler", i === null); if (i !== null) x.value = `${code(i)} – ${nameVon(i)}`; return i; });
-  if (via.some(i => i === null)) return;
+  const via = zw.map(x => { const i = findeStadt(x.value); x.classList.toggle("fehler", i === null); if (i !== null) x.value = `${code(i)} – ${nameVon(i)}`; else unbekannt.push(x.value.trim()); return i; });
+  if (unbekannt.length) { leereErgebnis(`Ort nicht gefunden: ${unbekannt.join(", ")}. Bitte einen Vorschlag aus der Liste wählen.`); return; }
+  const mengeWert = parseFloat(String($("menge").value).replace(",", "."));
+  $("menge").classList.toggle("fehler", !(mengeWert > 0));
+  if (!(mengeWert > 0)) { leereErgebnis(PROFIL === "reisen" ? "Bitte mindestens 1 Person eingeben." : "Bitte eine Menge größer als 0 eingeben (z. B. 0,1 für 100 kg)."); return; }
   startI = s; zielI = z; viaI = via;
   setzeFeld("start", s); setzeFeld("ziel", z);
-  const basis = CFG = baueCfg();
+  CFG = baueCfg();
   const nr = ++rechenNr;
   $("statusText").innerHTML = "<i class=\"punkt suche\"></i>Dijkstra rechnet im Hintergrund …";
   $("status").style.display = "block";
   const t0 = performance.now();
-  // Mit Zwischenzielen: Dijkstra fuer jede Etappe nacheinander; die naechste Etappe startet zur Ankunftszeit der vorigen
-  const halte = [s, ...via, z];
-  let st = [], pk = [], pp = [s], ll = 0, ok = true, tAbs = 0;
-  for (let k = 0; k + 1 < halte.length; k++) {
-    CFG = { ...basis, startH: (basis.startH + tAbs) % 168 };
-    const a = await rechne({ typ: "suche", s: halte[k], z: halte[k + 1], krit: kriterium(), schritte: true });
-    if (nr !== rechenNr) { CFG = basis; return; }          // inzwischen wurde neu gestartet
-    a.st[0].s = halte[k]; a.st[0].leg = k; a.st[0].legs = halte.length - 1;
-    st = st.concat(a.st);
-    if (!a.r.p) { ok = false; break; }
-    pk = pk.concat(a.r.pk); pp = pp.concat(a.r.p.slice(1)); ll += a.r.l;
-    tAbs += reiseplan(a.r.pk).t;
-  }
-  CFG = basis;
+  const r = await routeUeber([s, ...via, z], kriterium(), true, nr);
+  if (!r) return;                                     // inzwischen wurde neu gestartet
   rechenZeit = performance.now() - t0;
-  schritte = st; pfad = ok ? pp : null; pfadKanten = ok ? pk : []; laenge = ok ? ll : Infinity;
+  schritte = r.st; pfad = r.p; pfadKanten = r.pk; laenge = r.l;
   resetZustand(); routeGezeichnet = null; panelIdx = -1;
   $("vergleichBox").innerHTML = ""; vergleichGruppe.clearLayers();
   sIdx = schritte.length - 1;
@@ -2080,7 +2109,8 @@ async function vergleiche() {
   if (startI === null) return;
   $("vergleichBox").innerHTML = "Rechne vier Routen im Hintergrund …";
   CFG = baueCfg();
-  const { out } = await rechne({ typ: "vergleich", s: startI, z: zielI, kriterien: Object.keys(KRIT) });
+  const out = {};
+  for (const k of Object.keys(KRIT)) { const r = await routeUeber([startI, ...viaI, zielI], k, false); out[k] = r.p ? r.pk : null; }
   vergleichGruppe.clearLayers();
   const grenzen = [];
   const zeilen = Object.keys(KRIT).map((k, nr) => {
@@ -2336,6 +2366,8 @@ $("optHybrid").onchange = () => berechne(false, false);
 
 // ---------------------------------------------------------------- Dateien ---
 function uebernimm(text, name, fpText = fahrplanText) {
+  stoppe(); stoppeFahrt();
+  schritte = []; pfad = null; pfadKanten = []; laenge = Infinity; sIdx = 0; viaI = []; resetZustand();
   const g = parse(text);
   knoten = g.kn; codeIndex = g.idx; kanten = g.ka;
   neuIndizieren();
@@ -2498,6 +2530,11 @@ aktualisiereLink = function () {
   teilLink = location.origin + location.pathname + "?" + q.toString();     // nur fuer den Teilen-Knopf, Adresszeile bleibt kurz
 };
 $("teilen").onclick = async () => {
+  if (!teilLink) {
+    $("teilen").title = "Zuerst eine Route berechnen – dann gibt es einen Link dazu.";
+    $("konsole").textContent = "Zum Teilen zuerst „Route berechnen“ klicken.";
+    return;
+  }
   aktualisiereLink();
   try { await navigator.clipboard.writeText(teilLink || location.href); $("teilen").classList.add("ok"); $("teilen").title = "Link kopiert!"; }
   catch (e) { $("teilen").title = teilLink || location.href; }
@@ -2649,7 +2686,10 @@ document.addEventListener("mouseover", e => { const t = e.target.closest?.(".tip
 document.addEventListener("mouseout", e => { if (e.target.closest?.(".tip")) versteckeTip(); });
 document.addEventListener("focusin", e => { if (e.target.classList?.contains("tip")) zeigeTip(e.target); });
 document.addEventListener("focusout", versteckeTip);
-document.addEventListener("scroll", versteckeTip, true);
+document.addEventListener("scroll", () => { versteckeTip(); if ($("vorschlag").style.display === "block" && vsFeld) {
+  const r = vsFeld.getBoundingClientRect(), box = $("vorschlag");
+  if (r.bottom < 0 || r.top > innerHeight) box.style.display = "none"; else { box.style.left = r.left + "px"; box.style.top = r.bottom + 3 + "px"; }
+} }, true);
 
 // ------------------------------------------------------- Handy-Schublade ---
 $("griff").onclick = () => { $("panel").classList.toggle("offen"); setTimeout(() => map.invalidateSize(), 300); };
