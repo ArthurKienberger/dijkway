@@ -3633,3 +3633,1744 @@ NYC: 10.83
 [DL115] Delta Air Lines New York–Buenos Aires | Delta Air Lines | Flug | täglich, Abflug 22:35 | Quelle: http://info.flightmapper.net/route/YY_JFK_EZE (Stand 18.12.2026)
 NYC: 0
 BUE: 10.67
+
+
+# ============================================================ ERGÄNZUNG 3 (Flüge, Züge, Fähren weltweit, 18.12.2026)
+
+[UC3617] LATAM Cargo Chile Montevideo–Buenos Aires | LATAM Cargo Chile | Flug | Mo, Abflug 06:50 | Quelle: http://info.flightmapper.net/route/YY_MVD_EZE (Stand 18.12.2026)
+MVD: 0
+BUE: 0.92
+
+[JA3797] JetSmart Chile Asunción–Buenos Aires | JetSmart Chile | Flug | So, Abflug 22:35 | Quelle: http://info.flightmapper.net/route/YY_ASU_EZE (Stand 18.12.2026)
+ASU: 0
+BUE: 1.92
+
+[CM364] Copa Airlines Buenos Aires–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 09:16 | Quelle: http://info.flightmapper.net/route/YY_EZE_PTY (Stand 18.12.2026)
+BUE: 0
+PTY: 7.17
+
+[CM219] Copa Airlines Panama-Stadt–Buenos Aires | Copa Airlines | Flug | täglich, Abflug 13:15 | Quelle: http://info.flightmapper.net/route/YY_PTY_EZE (Stand 18.12.2026)
+PTY: 0
+BUE: 7.32
+
+[AM29] Aeromexico Buenos Aires–Mexiko-Stadt | Aeromexico | Flug | täglich, Abflug 23:55 | Quelle: http://info.flightmapper.net/route/YY_EZE_MEX (Stand 18.12.2026)
+BUE: 0
+MEX: 9.67
+
+[CM226] Copa Airlines Panama-Stadt–Miami | Copa Airlines | Flug | täglich, Abflug 08:10 | Quelle: http://info.flightmapper.net/route/YY_PTY_MIA (Stand 18.12.2026)
+PTY: 0
+MIA: 3.12
+
+[CM173] Copa Airlines Miami–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 06:01 | Quelle: http://info.flightmapper.net/route/YY_MIA_PTY (Stand 18.12.2026)
+MIA: 0
+PTY: 3.08
+
+[CM120] Copa Airlines Panama-Stadt–Mexiko-Stadt | Copa Airlines | Flug | täglich, Abflug 09:21 | Quelle: http://info.flightmapper.net/route/YY_PTY_MEX (Stand 18.12.2026)
+PTY: 0
+MEX: 3.82
+
+[CM137] Copa Airlines Mexiko-Stadt–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 09:25 | Quelle: http://info.flightmapper.net/route/YY_MEX_PTY (Stand 18.12.2026)
+MEX: 0
+PTY: 3.68
+
+[CM116] Copa Airlines Panama-Stadt–San José | Copa Airlines | Flug | Mo Di Mi Do Fr So, Abflug 16:25 | Quelle: http://info.flightmapper.net/route/YY_PTY_SJO (Stand 18.12.2026)
+PTY: 0
+SJO: 1.6
+
+[CM115] Copa Airlines San José–Panama-Stadt | Copa Airlines | Flug | Mo Di Mi Do Fr, Abflug 17:56 | Quelle: http://info.flightmapper.net/route/YY_SJO_PTY (Stand 18.12.2026)
+SJO: 0
+PTY: 1.4
+
+[CM102] Copa Airlines Panama-Stadt–Guatemala-Stadt | Copa Airlines | Flug | Di Mi Sa So, Abflug 08:11 | Quelle: http://info.flightmapper.net/route/YY_PTY_GUA (Stand 18.12.2026)
+PTY: 0
+GUA: 2.38
+
+[CM111] Copa Airlines Guatemala-Stadt–Panama-Stadt | Copa Airlines | Flug | Di Mi Sa So, Abflug 10:34 | Quelle: http://info.flightmapper.net/route/YY_GUA_PTY (Stand 18.12.2026)
+GUA: 0
+PTY: 2.48
+
+[CM217] Copa Airlines Panama-Stadt–Havanna | Copa Airlines | Flug | Mo Di Mi Do Fr So, Abflug 22:16 | Quelle: http://info.flightmapper.net/route/YY_PTY_HAV (Stand 18.12.2026)
+PTY: 0
+HAV: 2.58
+
+[CM245] Copa Airlines Havanna–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 06:00 | Quelle: http://info.flightmapper.net/route/YY_HAV_PTY (Stand 18.12.2026)
+HAV: 0
+PTY: 2.67
+
+[CM107] Copa Airlines Panama-Stadt–Santo Domingo | Copa Airlines | Flug | Mo Mi Sa, Abflug 22:55 | Quelle: http://info.flightmapper.net/route/YY_PTY_SDQ (Stand 18.12.2026)
+PTY: 0
+SDQ: 2.37
+
+[CM108] Copa Airlines Santo Domingo–Panama-Stadt | Copa Airlines | Flug | Di Do So, Abflug 06:00 | Quelle: http://info.flightmapper.net/route/YY_SDQ_PTY (Stand 18.12.2026)
+SDQ: 0
+PTY: 2.7
+
+[CM418] Copa Airlines Panama-Stadt–Kingston | Copa Airlines | Flug | Mo Di Mi Do Fr, Abflug 11:57 | Quelle: http://info.flightmapper.net/route/YY_PTY_KIN (Stand 18.12.2026)
+PTY: 0
+KIN: 1.93
+
+[CM417] Copa Airlines Kingston–Panama-Stadt | Copa Airlines | Flug | Mo Di Mi Do Fr, Abflug 15:00 | Quelle: http://info.flightmapper.net/route/YY_KIN_PTY (Stand 18.12.2026)
+KIN: 0
+PTY: 2.03
+
+[CM142] Copa Airlines Panama-Stadt–San Juan | Copa Airlines | Flug | täglich, Abflug 12:21 | Quelle: http://info.flightmapper.net/route/YY_PTY_SJU (Stand 18.12.2026)
+PTY: 0
+SJU: 2.82
+
+[CM223] Copa Airlines Panama-Stadt–Caracas | Copa Airlines | Flug | Di Mi Do Fr Sa So, Abflug 11:36 | Quelle: http://info.flightmapper.net/route/YY_PTY_CCS (Stand 18.12.2026)
+PTY: 0
+CCS: 2.42
+
+[CM222] Copa Airlines Caracas–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 13:32 | Quelle: http://info.flightmapper.net/route/YY_CCS_PTY (Stand 18.12.2026)
+CCS: 0
+PTY: 2.48
+
+[CM152] Copa Airlines Panama-Stadt–Quito | Copa Airlines | Flug | Mo Di Do Fr Sa So, Abflug 18:40 | Quelle: http://info.flightmapper.net/route/YY_PTY_UIO (Stand 18.12.2026)
+PTY: 0
+UIO: 2.12
+
+[CM153] Copa Airlines Quito–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 03:09 | Quelle: http://info.flightmapper.net/route/YY_UIO_PTY (Stand 18.12.2026)
+UIO: 0
+PTY: 1.93
+
+[CM258] Copa Airlines Panama-Stadt–Guayaquil | Copa Airlines | Flug | täglich, Abflug 11:17 | Quelle: http://info.flightmapper.net/route/YY_PTY_GYE (Stand 18.12.2026)
+PTY: 0
+GYE: 2.28
+
+[CM804] Copa Airlines Panama-Stadt–New York | Copa Airlines | Flug | täglich, Abflug 18:44 | Quelle: http://info.flightmapper.net/route/YY_PTY_JFK (Stand 18.12.2026)
+PTY: 0
+NYC: 5.27
+
+[CM807] Copa Airlines New York–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 02:20 | Quelle: http://info.flightmapper.net/route/YY_JFK_PTY (Stand 18.12.2026)
+NYC: 0
+PTY: 5.45
+
+[CM472] Copa Airlines Panama-Stadt–Los Angeles | Copa Airlines | Flug | täglich, Abflug 11:57 | Quelle: http://info.flightmapper.net/route/YY_PTY_LAX (Stand 18.12.2026)
+PTY: 0
+LAX: 7.1
+
+[CM470] Copa Airlines Panama-Stadt–Toronto | Copa Airlines | Flug | täglich, Abflug 18:43 | Quelle: http://info.flightmapper.net/route/YY_PTY_YYZ (Stand 18.12.2026)
+PTY: 0
+YYZ: 5.53
+
+[CM113] Copa Airlines Panama-Stadt–Cancún | Copa Airlines | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_PTY_CUN (Stand 18.12.2026)
+PTY: 0
+CUN: 2.82
+
+[CM816] Copa Airlines Panama-Stadt–San Salvador | Copa Airlines | Flug | Di Do Fr Sa So, Abflug 11:33 | Quelle: http://info.flightmapper.net/route/YY_PTY_SAL (Stand 18.12.2026)
+PTY: 0
+SSV: 2.13
+
+[CM106] Copa Airlines Panama-Stadt–Managua | Copa Airlines | Flug | Di Mi Fr Sa So, Abflug 12:23 | Quelle: http://info.flightmapper.net/route/YY_PTY_MGA (Stand 18.12.2026)
+PTY: 0
+MGA: 1.7
+
+[CM291] Copa Airlines Panama-Stadt–Asunción | Copa Airlines | Flug | täglich, Abflug 21:23 | Quelle: http://info.flightmapper.net/route/YY_PTY_ASU (Stand 18.12.2026)
+PTY: 0
+ASU: 6.23
+
+[CM125] Copa Airlines Panama-Stadt–Montevideo | Copa Airlines | Flug | täglich, Abflug 12:16 | Quelle: http://info.flightmapper.net/route/YY_PTY_MVD (Stand 18.12.2026)
+PTY: 0
+MVD: 7.35
+
+[CM205] Copa Airlines Panama-Stadt–Brasília | Copa Airlines | Flug | Mo Di Mi Fr Sa So, Abflug 16:27 | Quelle: http://info.flightmapper.net/route/YY_PTY_BSB (Stand 18.12.2026)
+PTY: 0
+BSB: 6.47
+
+[Y4102] Volaris Mexiko-Stadt–Cancún | Volaris | Flug | täglich, Abflug 11:10 | Quelle: http://info.flightmapper.net/route/YY_MEX_CUN (Stand 18.12.2026)
+MEX: 0
+CUN: 2.3
+
+[Y4101] Volaris Cancún–Mexiko-Stadt | Volaris | Flug | täglich, Abflug 10:50 | Quelle: http://info.flightmapper.net/route/YY_CUN_MEX (Stand 18.12.2026)
+CUN: 0
+MEX: 2.33
+
+[AM676] Aeromexico Mexiko-Stadt–Guatemala-Stadt | Aeromexico | Flug | täglich, Abflug 11:30 | Quelle: http://info.flightmapper.net/route/YY_MEX_GUA (Stand 18.12.2026)
+MEX: 0
+GUA: 2.17
+
+[AM671] Aeromexico Guatemala-Stadt–Mexiko-Stadt | Aeromexico | Flug | täglich, Abflug 11:55 | Quelle: http://info.flightmapper.net/route/YY_GUA_MEX (Stand 18.12.2026)
+GUA: 0
+MEX: 2.33
+
+[AV633] Avianca Mexiko-Stadt–San José | Avianca | Flug | täglich, Abflug 12:55 | Quelle: http://info.flightmapper.net/route/YY_MEX_SJO (Stand 18.12.2026)
+MEX: 0
+SJO: 2.92
+
+[AV632] Avianca San José–Mexiko-Stadt | Avianca | Flug | täglich, Abflug 12:20 | Quelle: http://info.flightmapper.net/route/YY_SJO_MEX (Stand 18.12.2026)
+SJO: 0
+MEX: 3.08
+
+[AV431] Avianca Mexiko-Stadt–San Salvador | Avianca | Flug | täglich, Abflug 16:50 | Quelle: http://info.flightmapper.net/route/YY_MEX_SAL (Stand 18.12.2026)
+MEX: 0
+SSV: 2.25
+
+[AV430] Avianca San Salvador–Mexiko-Stadt | Avianca | Flug | täglich, Abflug 09:05 | Quelle: http://info.flightmapper.net/route/YY_SAL_MEX (Stand 18.12.2026)
+SSV: 0
+MEX: 2.25
+
+[AM451] Aeromexico Mexiko-Stadt–Havanna | Aeromexico | Flug | täglich, Abflug 11:05 | Quelle: http://info.flightmapper.net/route/YY_MEX_HAV (Stand 18.12.2026)
+MEX: 0
+HAV: 2.92
+
+[AM452] Aeromexico Havanna–Mexiko-Stadt | Aeromexico | Flug | Mo Di Mi Do Fr Sa, Abflug 16:15 | Quelle: http://info.flightmapper.net/route/YY_HAV_MEX (Stand 18.12.2026)
+HAV: 0
+MEX: 3.17
+
+[DL630] Delta Air Lines Mexiko-Stadt–Los Angeles | Delta Air Lines | Flug | täglich, Abflug 15:15 | Quelle: http://info.flightmapper.net/route/YY_MEX_LAX (Stand 18.12.2026)
+MEX: 0
+LAX: 4.25
+
+[DL631] Delta Air Lines Los Angeles–Mexiko-Stadt | Delta Air Lines | Flug | täglich, Abflug 09:10 | Quelle: http://info.flightmapper.net/route/YY_LAX_MEX (Stand 18.12.2026)
+LAX: 0
+MEX: 3.75
+
+[VB100] VivaAerobus Mexiko-Stadt–New York | VivaAerobus | Flug | täglich, Abflug 06:50 | Quelle: http://info.flightmapper.net/route/YY_MEX_JFK (Stand 18.12.2026)
+MEX: 0
+NYC: 5.17
+
+[AM405] Aeromexico New York–Mexiko-Stadt | Aeromexico | Flug | täglich, Abflug 08:40 | Quelle: http://info.flightmapper.net/route/YY_JFK_MEX (Stand 18.12.2026)
+NYC: 0
+MEX: 5.33
+
+[VB186] VivaAerobus Mexiko-Stadt–Chicago | VivaAerobus | Flug | täglich, Abflug 05:45 | Quelle: http://info.flightmapper.net/route/YY_MEX_ORD (Stand 18.12.2026)
+MEX: 0
+CHI: 4.25
+
+[VB187] VivaAerobus Chicago–Mexiko-Stadt | VivaAerobus | Flug | täglich, Abflug 01:35 | Quelle: http://info.flightmapper.net/route/YY_ORD_MEX (Stand 18.12.2026)
+CHI: 0
+MEX: 4.17
+
+[AA264] American Airlines Mexiko-Stadt–Miami | American Airlines | Flug | täglich, Abflug 12:45 | Quelle: http://info.flightmapper.net/route/YY_MEX_MIA (Stand 18.12.2026)
+MEX: 0
+MIA: 3.33
+
+[AA264-2] American Airlines Miami–Mexiko-Stadt | American Airlines | Flug | täglich, Abflug 08:35 | Quelle: http://info.flightmapper.net/route/YY_MIA_MEX (Stand 18.12.2026)
+MIA: 0
+MEX: 3.42
+
+[AC990] Air Canada Mexiko-Stadt–Toronto | Air Canada | Flug | täglich, Abflug 12:30 | Quelle: http://info.flightmapper.net/route/YY_MEX_YYZ (Stand 18.12.2026)
+MEX: 0
+YYZ: 4.67
+
+[AC991] Air Canada Toronto–Mexiko-Stadt | Air Canada | Flug | täglich, Abflug 08:05 | Quelle: http://info.flightmapper.net/route/YY_YYZ_MEX (Stand 18.12.2026)
+YYZ: 0
+MEX: 5.42
+
+[AA390] American Airlines Mexiko-Stadt–Dallas | American Airlines | Flug | täglich, Abflug 11:25 | Quelle: http://info.flightmapper.net/route/YY_MEX_DFW (Stand 18.12.2026)
+MEX: 0
+DFW: 2.75
+
+[AA393] American Airlines Dallas–Mexiko-Stadt | American Airlines | Flug | täglich, Abflug 09:59 | Quelle: http://info.flightmapper.net/route/YY_DFW_MEX (Stand 18.12.2026)
+DFW: 0
+MEX: 2.75
+
+[VB152] VivaAerobus Mexiko-Stadt–Houston | VivaAerobus | Flug | täglich, Abflug 06:20 | Quelle: http://info.flightmapper.net/route/YY_MEX_IAH (Stand 18.12.2026)
+MEX: 0
+HOU: 2.25
+
+[VB153] VivaAerobus Houston–Mexiko-Stadt | VivaAerobus | Flug | täglich, Abflug 11:00 | Quelle: http://info.flightmapper.net/route/YY_IAH_MEX (Stand 18.12.2026)
+HOU: 0
+MEX: 2.33
+
+[DL576] Delta Air Lines Mexiko-Stadt–Atlanta | Delta Air Lines | Flug | täglich, Abflug 11:15 | Quelle: http://info.flightmapper.net/route/YY_MEX_ATL (Stand 18.12.2026)
+MEX: 0
+ATL: 3.42
+
+[DL588] Delta Air Lines Atlanta–Mexiko-Stadt | Delta Air Lines | Flug | täglich, Abflug 10:25 | Quelle: http://info.flightmapper.net/route/YY_ATL_MEX (Stand 18.12.2026)
+ATL: 0
+MEX: 3.42
+
+[UA718] United Airlines Mexiko-Stadt–San Francisco | United Airlines | Flug | täglich, Abflug 12:50 | Quelle: http://info.flightmapper.net/route/YY_MEX_SFO (Stand 18.12.2026)
+MEX: 0
+SFO: 4.98
+
+[AC997] Air Canada Mexiko-Stadt–Vancouver | Air Canada | Flug | täglich, Abflug 06:15 | Quelle: http://info.flightmapper.net/route/YY_MEX_YVR (Stand 18.12.2026)
+MEX: 0
+YVR: 6
+
+[NH179] ANA Mexiko-Stadt–Tokio | ANA | Flug | täglich, Abflug 00:50 | Quelle: http://info.flightmapper.net/route/YY_MEX_NRT (Stand 18.12.2026)
+MEX: 0
+TYO: 14.75
+
+[AA2241] American Airlines Miami–Guatemala-Stadt | American Airlines | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_MIA_GUA (Stand 18.12.2026)
+MIA: 0
+GUA: 2.83
+
+[AA850] American Airlines Guatemala-Stadt–Miami | American Airlines | Flug | täglich, Abflug 07:20 | Quelle: http://info.flightmapper.net/route/YY_GUA_MIA (Stand 18.12.2026)
+GUA: 0
+MIA: 2.67
+
+[AA927] American Airlines Miami–San Salvador | American Airlines | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_MIA_SAL (Stand 18.12.2026)
+MIA: 0
+SSV: 2.83
+
+[AV310] Avianca San Salvador–Miami | Avianca | Flug | täglich, Abflug 07:35 | Quelle: http://info.flightmapper.net/route/YY_SAL_MIA (Stand 18.12.2026)
+SSV: 0
+MIA: 2.67
+
+[AA329] American Airlines Miami–Managua | American Airlines | Flug | täglich, Abflug 12:05 | Quelle: http://info.flightmapper.net/route/YY_MIA_MGA (Stand 18.12.2026)
+MIA: 0
+MGA: 2.58
+
+[AV396] Avianca Managua–Miami | Avianca | Flug | Mo Di Do Fr Sa So, Abflug 09:20 | Quelle: http://info.flightmapper.net/route/YY_MGA_MIA (Stand 18.12.2026)
+MGA: 0
+MIA: 2.58
+
+[AA1593] American Airlines Miami–San José | American Airlines | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_MIA_SJO (Stand 18.12.2026)
+MIA: 0
+SJO: 3
+
+[AA1600] American Airlines San José–Miami | American Airlines | Flug | täglich, Abflug 13:05 | Quelle: http://info.flightmapper.net/route/YY_SJO_MIA (Stand 18.12.2026)
+SJO: 0
+MIA: 3
+
+[AA1447] American Airlines Miami–Havanna | American Airlines | Flug | täglich, Abflug 09:30 | Quelle: http://info.flightmapper.net/route/YY_MIA_HAV (Stand 18.12.2026)
+MIA: 0
+HAV: 1.25
+
+[AA243] American Airlines Havanna–Miami | American Airlines | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_HAV_MIA (Stand 18.12.2026)
+HAV: 0
+MIA: 1.17
+
+[AA1237] American Airlines Miami–Santo Domingo | American Airlines | Flug | täglich, Abflug 08:35 | Quelle: http://info.flightmapper.net/route/YY_MIA_SDQ (Stand 18.12.2026)
+MIA: 0
+SDQ: 2.25
+
+[AA1237-2] American Airlines Santo Domingo–Miami | American Airlines | Flug | täglich, Abflug 11:30 | Quelle: http://info.flightmapper.net/route/YY_SDQ_MIA (Stand 18.12.2026)
+SDQ: 0
+MIA: 2.42
+
+[AA1400] American Airlines Miami–Kingston | American Airlines | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_MIA_KIN (Stand 18.12.2026)
+MIA: 0
+KIN: 1.67
+
+[AA1400-2] American Airlines Kingston–Miami | American Airlines | Flug | täglich, Abflug 13:00 | Quelle: http://info.flightmapper.net/route/YY_KIN_MIA (Stand 18.12.2026)
+KIN: 0
+MIA: 1.92
+
+[AA1734] American Airlines Miami–San Juan | American Airlines | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_MIA_SJU (Stand 18.12.2026)
+MIA: 0
+SJU: 2.67
+
+[AA1341] American Airlines San Juan–Miami | American Airlines | Flug | täglich, Abflug 12:05 | Quelle: http://info.flightmapper.net/route/YY_SJU_MIA (Stand 18.12.2026)
+SJU: 0
+MIA: 2.75
+
+[AA1157] American Airlines Miami–Cancún | American Airlines | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_MIA_CUN (Stand 18.12.2026)
+MIA: 0
+CUN: 2
+
+[AA1469] American Airlines Cancún–Miami | American Airlines | Flug | täglich, Abflug 11:10 | Quelle: http://info.flightmapper.net/route/YY_CUN_MIA (Stand 18.12.2026)
+CUN: 0
+MIA: 1.75
+
+[AA833] American Airlines Miami–Quito | American Airlines | Flug | täglich, Abflug 17:35 | Quelle: http://info.flightmapper.net/route/YY_MIA_UIO (Stand 18.12.2026)
+MIA: 0
+UIO: 4.08
+
+[AA1127] American Airlines Miami–Medellín | American Airlines | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_MIA_MDE (Stand 18.12.2026)
+MIA: 0
+MDE: 3.5
+
+[B6503] JetBlue New York–San Juan | JetBlue | Flug | täglich, Abflug 14:00 | Quelle: http://info.flightmapper.net/route/YY_JFK_SJU (Stand 18.12.2026)
+NYC: 0
+SJU: 3.88
+
+[B6904] JetBlue San Juan–New York | JetBlue | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_SJU_JFK (Stand 18.12.2026)
+SJU: 0
+NYC: 3.98
+
+[B69] JetBlue New York–Santo Domingo | JetBlue | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_JFK_SDQ (Stand 18.12.2026)
+NYC: 0
+SDQ: 3.83
+
+[B6310] JetBlue Santo Domingo–New York | JetBlue | Flug | täglich, Abflug 11:12 | Quelle: http://info.flightmapper.net/route/YY_SDQ_JFK (Stand 18.12.2026)
+SDQ: 0
+NYC: 3.88
+
+[B61359] JetBlue New York–Kingston | JetBlue | Flug | täglich, Abflug 05:15 | Quelle: http://info.flightmapper.net/route/YY_JFK_KIN (Stand 18.12.2026)
+NYC: 0
+KIN: 3.93
+
+[B61360] JetBlue Kingston–New York | JetBlue | Flug | täglich, Abflug 09:35 | Quelle: http://info.flightmapper.net/route/YY_KIN_JFK (Stand 18.12.2026)
+KIN: 0
+NYC: 3.87
+
+[DL621] Delta Air Lines New York–Cancún | Delta Air Lines | Flug | täglich, Abflug 08:20 | Quelle: http://info.flightmapper.net/route/YY_JFK_CUN (Stand 18.12.2026)
+NYC: 0
+CUN: 4.08
+
+[AC1370] Air Canada Toronto–Cancún | Air Canada | Flug | täglich, Abflug 08:35 | Quelle: http://info.flightmapper.net/route/YY_YYZ_CUN (Stand 18.12.2026)
+YYZ: 0
+CUN: 4.33
+
+[SQ108] Singapore Airlines Singapur–Kuala Lumpur | Singapore Airlines | Flug | täglich, Abflug 09:15 | Quelle: http://info.flightmapper.net/route/YY_SIN_KUL (Stand 18.12.2026)
+SIN: 0
+KUL: 1.08
+
+[SQ105] Singapore Airlines Kuala Lumpur–Singapur | Singapore Airlines | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_KUL_SIN (Stand 18.12.2026)
+KUL: 0
+SIN: 1.25
+
+[QZ263] Indonesia AirAsia Singapur–Jakarta | Indonesia AirAsia | Flug | täglich, Abflug 10:20 | Quelle: http://info.flightmapper.net/route/YY_SIN_CGK (Stand 18.12.2026)
+SIN: 0
+CGK: 1.75
+
+[8B153] TransNusa Jakarta–Singapur | TransNusa | Flug | täglich, Abflug 11:45 | Quelle: http://info.flightmapper.net/route/YY_CGK_SIN (Stand 18.12.2026)
+CGK: 0
+SIN: 1.92
+
+[TG413] Thai Airways Bangkok–Singapur | Thai Airways | Flug | täglich, Abflug 11:30 | Quelle: http://info.flightmapper.net/route/YY_BKK_SIN (Stand 18.12.2026)
+BKK: 0
+SIN: 2.33
+
+[CX658] Cathay Pacific Singapur–Hongkong | Cathay Pacific | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_SIN_HKG (Stand 18.12.2026)
+SIN: 0
+HKG: 4
+
+[CX635] Cathay Pacific Hongkong–Singapur | Cathay Pacific | Flug | täglich, Abflug 15:10 | Quelle: http://info.flightmapper.net/route/YY_HKG_SIN (Stand 18.12.2026)
+HKG: 0
+SIN: 4.08
+
+[PR502] Philippine Airlines Singapur–Manila | Philippine Airlines | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_SIN_MNL (Stand 18.12.2026)
+SIN: 0
+MNL: 3.75
+
+[TR397] Scoot Manila–Singapur | Scoot | Flug | täglich, Abflug 06:30 | Quelle: http://info.flightmapper.net/route/YY_MNL_SIN (Stand 18.12.2026)
+MNL: 0
+SIN: 3.92
+
+[SQ178] Singapore Airlines Singapur–Ho-Chi-Minh-Stadt | Singapore Airlines | Flug | täglich, Abflug 09:50 | Quelle: http://info.flightmapper.net/route/YY_SIN_SGN (Stand 18.12.2026)
+SIN: 0
+SGN: 2.17
+
+[TR305] Scoot Ho-Chi-Minh-Stadt–Singapur | Scoot | Flug | täglich, Abflug 09:05 | Quelle: http://info.flightmapper.net/route/YY_SGN_SIN (Stand 18.12.2026)
+SGN: 0
+SIN: 2.08
+
+[SQ192] Singapore Airlines Singapur–Hanoi | Singapore Airlines | Flug | täglich, Abflug 09:05 | Quelle: http://info.flightmapper.net/route/YY_SIN_HAN (Stand 18.12.2026)
+SIN: 0
+HNO: 3.42
+
+[TR288] Scoot Singapur–Denpasar | Scoot | Flug | täglich, Abflug 10:40 | Quelle: http://info.flightmapper.net/route/YY_SIN_DPS (Stand 18.12.2026)
+SIN: 0
+DPS: 2.92
+
+[TR281] Scoot Denpasar–Singapur | Scoot | Flug | täglich, Abflug 11:10 | Quelle: http://info.flightmapper.net/route/YY_DPS_SIN (Stand 18.12.2026)
+DPS: 0
+SIN: 2.67
+
+[AI2381] Air India Singapur–Delhi | Air India | Flug | täglich, Abflug 09:00 | Quelle: http://info.flightmapper.net/route/YY_SIN_DEL (Stand 18.12.2026)
+SIN: 0
+DEL: 5.5
+
+[AI2115] Air India Delhi–Singapur | Air India | Flug | täglich, Abflug 10:55 | Quelle: http://info.flightmapper.net/route/YY_DEL_SIN (Stand 18.12.2026)
+DEL: 0
+SIN: 6.08
+
+[AI2106] Air India Singapur–Mumbai | Air India | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_SIN_BOM (Stand 18.12.2026)
+SIN: 0
+BOM: 6.08
+
+[AI347] Air India Singapur–Chennai | Air India | Flug | täglich, Abflug 08:45 | Quelle: http://info.flightmapper.net/route/YY_SIN_MAA (Stand 18.12.2026)
+SIN: 0
+MAA: 4.25
+
+[SQ462] Singapore Airlines Singapur–Colombo | Singapore Airlines | Flug | täglich, Abflug 09:25 | Quelle: http://info.flightmapper.net/route/YY_SIN_CMB (Stand 18.12.2026)
+SIN: 0
+CMB: 3.83
+
+[NH842] ANA Singapur–Tokio | ANA | Flug | täglich, Abflug 10:45 | Quelle: http://info.flightmapper.net/route/YY_SIN_HND (Stand 18.12.2026)
+SIN: 0
+TYO: 6.67
+
+[JL37] JAL Tokio–Singapur | JAL | Flug | täglich, Abflug 10:55 | Quelle: http://info.flightmapper.net/route/YY_HND_SIN (Stand 18.12.2026)
+TYO: 0
+SIN: 7.5
+
+[KE648] Korean Air Singapur–Seoul | Korean Air | Flug | täglich, Abflug 10:40 | Quelle: http://info.flightmapper.net/route/YY_SIN_ICN (Stand 18.12.2026)
+SIN: 0
+SEL: 6.75
+
+[SQ607] Singapore Airlines Seoul–Singapur | Singapore Airlines | Flug | täglich, Abflug 08:50 | Quelle: http://info.flightmapper.net/route/YY_ICN_SIN (Stand 18.12.2026)
+SEL: 0
+SIN: 6.58
+
+[MU546] China Eastern Singapur–Shanghai | China Eastern | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_SIN_PVG (Stand 18.12.2026)
+SIN: 0
+SHA: 5.08
+
+[CA825] Air China Shanghai–Singapur | Air China | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_PVG_SIN (Stand 18.12.2026)
+SHA: 0
+SIN: 5.75
+
+[CA976] Air China Singapur–Peking | Air China | Flug | täglich, Abflug 09:30 | Quelle: http://info.flightmapper.net/route/YY_SIN_PEK (Stand 18.12.2026)
+SIN: 0
+PEK: 6.25
+
+[SQ878] Singapore Airlines Singapur–Taipeh | Singapore Airlines | Flug | täglich, Abflug 11:40 | Quelle: http://info.flightmapper.net/route/YY_SIN_TPE (Stand 18.12.2026)
+SIN: 0
+TPE: 4.67
+
+[CZ352] China Southern Singapur–Guangzhou | China Southern | Flug | täglich, Abflug 08:00 | Quelle: http://info.flightmapper.net/route/YY_SIN_CAN (Stand 18.12.2026)
+SIN: 0
+CAN: 4.25
+
+[UA2] United Airlines Singapur–San Francisco | United Airlines | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_SIN_SFO (Stand 18.12.2026)
+SIN: 0
+SFO: 15.08
+
+[SQ31] Singapore Airlines San Francisco–Singapur | Singapore Airlines | Flug | täglich, Abflug 10:40 | Quelle: http://info.flightmapper.net/route/YY_SFO_SIN (Stand 18.12.2026)
+SFO: 0
+SIN: 17.42
+
+[SQ38] Singapore Airlines Singapur–Los Angeles | Singapore Airlines | Flug | täglich, Abflug 20:45 | Quelle: http://info.flightmapper.net/route/YY_SIN_LAX (Stand 18.12.2026)
+SIN: 0
+LAX: 15.17
+
+[TG600] Thai Airways Bangkok–Hongkong | Thai Airways | Flug | täglich, Abflug 08:00 | Quelle: http://info.flightmapper.net/route/YY_BKK_HKG (Stand 18.12.2026)
+BKK: 0
+HKG: 2.75
+
+[TG601] Thai Airways Hongkong–Bangkok | Thai Airways | Flug | täglich, Abflug 12:45 | Quelle: http://info.flightmapper.net/route/YY_HKG_BKK (Stand 18.12.2026)
+HKG: 0
+BKK: 2.67
+
+[TG415] Thai Airways Bangkok–Kuala Lumpur | Thai Airways | Flug | täglich, Abflug 08:45 | Quelle: http://info.flightmapper.net/route/YY_BKK_KUL (Stand 18.12.2026)
+BKK: 0
+KUL: 2.17
+
+[TG416] Thai Airways Kuala Lumpur–Bangkok | Thai Airways | Flug | täglich, Abflug 13:05 | Quelle: http://info.flightmapper.net/route/YY_KUL_BKK (Stand 18.12.2026)
+KUL: 0
+BKK: 2.08
+
+[VN600] Vietnam Airlines Bangkok–Ho-Chi-Minh-Stadt | Vietnam Airlines | Flug | täglich, Abflug 11:20 | Quelle: http://info.flightmapper.net/route/YY_BKK_SGN (Stand 18.12.2026)
+BKK: 0
+SGN: 1.75
+
+[TG551] Thai Airways Ho-Chi-Minh-Stadt–Bangkok | Thai Airways | Flug | täglich, Abflug 10:15 | Quelle: http://info.flightmapper.net/route/YY_SGN_BKK (Stand 18.12.2026)
+SGN: 0
+BKK: 1.42
+
+[VN610] Vietnam Airlines Bangkok–Hanoi | Vietnam Airlines | Flug | täglich, Abflug 12:20 | Quelle: http://info.flightmapper.net/route/YY_BKK_HAN (Stand 18.12.2026)
+BKK: 0
+HNO: 1.92
+
+[8M336] Myanmar Airways Bangkok–Rangun | Myanmar Airways | Flug | täglich, Abflug 10:15 | Quelle: http://info.flightmapper.net/route/YY_BKK_RGN (Stand 18.12.2026)
+BKK: 0
+RGN: 1.33
+
+[6E1064] IndiGo Bangkok–Delhi | IndiGo | Flug | täglich, Abflug 10:50 | Quelle: http://info.flightmapper.net/route/YY_BKK_DEL (Stand 18.12.2026)
+BKK: 0
+DEL: 4.58
+
+[TG324] Thai Airways Delhi–Bangkok | Thai Airways | Flug | täglich, Abflug 11:00 | Quelle: http://info.flightmapper.net/route/YY_DEL_BKK (Stand 18.12.2026)
+DEL: 0
+BKK: 4
+
+[JL32] JAL Bangkok–Tokio | JAL | Flug | täglich, Abflug 09:55 | Quelle: http://info.flightmapper.net/route/YY_BKK_HND (Stand 18.12.2026)
+BKK: 0
+TYO: 5.58
+
+[TG683] Thai Airways Tokio–Bangkok | Thai Airways | Flug | täglich, Abflug 10:35 | Quelle: http://info.flightmapper.net/route/YY_HND_BKK (Stand 18.12.2026)
+TYO: 0
+BKK: 7.08
+
+[KE660] Korean Air Bangkok–Seoul | Korean Air | Flug | täglich, Abflug 09:40 | Quelle: http://info.flightmapper.net/route/YY_BKK_ICN (Stand 18.12.2026)
+BKK: 0
+SEL: 5.42
+
+[TG657] Thai Airways Seoul–Bangkok | Thai Airways | Flug | täglich, Abflug 10:50 | Quelle: http://info.flightmapper.net/route/YY_ICN_BKK (Stand 18.12.2026)
+SEL: 0
+BKK: 5.92
+
+[TG664] Thai Airways Bangkok–Shanghai | Thai Airways | Flug | täglich, Abflug 10:35 | Quelle: http://info.flightmapper.net/route/YY_BKK_PVG (Stand 18.12.2026)
+BKK: 0
+SHA: 4.25
+
+[TG614] Thai Airways Bangkok–Peking | Thai Airways | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_BKK_PEK (Stand 18.12.2026)
+BKK: 0
+PEK: 4.67
+
+[BR212] EVA Air Bangkok–Taipeh | EVA Air | Flug | täglich, Abflug 12:45 | Quelle: http://info.flightmapper.net/route/YY_BKK_TPE (Stand 18.12.2026)
+BKK: 0
+TPE: 3.5
+
+[5J930] Cebu Pacific Bangkok–Manila | Cebu Pacific | Flug | täglich, Abflug 11:25 | Quelle: http://info.flightmapper.net/route/YY_BKK_MNL (Stand 18.12.2026)
+BKK: 0
+MNL: 3.83
+
+[TG433] Thai Airways Bangkok–Jakarta | Thai Airways | Flug | täglich, Abflug 08:20 | Quelle: http://info.flightmapper.net/route/YY_BKK_CGK (Stand 18.12.2026)
+BKK: 0
+CGK: 3.58
+
+[TG319] Thai Airways Bangkok–Kathmandu | Thai Airways | Flug | täglich, Abflug 10:15 | Quelle: http://info.flightmapper.net/route/YY_BKK_KTM (Stand 18.12.2026)
+BKK: 0
+KTM: 3.42
+
+[TG104] Thai Airways Bangkok–Chiang Mai | Thai Airways | Flug | täglich, Abflug 10:15 | Quelle: http://info.flightmapper.net/route/YY_BKK_CNX (Stand 18.12.2026)
+BKK: 0
+CNX: 1.25
+
+[PG216] Bangkok Airways Chiang Mai–Bangkok | Bangkok Airways | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_CNX_BKK (Stand 18.12.2026)
+CNX: 0
+BKK: 1.42
+
+[PG275] Bangkok Airways Bangkok–Phuket | Bangkok Airways | Flug | täglich, Abflug 10:25 | Quelle: http://info.flightmapper.net/route/YY_BKK_HKT (Stand 18.12.2026)
+BKK: 0
+HKT: 1.58
+
+[TG204] Thai Airways Phuket–Bangkok | Thai Airways | Flug | täglich, Abflug 10:25 | Quelle: http://info.flightmapper.net/route/YY_HKT_BKK (Stand 18.12.2026)
+HKT: 0
+BKK: 1.5
+
+[5J111] Cebu Pacific Hongkong–Manila | Cebu Pacific | Flug | täglich, Abflug 11:00 | Quelle: http://info.flightmapper.net/route/YY_HKG_MNL (Stand 18.12.2026)
+HKG: 0
+MNL: 2.33
+
+[5J110] Cebu Pacific Manila–Hongkong | Cebu Pacific | Flug | täglich, Abflug 07:15 | Quelle: http://info.flightmapper.net/route/YY_MNL_HKG (Stand 18.12.2026)
+MNL: 0
+HKG: 2.5
+
+[CX548] Cathay Pacific Hongkong–Tokio | Cathay Pacific | Flug | täglich, Abflug 08:55 | Quelle: http://info.flightmapper.net/route/YY_HKG_HND (Stand 18.12.2026)
+HKG: 0
+TYO: 3.83
+
+[CX543] Cathay Pacific Tokio–Hongkong | Cathay Pacific | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_HND_HKG (Stand 18.12.2026)
+TYO: 0
+HKG: 5.33
+
+[CX410] Cathay Pacific Hongkong–Seoul | Cathay Pacific | Flug | täglich, Abflug 09:20 | Quelle: http://info.flightmapper.net/route/YY_HKG_ICN (Stand 18.12.2026)
+HKG: 0
+SEL: 3.58
+
+[CX417] Cathay Pacific Seoul–Hongkong | Cathay Pacific | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_ICN_HKG (Stand 18.12.2026)
+SEL: 0
+HKG: 4.25
+
+[CA108] Air China Hongkong–Peking | Air China | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_HKG_PEK (Stand 18.12.2026)
+HKG: 0
+PEK: 3.42
+
+[CA111] Air China Peking–Hongkong | Air China | Flug | täglich, Abflug 09:25 | Quelle: http://info.flightmapper.net/route/YY_PEK_HKG (Stand 18.12.2026)
+PEK: 0
+HKG: 3.67
+
+[HX236] Hong Kong Airlines Hongkong–Shanghai | Hong Kong Airlines | Flug | täglich, Abflug 08:05 | Quelle: http://info.flightmapper.net/route/YY_HKG_PVG (Stand 18.12.2026)
+HKG: 0
+SHA: 2.58
+
+[HX235] Hong Kong Airlines Shanghai–Hongkong | Hong Kong Airlines | Flug | täglich, Abflug 09:15 | Quelle: http://info.flightmapper.net/route/YY_PVG_HKG (Stand 18.12.2026)
+SHA: 0
+HKG: 3
+
+[AK139] AirAsia Hongkong–Kuala Lumpur | AirAsia | Flug | täglich, Abflug 12:00 | Quelle: http://info.flightmapper.net/route/YY_HKG_KUL (Stand 18.12.2026)
+HKG: 0
+KUL: 4
+
+[CX777] Cathay Pacific Hongkong–Jakarta | Cathay Pacific | Flug | täglich, Abflug 09:20 | Quelle: http://info.flightmapper.net/route/YY_HKG_CGK (Stand 18.12.2026)
+HKG: 0
+CGK: 5
+
+[6E1708] IndiGo Hongkong–Delhi | IndiGo | Flug | täglich, Abflug 09:35 | Quelle: http://info.flightmapper.net/route/YY_HKG_DEL (Stand 18.12.2026)
+HKG: 0
+DEL: 6.58
+
+[UA862] United Airlines Hongkong–San Francisco | United Airlines | Flug | täglich, Abflug 10:35 | Quelle: http://info.flightmapper.net/route/YY_HKG_SFO (Stand 18.12.2026)
+HKG: 0
+SFO: 12.42
+
+[UA869] United Airlines San Francisco–Hongkong | United Airlines | Flug | täglich, Abflug 12:45 | Quelle: http://info.flightmapper.net/route/YY_SFO_HKG (Stand 18.12.2026)
+SFO: 0
+HKG: 15.58
+
+[DL88] Delta Air Lines Hongkong–Los Angeles | Delta Air Lines | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_HKG_LAX (Stand 18.12.2026)
+HKG: 0
+LAX: 12.75
+
+[CX885] Cathay Pacific Los Angeles–Hongkong | Cathay Pacific | Flug | täglich, Abflug 11:55 | Quelle: http://info.flightmapper.net/route/YY_LAX_HKG (Stand 18.12.2026)
+LAX: 0
+HKG: 16.25
+
+[CX830] Cathay Pacific Hongkong–New York | Cathay Pacific | Flug | täglich, Abflug 09:30 | Quelle: http://info.flightmapper.net/route/YY_HKG_JFK (Stand 18.12.2026)
+HKG: 0
+NYC: 15.5
+
+[CX838] Cathay Pacific Hongkong–Vancouver | Cathay Pacific | Flug | täglich, Abflug 15:30 | Quelle: http://info.flightmapper.net/route/YY_HKG_YVR (Stand 18.12.2026)
+HKG: 0
+YVR: 11.5
+
+[AC7] Air Canada Vancouver–Hongkong | Air Canada | Flug | täglich, Abflug 12:10 | Quelle: http://info.flightmapper.net/route/YY_YVR_HKG (Stand 18.12.2026)
+YVR: 0
+HKG: 14.5
+
+[IT216] Tigerair Taiwan Taipeh–Tokio | Tigerair Taiwan | Flug | täglich, Abflug 00:10 | Quelle: http://info.flightmapper.net/route/YY_TPE_HND (Stand 18.12.2026)
+TPE: 0
+TYO: 3.25
+
+[IT217] Tigerair Taiwan Tokio–Taipeh | Tigerair Taiwan | Flug | täglich, Abflug 05:25 | Quelle: http://info.flightmapper.net/route/YY_HND_TPE (Stand 18.12.2026)
+TYO: 0
+TPE: 3.58
+
+[CI160] China Airlines Taipeh–Seoul | China Airlines | Flug | täglich, Abflug 07:50 | Quelle: http://info.flightmapper.net/route/YY_TPE_ICN (Stand 18.12.2026)
+TPE: 0
+SEL: 2.5
+
+[CI161] China Airlines Seoul–Taipeh | China Airlines | Flug | täglich, Abflug 12:30 | Quelle: http://info.flightmapper.net/route/YY_ICN_TPE (Stand 18.12.2026)
+SEL: 0
+TPE: 2.83
+
+[BR8] EVA Air Taipeh–San Francisco | EVA Air | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_TPE_SFO (Stand 18.12.2026)
+TPE: 0
+SFO: 11.17
+
+[BR6] EVA Air Taipeh–Los Angeles | EVA Air | Flug | täglich, Abflug 10:20 | Quelle: http://info.flightmapper.net/route/YY_TPE_LAX (Stand 18.12.2026)
+TPE: 0
+LAX: 11.67
+
+[BR5] EVA Air Los Angeles–Taipeh | EVA Air | Flug | täglich, Abflug 11:40 | Quelle: http://info.flightmapper.net/route/YY_LAX_TPE (Stand 18.12.2026)
+LAX: 0
+TPE: 14.67
+
+[CA710] Air China Seoul–Peking | Air China | Flug | täglich, Abflug 11:10 | Quelle: http://info.flightmapper.net/route/YY_ICN_PEK (Stand 18.12.2026)
+SEL: 0
+PEK: 2.33
+
+[CA123] Air China Peking–Seoul | Air China | Flug | täglich, Abflug 08:45 | Quelle: http://info.flightmapper.net/route/YY_PEK_ICN (Stand 18.12.2026)
+PEK: 0
+SEL: 1.92
+
+[OZ363] Asiana Airlines Seoul–Shanghai | Asiana Airlines | Flug | täglich, Abflug 10:50 | Quelle: http://info.flightmapper.net/route/YY_ICN_PVG (Stand 18.12.2026)
+SEL: 0
+SHA: 2.08
+
+[OZ362] Asiana Airlines Shanghai–Seoul | Asiana Airlines | Flug | täglich, Abflug 11:35 | Quelle: http://info.flightmapper.net/route/YY_PVG_ICN (Stand 18.12.2026)
+SHA: 0
+SEL: 1.92
+
+[MU5155] China Eastern Shanghai–Peking | China Eastern | Flug | täglich, Abflug 10:35 | Quelle: http://info.flightmapper.net/route/YY_PVG_PEK (Stand 18.12.2026)
+SHA: 0
+PEK: 2.42
+
+[CA1301] Air China Peking–Guangzhou | Air China | Flug | Mi Fr So, Abflug 15:00 | Quelle: http://info.flightmapper.net/route/YY_PEK_CAN (Stand 18.12.2026)
+PEK: 0
+CAN: 3.33
+
+[CA1302] Air China Guangzhou–Peking | Air China | Flug | Mi Fr So, Abflug 19:40 | Quelle: http://info.flightmapper.net/route/YY_CAN_PEK (Stand 18.12.2026)
+CAN: 0
+PEK: 3.33
+
+[HO1855] Juneyao Air Shanghai–Guangzhou | Juneyao Air | Flug | täglich, Abflug 07:50 | Quelle: http://info.flightmapper.net/route/YY_PVG_CAN (Stand 18.12.2026)
+SHA: 0
+CAN: 2.75
+
+[CZ3550] China Southern Guangzhou–Shanghai | China Southern | Flug | täglich, Abflug 10:45 | Quelle: http://info.flightmapper.net/route/YY_CAN_PVG (Stand 18.12.2026)
+CAN: 0
+SHA: 2.42
+
+[CA1421] Air China Peking–Chengdu | Air China | Flug | täglich, Abflug 08:30 | Quelle: http://info.flightmapper.net/route/YY_PEK_CTU (Stand 18.12.2026)
+PEK: 0
+CTU: 2.92
+
+[CA1406] Air China Chengdu–Peking | Air China | Flug | Mo Di Mi Do Sa, Abflug 11:45 | Quelle: http://info.flightmapper.net/route/YY_CTU_PEK (Stand 18.12.2026)
+CTU: 0
+PEK: 2.67
+
+[CA1305] Air China Peking–Shenzhen | Air China | Flug | Mo Di Do Fr Sa So, Abflug 18:00 | Quelle: http://info.flightmapper.net/route/YY_PEK_SZX (Stand 18.12.2026)
+PEK: 0
+SZX: 3.42
+
+[MU5331] China Eastern Shanghai–Shenzhen | China Eastern | Flug | täglich, Abflug 09:10 | Quelle: http://info.flightmapper.net/route/YY_PVG_SZX (Stand 18.12.2026)
+SHA: 0
+SZX: 2.5
+
+[CA1403] Air China Peking–Kunming | Air China | Flug | täglich, Abflug 06:30 | Quelle: http://info.flightmapper.net/route/YY_PEK_KMG (Stand 18.12.2026)
+PEK: 0
+KMG: 3.75
+
+[CA1209] Air China Peking–Xi'an | Air China | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_PEK_XIY (Stand 18.12.2026)
+PEK: 0
+XIY: 2.42
+
+[CA133] Air China Peking–Tokio | Air China | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_PEK_HND (Stand 18.12.2026)
+PEK: 0
+TYO: 3.42
+
+[JL21] JAL Tokio–Peking | JAL | Flug | täglich, Abflug 08:50 | Quelle: http://info.flightmapper.net/route/YY_HND_PEK (Stand 18.12.2026)
+TYO: 0
+PEK: 4.17
+
+[CA929] Air China Shanghai–Tokio | Air China | Flug | täglich, Abflug 09:40 | Quelle: http://info.flightmapper.net/route/YY_PVG_NRT (Stand 18.12.2026)
+SHA: 0
+TYO: 3
+
+[JL873] JAL Tokio–Shanghai | JAL | Flug | täglich, Abflug 09:35 | Quelle: http://info.flightmapper.net/route/YY_NRT_PVG (Stand 18.12.2026)
+TYO: 0
+SHA: 3.75
+
+[UA772] United Airlines Peking–Los Angeles | United Airlines | Flug | Mo Do Sa, Abflug 11:40 | Quelle: http://info.flightmapper.net/route/YY_PEK_LAX (Stand 18.12.2026)
+PEK: 0
+LAX: 12.25
+
+[UA889] United Airlines Peking–San Francisco | United Airlines | Flug | täglich, Abflug 19:20 | Quelle: http://info.flightmapper.net/route/YY_PEK_SFO (Stand 18.12.2026)
+PEK: 0
+SFO: 11.5
+
+[CA981] Air China Peking–New York | Air China | Flug | Mo Mi Do Sa So, Abflug 19:45 | Quelle: http://info.flightmapper.net/route/YY_PEK_JFK (Stand 18.12.2026)
+PEK: 0
+NYC: 15.42
+
+[MU583] China Eastern Shanghai–Los Angeles | China Eastern | Flug | täglich, Abflug 13:10 | Quelle: http://info.flightmapper.net/route/YY_PVG_LAX (Stand 18.12.2026)
+SHA: 0
+LAX: 11.92
+
+[UA858] United Airlines Shanghai–San Francisco | United Airlines | Flug | täglich, Abflug 13:30 | Quelle: http://info.flightmapper.net/route/YY_PVG_SFO (Stand 18.12.2026)
+SHA: 0
+SFO: 11.17
+
+[MU587] China Eastern Shanghai–New York | China Eastern | Flug | Di So, Abflug 11:30 | Quelle: http://info.flightmapper.net/route/YY_PVG_JFK (Stand 18.12.2026; Muster Winter 2025/26)
+SHA: 0
+NYC: 14.92
+
+[BX172] Air Busan Seoul–Osaka | Air Busan | Flug | täglich, Abflug 09:10 | Quelle: http://info.flightmapper.net/route/YY_ICN_KIX (Stand 18.12.2026)
+SEL: 0
+OSA: 1.83
+
+[OZ111] Asiana Airlines Osaka–Seoul | Asiana Airlines | Flug | täglich, Abflug 10:50 | Quelle: http://info.flightmapper.net/route/YY_KIX_ICN (Stand 18.12.2026)
+OSA: 0
+SEL: 2
+
+[TW201] T'way Air Seoul–Fukuoka | T'way Air | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_ICN_FUK (Stand 18.12.2026)
+SEL: 0
+FUK: 1.42
+
+[5J185] Cebu Pacific Seoul–Manila | Cebu Pacific | Flug | täglich, Abflug 08:20 | Quelle: http://info.flightmapper.net/route/YY_ICN_MNL (Stand 18.12.2026)
+SEL: 0
+MNL: 4.33
+
+[VN409] Vietnam Airlines Seoul–Ho-Chi-Minh-Stadt | Vietnam Airlines | Flug | täglich, Abflug 10:35 | Quelle: http://info.flightmapper.net/route/YY_ICN_SGN (Stand 18.12.2026)
+SEL: 0
+SGN: 5.33
+
+[OZ202] Asiana Airlines Seoul–Los Angeles | Asiana Airlines | Flug | täglich, Abflug 12:40 | Quelle: http://info.flightmapper.net/route/YY_ICN_LAX (Stand 18.12.2026)
+SEL: 0
+LAX: 11.17
+
+[OZ201] Asiana Airlines Los Angeles–Seoul | Asiana Airlines | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_LAX_ICN (Stand 18.12.2026)
+LAX: 0
+SEL: 13.58
+
+[UA806] United Airlines Seoul–San Francisco | United Airlines | Flug | täglich, Abflug 11:45 | Quelle: http://info.flightmapper.net/route/YY_ICN_SFO (Stand 18.12.2026)
+SEL: 0
+SFO: 10.75
+
+[UA893] United Airlines San Francisco–Seoul | United Airlines | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_SFO_ICN (Stand 18.12.2026)
+SFO: 0
+SEL: 12.75
+
+[KE81] Korean Air Seoul–New York | Korean Air | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_ICN_JFK (Stand 18.12.2026)
+SEL: 0
+NYC: 14
+
+[OZ221] Asiana Airlines New York–Seoul | Asiana Airlines | Flug | täglich, Abflug 12:15 | Quelle: http://info.flightmapper.net/route/YY_JFK_ICN (Stand 18.12.2026)
+NYC: 0
+SEL: 15.83
+
+[KE41] Korean Air Seoul–Seattle | Korean Air | Flug | täglich, Abflug 16:10 | Quelle: http://info.flightmapper.net/route/YY_ICN_SEA (Stand 18.12.2026)
+SEL: 0
+SEA: 9.83
+
+[AC64] Air Canada Seoul–Vancouver | Air Canada | Flug | täglich, Abflug 17:55 | Quelle: http://info.flightmapper.net/route/YY_ICN_YVR (Stand 18.12.2026)
+SEL: 0
+YVR: 9.92
+
+[AC63] Air Canada Vancouver–Seoul | Air Canada | Flug | täglich, Abflug 12:25 | Quelle: http://info.flightmapper.net/route/YY_YVR_ICN (Stand 18.12.2026)
+YVR: 0
+SEL: 11.75
+
+[KE1811] Korean Air Seoul–Busan | Korean Air | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_GMP_PUS (Stand 18.12.2026)
+SEL: 0
+PUS: 1.08
+
+[NH59] ANA Tokio–Sapporo | ANA | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_HND_CTS (Stand 18.12.2026)
+TYO: 0
+SPK: 1.58
+
+[NH56] ANA Sapporo–Tokio | ANA | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_CTS_HND (Stand 18.12.2026)
+SPK: 0
+TYO: 1.67
+
+[BC7] Skymark Airlines Tokio–Fukuoka | Skymark Airlines | Flug | täglich, Abflug 09:15 | Quelle: http://info.flightmapper.net/route/YY_HND_FUK (Stand 18.12.2026)
+TYO: 0
+FUK: 2.08
+
+[BC6] Skymark Airlines Fukuoka–Tokio | Skymark Airlines | Flug | täglich, Abflug 10:20 | Quelle: http://info.flightmapper.net/route/YY_FUK_HND (Stand 18.12.2026)
+FUK: 0
+TYO: 1.58
+
+[NH19] ANA Tokio–Osaka | ANA | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_HND_ITM (Stand 18.12.2026)
+TYO: 0
+OSA: 1.17
+
+[NH20] ANA Osaka–Tokio | ANA | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_ITM_HND (Stand 18.12.2026)
+OSA: 0
+TYO: 1.17
+
+[JL257] JAL Tokio–Hiroshima | JAL | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_HND_HIJ (Stand 18.12.2026)
+TYO: 0
+HIJ: 1.42
+
+[DL8] Delta Air Lines Tokio–Los Angeles | Delta Air Lines | Flug | täglich, Abflug 16:50 | Quelle: http://info.flightmapper.net/route/YY_HND_LAX (Stand 18.12.2026)
+TYO: 0
+LAX: 10.17
+
+[AA27] American Airlines Los Angeles–Tokio | American Airlines | Flug | täglich, Abflug 10:40 | Quelle: http://info.flightmapper.net/route/YY_LAX_HND (Stand 18.12.2026)
+LAX: 0
+TYO: 12.42
+
+[UA876] United Airlines Tokio–San Francisco | United Airlines | Flug | täglich, Abflug 16:25 | Quelle: http://info.flightmapper.net/route/YY_HND_SFO (Stand 18.12.2026)
+TYO: 0
+SFO: 9.75
+
+[UA875] United Airlines San Francisco–Tokio | United Airlines | Flug | täglich, Abflug 11:15 | Quelle: http://info.flightmapper.net/route/YY_SFO_HND (Stand 18.12.2026)
+SFO: 0
+TYO: 11.58
+
+[JL6] JAL Tokio–New York | JAL | Flug | täglich, Abflug 11:05 | Quelle: http://info.flightmapper.net/route/YY_HND_JFK (Stand 18.12.2026)
+TYO: 0
+NYC: 12.75
+
+[AA167] American Airlines New York–Tokio | American Airlines | Flug | täglich, Abflug 10:50 | Quelle: http://info.flightmapper.net/route/YY_JFK_HND (Stand 18.12.2026)
+NYC: 0
+TYO: 14.75
+
+[JL10] JAL Tokio–Chicago | JAL | Flug | täglich, Abflug 10:50 | Quelle: http://info.flightmapper.net/route/YY_HND_ORD (Stand 18.12.2026)
+TYO: 0
+CHI: 11.67
+
+[DL166] Delta Air Lines Tokio–Seattle | Delta Air Lines | Flug | täglich, Abflug 17:20 | Quelle: http://info.flightmapper.net/route/YY_HND_SEA (Stand 18.12.2026)
+TYO: 0
+SEA: 9.17
+
+[NH116] ANA Tokio–Vancouver | ANA | Flug | täglich, Abflug 21:55 | Quelle: http://info.flightmapper.net/route/YY_HND_YVR (Stand 18.12.2026)
+TYO: 0
+YVR: 8.83
+
+[NH115] ANA Vancouver–Tokio | ANA | Flug | täglich, Abflug 16:15 | Quelle: http://info.flightmapper.net/route/YY_YVR_HND (Stand 18.12.2026)
+YVR: 0
+TYO: 10.5
+
+[AS864] Alaska Airlines Tokio–Honolulu | Alaska Airlines | Flug | täglich, Abflug 20:15 | Quelle: http://info.flightmapper.net/route/YY_HND_HNL (Stand 18.12.2026)
+TYO: 0
+HNL: 7.75
+
+[JL73] JAL Honolulu–Tokio | JAL | Flug | täglich, Abflug 12:05 | Quelle: http://info.flightmapper.net/route/YY_HNL_HND (Stand 18.12.2026)
+HNL: 0
+TYO: 9
+
+[NH869] ANA Tokio–Manila | ANA | Flug | täglich, Abflug 09:35 | Quelle: http://info.flightmapper.net/route/YY_HND_MNL (Stand 18.12.2026)
+TYO: 0
+MNL: 5
+
+[NH837] ANA Tokio–Delhi | ANA | Flug | täglich, Abflug 10:35 | Quelle: http://info.flightmapper.net/route/YY_HND_DEL (Stand 18.12.2026)
+TYO: 0
+DEL: 10.33
+
+[QZ203] Indonesia AirAsia Kuala Lumpur–Jakarta | Indonesia AirAsia | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_KUL_CGK (Stand 18.12.2026)
+KUL: 0
+CGK: 2.17
+
+[QZ204] Indonesia AirAsia Jakarta–Kuala Lumpur | Indonesia AirAsia | Flug | täglich, Abflug 10:45 | Quelle: http://info.flightmapper.net/route/YY_CGK_KUL (Stand 18.12.2026)
+CGK: 0
+KUL: 2.08
+
+[OD306] Batik Air Malaysia Kuala Lumpur–Denpasar | Batik Air Malaysia | Flug | täglich, Abflug 10:40 | Quelle: http://info.flightmapper.net/route/YY_KUL_DPS (Stand 18.12.2026)
+KUL: 0
+DPS: 3
+
+[PR526] Philippine Airlines Kuala Lumpur–Manila | Philippine Airlines | Flug | täglich, Abflug 12:20 | Quelle: http://info.flightmapper.net/route/YY_KUL_MNL (Stand 18.12.2026)
+KUL: 0
+MNL: 4
+
+[MH190] Malaysia Airlines Kuala Lumpur–Delhi | Malaysia Airlines | Flug | täglich, Abflug 18:50 | Quelle: http://info.flightmapper.net/route/YY_KUL_DEL (Stand 18.12.2026)
+KUL: 0
+DEL: 5.5
+
+[MH194] Malaysia Airlines Kuala Lumpur–Mumbai | Malaysia Airlines | Flug | täglich, Abflug 19:55 | Quelle: http://info.flightmapper.net/route/YY_KUL_BOM (Stand 18.12.2026)
+KUL: 0
+BOM: 5.17
+
+[AK47] AirAsia Kuala Lumpur–Colombo | AirAsia | Flug | täglich, Abflug 20:50 | Quelle: http://info.flightmapper.net/route/YY_KUL_CMB (Stand 18.12.2026)
+KUL: 0
+CMB: 3.5
+
+[AK528] AirAsia Kuala Lumpur–Ho-Chi-Minh-Stadt | AirAsia | Flug | täglich, Abflug 09:00 | Quelle: http://info.flightmapper.net/route/YY_KUL_SGN (Stand 18.12.2026)
+KUL: 0
+SGN: 2.08
+
+[MH1162] Malaysia Airlines Kuala Lumpur–Penang | Malaysia Airlines | Flug | täglich, Abflug 18:50 | Quelle: http://info.flightmapper.net/route/YY_KUL_PEN (Stand 18.12.2026)
+KUL: 0
+PEN: 1
+
+[MH2610] Malaysia Airlines Kuala Lumpur–Kota Kinabalu | Malaysia Airlines | Flug | täglich, Abflug 09:35 | Quelle: http://info.flightmapper.net/route/YY_KUL_BKI (Stand 18.12.2026)
+KUL: 0
+BKI: 2.67
+
+[MH2520] Malaysia Airlines Kuala Lumpur–Kuching | Malaysia Airlines | Flug | täglich, Abflug 10:55 | Quelle: http://info.flightmapper.net/route/YY_KUL_KCH (Stand 18.12.2026)
+KUL: 0
+KCH: 1.83
+
+[IP102] Pelita Air Service Jakarta–Denpasar | Pelita Air Service | Flug | täglich, Abflug 09:10 | Quelle: http://info.flightmapper.net/route/YY_CGK_DPS (Stand 18.12.2026)
+CGK: 0
+DPS: 1.83
+
+[IP103] Pelita Air Service Denpasar–Jakarta | Pelita Air Service | Flug | täglich, Abflug 12:45 | Quelle: http://info.flightmapper.net/route/YY_DPS_CGK (Stand 18.12.2026)
+DPS: 0
+CGK: 1.83
+
+[IP204] Pelita Air Service Jakarta–Surabaya | Pelita Air Service | Flug | täglich, Abflug 10:40 | Quelle: http://info.flightmapper.net/route/YY_CGK_SUB (Stand 18.12.2026)
+CGK: 0
+SUB: 1.58
+
+[SJ580] Sriwijaya Air Jakarta–Makassar | Sriwijaya Air | Flug | täglich, Abflug 14:25 | Quelle: http://info.flightmapper.net/route/YY_CGK_UPG (Stand 18.12.2026)
+CGK: 0
+UPG: 2.42
+
+[GA968] Garuda Indonesia Jakarta–Medina | Garuda Indonesia | Flug | Mo Di Mi Do Sa So, Abflug 09:15 | Quelle: http://info.flightmapper.net/route/YY_CGK_MED (Stand 18.12.2026)
+CGK: 0
+MED: 9.83
+
+[5J565] Cebu Pacific Manila–Cebu | Cebu Pacific | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_MNL_CEB (Stand 18.12.2026)
+MNL: 0
+CEB: 1.58
+
+[5J562] Cebu Pacific Cebu–Manila | Cebu Pacific | Flug | täglich, Abflug 08:40 | Quelle: http://info.flightmapper.net/route/YY_CEB_MNL (Stand 18.12.2026)
+CEB: 0
+MNL: 1.58
+
+[5J963] Cebu Pacific Manila–Davao | Cebu Pacific | Flug | täglich, Abflug 08:35 | Quelle: http://info.flightmapper.net/route/YY_MNL_DVO (Stand 18.12.2026)
+MNL: 0
+DVO: 2
+
+[VJ130] VietJet Air Ho-Chi-Minh-Stadt–Hanoi | VietJet Air | Flug | täglich, Abflug 10:25 | Quelle: http://info.flightmapper.net/route/YY_SGN_HAN (Stand 18.12.2026)
+SGN: 0
+HNO: 2.17
+
+[VJ127] VietJet Air Hanoi–Ho-Chi-Minh-Stadt | VietJet Air | Flug | täglich, Abflug 09:00 | Quelle: http://info.flightmapper.net/route/YY_HAN_SGN (Stand 18.12.2026)
+HNO: 0
+SGN: 2.17
+
+[VN122] Vietnam Airlines Ho-Chi-Minh-Stadt–Da Nang | Vietnam Airlines | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_SGN_DAD (Stand 18.12.2026)
+SGN: 0
+DAD: 1.33
+
+[6E173] IndiGo Delhi–Bangalore | IndiGo | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_DEL_BLR (Stand 18.12.2026)
+DEL: 0
+BLR: 2.92
+
+[6E175] IndiGo Bangalore–Delhi | IndiGo | Flug | täglich, Abflug 10:45 | Quelle: http://info.flightmapper.net/route/YY_BLR_DEL (Stand 18.12.2026)
+BLR: 0
+DEL: 2.92
+
+[6E2229] IndiGo Delhi–Chennai | IndiGo | Flug | täglich, Abflug 09:30 | Quelle: http://info.flightmapper.net/route/YY_DEL_MAA (Stand 18.12.2026)
+DEL: 0
+MAA: 2.83
+
+[AI2836] Air India Chennai–Delhi | Air India | Flug | täglich, Abflug 11:00 | Quelle: http://info.flightmapper.net/route/YY_MAA_DEL (Stand 18.12.2026)
+MAA: 0
+DEL: 2.92
+
+[6E2136] IndiGo Delhi–Kalkutta | IndiGo | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_DEL_CCU (Stand 18.12.2026)
+DEL: 0
+CCU: 2.17
+
+[AI2706] Air India Kalkutta–Delhi | Air India | Flug | täglich, Abflug 10:25 | Quelle: http://info.flightmapper.net/route/YY_CCU_DEL (Stand 18.12.2026)
+CCU: 0
+DEL: 2.5
+
+[AI2859] Air India Delhi–Hyderabad | Air India | Flug | täglich, Abflug 10:25 | Quelle: http://info.flightmapper.net/route/YY_DEL_HYD (Stand 18.12.2026)
+DEL: 0
+HYD: 2.33
+
+[6E240] IndiGo Hyderabad–Delhi | IndiGo | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_HYD_DEL (Stand 18.12.2026)
+HYD: 0
+DEL: 2.5
+
+[6E163] IndiGo Delhi–Ahmedabad | IndiGo | Flug | täglich, Abflug 09:25 | Quelle: http://info.flightmapper.net/route/YY_DEL_AMD (Stand 18.12.2026)
+DEL: 0
+AMD: 1.75
+
+[AI1715] Air India Delhi–Kochi | Air India | Flug | täglich, Abflug 06:55 | Quelle: http://info.flightmapper.net/route/YY_DEL_COK (Stand 18.12.2026)
+DEL: 0
+COK: 3.33
+
+[AI2627] Air India Delhi–Goa | Air India | Flug | täglich, Abflug 10:45 | Quelle: http://info.flightmapper.net/route/YY_DEL_GOI (Stand 18.12.2026)
+DEL: 0
+GOI: 2.75
+
+[AI2863] Air India Mumbai–Bangalore | Air India | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_BOM_BLR (Stand 18.12.2026)
+BOM: 0
+BLR: 1.67
+
+[AI2852] Air India Bangalore–Mumbai | Air India | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_BLR_BOM (Stand 18.12.2026)
+BLR: 0
+BOM: 1.92
+
+[6E6747] IndiGo Mumbai–Chennai | IndiGo | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_BOM_MAA (Stand 18.12.2026)
+BOM: 0
+MAA: 2.08
+
+[AI2471] Air India Mumbai–Kalkutta | Air India | Flug | täglich, Abflug 11:30 | Quelle: http://info.flightmapper.net/route/YY_BOM_CCU (Stand 18.12.2026)
+BOM: 0
+CCU: 2.75
+
+[6E5318] IndiGo Mumbai–Hyderabad | IndiGo | Flug | täglich, Abflug 10:35 | Quelle: http://info.flightmapper.net/route/YY_BOM_HYD (Stand 18.12.2026)
+BOM: 0
+HYD: 1.5
+
+[6E357] IndiGo Mumbai–Goa | IndiGo | Flug | täglich, Abflug 11:25 | Quelle: http://info.flightmapper.net/route/YY_BOM_GOI (Stand 18.12.2026)
+BOM: 0
+GOI: 1.25
+
+[6E904] IndiGo Bangalore–Chennai | IndiGo | Flug | täglich, Abflug 09:25 | Quelle: http://info.flightmapper.net/route/YY_BLR_MAA (Stand 18.12.2026)
+BLR: 0
+MAA: 1
+
+[6E1153] IndiGo Delhi–Kathmandu | IndiGo | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_DEL_KTM (Stand 18.12.2026)
+DEL: 0
+KTM: 1.83
+
+[AI214] Air India Kathmandu–Delhi | Air India | Flug | täglich, Abflug 10:05 | Quelle: http://info.flightmapper.net/route/YY_KTM_DEL (Stand 18.12.2026)
+KTM: 0
+DEL: 1.92
+
+[UL192] SriLankan Airlines Delhi–Colombo | SriLankan Airlines | Flug | täglich, Abflug 05:10 | Quelle: http://info.flightmapper.net/route/YY_DEL_CMB (Stand 18.12.2026)
+DEL: 0
+CMB: 3.58
+
+[AI282] Air India Colombo–Delhi | Air India | Flug | täglich, Abflug 08:00 | Quelle: http://info.flightmapper.net/route/YY_CMB_DEL (Stand 18.12.2026)
+CMB: 0
+DEL: 3.67
+
+[6E1175] IndiGo Chennai–Colombo | IndiGo | Flug | täglich, Abflug 11:25 | Quelle: http://info.flightmapper.net/route/YY_MAA_CMB (Stand 18.12.2026)
+MAA: 0
+CMB: 1.33
+
+[AI2227] Air India Delhi–Dhaka | Air India | Flug | täglich, Abflug 11:15 | Quelle: http://info.flightmapper.net/route/YY_DEL_DAC (Stand 18.12.2026)
+DEL: 0
+DAC: 2.42
+
+[6E1105] IndiGo Kalkutta–Dhaka | IndiGo | Flug | täglich, Abflug 15:50 | Quelle: http://info.flightmapper.net/route/YY_CCU_DAC (Stand 18.12.2026)
+CCU: 0
+DAC: 0.92
+
+[AI101] Air India Delhi–New York | Air India | Flug | Mo Mi Do Fr Sa So, Abflug 02:20 | Quelle: http://info.flightmapper.net/route/YY_DEL_JFK (Stand 18.12.2026)
+DEL: 0
+NYC: 16.83
+
+[AA292] American Airlines New York–Delhi | American Airlines | Flug | täglich, Abflug 20:35 | Quelle: http://info.flightmapper.net/route/YY_JFK_DEL (Stand 18.12.2026)
+NYC: 0
+DEL: 14.5
+
+[AI173] Air India Delhi–San Francisco | Air India | Flug | täglich, Abflug 02:15 | Quelle: http://info.flightmapper.net/route/YY_DEL_SFO (Stand 18.12.2026)
+DEL: 0
+SFO: 17.25
+
+[AC43] Air Canada Delhi–Toronto | Air Canada | Flug | Mo Di Mi Do Fr So, Abflug 23:30 | Quelle: http://info.flightmapper.net/route/YY_DEL_YYZ (Stand 18.12.2026)
+DEL: 0
+YYZ: 17.08
+
+[AI188] Air India Toronto–Delhi | Air India | Flug | täglich, Abflug 13:10 | Quelle: http://info.flightmapper.net/route/YY_YYZ_DEL (Stand 18.12.2026)
+YYZ: 0
+DEL: 16
+
+[DL1147] Delta Air Lines Chicago–Atlanta | Delta Air Lines | Flug | täglich, Abflug 11:10 | Quelle: http://info.flightmapper.net/route/YY_ORD_ATL (Stand 18.12.2026)
+CHI: 0
+ATL: 2.07
+
+[UA745] United Airlines Atlanta–Chicago | United Airlines | Flug | täglich, Abflug 13:15 | Quelle: http://info.flightmapper.net/route/YY_ATL_ORD (Stand 18.12.2026)
+ATL: 0
+CHI: 2.25
+
+[DL326] Delta Air Lines Atlanta–Los Angeles | Delta Air Lines | Flug | täglich, Abflug 16:25 | Quelle: http://info.flightmapper.net/route/YY_ATL_LAX (Stand 18.12.2026)
+ATL: 0
+LAX: 4.97
+
+[DL446] Delta Air Lines Los Angeles–Atlanta | Delta Air Lines | Flug | täglich, Abflug 09:25 | Quelle: http://info.flightmapper.net/route/YY_LAX_ATL (Stand 18.12.2026)
+LAX: 0
+ATL: 3.92
+
+[DL521] Delta Air Lines Dallas–Los Angeles | Delta Air Lines | Flug | täglich, Abflug 13:30 | Quelle: http://info.flightmapper.net/route/YY_DFW_LAX (Stand 18.12.2026)
+DFW: 0
+LAX: 3.42
+
+[AA1047] American Airlines Los Angeles–Dallas | American Airlines | Flug | täglich, Abflug 09:30 | Quelle: http://info.flightmapper.net/route/YY_LAX_DFW (Stand 18.12.2026)
+LAX: 0
+DFW: 3.13
+
+[AA328] American Airlines Dallas–Chicago | American Airlines | Flug | täglich, Abflug 08:20 | Quelle: http://info.flightmapper.net/route/YY_DFW_ORD (Stand 18.12.2026)
+DFW: 0
+CHI: 2.65
+
+[UA441] United Airlines Chicago–Dallas | United Airlines | Flug | täglich, Abflug 10:54 | Quelle: http://info.flightmapper.net/route/YY_ORD_DFW (Stand 18.12.2026)
+CHI: 0
+DFW: 2.65
+
+[AA1766] American Airlines Dallas–New York | American Airlines | Flug | täglich, Abflug 09:26 | Quelle: http://info.flightmapper.net/route/YY_DFW_JFK (Stand 18.12.2026)
+DFW: 0
+NYC: 3.53
+
+[UA617] United Airlines Denver–Chicago | United Airlines | Flug | täglich, Abflug 13:25 | Quelle: http://info.flightmapper.net/route/YY_DEN_ORD (Stand 18.12.2026)
+DEN: 0
+CHI: 2.4
+
+[UA250] United Airlines Chicago–Denver | United Airlines | Flug | täglich, Abflug 08:55 | Quelle: http://info.flightmapper.net/route/YY_ORD_DEN (Stand 18.12.2026)
+CHI: 0
+DEN: 2.58
+
+[UA499] United Airlines Seattle–San Francisco | United Airlines | Flug | täglich, Abflug 06:57 | Quelle: http://info.flightmapper.net/route/YY_SEA_SFO (Stand 18.12.2026)
+SEA: 0
+SFO: 2.22
+
+[AS515] Alaska Airlines San Francisco–Seattle | Alaska Airlines | Flug | täglich, Abflug 11:25 | Quelle: http://info.flightmapper.net/route/YY_SFO_SEA (Stand 18.12.2026)
+SFO: 0
+SEA: 2.22
+
+[CK225] China Cargo Airlines Seattle–Chicago | China Cargo Airlines | Flug | täglich, Abflug 10:40 | Quelle: http://info.flightmapper.net/route/YY_SEA_ORD (Stand 18.12.2026)
+SEA: 0
+CHI: 3.75
+
+[AS26] Alaska Airlines Seattle–New York | Alaska Airlines | Flug | täglich, Abflug 08:05 | Quelle: http://info.flightmapper.net/route/YY_SEA_JFK (Stand 18.12.2026)
+SEA: 0
+NYC: 5.43
+
+[AS21] Alaska Airlines New York–Seattle | Alaska Airlines | Flug | täglich, Abflug 07:00 | Quelle: http://info.flightmapper.net/route/YY_JFK_SEA (Stand 18.12.2026)
+NYC: 0
+SEA: 6.25
+
+[B6187] JetBlue Boston–Los Angeles | JetBlue | Flug | täglich, Abflug 20:30 | Quelle: http://info.flightmapper.net/route/YY_BOS_LAX (Stand 18.12.2026)
+BOS: 0
+LAX: 6.48
+
+[DL437] Delta Air Lines Los Angeles–Boston | Delta Air Lines | Flug | täglich, Abflug 10:50 | Quelle: http://info.flightmapper.net/route/YY_LAX_BOS (Stand 18.12.2026)
+LAX: 0
+BOS: 5.68
+
+[DL860] Delta Air Lines Boston–San Francisco | Delta Air Lines | Flug | täglich, Abflug 10:00 | Quelle: http://info.flightmapper.net/route/YY_BOS_SFO (Stand 18.12.2026)
+BOS: 0
+SFO: 6.92
+
+[AA1224] American Airlines Houston–Chicago | American Airlines | Flug | täglich, Abflug 11:26 | Quelle: http://info.flightmapper.net/route/YY_IAH_ORD (Stand 18.12.2026)
+HOU: 0
+CHI: 2.82
+
+[UA469] United Airlines Houston–Los Angeles | United Airlines | Flug | täglich, Abflug 09:40 | Quelle: http://info.flightmapper.net/route/YY_IAH_LAX (Stand 18.12.2026)
+HOU: 0
+LAX: 3.75
+
+[UA450] United Airlines Houston–New York | United Airlines | Flug | täglich, Abflug 11:00 | Quelle: http://info.flightmapper.net/route/YY_IAH_EWR (Stand 18.12.2026)
+HOU: 0
+NYC: 3.63
+
+[DL553] Delta Air Lines Las Vegas–Los Angeles | Delta Air Lines | Flug | täglich, Abflug 06:00 | Quelle: http://info.flightmapper.net/route/YY_LAS_LAX (Stand 18.12.2026)
+LAS: 0
+LAX: 1.25
+
+[UA679] United Airlines Los Angeles–Las Vegas | United Airlines | Flug | täglich, Abflug 19:00 | Quelle: http://info.flightmapper.net/route/YY_LAX_LAS (Stand 18.12.2026)
+LAX: 0
+LAS: 1.12
+
+[DL1024] Delta Air Lines Orlando–New York | Delta Air Lines | Flug | täglich, Abflug 17:15 | Quelle: http://info.flightmapper.net/route/YY_MCO_JFK (Stand 18.12.2026)
+MCO: 0
+NYC: 2.87
+
+[B6183] JetBlue New York–Orlando | JetBlue | Flug | täglich, Abflug 08:00 | Quelle: http://info.flightmapper.net/route/YY_JFK_MCO (Stand 18.12.2026)
+NYC: 0
+MCO: 3.13
+
+[AA1046] American Airlines Atlanta–Miami | American Airlines | Flug | täglich, Abflug 07:19 | Quelle: http://info.flightmapper.net/route/YY_ATL_MIA (Stand 18.12.2026)
+ATL: 0
+MIA: 2.02
+
+[AA1045] American Airlines Miami–Atlanta | American Airlines | Flug | täglich, Abflug 19:40 | Quelle: http://info.flightmapper.net/route/YY_MIA_ATL (Stand 18.12.2026)
+MIA: 0
+ATL: 1.93
+
+[AA162] American Airlines Honolulu–Los Angeles | American Airlines | Flug | täglich, Abflug 12:55 | Quelle: http://info.flightmapper.net/route/YY_HNL_LAX (Stand 18.12.2026)
+HNL: 0
+LAX: 5.57
+
+[AA31] American Airlines Los Angeles–Honolulu | American Airlines | Flug | täglich, Abflug 08:30 | Quelle: http://info.flightmapper.net/route/YY_LAX_HNL (Stand 18.12.2026)
+LAX: 0
+HNL: 5.92
+
+[AS812] Alaska Airlines Honolulu–San Francisco | Alaska Airlines | Flug | täglich, Abflug 12:10 | Quelle: http://info.flightmapper.net/route/YY_HNL_SFO (Stand 18.12.2026)
+HNL: 0
+SFO: 5.17
+
+[AS47] Alaska Airlines Ancona–Seattle | Alaska Airlines | Flug | täglich, Abflug 07:15 | Quelle: http://info.flightmapper.net/route/YY_ANC_SEA (Stand 18.12.2026)
+ANC: 0
+SEA: 3.62
+
+[AS79] Alaska Airlines Seattle–Ancona | Alaska Airlines | Flug | täglich, Abflug 08:00 | Quelle: http://info.flightmapper.net/route/YY_SEA_ANC (Stand 18.12.2026)
+SEA: 0
+ANC: 3.72
+
+[DL414] Delta Air Lines Dallas–Atlanta | Delta Air Lines | Flug | täglich, Abflug 13:25 | Quelle: http://info.flightmapper.net/route/YY_DFW_ATL (Stand 18.12.2026)
+DFW: 0
+ATL: 2.15
+
+[AA1562] American Airlines Dallas–Miami | American Airlines | Flug | täglich, Abflug 12:40 | Quelle: http://info.flightmapper.net/route/YY_DFW_MIA (Stand 18.12.2026)
+DFW: 0
+MIA: 2.98
+
+[AA420] American Airlines Dallas–Denver | American Airlines | Flug | täglich, Abflug 12:19 | Quelle: http://info.flightmapper.net/route/YY_DFW_DEN (Stand 18.12.2026)
+DFW: 0
+DEN: 2.23
+
+[AS247] Alaska Airlines San Francisco–Los Angeles | Alaska Airlines | Flug | täglich, Abflug 11:00 | Quelle: http://info.flightmapper.net/route/YY_SFO_LAX (Stand 18.12.2026)
+SFO: 0
+LAX: 1.6
+
+[UA433] United Airlines Los Angeles–San Francisco | United Airlines | Flug | täglich, Abflug 09:15 | Quelle: http://info.flightmapper.net/route/YY_LAX_SFO (Stand 18.12.2026)
+LAX: 0
+SFO: 1.55
+
+[B6318] JetBlue New York–Boston | JetBlue | Flug | täglich, Abflug 09:35 | Quelle: http://info.flightmapper.net/route/YY_JFK_BOS (Stand 18.12.2026)
+NYC: 0
+BOS: 1.3
+
+[B6417] JetBlue Boston–New York | JetBlue | Flug | täglich, Abflug 11:40 | Quelle: http://info.flightmapper.net/route/YY_BOS_JFK (Stand 18.12.2026)
+BOS: 0
+NYC: 1.3
+
+[AA463] American Airlines Phoenix–Los Angeles | American Airlines | Flug | täglich, Abflug 14:19 | Quelle: http://info.flightmapper.net/route/YY_PHX_LAX (Stand 18.12.2026)
+PHX: 0
+LAX: 1.4
+
+[UA659] United Airlines Los Angeles–Phoenix | United Airlines | Flug | täglich, Abflug 08:15 | Quelle: http://info.flightmapper.net/route/YY_LAX_PHX (Stand 18.12.2026)
+LAX: 0
+PHX: 1.4
+
+[AC166] Air Canada Edmonton–Toronto | Air Canada | Flug | täglich, Abflug 11:35 | Quelle: http://info.flightmapper.net/route/YY_YEG_YYZ (Stand 18.12.2026)
+YEG: 0
+YYZ: 3.88
+
+[AC264] Air Canada Winnipeg–Toronto | Air Canada | Flug | täglich, Abflug 12:35 | Quelle: http://info.flightmapper.net/route/YY_YWG_YYZ (Stand 18.12.2026)
+YWG: 0
+YYZ: 2.6
+
+[PD154] Porter Airlines Ottawa–Toronto | Porter Airlines | Flug | täglich, Abflug 11:20 | Quelle: http://info.flightmapper.net/route/YY_YOW_YYZ (Stand 18.12.2026)
+YOW: 0
+YYZ: 1.15
+
+[PD157] Porter Airlines Toronto–Ottawa | Porter Airlines | Flug | täglich, Abflug 09:15 | Quelle: http://info.flightmapper.net/route/YY_YYZ_YOW (Stand 18.12.2026)
+YYZ: 0
+YOW: 1.1
+
+[PD202] Porter Airlines Halifax–Toronto | Porter Airlines | Flug | täglich, Abflug 11:05 | Quelle: http://info.flightmapper.net/route/YY_YHZ_YYZ (Stand 18.12.2026)
+YHZ: 0
+YYZ: 2.43
+
+[AC606] Air Canada Toronto–Halifax | Air Canada | Flug | täglich, Abflug 10:15 | Quelle: http://info.flightmapper.net/route/YY_YYZ_YHZ (Stand 18.12.2026)
+YYZ: 0
+YHZ: 2.18
+
+[AC234] Air Canada Vancouver–Edmonton | Air Canada | Flug | täglich, Abflug 10:10 | Quelle: http://info.flightmapper.net/route/YY_YVR_YEG (Stand 18.12.2026)
+YVR: 0
+YEG: 1.62
+
+[AC303] Air Canada Montreal–Vancouver | Air Canada | Flug | täglich, Abflug 09:00 | Quelle: http://info.flightmapper.net/route/YY_YUL_YVR (Stand 18.12.2026)
+YUL: 0
+YVR: 5.8
+
+[AC304] Air Canada Vancouver–Montreal | Air Canada | Flug | täglich, Abflug 09:20 | Quelle: http://info.flightmapper.net/route/YY_YVR_YUL (Stand 18.12.2026)
+YVR: 0
+YUL: 4.72
+
+[PD603] Porter Airlines Toronto–New York | Porter Airlines | Flug | täglich, Abflug 07:15 | Quelle: http://info.flightmapper.net/route/YY_YYZ_LGA (Stand 18.12.2026)
+YYZ: 0
+NYC: 1.67
+
+[PD604] Porter Airlines New York–Toronto | Porter Airlines | Flug | täglich, Abflug 09:55 | Quelle: http://info.flightmapper.net/route/YY_LGA_YYZ (Stand 18.12.2026)
+NYC: 0
+YYZ: 1.67
+
+[AC501] Air Canada Toronto–Chicago | Air Canada | Flug | täglich, Abflug 08:00 | Quelle: http://info.flightmapper.net/route/YY_YYZ_ORD (Stand 18.12.2026)
+YYZ: 0
+CHI: 2
+
+[PD663] Porter Airlines Toronto–Los Angeles | Porter Airlines | Flug | täglich, Abflug 10:40 | Quelle: http://info.flightmapper.net/route/YY_YYZ_LAX (Stand 18.12.2026)
+YYZ: 0
+LAX: 5.33
+
+[AC8898] Air Canada Montreal–New York | Air Canada | Flug | täglich, Abflug 19:10 | Quelle: http://info.flightmapper.net/route/YY_YUL_JFK (Stand 18.12.2026)
+YUL: 0
+NYC: 1.8
+
+[AC564] Air Canada Vancouver–San Francisco | Air Canada | Flug | täglich, Abflug 09:55 | Quelle: http://info.flightmapper.net/route/YY_YVR_SFO (Stand 18.12.2026)
+YVR: 0
+SFO: 2.42
+
+[AC554] Air Canada Vancouver–Los Angeles | Air Canada | Flug | täglich, Abflug 10:30 | Quelle: http://info.flightmapper.net/route/YY_YVR_LAX (Stand 18.12.2026)
+YVR: 0
+LAX: 2.98
+
+[AC555] Air Canada Los Angeles–Vancouver | Air Canada | Flug | täglich, Abflug 12:10 | Quelle: http://info.flightmapper.net/route/YY_LAX_YVR (Stand 18.12.2026)
+LAX: 0
+YVR: 3.03
+
+[SHK-NOZOMI-TYO-HIJ] Shinkansen Nozomi Tokio–Kyoto–Osaka–Hiroshima | JR Central / JR West | Zug | täglich, alle 15–30 min | Quelle: https://www.seat61.com/Japan.htm (Stand 18.12.2026)
+TYO: 0
+UKY: 2.3
+OSA: 2.55
+HIJ: 4.02
+# Fahrzeiten Nozomi laut Seat61-Tabelle: Tokio–Kyoto 2:18, Tokio–Shin-Osaka 2:33, Tokio–Hiroshima 4:01. Fahrpreis Tokio–Kyoto 13.960 Yen.
+
+[SHK-NOZOMI-HIJ-TYO] Shinkansen Nozomi Hiroshima–Osaka–Kyoto–Tokio | JR West / JR Central | Zug | täglich, alle 15–30 min | Quelle: https://www.seat61.com/Japan.htm (Stand 18.12.2026)
+HIJ: 0
+OSA: 1.47
+UKY: 1.72
+TYO: 4.02
+# Hiroshima–Kyoto 1:36 (Nozomi), Rest aus Gegenrichtung abgeleitet.
+
+[KTX-SEL-PUS] KTX Seoul–Busan | Korail | Zug | täglich, mehrmals stündlich | Quelle: https://www.seat61.com/SouthKorea.htm (Stand 18.12.2026)
+SEL: 0
+PUS: 2.58
+# "Trains run frequently, taking just 2h35"; Fahrpreis 59.800 Won (2. Klasse).
+
+[KTX-PUS-SEL] KTX Busan–Seoul | Korail | Zug | täglich, mehrmals stündlich | Quelle: https://www.seat61.com/SouthKorea.htm (Stand 18.12.2026)
+PUS: 0
+SEL: 2.58
+
+[THSR-TPE-KHH] Taiwan High Speed Rail Taipeh–Kaohsiung (Zuoying) | THSR | Zug | täglich, alle 15 min | Quelle: https://www.seat61.com/Taiwan.htm (Stand 18.12.2026)
+TPE: 0
+KHH: 1.67
+# 1:40 mit wenigen Halten, 1:55 mit allen Halten; 1.490 TWD.
+
+[THSR-KHH-TPE] Taiwan High Speed Rail Kaohsiung (Zuoying)–Taipeh | THSR | Zug | täglich, alle 15 min | Quelle: https://www.seat61.com/Taiwan.htm (Stand 18.12.2026)
+KHH: 0
+TPE: 1.67
+
+[G1] G-Zug Peking–Shanghai | China Railway | Zug | täglich, Abfahrt 06:30 09:00 10:00 | Quelle: https://www.seat61.com/beijing-to-shanghai-by-train.htm (Stand 18.12.2026)
+PEK: 0
+SHA: 4.6
+# G1 06:30–11:24, G7 09:00–13:37, G9 10:00–14:35 (Beijing South – Shanghai Hongqiao). Schnellste Züge laut Seat61 ab 4h18.
+
+[G79] G-Zug Peking–Guangzhou | China Railway | Zug | täglich, Abfahrt 07:26 08:00 10:00 14:00 | Quelle: https://www.seat61.com/China.htm (Stand 18.12.2026)
+PEK: 0
+CAN: 7.32
+# G79 Beijing West 10:00 – Guangzhou South 17:19; G77 08:00–15:35 (7:35).
+
+[G87] G-Zug Peking–Xi'an | China Railway | Zug | täglich, Abfahrt 07:00 07:55 09:55 | Quelle: https://www.seat61.com/China.htm (Stand 18.12.2026)
+PEK: 0
+XIY: 4.25
+# G87 07:00–11:19, G91 07:55–12:06 (Beijing West – Xi'an North), "a dozen departures a day".
+
+[C-PEK-TSN] C-Zug Peking–Tianjin | China Railway | Zug | täglich, alle 10–20 min | Quelle: https://www.seat61.com/China.htm (Stand 18.12.2026)
+PEK: 0
+TSN: 0.5
+
+[G817] G-Zug Shanghai–Guangzhou | China Railway | Zug | täglich, Abfahrt 08:00 | Quelle: https://www.seat61.com/China.htm (Stand 18.12.2026)
+SHA: 0
+CAN: 6.65
+# Shanghai Hongqiao 08:00 – Guangzhou South 14:39; weitere G-Züge 10:18, 11:03, 14:00, 16:00.
+
+[G897] Hochgeschwindigkeits-Schlafzug Peking–Hongkong | China Railway / MTR | Nachtzug | täglich, Abfahrt 20:13 | Quelle: https://www.seat61.com/HongKong.htm (Stand 18.12.2026)
+PEK: 0
+HKG: 10.98
+# Beijing West 20:13 – Hong Kong West Kowloon 07:12.
+
+[G898] Hochgeschwindigkeits-Schlafzug Hongkong–Peking | MTR / China Railway | Nachtzug | täglich, Abfahrt 20:25 | Quelle: https://www.seat61.com/HongKong.htm (Stand 18.12.2026)
+HKG: 0
+PEK: 10.47
+# Hong Kong West Kowloon 20:25 – Beijing West 06:53.
+
+[HSR-HKG-KMG] Hochgeschwindigkeitszug Hongkong–Guilin–Kunming | China Railway / MTR | Zug | täglich, 1 Zug pro Tag | Quelle: https://www.seat61.com/HongKong.htm (Stand 18.12.2026)
+HKG: 0
+KWL: 3.32
+KMG: 7.63
+# Abfahrtszeit auf Seat61 nicht genannt.
+
+[VIA-YYZ-YUL] VIA Rail Toronto–Montreal | VIA Rail | Zug | täglich, Abfahrt 08:32 11:38 15:23 17:08 | Quelle: https://www.seat61.com/Canada.htm (Stand 18.12.2026)
+YYZ: 0
+YUL: 5.47
+# 08:32–14:00, 11:38–17:05, 15:23–20:25; zusätzlich Mo–Sa 06:32, Mo–Fr+So 18:08.
+
+[VIA-YUL-YYZ] VIA Rail Montreal–Toronto | VIA Rail | Zug | täglich, Abfahrt 08:46 10:49 13:22 16:38 | Quelle: https://www.seat61.com/Canada.htm (Stand 18.12.2026)
+YUL: 0
+YYZ: 5.53
+# 08:46–14:18, 10:49–16:18, 13:22–18:45, 16:38–21:48.
+
+[VIA-YUL-YQB] VIA Rail Montreal–Québec | VIA Rail | Zug | täglich, Abfahrt 12:45 16:40 18:25 | Quelle: https://www.seat61.com/Canada.htm (Stand 18.12.2026)
+YUL: 0
+YQB: 3.45
+# 12:45–16:12; Mo–Fr zusätzlich 06:25, 08:36; Sa So 08:20, 10:15.
+
+[VIA-YQB-YUL] VIA Rail Québec–Montreal | VIA Rail | Zug | täglich, Abfahrt 08:06 12:32 14:57 17:41 | Quelle: https://www.seat61.com/Canada.htm (Stand 18.12.2026)
+YQB: 0
+YUL: 3.33
+# 08:06–11:26; Mo–Fr zusätzlich 05:29.
+
+[AMTRAK-MAPLELEAF-NYC-YYZ] Amtrak/VIA Maple Leaf New York–Toronto | Amtrak / VIA Rail | Zug | täglich, Abfahrt 07:15 | Quelle: https://www.seat61.com/Canada.htm (Stand 18.12.2026)
+NYC: 0
+YYZ: 12.47
+# New York Penn 07:15 – Toronto Union 19:43 (Grenzkontrolle Niagara Falls). Ab 134 $.
+
+[AMTRAK-MAPLELEAF-YYZ-NYC] Amtrak/VIA Maple Leaf Toronto–New York | VIA Rail / Amtrak | Zug | täglich, Abfahrt 08:20 | Quelle: https://www.seat61.com/Canada.htm (Stand 18.12.2026)
+YYZ: 0
+NYC: 13.92
+# Toronto 08:20 – New York Penn 22:15.
+
+[AMTRAK-ADIRONDACK-NYC-YUL] Amtrak Adirondack New York–Montreal | Amtrak | Zug | täglich, Abfahrt 07:15 | Quelle: https://www.seat61.com/Canada.htm (Stand 18.12.2026)
+NYC: 0
+YUL: 13.02
+# New York Penn 07:15 – Montreal 20:16. Ab 72 $.
+
+[AMTRAK-ADIRONDACK-YUL-NYC] Amtrak Adirondack Montreal–New York | Amtrak | Zug | täglich, Abfahrt 11:10 | Quelle: https://www.seat61.com/Canada.htm (Stand 18.12.2026)
+YUL: 0
+NYC: 11.08
+# Montreal 11:10 – New York Penn 22:15.
+
+[CAMELLIA-FUK-PUS] Camellia Line Hakata (Fukuoka)–Busan | Camellia Line | Fähre | täglich, Abfahrt 12:30 | Quelle: https://www.seat61.com/SouthKorea.htm ; www.koreaferry.co.kr (Stand 18.12.2026)
+FUK: 0
+PUS: 5.5
+# Seat61: "overnight (22:00-06:00) in one direction, by day (12:30-18:00) in the other"; Tagfahrt ab Hakata, Nachtfahrt ab Busan (Richtungszuordnung lt. Betreiber-Muster).
+
+[CAMELLIA-PUS-FUK] Camellia Line Busan–Hakata (Fukuoka) | Camellia Line | Fähre | täglich, Abfahrt 22:00 | Quelle: https://www.seat61.com/SouthKorea.htm ; www.koreaferry.co.kr (Stand 18.12.2026)
+PUS: 0
+FUK: 8
+
+[PANSTAR-PUS-OSA] PanStar Busan–Osaka | PanStar | Fähre | Di Do So, Abfahrt 16:00 | Quelle: https://www.seat61.com/SouthKorea.htm (Stand 18.12.2026)
+PUS: 0
+OSA: 17
+
+[PANSTAR-OSA-PUS] PanStar Osaka–Busan | PanStar | Fähre | Mo Mi Fr, Abfahrt 16:00 | Quelle: https://www.seat61.com/SouthKorea.htm (Stand 18.12.2026)
+OSA: 0
+PUS: 17
+
+[TURBOJET-HKG-MFM] TurboJET Hongkong–Macau | TurboJET | Fähre | täglich, 1–2 pro Stunde | Quelle: https://www.seat61.com/HongKong.htm (Stand 18.12.2026)
+HKG: 0
+MFM: 0.92
+# 55 min, ab 190 HK$.
+
+[TURBOJET-MFM-HKG] TurboJET Macau–Hongkong | TurboJET | Fähre | täglich, 1–2 pro Stunde | Quelle: https://www.seat61.com/HongKong.htm (Stand 18.12.2026)
+MFM: 0
+HKG: 0.92
+
+[YHT-IST-ESB] YHT Istanbul–Ankara | TCDD Taşımacılık | Zug | täglich, Abfahrt 06:00 09:24 11:10 12:55 15:10 17:30 | Quelle: https://www.seat61.com/train-travel-in-turkey.htm (Stand 18.12.2026)
+IST: 0
+ESB: 4.47
+# Istanbul Söğütlüçeşme 06:00 – Ankara 10:28; 09:24–13:58; 15:10–19:43; 16 YHT pro Tag.
+
+[YHT-ESB-IST] YHT Ankara–Istanbul | TCDD Taşımacılık | Zug | täglich, Abfahrt 06:00 10:00 13:10 17:20 | Quelle: https://www.seat61.com/train-travel-in-turkey.htm (Stand 18.12.2026)
+ESB: 0
+IST: 4.33
+# Ankara 06:00 – Söğütlüçeşme 10:07; 10:00–14:21; 13:10–17:41; 17:20–21:40.
+
+[ANADOLU-IST-ESB] Schlafwagenzug Istanbul–Ankara | TCDD Taşımacılık | Nachtzug | täglich, Abfahrt 22:55 | Quelle: https://www.seat61.com/train-travel-in-turkey.htm (Stand 18.12.2026)
+IST: 0
+ESB: 7.93
+# Ab Halkalı 22:00, Söğütlüçeşme 22:55 – Ankara 06:51.
+
+[ANADOLU-ESB-IST] Schlafwagenzug Ankara–Istanbul | TCDD Taşımacılık | Nachtzug | täglich, Abfahrt 22:00 | Quelle: https://www.seat61.com/train-travel-in-turkey.htm (Stand 18.12.2026)
+ESB: 0
+IST: 8.18
+# Ankara 22:00 – Söğütlüçeşme 06:11 (Halkalı 07:02).
+
+[YHT-ESB-KYA] YHT Ankara–Konya | TCDD Taşımacılık | Zug | täglich, Abfahrt 06:30 09:00 12:25 16:30 18:10 21:10 | Quelle: https://www.seat61.com/train-travel-in-turkey.htm (Stand 18.12.2026)
+ESB: 0
+KYA: 1.65
+
+[YHT-KYA-ESB] YHT Konya–Ankara | TCDD Taşımacılık | Zug | täglich, Abfahrt 06:33 09:33 11:57 15:33 17:43 21:12 | Quelle: https://www.seat61.com/train-travel-in-turkey.htm (Stand 18.12.2026)
+KYA: 0
+ESB: 1.62
+
+[DOGU-ESB-ERZ] Doğu Express Ankara–Kayseri–Sivas–Erzurum (–Kars) | TCDD Taşımacılık | Nachtzug | täglich, Abfahrt 18:00 | Quelle: https://www.seat61.com/train-travel-in-turkey.htm (Stand 18.12.2026)
+ESB: 0
+ASR: 6.85
+VAS: 10.67
+ERZ: 20.17
+
+[BORAQ-TNG-CAS] Al Boraq Tanger–Rabat–Casablanca | ONCF | Zug | täglich, stündlich 06:00–19:00, 21:00 | Quelle: https://www.seat61.com/train-travel-in-morocco.htm (Stand 18.12.2026)
+TNG: 0
+RBA: 1.33
+CAS: 2.17
+# Rabat Agdal 1:20, Casa Voyageurs 2:10. 2. Klasse 99–224 Dirham.
+
+[ONCF-TNG-RAK] Nachtzug Tanger–Casablanca–Marrakesch | ONCF | Nachtzug | täglich, Abfahrt 23:25 | Quelle: https://www.seat61.com/train-travel-in-morocco.htm (Stand 18.12.2026)
+TNG: 0
+CAS: 6.75
+RAK: 9.6
+# Tanger 23:25 – Casablanca 06:10 – Marrakesch 09:01; Liegewagen 1. Klasse.
+
+[RAJ-DEL-BOM] Rajdhani Express Neu-Delhi–Mumbai | Indian Railways | Nachtzug | täglich, Abfahrt 16:55 | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+DEL: 0
+BOM: 15.67
+# New Delhi 16:55 – Mumbai Central 08:35. Verkehrstage auf Seat61 nicht angegeben.
+
+[RAJ-DEL-CCU] Rajdhani Express Neu-Delhi–Kolkata (Howrah) | Indian Railways | Nachtzug | täglich, Abfahrt 16:50 | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+DEL: 0
+CCU: 17.08
+# New Delhi 16:50 – Howrah 09:55. Verkehrstage auf Seat61 nicht angegeben.
+
+[SHATABDI-DEL-AAM] Shatabdi Express Neu-Delhi–Agra | Indian Railways | Zug | täglich, Abfahrt 06:00 | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+DEL: 0
+AAM: 1.83
+# New Delhi 06:00 – Agra 07:50 (Shatabdi Express).
+
+[VB-DEL-VNS] Vande Bharat Express Neu-Delhi–Varanasi | Indian Railways | Zug | täglich, Abfahrt 06:00 | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+DEL: 0
+VNS: 8
+# New Delhi 06:00 – Varanasi Jn 14:00. Verkehrstage auf Seat61 nicht angegeben.
+
+[TNX-DEL-MAA] Tamil Nadu Express Neu-Delhi–Chennai | Indian Railways | Nachtzug | täglich, Abfahrt 21:05 | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+DEL: 0
+MAA: 33.17
+# New Delhi 21:05 – Chennai 06:15 (zwei Nächte später).
+
+[MEWAR-DEL-UDR] Mewar Express Delhi–Udaipur | Indian Railways | Nachtzug | täglich, Abfahrt 18:25 | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+DEL: 0
+UDR: 12.83
+# Delhi Hazrat Nizamuddin 18:25 – Udaipur 07:15.
+
+[VIA-OCEAN-YUL-YHZ] VIA Rail Océan Montreal–Halifax | VIA Rail | Nachtzug | Mi Fr So, Abfahrt 18:30 | Quelle: https://www.seat61.com/montreal-to-halifax-by-train.htm (Stand 18.12.2026)
+YUL: 0
+YQB: 3.7
+YQM: 18
+YHZ: 23.1
+# Montreal 18:30 – Sainte-Foy (Québec) 22:12 – Moncton 13:30 – Halifax 18:36 (Ortszeiten; Atlantik-Zeit +1 h herausgerechnet).
+
+[VIA-OCEAN-YHZ-YUL] VIA Rail Océan Halifax–Montreal | VIA Rail | Nachtzug | Mi Fr So, Abfahrt 11:30 | Quelle: https://www.seat61.com/montreal-to-halifax-by-train.htm (Stand 18.12.2026)
+YHZ: 0
+YQM: 4.48
+YQB: 19.72
+YUL: 23.38
+# Halifax 11:30 – Moncton 15:59 – Sainte-Foy 06:13 – Montreal 09:53 (Ortszeiten; Zeitverschiebung 1 h herausgerechnet).
+
+[KR-NEX-AKL-WLG] Northern Explorer Auckland–Wellington | KiwiRail Great Journeys NZ | Zug | Mo Do Sa, Abfahrt 07:45 | Quelle: https://www.seat61.com/auckland-to-wellington-by-train.htm (Stand 18.12.2026)
+AKL: 0
+HLZ: 2.5
+PMR: 8.58
+WLG: 10.67
+
+[KR-NEX-WLG-AKL] Northern Explorer Wellington–Auckland | KiwiRail Great Journeys NZ | Zug | Mi Fr So, Abfahrt 07:55 | Quelle: https://www.seat61.com/auckland-to-wellington-by-train.htm (Stand 18.12.2026)
+WLG: 0
+PMR: 2.08
+HLZ: 8.58
+AKL: 10.92
+
+[SE1] Wiedervereinigungs-Express SE1 Hanoi–Da Nang–Nha Trang–Ho-Chi-Minh-Stadt | Vietnam Railways | Nachtzug | täglich, Abfahrt 20:50 | Quelle: https://www.seat61.com/Vietnam.htm (Stand 18.12.2026)
+HNO: 0
+DAD: 15.37
+CXR: 24.9
+SGN: 32.92
+# Hanoi 20:50 – Hue 09:35 – Da Nang 12:12 – Nha Trang 21:44 – Saigon 05:45 (Tag 3).
+
+[SE2] Wiedervereinigungs-Express SE2 Ho-Chi-Minh-Stadt–Nha Trang–Da Nang–Hanoi | Vietnam Railways | Nachtzug | täglich, Abfahrt 20:35 | Quelle: https://www.seat61.com/Vietnam.htm (Stand 18.12.2026)
+SGN: 0
+CXR: 7.25
+DAD: 16.72
+HNO: 33.17
+# Saigon 20:35 – Nha Trang 03:50 – Da Nang 13:18 – Hue 16:03 – Hanoi 05:45 (Tag 3).
+
+[SRT-9-BKK-CNX] Special Express 9 Bangkok–Chiang Mai | State Railway of Thailand | Nachtzug | täglich, Abfahrt 18:40 | Quelle: https://www.seat61.com/Thailand.htm (Stand 18.12.2026)
+BKK: 0
+CNX: 12.58
+# Bangkok Krung Thep Aphiwat 18:40 – Chiang Mai 07:15 (Schlafwagen 1./2. Klasse).
+
+[KTM-9550] KTM ETS Johor Bahru–Kuala Lumpur | KTM | Zug | täglich, Abfahrt 05:30 07:10 08:25 09:55 | Quelle: https://www.seat61.com/Malaysia.htm (Stand 18.12.2026)
+JHB: 0
+KUL: 4.67
+# JB Sentral 05:30 – KL Sentral 10:10 (9550); 07:10–11:35; 08:25–12:50.
+
+[KTM-9120] KTM ETS Kuala Lumpur–Ipoh–Butterworth (Penang) | KTM | Zug | täglich, Abfahrt 07:00 | Quelle: https://www.seat61.com/Malaysia.htm (Stand 18.12.2026)
+KUL: 0
+IPH: 2.4
+# KL Sentral 07:00 – Ipoh 09:24 – Butterworth 11:05 (Butterworth nicht im Netz; Fähre nach Penang).
+
+[ENR-2030] Talgo 2030 Kairo–Luxor | Egyptian National Railways | Nachtzug | täglich, Abfahrt 19:00 | Quelle: https://www.seat61.com/Egypt.htm (Stand 18.12.2026)
+CAI: 0
+LXR: 8.67
+# Cairo Ramses 19:00 – Luxor 03:40.
+
+[ENR-980] VIP-Zug 980 Kairo–Luxor–Assuan | Egyptian National Railways | Zug | täglich, Abfahrt 08:00 | Quelle: https://www.seat61.com/Egypt.htm (Stand 18.12.2026)
+CAI: 0
+LXR: 10.92
+ASW: 14.42
+# Cairo Ramses 08:00 – Luxor 18:55 – Aswan 22:25.
+
+[MADARAKA-E2] Madaraka Express Nairobi–Mombasa | Kenya Railways | Zug | täglich, Abfahrt 15:00 | Quelle: https://www.seat61.com/Kenya.htm (Stand 18.12.2026)
+NBO: 0
+MBA: 5.13
+# Express E2 15:00–20:08; außerdem County-Zug 08:00–14:00 und Nachtzug 22:00–03:35, alle täglich.
+
+[MADARAKA-E1] Madaraka Express Mombasa–Nairobi | Kenya Railways | Zug | täglich, Abfahrt 15:00 | Quelle: https://www.seat61.com/Kenya.htm (Stand 18.12.2026)
+MBA: 0
+NBO: 5.3
+# Express E1 15:00–20:18; außerdem 08:00–14:10 und 22:00–03:35.
+
+[SHOSHOLOZA-CPT-JNB] Shosholoza Meyl Kapstadt–Kimberley–Johannesburg | Shosholoza Meyl (PRASA) | Nachtzug | So, Abfahrt 10:00 | Quelle: https://www.seat61.com/SouthAfrica.htm (Stand 18.12.2026)
+CPT: 0
+KIM: 17.77
+JNB: 26.27
+
+[SHOSHOLOZA-JNB-CPT] Shosholoza Meyl Johannesburg–Kimberley–Kapstadt | Shosholoza Meyl (PRASA) | Nachtzug | Mi, Abfahrt 10:00 | Quelle: https://www.seat61.com/SouthAfrica.htm (Stand 18.12.2026)
+JNB: 0
+KIM: 9.12
+CPT: 26.67
+
+[XPT-SYD-MEL] NSW TrainLink XPT Sydney–Melbourne | NSW TrainLink | Zug | täglich, Abfahrt 07:40 | Quelle: https://www.seat61.com/Australia.htm (Stand 18.12.2026)
+SYD: 0
+MEL: 10.83
+# Sydney Central 07:40 – Melbourne Southern Cross 18:30.
+
+[XPT-SYD-MEL-N] NSW TrainLink XPT Sydney–Melbourne (Nacht) | NSW TrainLink | Nachtzug | täglich, Abfahrt 20:42 | Quelle: https://www.seat61.com/Australia.htm (Stand 18.12.2026)
+SYD: 0
+MEL: 10.8
+
+[XPT-MEL-SYD] NSW TrainLink XPT Melbourne–Sydney | NSW TrainLink | Zug | täglich, Abfahrt 08:30 | Quelle: https://www.seat61.com/Australia.htm (Stand 18.12.2026)
+MEL: 0
+SYD: 11.28
+
+[XPT-MEL-SYD-N] NSW TrainLink XPT Melbourne–Sydney (Nacht) | NSW TrainLink | Nachtzug | täglich, Abfahrt 19:50 | Quelle: https://www.seat61.com/Australia.htm (Stand 18.12.2026)
+MEL: 0
+SYD: 11.15
+
+[INDIAN-PACIFIC-W] Indian Pacific Sydney–Adelaide–Perth | Journey Beyond | Nachtzug | Mi, Abfahrt 15:05 | Quelle: https://www.seat61.com/Australia.htm (Stand 18.12.2026)
+SYD: 0
+ADL: 25.83
+PTH: 74.67
+# Sydney Mi 15:05 – Adelaide Do 16:25 – Perth Sa 14:45 (Ortszeiten; Zeitzonen mit Sommerzeit Dez.: Sydney UTC+11, Adelaide +10,5, Perth +8). Ausflugsaufenthalte unterwegs.
+
+[INDIAN-PACIFIC-E] Indian Pacific Perth–Adelaide–Sydney | Journey Beyond | Nachtzug | Sa, Abfahrt 17:55 | Quelle: https://www.seat61.com/Australia.htm (Stand 18.12.2026)
+PTH: 0
+ADL: 44.83
+SYD: 86.75
+# Perth Sa 17:55 – Adelaide Mo 17:15 – Sydney Mi 11:40 (Ortszeiten, Zeitzonen wie oben herausgerechnet).
+
+[SPIRIT-QLD-BNE-CNS] Spirit of Queensland Brisbane–Rockhampton–Townsville–Cairns | Queensland Rail | Nachtzug | Mo Mi Fr Sa, Abfahrt 15:45 | Quelle: https://www.seat61.com/Australia.htm (Stand 18.12.2026)
+BNE: 0
+ROK: 8.43
+TSV: 17.88
+CNS: 24.75
+
+[INTERISLANDER-WLG-PCN] Interislander Wellington–Picton | KiwiRail Interislander | Fähre | täglich, Abfahrt 08:45 | Quelle: https://www.seat61.com/NewZealand.htm (Stand 18.12.2026)
+WLG: 0
+PCN: 3.5
+# Weitere Abfahrten täglich; 08:45 passt zum Coastal Pacific.
+
+[INTERISLANDER-PCN-WLG] Interislander Picton–Wellington | KiwiRail Interislander | Fähre | täglich, Abfahrt 14:15 | Quelle: https://www.seat61.com/NewZealand.htm (Stand 18.12.2026)
+PCN: 0
+WLG: 3.5
+
+[COASTAL-PACIFIC-PCN-CHC] Coastal Pacific Picton–Christchurch | KiwiRail Great Journeys NZ | Zug | Do Fr Sa So, Abfahrt 13:40 | Quelle: https://www.seat61.com/NewZealand.htm (Stand 18.12.2026)
+PCN: 0
+CHC: 5.83
+# Nur September–April.
+
+[COASTAL-PACIFIC-CHC-PCN] Coastal Pacific Christchurch–Picton | KiwiRail Great Journeys NZ | Zug | Do Fr Sa So, Abfahrt 07:00 | Quelle: https://www.seat61.com/NewZealand.htm (Stand 18.12.2026)
+CHC: 0
+PCN: 5.67
+# Nur September–April.

@@ -10,6 +10,7 @@
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --pfad: #1f9d5c; --pruefen: #ff8f00; --baum: #3d7ff0; --kante: #7d8797;
@@ -150,6 +151,70 @@
   .kopf { display: flex; align-items: center; gap: 6px; }
   .kopf h1 { flex: 1; }
   #griff { display: none; }
+  /* ---------- modernes Aussehen ---------- */
+  html, body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+  :root { --akzent: #1f9d5c; --karte-schatten: 0 2px 12px rgba(15,23,42,.14); }
+  #panel { padding: 16px 18px 28px; }
+  h1 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
+  section { border-top: none; padding: 14px 0 6px; }
+  section + section { border-top: 1px solid var(--linie); }
+  h2 { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+  input[type=text], input[type=number], .zeile select, .zeile input, select { border-radius: 8px !important; border: 1px solid #d5dae2; padding: 7px 10px; transition: border-color .15s, box-shadow .15s; }
+  input:focus, select:focus { outline: none; border-color: #3d7ff0; box-shadow: 0 0 0 3px rgba(61,127,240,.18); }
+  button { border-radius: 8px; border-color: #d5dae2; background: #fff; font-weight: 500; transition: background .15s, border-color .15s; }
+  button:hover { background: #f2f5f9; }
+  button.primary { background: var(--akzent); border-color: var(--akzent); box-shadow: 0 1px 2px rgba(0,0,0,.12); padding: 7px 16px; font-weight: 600; }
+  button.icon { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; color: #475467; }
+  button.icon:hover { color: #1f2430; }
+  button.icon.ok { color: var(--akzent); border-color: var(--akzent); }
+  #dunkelKnopf.an { color: #f5b301; }
+  button .ic { vertical-align: -3px; }
+  .kopf { gap: 6px; }
+  .chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #fff; background: var(--c); }
+  .punkt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: 0; background: #9aa3b2; }
+  .punkt.ok { background: var(--akzent); } .punkt.nein { background: #e53935; } .punkt.start { background: #3d7ff0; }
+  .punkt.suche { background: #ff8f00; animation: pulsen 1s ease-in-out infinite; }
+  @keyframes pulsen { 50% { opacity: .35; } }
+  #intro .wahl button b { display: flex; justify-content: center; color: #0a2540; }
+  /* Karte: Steuerelemente als schwebende Karten */
+  .leaflet-bar, .leaflet-control-layers { border: none !important; box-shadow: var(--karte-schatten) !important; border-radius: 10px !important; overflow: hidden; }
+  .leaflet-bar a { width: 36px !important; height: 36px !important; line-height: 34px !important; font: 400 20px/34px "Inter", sans-serif !important; color: #344054 !important; border-bottom-color: #eef0f3 !important; }
+  .leaflet-bar a:hover { background: #f2f5f9 !important; }
+  .leaflet-control-layers-toggle { width: 36px !important; height: 36px !important; background-size: 20px !important; }
+  .suche { border-radius: 10px; box-shadow: var(--karte-schatten); padding: 0 6px 0 10px; align-items: center; background: #fff; }
+  .suche .ic { color: #667085; flex: none; }
+  .suche input { border: none !important; box-shadow: none !important; padding: 9px 6px; width: 220px; background: transparent; }
+  .leaflet-control-scale-line { border: none !important; background: rgba(255,255,255,.9) !important; border-radius: 6px; padding: 2px 8px !important;
+                                font: 500 11px "Inter", sans-serif !important; color: #475467 !important; box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+  .legende { border-radius: 10px !important; box-shadow: var(--karte-schatten) !important; font-size: 12px; line-height: 1.75; padding: 9px 12px !important; }
+  #status { border-radius: 12px; box-shadow: var(--karte-schatten); }
+  body.dunkel .suche, body.dunkel .leaflet-control-scale-line { background: rgba(27,32,40,.95) !important; color: var(--text) !important; }
+  body.dunkel .leaflet-bar a { color: #d5dae2 !important; border-bottom-color: #2b313b !important; }
+  body.dunkel button { background: #232a34; } body.dunkel button.icon { color: #c4ccd8; }
+  #vorschlag { position: fixed; z-index: 5500; background: var(--panel); border: 1px solid #cdd2da; border-radius: 8px; box-shadow: 0 8px 22px rgba(0,0,0,.18);
+               max-height: 300px; overflow-y: auto; display: none; font-size: 14px; }
+  #vorschlag div { padding: 6px 10px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+  #vorschlag div.an, #vorschlag div:hover { background: #e8f1ff; }
+  body.dunkel #vorschlag div.an, body.dunkel #vorschlag div:hover { background: #253650; }
+  #vorschlag small { color: var(--leise); margin-left: auto; white-space: nowrap; }
+  #druckKopf { display: none; }
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    html, body { height: auto; background: #fff !important; color: #000; }
+    body.dunkel { --text: #000; --leise: #444; --panel: #fff; --linie: #ccc; }
+    #app { display: block; height: auto; }
+    #map { position: relative !important; height: 105mm !important; width: 100% !important; border: 1px solid #ccc; break-inside: avoid; }
+    #panel { position: static !important; width: 100% !important; height: auto !important; overflow: visible !important; border: 0; box-shadow: none; padding: 6mm 0 0; }
+    #panel > *:not(section.druck), #panel > section:not(.druck), .nichtDrucken, #intro, #tourBlase, #tipBox, #status, #banner, .suche,
+    .leaflet-control-zoom, .leaflet-control-layers, .fahrzeug, #fahrtKnopf, #zlInfo, .tip, #keinWegKnopf { display: none !important; }
+    #druckKopf { display: block; margin-bottom: 4mm; }
+    #druckKopf h1 { font-size: 20px; margin: 0 0 2px; }
+    #druckKopf p { margin: 0; color: #444; font-size: 12px; }
+    details.gruende > *:not(summary) { display: block !important; }
+    #etappen > div, #aufschluesselung > div { overflow: visible !important; }
+    table { font-size: 10.5px; } tr { break-inside: avoid; }
+    .summen div, .dauerband > div { background: #f3f3f3 !important; border-color: #bbb !important; }
+  }
   /* Erklaerungen (i) */
   .tip { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #e3ecfa; color: #1d4f9c;
          font: 700 11px/1 "Segoe UI", sans-serif; cursor: help; position: relative; vertical-align: 1px; margin-left: 3px; font-style: normal; text-transform: none; letter-spacing: 0; }
@@ -225,9 +290,9 @@
   <p><b>DijkWay sucht den besten Weg rund um die Welt</b> – für Waren (mit Schiff, Zug, LKW, Flugzeug) oder für dich als Reisende/r (mit Zug, Bus, Fähre, Flug, Auto).
      Du sagst, was dir wichtig ist: <b>billig, schnell oder umweltfreundlich</b>. Der Computer probiert dann mit dem <b>Dijkstra-Algorithmus</b> systematisch alle Wege durch – und du schaust ihm auf der Karte dabei zu.</p>
   <div class="wahl">
-    <button data-intro="fracht"><b>📦</b>Ware verschicken</button>
-    <button data-intro="reisen"><b>🧳</b>Reise planen</button>
-    <button data-intro="dijkstra"><b>🎓</b>Wie funktioniert Dijkstra?</button>
+    <button data-intro="fracht"><b><svg class="ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></b>Ware verschicken</button>
+    <button data-intro="reisen"><b><svg class="ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2"/><path d="M9 7V5h6v2M3.5 12h17"/></svg></b>Reise planen</button>
+    <button data-intro="dijkstra"><b><svg class="ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c3 2.2 8 2.2 11 0V11M21.5 9v5"/></svg></b>Wie funktioniert Dijkstra?</button>
   </div>
   <div id="introDijkstra">
     <b>Dijkstra in 4 Schritten</b> (Edsger Dijkstra, 1956):
@@ -240,17 +305,17 @@
     <p class="klein-text" style="margin:8px 0 0">Auf der Karte: <span style="color:#ff8f00">orange</span> = wird gerade geprüft, <span style="color:#b38f00">gelb</span> = entdeckt, <span style="color:#3d7ff0">blau</span> = fertig, <span style="color:#1f9d5c">grün</span> = bester Weg.</p>
     <div class="row" style="margin-top:10px"><button class="primary" data-intro="fracht">Los geht's – mit einem Beispiel</button></div>
   </div>
-  <label class="chk klein-text"><input type="checkbox" id="introNie"> Diesen Startbildschirm nicht mehr zeigen (❓ oben rechts öffnet ihn wieder)</label>
+  <label class="chk klein-text"><input type="checkbox" id="introNie"> Diesen Startbildschirm nicht mehr zeigen (das ?-Symbol oben rechts öffnet ihn wieder)</label>
 </div></div>
-<div id="tourBlase" style="display:none"></div><div id="tipBox"></div>
+<div id="tourBlase" style="display:none"></div><div id="tipBox"></div><div id="vorschlag"></div>
 <div id="app">
   <div id="map"><div id="banner"></div><div id="status"><div id="statusText"></div><div class="balken"><div id="statusBalken"></div></div></div></div>
   <aside id="panel">
     <div id="griff" title="Größer/kleiner"></div>
     <div class="kopf"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M14 46 L28 30 L38 38 L50 18" fill="none" stroke="#1f9d5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 46 L24 48 M28 30 L22 20 M38 38 L48 44" stroke="#8fd3ff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><circle cx="14" cy="46" r="5" fill="#fff"/><circle cx="28" cy="30" r="4" fill="#8fd3ff"/><circle cx="38" cy="38" r="4" fill="#8fd3ff"/><circle cx="50" cy="18" r="6" fill="#ff5c8a"/></svg><h1 id="titel">DijkWay · Fracht</h1>
-      <button class="klein" id="hilfeKnopf" title="Erklärung und Tour">❓</button>
-      <button class="klein" id="teilen" title="Link zu dieser Route kopieren">🔗</button>
-      <button class="klein" id="dunkelKnopf" title="Dunkles / helles Design">🌙</button></div>
+      <button class="klein icon" id="hilfeKnopf" title="Erklärung und Tour"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 3.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button>
+      <button class="klein icon" id="teilen" title="Link zu dieser Route kopieren"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></button>
+      <button class="klein icon" id="dunkelKnopf" title="Dunkles / helles Design"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div>
     <div class="row" style="margin:6px 0 2px">
       <span>Datensatz:</span>
       <select id="datensatz" style="flex:1;padding:5px;border:1px solid #cdd2da;border-radius:6px;font:inherit">
@@ -270,10 +335,12 @@
 
     <section>
       <h2>Auftrag</h2>
-      <div class="feld mitKnopf"><span>Von</span><input type="text" id="start" list="liste" placeholder="z. B. SHA oder Shanghai"><button class="klein" data-zeige="start" title="Auf der Karte zeigen">📍</button></div>
-      <div class="feld mitKnopf"><span>Nach</span><input type="text" id="ziel" list="liste" placeholder="z. B. BUD oder Budapest"><button class="klein" data-zeige="ziel" title="Auf der Karte zeigen">📍</button></div>
+      <div class="feld mitKnopf"><span>Von</span><input type="text" id="start" autocomplete="off" placeholder="z. B. SHA oder Shanghai"><button class="klein icon" data-zeige="start" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
+      <div id="zwischen"></div>
+      <div class="feld mitKnopf"><span>Nach</span><input type="text" id="ziel" autocomplete="off" placeholder="z. B. BUD oder Budapest"><button class="klein icon" data-zeige="ziel" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
+      <div class="row" style="margin:-2px 0 6px 48px"><button class="klein" id="zwPlus" title="Zwischenziel einfügen">＋ Zwischenziel</button></div>
       <datalist id="liste"></datalist>
-      <div class="zeile"><span>Verkehr</span><select id="profil"><option value="fracht">📦 Güterverkehr (Fracht)</option><option value="reisen">🧳 Personenverkehr (Reisen)</option></select></div>
+      <div class="zeile"><span>Verkehr</span><select id="profil"><option value="fracht">Güterverkehr (Fracht)</option><option value="reisen">Personenverkehr (Reisen)</option></select></div>
       <div class="zeile"><span><span id="mengeText">Menge (Tonnen)</span><i class="tip" tabindex="0" data-tip="Bei Fracht in Tonnen (0,1 = 100 kg), bei Reisen die Anzahl der Personen. Kleine Mengen sind pro Tonne teurer – wie beim Paket im Vergleich zur LKW-Ladung.">i</i></span><input type="number" id="menge" value="20" min="0.001" step="any"></div>
       <div class="zeile nurFracht"><span>Ware</span><select id="ware"></select></div>
       <div id="wareInfo" class="hint nurFracht" style="margin:-2px 0 6px"></div>
@@ -292,7 +359,7 @@
       <label class="chk" id="hybridZeile"><input type="checkbox" id="optHybrid" checked> Fahrpläne bevorzugen – Lücken mit geschätzten Verbindungen füllen<i class="tip" tabindex="0" data-tip="Wo es echte Linien gibt, werden sie genutzt. Wo keine echte Schiffs- oder Fluglinie bekannt ist, nimmt DijkWay eine geschätzte Verbindung (Zubringer: Schiff ca. alle 14 Tage, Flug alle 2 Tage, 30 % langsamer und teurer) – so ist jede Stadt erreichbar. Solche Abschnitte sind als „geschätzt“ markiert.">i</i></label>
       <div class="zeile"><span>Abfahrt am</span><input type="datetime-local" id="abfahrt"></div>
       <div id="fahrplanInfo" class="hint" style="margin-top:-2px"></div>
-      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optSofort"> ⚡ Sofort berechnen (ohne grafische Suche)<i class="tip" tabindex="0" data-tip="Normalerweise siehst du Schritt für Schritt, wie Dijkstra sucht. Mit Häkchen kommt gleich das Ergebnis.">i</i></label>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optSofort"> Sofort berechnen (ohne grafische Suche)<i class="tip" tabindex="0" data-tip="Normalerweise siehst du Schritt für Schritt, wie Dijkstra sucht. Mit Häkchen kommt gleich das Ergebnis.">i</i></label>
       <div class="row" style="margin-top:6px"><button id="tauschen">⇅ Tauschen</button><button id="berechnen" class="primary">Route berechnen</button></div>
       <details><summary>Parameter pro Verkehrsmittel (je Tonne) anpassen</summary>
         <table id="paramTab"></table>
@@ -328,7 +395,8 @@
       <div id="log"></div>
     </section>
 
-    <section>
+    <section class="druck">
+      <div id="druckKopf"></div>
       <h2>Ergebnis (Konsole)</h2>
       <pre id="konsole">–</pre>
       <div id="namen"></div>
@@ -337,7 +405,7 @@
       <div id="reise"></div>
       <div id="etappen" style="margin-top:8px"></div>
       <div id="aufschluesselung" style="margin-top:8px"></div>
-      <div class="row" style="margin-top:8px"><button id="vergleich">Kosten / Zeit / CO₂ / km vergleichen</button></div>
+      <div class="row nichtDrucken" style="margin-top:8px"><button id="vergleich">Kosten / Zeit / CO₂ / km vergleichen</button><button id="drucken" title="Route als PDF speichern oder drucken"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg> Als PDF speichern</button></div>
       <div id="vergleichBox" style="margin-top:6px"></div>
     </section>
 
@@ -636,7 +704,9 @@ const GLOSSAR = {
 };
 const erkl = k => `<i class="tip" tabindex="0" data-tip="${GLOSSAR[k].replace(/"/g, "&quot;")}">i</i>`;
 aktiv.Bus = true;
-const SYMBOL = { "Straße": "🚚", "Bahn": "🚆", "See": "🚢", "Luft": "✈", "Bus": "🚌" };
+const SYMBOL = { "Straße": "🚚", "Bahn": "🚆", "See": "🚢", "Luft": "✈", "Bus": "🚌" };   // nur noch fuer das fahrende Fahrzeug
+const KURZ = { "Straße": "LKW", "Bahn": "Zug", "See": "Schiff", "Luft": "Flug" };
+const chip = m => `<span class="chip" style="--c:${MODI[m].farbe}">${PROFIL === "reisen" ? MODI[m].name : KURZ[m]}</span>`;
 const KRIT = {
   kosten: { einheit: "€/t", text: "Kosten" }, zeit: { einheit: "h", text: "Zeit" },
   co2: { einheit: "kg CO₂/t", text: "CO₂" }, km: { einheit: "km", text: "Distanz" },
@@ -992,7 +1062,10 @@ function zustand(i) {
   // Schritte nachspielen; pro Ort wird gleich der beste Wert ueber alle Zustaende mitgefuehrt
   for (let j = Z.idx + 1; j <= i; j++) {
     const s = schritte[j];
-    if (s.t === "start") Z.dist[startI] = 0;
+    if (s.t === "start") {
+      if (s.leg) { Z.dist.fill(Infinity); Z.vorK.fill(-1); Z.fertig.fill(0); }      // naechste Etappe: neue Suche
+      Z.dist[s.s ?? startI] = 0;
+    }
     else if (s.t === "fest" || s.t === "ziel") Z.fertig[s.akt] = 1;
     else if (s.t === "besser") {
       const k = kanten[s.e].b;
@@ -1009,14 +1082,15 @@ function schrittText(i) {
   const s = schritte[i];
   const C = k => `${code(k)} (${nameVon(k)})`;
   const per = zs => { const m = zs % NM; return m === START_M ? "" : m >= 5 ? ` (mit Linie ${linien[m - 5].code})` : ` (per ${MODUS_NAMEN[m]})`; };
+  if (s.t === "start" && s.legs > 1) return `Etappe ${s.leg + 1} von ${s.legs}: neue Dijkstra-Suche ab ${C(s.s)} – d = 0, alle anderen = ∞.`;
   if (s.t === "start") return `Start in ${C(startI)} am ${datum(0)}: d = 0, alle anderen = ∞. Optimiert nach ${KRIT[kriterium()].text}, Ware: ${ware().name}` +
     `${fahrplanAn() ? ", echte Fahrpläne" : ""}.`;
   if (s.t === "fest") return `${C(s.akt)}${per(s.zs)} hat den kleinsten vorläufigen Wert (${dText(s.d)}) → wird festgelegt.`;
-  if (s.t === "ziel") return `${C(s.akt)}${per(s.zs)} hat den kleinsten Wert (${dText(s.d)}) → Ziel erreicht!`;
+  if (s.t === "ziel") return `${C(s.akt)}${per(s.zs)} hat den kleinsten Wert (${dText(s.d)}) → ${s.akt === zielI ? "Ziel" : "Zwischenziel"} erreicht!`;
   if (s.t === "keinweg") return `Kein erreichbarer Ort mehr – ${C(zielI)} ist mit den gewählten Verkehrsmitteln nicht erreichbar.`;
   if (s.t === "ergebnis") return `Ergebnis: ${konsolenText()} (${dText(laenge)}).`;
   const e = kanten[s.e];
-  const extra = [e.fp ? `Linie ${e.fp.linie}` : "", s.warten > 0.01 ? `⏳ ${zeitText(s.warten)} warten` : "", s.u ? "⇄ Umschlag" : ""].filter(Boolean).join(", ");
+  const extra = [e.fp ? `Linie ${e.fp.linie}` : "", s.warten > 0.01 ? `${zeitText(s.warten)} warten` : "", s.u ? "⇄ Umschlag" : ""].filter(Boolean).join(", ");
   const r = `Prüfe ${code(e.a)}→${code(e.b)} (${e.modus}, ${fmt(e.km)} km${extra ? "; " + extra : ""}): ${dText(s.neu - s.w)} + ${dText(s.w)} = ${dText(s.neu)}`;
   return s.t === "besser" ? `${r} < ${dText(s.alt)} → neuer Wert für ${code(e.b)} per ${e.modus}.` : `${r} ≥ ${dText(s.alt)} → keine Verbesserung.`;
 }
@@ -1180,11 +1254,19 @@ function netzZeichnen() {
   }
   ctx.setLineDash([]); ctx.globalAlpha = 1;
   // Orte nach Stil gruppieren (wichtige zuletzt, also obenauf)
-  const og = new Map();
-  for (let i = 0; i < X.length && i < kSicht.length; i++) {
-    if (!kSicht[i]) continue;
+  // Detailstufen: weit herausgezoomt nur ein Ort pro Rasterfeld, die wichtigsten zuerst – so bleibt die Karte lesbar
+  const og = new Map(), z0 = map.getZoom();
+  const zelle = z0 < 3 ? 26 : z0 < 4 ? 20 : z0 < 5 ? 15 : z0 < 6 ? 10 : z0 < 7 ? 6 : 0;
+  const belegt = new Set();
+  for (const i of ortOrdnung) {
+    if (i >= X.length || !kSicht[i]) continue;
     const r = kRadius[i], x = X[i], y = Y[i];
     if (x < -r || y < -r || x > w + r || y > h + r) continue;
+    if (zelle && !kEbene[i]) {
+      const key = Math.floor(x / zelle) * 100000 + Math.floor(y / zelle);
+      if (belegt.has(key)) continue;
+      belegt.add(key);
+    }
     const key = kEbene[i] + kFill[i] + kRand[i] + kBreite[i];
     let g = og.get(key);
     if (!g) og.set(key, g = { f: kFill[i], c: kRand[i], b: kBreite[i], e: kEbene[i], l: [] });
@@ -1199,7 +1281,7 @@ function netzZeichnen() {
   // Symbole an Knotenpunkten: Hafen, Flughafen (ab Zoom 5,5), Bahn-Terminal (ab Zoom 7)
   const zoom = map.getZoom();
   if (zoom >= 5.5 && hubSym.length) {
-    ctx.font = `${zoom >= 7 ? 13 : 11}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`;
+    ctx.font = `${zoom >= 7 ? 12 : 10}px "Segoe UI Symbol", "Segoe UI", sans-serif`; ctx.fillStyle = document.body.classList.contains("dunkel") ? "#aab4c3" : "#5b6575";
     ctx.textAlign = "center"; ctx.textBaseline = "bottom";
     const fp = fahrplanAn();
     for (let i = 0; i < X.length && i < kSicht.length; i++) {
@@ -1212,7 +1294,13 @@ function netzZeichnen() {
     }
   }
 }
-let hubSym = [];
+let hubSym = [], ortOrdnung = [];
+// Wichtigkeit eines Ortes: echte Linie, grosse Stadt aus welt.txt (stehen am Anfang der Datei), Hafen/Flughafen
+function baueOrtOrdnung() {
+  const fpOrt = new Set(kanten.filter(e => e.fp).flatMap(e => [e.a, e.b]));
+  const wert = knoten.map((k, i) => k.meer ? -1 : (fpOrt.has(i) ? 4 : 0) + (i < 772 ? 3 : 0) + (k.netze && (k.netze.has("Luft") || k.netze.has("See")) ? 1 : 0));
+  ortOrdnung = knoten.map((_, i) => i).sort((a, b) => wert[b] - wert[a] || a - b);
+}
 function baueHubSymbole() {
   const see = new Set(), luft = new Set(), bahnFp = new Set();
   for (const e of kanten) if (e.fp) { (e.modus === "See" && !e.fp.roro ? see : e.modus === "Luft" ? luft : e.modus === "Bahn" ? bahnFp : new Set()).add(e.a).add?.(e.b); }
@@ -1220,9 +1308,10 @@ function baueHubSymbole() {
     if (k.meer) return { fp: "", gen: "", bahn: "" };
     const n = k.netze || new Set();
     return {
-      fp: (see.has(i) ? "⚓" : "") + (luft.has(i) ? "✈" : ""),
-      gen: (n.has("See") ? "⚓" : "") + (n.has("Luft") ? "✈" : ""),
-      bahn: bahnFp.has(i) || (k.typ.includes("Bahn") && n.has("Bahn")) ? "🚆" : "",
+      fp: (see.has(i) ? "⚓\uFE0E" : "") + (luft.has(i) ? "✈\uFE0E" : ""),
+      gen: (n.has("See") ? "⚓\uFE0E" : "") + (n.has("Luft") ? "✈\uFE0E" : ""),
+      bahn: "",
+      text: [n.has("See") ? "Hafen" : "", n.has("Luft") ? "Flughafen" : "", n.has("Bahn") ? "Bahn" : ""].filter(Boolean).join(" · "),
     };
   });
 }
@@ -1342,7 +1431,7 @@ function aktualisiereSichtbarkeit() {
 
 function kmText(k) {
   const km = k.ids.map(id => kanten[id].km);
-  const sym = { "Straße": "", "Bahn": "🚆 ", "See": "⚓ ", "Luft": "✈ " }[k.modus];
+  const sym = "";
   if (k.fp) return sym + kanten[k.ids[0]].fp.linie;
   return sym + (km.every(x => x === km[0]) ? `${fmt(km[0])} km` : km.map(fmt).join(" / ") + " km");
 }
@@ -1382,9 +1471,11 @@ function stil(color, weight, opacity, dash, ebene) {
 }
 
 function zeichne() {
-  if (!schritte.length) return;
-  const st = zustand(sIdx);
-  const letzter = sIdx === schritte.length - 1;
+  if (!knoten.length) return;
+  const leer = !schritte.length;        // noch nichts berechnet: nur das Netz zeichnen
+  const st = leer ? { dist: new Float64Array(knoten.length).fill(Infinity), vorK: new Int32Array(knoten.length).fill(-1),
+                      fertig: new Uint8Array(knoten.length), akt: -1, kante: null } : zustand(sIdx);
+  const letzter = !leer && sIdx === schritte.length - 1;
   const routeKeys = new Set(letzter && pfad ? pfadKanten.map(id => kanten[id].sperrKey) : []);
   const baum = new Set();
   st.vorK.forEach(id => { if (id >= 0) baum.add(kanten[id].sperrKey); });
@@ -1408,6 +1499,7 @@ function zeichne() {
   // Punktgroesse passend zum Zoom; Wegpunkte auf See erst beim Hineinzoomen zeigen
   const groesse = zoom < 3 ? .38 : zoom < 4 ? .5 : zoom < 5 ? .68 : zoom < 6 ? .85 : 1;
   const randFern = zoom < 5 ? "#8a919c" : "#4b5563";          // weit weg: hellere, feinere Umrandung
+  const dunkel = document.body.classList.contains("dunkel");
   for (let i = 0; i < knoten.length; i++) {
     const kn = knoten[i];
     let fill = "#ffffff", r = kn.meer ? 2.5 : 5, ebene = 0;
@@ -1416,8 +1508,10 @@ function zeichne() {
     else if (st.fertig[i]) { fill = F.fertig; ebene = 1; }
     else if (st.dist[i] < Infinity) { fill = F.entdeckt; ebene = 1; }
     let rand = kn.meer ? "#1e88e5" : (ebene ? "#4b5563" : randFern), w = kn.meer ? 1 : 1.5;
+    if (!ebene && !kn.meer && zoom < 5) { fill = dunkel ? "#c9d1dc" : "#3f4a5a"; rand = fill; w = 0.5; r = 3.4; }
     if (i === startI) { rand = F.start; w = 4; r = Math.max(r, 8); ebene = 3; }
     else if (i === zielI) { rand = F.ziel; w = 4; r = Math.max(r, 8); ebene = 3; }
+    else if (viaI.includes(i)) { rand = "#7b1fa2"; w = 4; r = Math.max(r, 7.5); ebene = 3; }
     const grossBleiben = i === startI || i === zielI || i === st.akt;
     kSicht[i] = !kn.meer || zoom >= 4.5 || pfadKnoten.has(i) || i === st.akt ? 1 : 0;
     kFill[i] = fill; kRand[i] = rand; kEbene[i] = ebene;
@@ -1425,6 +1519,7 @@ function zeichne() {
     kRadius[i] = grossBleiben ? r : r * groesse;
   }
   netzNeu();
+  if (leer) { netzReset(); aktualisiereLabels(); return; }
   zeichneRoute(letzter);
   aktualisiereLabels();
   zeichneAnimation(st, letzter);
@@ -1472,10 +1567,10 @@ function zeichneAnimation(st, letzter) {
   let nFertig = 0, nEntdeckt = 0;
   st.dist.forEach((d, i) => { if (st.fertig[i]) nFertig++; else if (d < Infinity) nEntdeckt++; });
   let text;
-  if (letzter && pfad) text = `✅ Route gefunden: <b>${dText(laenge)}</b> · ${nFertig} von ${knoten.length} Orten festgelegt`;
-  else if (letzter) text = `❌ Kein Weg: ${esc(nameVon(zielI))} ist von ${esc(nameVon(startI))} aus mit den gewählten Verkehrsmitteln nicht erreichbar`;
-  else if (st.akt >= 0) text = `🔍 Schritt ${sIdx + 1}/${schritte.length} · aktuell: <b>${esc(nameVon(st.akt))}</b> (${dText(st.dist[st.akt])}) · ${nFertig} fertig · ${nEntdeckt} entdeckt`;
-  else text = `🚩 Start in <b>${esc(nameVon(startI))}</b> – Ziel: <b>${esc(nameVon(zielI))}</b> – optimiert nach ${KRIT[kriterium()].text}`;
+  if (letzter && pfad) text = `<i class="punkt ok"></i>Route gefunden: <b>${dText(laenge)}</b> · ${nFertig} von ${knoten.length} Orten festgelegt`;
+  else if (letzter) text = `<i class="punkt nein"></i>Kein Weg: ${esc(nameVon(zielI))} ist von ${esc(nameVon(startI))} aus mit den gewählten Verkehrsmitteln nicht erreichbar`;
+  else if (st.akt >= 0) text = `<i class="punkt suche"></i>Schritt ${sIdx + 1}/${schritte.length} · aktuell: <b>${esc(nameVon(st.akt))}</b> (${dText(st.dist[st.akt])}) · ${nFertig} fertig · ${nEntdeckt} entdeckt`;
+  else text = `<i class="punkt start"></i>Start in <b>${esc(nameVon(startI))}</b> – Ziel: <b>${esc(nameVon(zielI))}</b> – optimiert nach ${KRIT[kriterium()].text}`;
   $("statusText").innerHTML = text;
   $("statusBalken").style.width = `${((sIdx + 1) / schritte.length) * 100}%`;
   $("status").style.display = "block";
@@ -1524,7 +1619,7 @@ function aktualisiereLabels() {
     } else if (k.label && map.hasLayer(k.label)) k.label.remove();
   }
 }
-map.on("zoomend", () => { aktualisiereLabels(); if (schritte.length) zeichne(); });
+map.on("zoomend", () => { aktualisiereLabels(); zeichne(); });
 map.on("moveend", () => { if (schritte.length) aktualisiereLabels(); });
 
 // --------------------------------------------------------------- Seitenleiste ---
@@ -1550,7 +1645,7 @@ function panel(st, letzter) {
     else if (st.fertig[i]) { status = "fertig"; cls = "fertig"; }
     const v = st.vorK[i] >= 0 ? kanten[st.vorK[i]] : null;
     return `<tr class="${cls}" data-i="${i}"><td>${esc(code(i))} ${esc(nameVon(i))}</td><td>${dText(st.dist[i])}</td>` +
-           `<td>${v ? esc(code(v.a)) + " " + { "Straße": "🚚", "Bahn": "🚆", "See": "🚢", "Luft": "✈" }[v.modus] : "–"}</td><td>${status}</td></tr>`;
+           `<td>${v ? esc(code(v.a)) + " " + KURZ[v.modus] : "–"}</td><td>${status}</td></tr>`;
   }).join("") || `<tr><td colspan="4">–</td></tr>`;
 }
 $("tabelle").addEventListener("click", e => {
@@ -1727,9 +1822,9 @@ function stueckSymbol(x) {
 }
 function stueckText(x) {
   const dauer = `${datum(x.t0)} → ${datum(x.t1)} (${zeitText(x.t1 - x.t0)})`;
-  if (x.typ === "u") return `🏗 ${PROFIL === "reisen" ? "Umsteigen" : "Umschlag"} in ${esc(nameVon(x.ort))}: ${dauer}`;
-  if (x.typ === "w") return `⏳ Warten in ${esc(nameVon(x.ort))}${x.linie ? ` auf ${esc(x.linie)}` : ""}: ${dauer}`;
-  return `${stueckSymbol(x)} ${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))} · ${esc(x.fp ? x.fp.linie + " (" + linienArt(x.modus, x.fp) + ")" : MODI[x.modus].name)} · ${Math.round(x.km).toLocaleString("de-AT")} km · ${dauer}`;
+  if (x.typ === "u") return `${PROFIL === "reisen" ? "Umsteigen" : "Umschlag"} in ${esc(nameVon(x.ort))}: ${dauer}`;
+  if (x.typ === "w") return `Warten in ${esc(nameVon(x.ort))}${x.linie ? ` auf ${esc(x.linie)}` : ""}: ${dauer}`;
+  return `${chip(x.modus)} ${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))} · ${esc(x.fp ? x.fp.linie + " (" + linienArt(x.modus, x.fp) + ")" : MODI[x.modus].name)} · ${Math.round(x.km).toLocaleString("de-AT")} km · ${dauer}`;
 }
 const hervorGruppe = L.layerGroup().addTo(map);
 function hebeHervor(x) {
@@ -1841,7 +1936,7 @@ function zeigeErgebnis(fertig = true) {
       `<div class="real"><span>realistisch${erkl("realistisch")}</span><b>${zeitText(real.t)}</b><small>Ankunft ${datum(real.t)}</small></div></div>` +
       (gruende ? `<details class="gruende"><summary>Warum realistisch +${zeitText(real.t - s.h)}?${real.verpasst ? ` (${real.verpasst}× Anschluss verpasst)` : ""}</summary><ul>${gruende}</ul>` +
         `<p class="hint">Erfahrungswerte: ${esc(PUFFER[PROFIL].text)}. Eis nur im Winter in Häfen mit regelmäßigem Eisbrecher-Einsatz.</p></details>` : "") +
-      (w.maxTage && s.h > w.maxTage * 24 ? `<div class="warnung">⚠ ${esc(w.name)} darf höchstens ${w.maxTage} Tage unterwegs sein – diese Route dauert ${zeitText(s.h)}.</div>` : "");
+      (w.maxTage && s.h > w.maxTage * 24 ? `<div class="warnung">${esc(w.name)} darf höchstens ${w.maxTage} Tage unterwegs sein – diese Route dauert ${zeitText(s.h)}.</div>` : "");
     $("summen").innerHTML = `<div>Strecke<b>${Math.round(s.km).toLocaleString("de-AT")} km</b></div><div>Dauer${s.anzahlU || s.wh > 0.01 ? " (inkl. Umschlag/Warten)" : ""}<b>${zeitText(s.h)} – ${zeitText(real.t)}</b></div>` +
       `<div>${PROFIL === "reisen" ? "Preis" : "Kosten"} (${mengeText(s.menge)})<b>${euro(s.eur)}</b></div><div>CO₂ (${mengeText(s.menge)})<b>${kg(s.co2)}</b></div>`;
     zeigeReise();
@@ -1853,7 +1948,7 @@ function zeigeErgebnis(fertig = true) {
         const uName = PROFIL === "reisen" ? "Umsteigen" : vorher === MODI[x.modus].name ? "Umladen" : "Umschlag";
         const u = x.u ? `<tr class="umschlag"><td>⇄ ${uName} in ${esc(nameVon(x.von))}${erkl(PROFIL === "reisen" ? "umsteigen" : "umschlag")}${zeit2(x.start, x.start + x.u.h)}</td><td>${vorher} → ${MODI[x.modus].name}</td>` +
                         `<td class="r">–</td><td class="r">${zeitText(x.u.h)}</td><td class="r">${euro(x.u.eur)}</td></tr>` : "";
-        const w = x.warten > 0.01 ? `<tr class="warten"><td>⏳ Warten in ${esc(nameVon(x.von))}${erkl("warten")}${zeit2(x.ab - x.warten, x.ab)}</td><td>auf ${x.linie ? esc(x.linie) : CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft") ? "geschätzte Abfahrt" : "Abfahrt"}</td>` +
+        const w = x.warten > 0.01 ? `<tr class="warten"><td>Warten in ${esc(nameVon(x.von))}${erkl("warten")}${zeit2(x.ab - x.warten, x.ab)}</td><td>auf ${x.linie ? esc(x.linie) : CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft") ? "geschätzte Abfahrt" : "Abfahrt"}</td>` +
                         `<td class="r">–</td><td class="r">${zeitText(x.warten)}</td><td class="r">–</td></tr>` : "";
         const geschaetzt = !x.fp && CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft");
         const mit = `<span class="etappe-modus" style="background:${MODI[x.modus].farbe}">${linienArt(x.modus, x.fp)}</span>` +
@@ -1902,11 +1997,24 @@ function findeStadt(text) {
 }
 function setzeFeld(feld, i) { $(feld).value = `${code(i)} – ${nameVon(i)}`; $(feld).classList.remove("fehler"); }
 
+let viaI = [];                // Zwischenziele (Ortsindizes)
+function neuesZwischenziel(wert = "") {
+  const d = document.createElement("div");
+  d.className = "feld mitKnopf";
+  d.innerHTML = `<span>über</span><input type="text" class="zwFeld" autocomplete="off" placeholder="Zwischenziel, z. B. Hamburg"><button class="klein" title="Zwischenziel entfernen">✕</button>`;
+  d.querySelector("input").value = wert;
+  d.querySelector("input").addEventListener("change", () => { if (gestartet) berechne(); });
+  d.querySelector("input").addEventListener("keydown", e => { if (e.key === "Enter") { gestartet = true; berechne(); } });
+  d.querySelector("button").onclick = () => { d.remove(); if (gestartet) berechne(); };
+  $("zwischen").appendChild(d);
+  return d.querySelector("input");
+}
 let rechenNr = 0;
 let gestartet = false;     // erst rechnen, wenn jemand aktiv auf "Route berechnen" drueckt
 function warteAufStart() {
   $("konsole").textContent = "▶ Start und Ziel wählen, dann auf „Route berechnen“ klicken.";
   $("konsole").className = "sucht";
+  if (!schritte.length) zeichne();
 }
 async function berechne(zoomen = true, animieren = true) {
   if (!gestartet) { warteAufStart(); return; }
@@ -1915,18 +2023,32 @@ async function berechne(zoomen = true, animieren = true) {
   $("start").classList.toggle("fehler", s === null);
   $("ziel").classList.toggle("fehler", z === null);
   if (s === null || z === null) return;
-  startI = s; zielI = z;
+  const zw = [...document.querySelectorAll(".zwFeld")].filter(x => x.value.trim());
+  const via = zw.map(x => { const i = findeStadt(x.value); x.classList.toggle("fehler", i === null); if (i !== null) x.value = `${code(i)} – ${nameVon(i)}`; return i; });
+  if (via.some(i => i === null)) return;
+  startI = s; zielI = z; viaI = via;
   setzeFeld("start", s); setzeFeld("ziel", z);
-  CFG = baueCfg();
+  const basis = CFG = baueCfg();
   const nr = ++rechenNr;
-  $("statusText").innerHTML = "⏳ Dijkstra rechnet im Hintergrund …";
+  $("statusText").innerHTML = "<i class=\"punkt suche\"></i>Dijkstra rechnet im Hintergrund …";
   $("status").style.display = "block";
   const t0 = performance.now();
-  const antwort = await rechne({ typ: "suche", s, z, krit: kriterium(), schritte: true });
-  if (nr !== rechenNr) return;          // inzwischen wurde neu gestartet
+  // Mit Zwischenzielen: Dijkstra fuer jede Etappe nacheinander; die naechste Etappe startet zur Ankunftszeit der vorigen
+  const halte = [s, ...via, z];
+  let st = [], pk = [], pp = [s], ll = 0, ok = true, tAbs = 0;
+  for (let k = 0; k + 1 < halte.length; k++) {
+    CFG = { ...basis, startH: (basis.startH + tAbs) % 168 };
+    const a = await rechne({ typ: "suche", s: halte[k], z: halte[k + 1], krit: kriterium(), schritte: true });
+    if (nr !== rechenNr) { CFG = basis; return; }          // inzwischen wurde neu gestartet
+    a.st[0].s = halte[k]; a.st[0].leg = k; a.st[0].legs = halte.length - 1;
+    st = st.concat(a.st);
+    if (!a.r.p) { ok = false; break; }
+    pk = pk.concat(a.r.pk); pp = pp.concat(a.r.p.slice(1)); ll += a.r.l;
+    tAbs += reiseplan(a.r.pk).t;
+  }
+  CFG = basis;
   rechenZeit = performance.now() - t0;
-  const r = antwort.r;
-  schritte = antwort.st; pfad = r.p; pfadKanten = r.pk; laenge = r.l;
+  schritte = st; pfad = ok ? pp : null; pfadKanten = ok ? pk : []; laenge = ok ? ll : Infinity;
   resetZustand(); routeGezeichnet = null; panelIdx = -1;
   $("vergleichBox").innerHTML = ""; vergleichGruppe.clearLayers();
   sIdx = schritte.length - 1;
@@ -1936,7 +2058,7 @@ async function berechne(zoomen = true, animieren = true) {
     if (zoomen && $("optZoom").checked) {
       const ende = zustand(schritte.length - 1), pts = [];
       ende.fertig.forEach((f, i) => { if (f) pts.push(pt(i)); });
-      pts.push(pt(z));
+      [s, ...viaI, z].forEach(i => pts.push(pt(i)));
       map.fitBounds(L.latLngBounds(pts), { padding: [70, 40], maxZoom: 7 });
     }
     sIdx = 0;
@@ -1955,7 +2077,7 @@ const VERGLEICH_STRICH = { kosten: null, zeit: "10 7", co2: "2 7", km: "14 5 2 5
 const vergleichGruppe = L.layerGroup().addTo(map);
 async function vergleiche() {
   if (startI === null) return;
-  $("vergleichBox").innerHTML = "⏳ rechne vier Routen im Hintergrund …";
+  $("vergleichBox").innerHTML = "Rechne vier Routen im Hintergrund …";
   CFG = baueCfg();
   const { out } = await rechne({ typ: "vergleich", s: startI, z: zielI, kriterien: Object.keys(KRIT) });
   vergleichGruppe.clearLayers();
@@ -1971,7 +2093,7 @@ async function vergleiche() {
                          dashArray: VERGLEICH_STRICH[k], lineCap: "round" }).addTo(vergleichGruppe);
       segs.forEach(sg => sg.forEach(x => grenzen.push(x)));
     }
-    const s = summen(pk), mittel = [...new Set(pk.map(id => kanten[id].modus))].map(m => SYMBOL[m]).join("");
+    const s = summen(pk), mittel = [...new Set(pk.map(id => kanten[id].modus))].map(chip).join(" ");
     return `<tr><td><button class="klein" data-k="${k}" title="Diese Route anzeigen"><span class="etappe-modus" style="background:${farbe}">&nbsp;</span> ${KRIT[k].text}</button></td><td>${mittel}</td>` +
       `<td>${Math.round(s.km).toLocaleString("de-AT")} km<br>${zeitText(s.h)}</td><td>${euro(s.eur)}</td><td>${kg(s.co2)}</td></tr>`;
   });
@@ -2019,7 +2141,7 @@ function wegAnimation() {
   pfadKanten.forEach(id => { const e = kanten[id]; (e.geo ? e.geo.slice(1) : [pt(e.b)]).forEach(x => pts.push(x)); });
   if (pts.length < 2) { timer = null; sIdx = schritte.length - 1; stoppe(); zeichne(); return; }
   wegLinie.setLatLngs([pts[0]]).addTo(map);
-  $("statusText").innerHTML = `🏁 Ziel erreicht – zeichne die Route über die Vorgänger …`;
+  $("statusText").innerHTML = `<i class="punkt ok"></i>Ziel erreicht – zeichne die Route über die Vorgänger …`;
   let i = 0;
   const pause = Math.min(220, Math.max(40, 2500 / pts.length));
   const weiter = () => {
@@ -2090,7 +2212,7 @@ function kantenPopup(k, latlng) {
       <div class="leise">${esc(f.name)}${f.betreiber ? " · " + esc(f.betreiber) : ""}${f.route ? " · Route: " + esc(f.route) : ""}</div>
       <div style="margin-top:4px">${esc(nameVon(e0.a))} → ${esc(nameVon(e0.b))}: <b>${zeitText(f.dauer)}</b>, ca. ${Math.round(e0.km).toLocaleString("de-AT")} km${f.geschaetzt ? " (Zeit teils geschätzt)" : ""}</div>
       <div>Abfahrten: ${abfahrtenText(f.deps)}</div>
-      ${f.annahme ? `<div class="leise">⚠ ${esc(f.annahme)}</div>` : ""}
+      ${f.annahme ? `<div class="leise">Hinweis: ${esc(f.annahme)}</div>` : ""}
       <div class="leise" style="margin-top:4px">Quelle: ${quellenLink(f.quelle || "–")}</div>
       <div class="row"><button id="pSperren">${gesperrt.has(k.k) ? "Freigeben" : "Diese Verbindung sperren"}</button></div></div>`;
     L.popup({ minWidth: 280, maxWidth: 360 }).setLatLng(latlng).setContent(html).openOn(map);
@@ -2230,10 +2352,10 @@ function uebernimm(text, name, fpText = fahrplanText) {
   originalText = text; dateiName = name; aenderungen = 0;
   $("aenderungen").textContent = "";
   $("fehlerBox").style.display = "none";
-  baueHubSymbole();
-  $("liste").innerHTML = knoten.map((k, i) => k.meer ? "" : `<option value="${esc(k.code)} – ${esc(k.name)}" label="${hubSym[i].gen}${hubSym[i].bahn}">`).join("");
+  baueHubSymbole(); suchIndex = null;
+  $("liste").innerHTML = knoten.map(k => k.meer ? "" : `<option value="${esc(k.code)} – ${esc(k.name)}">`).join("");
   routeGruppe.clearLayers(); routeGezeichnet = null; resetZustand();
-  baueKanten(); baueKnoten(); baueHubSymbole(); aktualisiereInfo(); zeigeSperrListe();
+  baueKanten(); baueKnoten(); baueHubSymbole(); baueOrtOrdnung(); aktualisiereInfo(); zeigeSperrListe();
   const alt = [$("start").value, $("ziel").value].map(findeStadt);
   setzeFeld("start", alt[0] ?? codeIndex.get("SHA") ?? codeIndex.get("FRA") ?? 0);
   setzeFeld("ziel", alt[1] ?? codeIndex.get("BUD") ?? codeIndex.get("MAD") ?? knoten.length - 1);
@@ -2252,6 +2374,7 @@ function aktualisiereInfo() {
 }
 
 $("berechnen").onclick = () => { gestartet = true; berechne(); };
+$("zwPlus").onclick = () => neuesZwischenziel().focus();
 ["start", "ziel"].forEach(f => $(f).addEventListener("change", () => berechne()));
 ["start", "ziel"].forEach(f => $(f).addEventListener("keydown", e => { if (e.key === "Enter") { gestartet = true; berechne(); } }));
 ["start", "ziel"].forEach(f => $(f).addEventListener("focus", e => e.target.select()));
@@ -2259,6 +2382,19 @@ $("kriterium").onchange = () => berechne();
 $("optUmschlag").onchange = () => berechne(false, false);
 $("menge").onchange = () => { if (startI !== null) berechne(false, false); };   // Menge aendert Tarif und evtl. die Route
 $("vergleich").onclick = vergleiche;
+// Druckansicht / PDF: Kopf mit Auftrag, Karte auf die Route zoomen, dann Druckdialog (dort „Als PDF speichern“)
+$("drucken").onclick = () => {
+  if (!pfad) return;
+  stoppe(); stoppeFahrt();
+  if (sIdx !== schritte.length - 1) { sIdx = schritte.length - 1; zeichne(); }
+  const halte = [startI, ...viaI, zielI].map(nameVon).join(" → ");
+  $("druckKopf").innerHTML = `<h1>DijkWay · ${esc(halte)}</h1><p>${PROFIL === "reisen" ? `${mengeText(menge())}` : `${mengeText(menge())}, ${esc(ware().name)}`} · optimiert nach ${esc(KRIT[kriterium()].text)} · ` +
+    `Abfahrt ${esc(datum(0))} · ${fahrplanAn() ? "echte Fahrpläne" : "ohne Fahrpläne"} · erstellt ${new Date().toLocaleDateString("de-AT")} mit https://arthurkienberger.github.io/dijkway/</p>`;
+  document.querySelectorAll("details.gruende").forEach(d => d.open = true);
+  setTimeout(() => window.print(), 150);
+};
+addEventListener("beforeprint", () => { map.invalidateSize(); if (pfad) map.fitBounds(L.latLngBounds(pfad.map(pt)), { padding: [20, 20] }); });
+addEventListener("afterprint", () => setTimeout(() => map.invalidateSize(), 100));
 $("tauschen").onclick = () => { const s = $("start").value; $("start").value = $("ziel").value; $("ziel").value = s; berechne(); };
 $("optNamen").onchange = $("optKm").onchange = $("optD").onchange = aktualisiereLabels;
 $("optGebiet").onchange = () => zeichne();
@@ -2309,7 +2445,7 @@ function ladeDatensatz(datei) {
 const sucheCtl = L.control({ position: "topleft" });
 sucheCtl.onAdd = () => {
   const d = L.DomUtil.create("div", "suche");
-  d.innerHTML = `<input type="text" id="ortSuche" list="liste" placeholder="🔍 Ort suchen …">`;
+  d.innerHTML = `<svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="text" id="ortSuche" autocomplete="off" placeholder="Ort suchen …">`;
   L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
   return d;
 };
@@ -2332,7 +2468,7 @@ const dunkelKacheln = L.tileLayer(ESRI + "Canvas/World_Dark_Gray_Base/MapServer/
   { noWrap: true, bounds: [[-85, -180], [85, 180]], maxZoom: 16, attribution: "Kacheln &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap-Mitwirkende" });
 function setzeDunkel(an) {
   document.body.classList.toggle("dunkel", an);
-  $("dunkelKnopf").textContent = an ? "☀" : "🌙";
+  $("dunkelKnopf").classList.toggle("an", an);
   try { localStorage.setItem("frachtDunkel", an ? "1" : "0"); } catch (e) {}
   const hell = basis["Grau (ohne Beschriftung)"];
   if (an && map.hasLayer(hell)) { map.removeLayer(hell); dunkelKacheln.addTo(map); }
@@ -2350,6 +2486,7 @@ aktualisiereLink = function () {
   if (DATEI !== "fracht.txt") q.set("datei", DATEI);
   if (PROFIL !== "fracht") q.set("profil", PROFIL);
   q.set("von", code(startI)); q.set("nach", code(zielI)); q.set("krit", kriterium());
+  if (viaI.length) q.set("via", viaI.map(code).join(","));
   q.set("t", $("menge").value); q.set("ware", $("ware").value);
   if (fahrplanAn()) q.set("fp", "1");
   q.set("ab", $("abfahrt").value);
@@ -2359,9 +2496,9 @@ aktualisiereLink = function () {
 };
 $("teilen").onclick = async () => {
   aktualisiereLink();
-  try { await navigator.clipboard.writeText(location.href); $("teilen").textContent = "✔"; }
+  try { await navigator.clipboard.writeText(location.href); $("teilen").classList.add("ok"); }
   catch (e) { $("teilen").title = location.href; }
-  setTimeout(() => $("teilen").textContent = "🔗", 1500);
+  setTimeout(() => $("teilen").classList.remove("ok"), 1500);
 };
 const URLP = new URLSearchParams(location.search);
 let urlOffen = URLP.has("von");
@@ -2372,6 +2509,7 @@ function urlEinstellungenAnwenden() {     // einmal nach dem ersten Laden
   const g = k => URLP.get(k);
   if (g("von")) $("start").value = g("von");
   if (g("nach")) $("ziel").value = g("nach");
+  (g("via") || "").split(",").filter(Boolean).forEach(c => neuesZwischenziel(c));
   if (g("krit") && KRIT[g("krit")]) $("kriterium").value = g("krit");
   if (g("t")) $("menge").value = g("t");
   if (g("ware") && WAREN[g("ware")]) { $("ware").value = g("ware"); $("ware").dispatchEvent(new Event("change")); }
@@ -2409,7 +2547,7 @@ const TOUR = [
   ["#profil", "Hier wählst du: <b>Ware verschicken</b> oder <b>selbst reisen</b>."],
   ["#menge", "Wie viel? Bei Fracht in <b>Tonnen</b> (0,1 = 100 kg), bei Reisen die Anzahl <b>Personen</b>."],
   ["#kriterium", "Was ist dir wichtig? <b>Billig, schnell, wenig CO₂</b> oder kürzeste Strecke. Je nachdem findet Dijkstra einen anderen Weg."],
-  ["#berechnen", "Klick hier – der Computer sucht. Auf der Karte siehst du live, <b>wie Dijkstra Ort für Ort prüft</b>. Mit „⚡ Sofort berechnen“ geht es ohne Animation."],
+  ["#berechnen", "Klick hier – der Computer sucht. Auf der Karte siehst du live, <b>wie Dijkstra Ort für Ort prüft</b>. Mit „Sofort berechnen“ geht es ohne Animation."],
   ["#map", "Die Karte: <span style='color:#ffb74d'>orange</span> = wird gerade geprüft, <span style='color:#ffe082'>gelb</span> = entdeckt, <span style='color:#9cbcff'>blau</span> = fertig, <span style='color:#7ee2a8'>grün</span> = bester Weg. Mausrad = zoomen, Klick auf einen Ort = Details."],
   ["#reise", "Das Ergebnis: Dauer (optimistisch und realistisch), Preis, CO₂ und der Reiseverlauf. <b>▶ Fahrt abspielen</b> zeigt die Reise als Animation. Die kleinen <i class='tip' style='pointer-events:none'>i</i> erklären Fachbegriffe."],
 ];
@@ -2442,6 +2580,51 @@ function zeigeTourSchritt() {
 }
 // Erster Aufruf: Startbildschirm (nicht bei geteilten Links mit Route)
 if (!URLP.has("von") && lsGet("dijkIntroNie") !== "1") zeigeIntro();
+
+// Eigene Vorschlagsliste fuer Ortsfelder (findet auch ohne Akzente, zeigt Kuerzel und Hafen/Flughafen)
+const ohneAkzent = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let suchIndex = null, vsFeld = null, vsListe = [], vsNr = -1;
+function vorschlaege(text) {
+  if (!suchIndex) suchIndex = knoten.map((k, i) => k.meer ? null : [ohneAkzent(k.name), k.code.toLowerCase(), i]).filter(Boolean);
+  const t = ohneAkzent(text.split(" – ")[0].trim());
+  if (!t) return [];
+  const a = [], b = [];
+  for (const [n, c, i] of suchIndex) {
+    if (c === t || n.startsWith(t)) a.push(i); else if (n.includes(t)) b.push(i);
+    if (a.length >= 10) break;
+  }
+  const wert = i => (hubSym[i] && hubSym[i].gen ? 0 : 1);
+  return [...a.sort((x, y) => wert(x) - wert(y)), ...b].slice(0, 10);
+}
+function zeigeVorschlaege(feld) {
+  const box = $("vorschlag");
+  vsFeld = feld; vsListe = vorschlaege(feld.value); vsNr = -1;
+  if (!vsListe.length || document.activeElement !== feld) { box.style.display = "none"; return; }
+  box.innerHTML = vsListe.map((i, n) => `<div data-n="${n}"><b>${esc(nameVon(i))}</b><small>${esc(code(i))}${hubSym[i] && hubSym[i].text ? " · " + hubSym[i].text : ""}</small></div>`).join("");
+  const r = feld.getBoundingClientRect();
+  box.style.left = r.left + "px"; box.style.top = r.bottom + 3 + "px"; box.style.width = Math.max(r.width, 240) + "px"; box.style.display = "block";
+}
+function waehleVorschlag(n) {
+  const i = vsListe[n];
+  if (i === undefined || !vsFeld) return;
+  vsFeld.value = `${code(i)} – ${nameVon(i)}`;
+  $("vorschlag").style.display = "none";
+  vsFeld.dispatchEvent(new Event("change"));
+}
+$("vorschlag").addEventListener("mousedown", e => { const d = e.target.closest("[data-n]"); if (d) { e.preventDefault(); waehleVorschlag(+d.dataset.n); } });
+document.addEventListener("input", e => { if (e.target.matches?.("#start, #ziel, .zwFeld, #ortSuche")) zeigeVorschlaege(e.target); });
+document.addEventListener("focusout", e => { if (e.target === vsFeld) setTimeout(() => $("vorschlag").style.display = "none", 120); });
+document.addEventListener("keydown", e => {
+  if ($("vorschlag").style.display !== "block" || e.target !== vsFeld) return;
+  const n = vsListe.length;
+  if (e.key === "ArrowDown") { e.preventDefault(); vsNr = (vsNr + 1) % n; }
+  else if (e.key === "ArrowUp") { e.preventDefault(); vsNr = (vsNr - 1 + n) % n; }
+  else if (e.key === "Enter" && vsNr >= 0) { e.preventDefault(); e.stopImmediatePropagation(); waehleVorschlag(vsNr); return; }
+  else if (e.key === "Escape") { $("vorschlag").style.display = "none"; return; }
+  else return;
+  $("vorschlag").querySelectorAll("[data-n]").forEach(d => d.classList.toggle("an", +d.dataset.n === vsNr));
+  $("vorschlag").querySelector(".an")?.scrollIntoView({ block: "nearest" });
+}, true);
 
 // Erklaer-Blasen: immer ganz im sichtbaren Bereich (nicht von Tabellen oder Rand abgeschnitten)
 function zeigeTip(el) {
