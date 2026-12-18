@@ -137,6 +137,12 @@
   .zl-seg:hover, .zl-seg.an { filter: brightness(1.25) saturate(1.2); outline: 2px solid #ffb300; outline-offset: -2px; }
   .zl-seg.zl-w { background: repeating-linear-gradient(45deg, #9fb3d6 0 5px, #c9d6ee 5px 10px) !important; }
   .zl-seg.zl-u { background: #e0a800 !important; }
+  .zl-seg { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .zl-seg span { color: #fff; font: 600 11px "Inter", sans-serif; text-shadow: 0 1px 2px rgba(0,0,0,.35); white-space: nowrap; pointer-events: none; }
+  .zl-anteile { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; margin-top: 6px; }
+  .zl-anteile span { display: inline-flex; align-items: center; gap: 5px; }
+  .zl-anteile i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .zl-anteile small { color: var(--leise); }
   #zlCursor { position: absolute; top: -3px; bottom: -3px; width: 3px; background: #d32f2f; left: 0; display: none; pointer-events: none; border-radius: 2px; }
   .zl-achse { display: flex; justify-content: space-between; font-size: 11px; color: var(--leise); margin-top: 2px; }
   #zlInfo { font-size: 12.5px; min-height: 18px; margin-top: 3px; }
@@ -2043,10 +2049,21 @@ function zeigeReise() {
   const st = reiseStuecke(pfadKanten), T = st.length ? st[st.length - 1].t1 : 0;
   reiseDaten = { st, T };
   const farbe = x => x.typ === "f" ? MODI[x.modus].farbe : "";
+  // Anteile an der Reisedauer: je Verkehrsmittel, Umschlag/Umsteigen und Warten
+  const sum = new Map();
+  for (const x of st) {
+    const key = x.typ === "f" ? x.modus : x.typ;
+    const a = sum.get(key) || { h: 0, name: x.typ === "f" ? MODI[x.modus].name : x.typ === "u" ? (PROFIL === "reisen" ? "Umsteigen" : "Umschlag") : "Warten",
+                                farbe: x.typ === "f" ? MODI[x.modus].farbe : x.typ === "u" ? "#e0a800" : "#9fb3d6" };
+    a.h += x.t1 - x.t0; sum.set(key, a);
+  }
+  const anteile = [...sum.values()].filter(a => a.h > 0.01).map(a => ({ ...a, pz: T ? a.h / T * 100 : 0 })).sort((a, b) => b.h - a.h);
   box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:4px"><b style="font-size:13px">Reiseverlauf</b>` +
     `<button id="fahrtKnopf" class="klein">▶ Fahrt abspielen</button></div>` +
-    `<div class="zl" id="zl">${st.map((x, i) => `<div class="zl-seg zl-${x.typ}" data-i="${i}" style="flex:${Math.max(x.t1 - x.t0, T * 0.006)};background:${farbe(x)}"></div>`).join("")}<div id="zlCursor"></div></div>` +
-    `<div class="zl-achse"><span>${datum(0)}</span><span>${zeitText(T)}</span><span>${datum(T)}</span></div><div id="zlInfo" class="hint">Fahre mit der Maus über die Leiste – der Abschnitt leuchtet auf der Karte.</div>`;
+    `<div class="zl" id="zl">${st.map((x, i) => { const pz = T ? (x.t1 - x.t0) / T * 100 : 0;
+        return `<div class="zl-seg zl-${x.typ}" data-i="${i}" style="flex:${Math.max(x.t1 - x.t0, T * 0.006)};background:${farbe(x)}">${pz >= 8 ? `<span>${Math.round(pz)} %</span>` : ""}</div>`; }).join("")}<div id="zlCursor"></div></div>` +
+    `<div class="zl-achse"><span>${datum(0)}</span><span>${zeitText(T)}</span><span>${datum(T)}</span></div>` +
+    `<div class="zl-anteile">${anteile.map(a => `<span><i style="background:${a.farbe}"></i>${esc(a.name)} <b>${a.pz < 1 ? "<1" : Math.round(a.pz)} %</b> <small>${zeitText(a.h)}</small></span>`).join("")}</div><div id="zlInfo" class="hint">Fahre mit der Maus über die Leiste – der Abschnitt leuchtet auf der Karte.</div>`;
   box.querySelectorAll(".zl-seg").forEach(el => {
     const x = st[+el.dataset.i];
     el.onmouseenter = () => { hebeHervor(x); $("zlInfo").innerHTML = stueckText(x); };
