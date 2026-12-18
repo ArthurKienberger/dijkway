@@ -151,6 +151,15 @@
   .kopf { display: flex; align-items: center; gap: 6px; }
   .kopf h1 { flex: 1; }
   #griff { display: none; }
+  .jetzt { background: #f3f7fc; border-left: 4px solid #3d7ff0; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.45; margin: 4px 0 10px; min-height: 64px; }
+  body.dunkel .jetzt { background: #1c2533; }
+  .spieler { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; }
+  .spieler #sEnde { grid-column: 1 / -1; }
+  #sRegler { width: 100%; margin: 10px 0 2px; accent-color: var(--akzent); }
+  #statusKnoepfe { display: none; gap: 6px; margin-top: 8px; pointer-events: auto; }
+  #status.laeuft #statusKnoepfe { display: flex; }
+  #statusKnoepfe button { flex: 1; padding: 5px 8px; font-size: 12.5px; }
+  #status { pointer-events: none; }
   /* ---------- Menue: Reiter ---------- */
   .tabs { position: sticky; top: -16px; z-index: 6; display: flex; gap: 4px; background: var(--panel); padding: 10px 0 8px; margin: 10px 0 2px;
           border-bottom: 1px solid var(--linie); }
@@ -348,7 +357,8 @@
 </div></div>
 <div id="tourBlase" style="display:none"></div><div id="tipBox"></div><div id="vorschlag"></div>
 <div id="app">
-  <div id="map"><div id="banner"></div><div id="status"><div id="statusText"></div><div class="balken"><div id="statusBalken"></div></div></div></div>
+  <div id="map"><div id="banner"></div><div id="status"><div id="statusText"></div><div class="balken"><div id="statusBalken"></div></div>
+    <div id="statusKnoepfe"><button id="kSchneller">Schneller ››</button><button id="kUeberspringen">Überspringen – Ergebnis zeigen</button></div></div></div>
   <aside id="panel">
     <div id="griff" title="Größer/kleiner"></div>
     <div class="kopf"><svg id="logo" viewBox="0 0 64 64" width="34" height="34" role="button" tabindex="0" aria-label="Zur Startseite (alles zurücksetzen)" style="cursor:pointer"><title>Zur Startseite</title><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M14 46 L28 30 L38 38 L50 18" fill="none" stroke="#1f9d5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 46 L24 48 M28 30 L22 20 M38 38 L48 44" stroke="#8fd3ff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><circle cx="14" cy="46" r="5" fill="#fff"/><circle cx="28" cy="30" r="4" fill="#8fd3ff"/><circle cx="38" cy="38" r="4" fill="#8fd3ff"/><circle cx="50" cy="18" r="6" fill="#ff5c8a"/></svg><h1 id="titel">DijkWay · Fracht</h1>
@@ -415,23 +425,31 @@
     </section>
 
     <section>
-      <h2>Schritt für Schritt</h2>
-      <div class="row">
-        <button class="klein" id="sAnfang" title="Zum Anfang">⏮</button>
-        <button class="klein" id="sZurueck" title="Schritt zurück (←)">◀</button>
-        <button id="sPlay" style="min-width:110px">▶ Abspielen</button>
-        <button class="klein" id="sWeiter" title="Schritt weiter (→)">▶</button>
-        <button class="klein" id="sEnde" title="Zum Ergebnis">⏭</button>
+      <h2>So sucht Dijkstra</h2>
+      <div id="jetzt" class="jetzt">Noch keine Suche – im Reiter „Planen“ auf „Route berechnen“ klicken.</div>
+      <div class="spieler">
+        <button id="sZurueck" title="Einen Schritt zurück (Pfeil links)">‹ Zurück</button>
+        <button id="sPlay" class="primary">▶ Abspielen</button>
+        <button id="sWeiter" title="Einen Schritt vor (Pfeil rechts)">Vor ›</button>
+        <button id="sEnde" title="Direkt zum Ergebnis">Zum Ergebnis »</button>
       </div>
-      <div class="row" style="margin-top:8px">
-        <span id="schrittNr"></span>
-        <span style="margin-left:auto;color:var(--leise)">Tempo</span>
-        <input type="range" id="tempo" min="1" max="100" value="85" style="width:110px">
-      </div>
+      <input type="range" id="sRegler" min="0" max="0" value="0" title="Zu einem Schritt springen">
+      <div class="row" style="justify-content:space-between;margin-top:2px"><span id="schrittNr" class="hint" style="margin:0"></span>
+        <button class="klein" id="sAnfang" title="Zum Anfang">Von vorne</button></div>
+      <div class="block"><div class="titel">Tempo</div>
+        <div class="seg" id="tempoSeg">
+          <button type="button" data-t="langsam">Langsam<small>jede Prüfung</small></button>
+          <button type="button" data-t="normal">Normal<small>ca. 20 s</small></button>
+          <button type="button" data-t="schnell">Schnell<small>ca. 8 s</small></button>
+          <button type="button" data-t="turbo">Sehr schnell<small>ca. 3 s</small></button>
+        </div></div>
+      <input type="range" id="tempo" min="1" max="100" value="85" hidden>
       <input type="checkbox" id="optAnimiert" checked hidden>
-      <label class="chk"><input type="checkbox" id="optPruefen" checked> Jede Kanten-Prüfung einzeln zeigen</label>
-      <label class="chk"><input type="checkbox" id="optFolgen"> Karte folgt der aktuellen Stadt</label>
+      <input type="checkbox" id="optPruefen" hidden>
+      <label class="chk"><input type="checkbox" id="optFolgen"> Karte bewegt sich mit der Suche mit</label>
+      <details class="klapp"><summary>Protokoll aller Schritte</summary>
       <div id="log"></div>
+      </details>
     </section>
 
     <section class="druck">
@@ -449,7 +467,7 @@
     </section>
 
     <section>
-      <h2>Distanztabelle <small>(entdeckte Orte, sortiert)</small></h2>
+      <h2>Tabelle der Werte <small>(bester bisher gefundener Wert je Ort)</small></h2>
       <div id="tabelleBox"><table><thead><tr><th>Ort</th><th><span id="dKopf">d</span><i class="tip" tabindex="0" data-tip="d = bisher bester gefundener Wert (Kosten, Zeit, CO₂ oder km) vom Start bis zu diesem Ort. Fertige Orte haben ihren endgültigen Wert.">i</i></th><th>Vorg.</th><th>Status</th></tr></thead><tbody id="tabelle"></tbody></table></div>
     </section>
 
@@ -628,8 +646,8 @@ function kSuche(s, z, krit, st) {
   const g = id => document.getElementById(id), panel = g("panel");
   const sek = [...panel.querySelectorAll(":scope > section")];
   const finde = t => sek.find(x => (x.querySelector("h2")?.textContent || "").startsWith(t));
-  const auftrag = finde("Auftrag"), stoer = finde("Störungen"), schritt = finde("Schritt"), ergebnis = finde("Ergebnis"),
-        tabelle = finde("Distanztabelle"), bearbeiten = finde("Strecken"), anzeige = finde("Anzeige");
+  const auftrag = finde("Auftrag"), stoer = finde("Störungen"), schritt = finde("So sucht"), ergebnis = finde("Ergebnis"),
+        tabelle = finde("Tabelle der Werte"), bearbeiten = finde("Strecken"), anzeige = finde("Anzeige");
   const neu = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
   const zeileVon = id => g(id).closest(".zeile, label, .row, details, div");
 
@@ -1739,8 +1757,27 @@ map.on("zoomend", () => { aktualisiereLabels(); zeichne(); });
 map.on("moveend", () => { if (schritte.length) aktualisiereLabels(); });
 
 // --------------------------------------------------------------- Seitenleiste ---
+// Der aktuelle Schritt in Alltagssprache
+function einfachText(i) {
+  const s = schritte[i];
+  if (!s) return "";
+  const N = k => `<b>${esc(nameVon(k))}</b>`;
+  const wie = { kosten: "am günstigsten", zeit: "am schnellsten", co2: "mit am wenigsten CO₂", km: "am kürzesten" }[kriterium()];
+  if (s.t === "start") return s.legs > 1 && s.leg > 0 ? `Neue Etappe: Dijkstra startet jetzt in ${N(s.s)} (Zwischenziel) und sucht von dort weiter.`
+    : `Dijkstra beginnt in ${N(s.s ?? startI)}. Dort ist der Wert 0 – alle anderen Orte gelten erst einmal als „unendlich weit weg“.`;
+  if (s.t === "fest") return `${N(s.akt)} ist von allen offenen Orten ${wie} erreichbar (${dText(s.d)}). Besser wird es nicht mehr – dieser Wert steht jetzt fest. Als Nächstes werden die Nachbarn von ${N(s.akt)} geprüft.`;
+  if (s.t === "besser") { const e = kanten[s.e]; return `Von ${N(e.a)} nach ${N(e.b)} (${KURZ[e.modus] || e.modus}) ergibt ${dText(s.neu)} – besser als bisher (${s.alt === Infinity ? "noch unbekannt" : dText(s.alt)}). ${N(e.b)} bekommt den neuen Wert und merkt sich ${N(e.a)} als Vorgänger.`; }
+  if (s.t === "nicht") { const e = kanten[s.e]; return `Von ${N(e.a)} nach ${N(e.b)} wären es ${dText(s.neu)} – schlechter als der bisher beste Wert (${dText(s.alt)}). Nichts ändert sich.`; }
+  if (s.t === "ziel") return s.akt === zielI ? `Das Ziel ${N(s.akt)} ist erreicht! Bester Wert: ${dText(s.d)}. Rückwärts über die gemerkten Vorgänger ergibt sich die Route.`
+    : `Zwischenziel ${N(s.akt)} erreicht (${dText(s.d)}).`;
+  if (s.t === "ergebnis") return `Fertig. Die gefundene Route ist grün eingezeichnet – Details im Reiter „Ergebnis“.`;
+  if (s.t === "keinweg") return `Kein Weg: Alle erreichbaren Orte sind fertig, das Ziel war nicht dabei.`;
+  return esc(schrittText(i));
+}
 function panel(st, letzter) {
-  $("schrittNr").textContent = `Schritt ${sIdx + 1} / ${schritte.length}`;
+  $("schrittNr").textContent = `Schritt ${sIdx + 1} von ${schritte.length}`;
+  $("jetzt").innerHTML = einfachText(sIdx);
+  $("sRegler").max = Math.max(0, schritte.length - 1); $("sRegler").value = sIdx;
   $("dKopf").textContent = `d (${einheit()})`;
   const von = Math.max(0, sIdx - 100);
   let html = von > 0 ? `<div>… ${von} frühere Schritte</div>` : "";
@@ -2254,23 +2291,42 @@ function stoppe() {
   const lief = timer !== null;
   if (timer) { clearTimeout(timer); timer = null; }
   wegLinie.remove();
+  $("status").classList.remove("laeuft");
   $("sPlay").textContent = "▶ Abspielen";
   if (lief && schritte.length) zeichne();
 }
-const verzoegerung = () => 4 + 700 * (1 - $("tempo").value / 100) ** 2;
+const TEMPO = {   // Pause je Bild (ms), Ziel-Laufzeit der ganzen Suche (ms), jede Kanten-Pruefung zeigen?
+  langsam: { pause: 420, dauer: Infinity, pruefen: true },
+  normal: { pause: 40, dauer: 20000, pruefen: false },
+  schnell: { pause: 12, dauer: 8000, pruefen: false },
+  turbo: { pause: 4, dauer: 3000, pruefen: false },
+};
+let tempo = (() => { try { return localStorage.getItem("dijkTempo") || "normal"; } catch (e) { return "normal"; } })();
+if (!TEMPO[tempo]) tempo = "normal";
+function setzeTempo(t) {
+  tempo = t; $("optPruefen").checked = TEMPO[t].pruefen;
+  document.querySelectorAll("#tempoSeg button").forEach(b => b.classList.toggle("an", b.dataset.t === t));
+  try { localStorage.setItem("dijkTempo", t); } catch (e) {}
+}
+const verzoegerung = () => TEMPO[tempo].pause;
+let zaehlCache = { ref: null, n: 1 };
 function abspielen() {
   if (timer) { stoppe(); return; }
+  $("status").classList.add("laeuft");
   if (sIdx >= schritte.length - 1) sIdx = 0;
   $("sPlay").textContent = "⏸ Pause";
   zeichne();
-  timer = setTimeout(tick, 400);
+  timer = setTimeout(tick, tempo === "langsam" ? 400 : 100);
 }
 let bildDauer = 0;   // gemessene Zeichenzeit eines Bildes (ms)
 function tick() {
   const t0 = performance.now();
   const ende = schritte.length - 1;
   // bei vielen Orten dauert ein Bild laenger: dann mehrere Schritte pro Bild, damit alles in ca. 25 s abgespielt ist
-  const proTick = Math.max(+$("tempo").value > 95 ? 4 : 1, Math.ceil(schritte.length * Math.max(verzoegerung(), bildDauer) / 25000));
+  // Schritte pro Bild so, dass die ganze Suche in der Ziel-Laufzeit des Tempos abgespielt ist
+  if (zaehlCache.ref !== schritte) zaehlCache = { ref: schritte, n: Math.max(1, schritte.filter(x => x.e === undefined).length) };
+  const sichtbar = TEMPO[tempo].pruefen ? schritte.length : zaehlCache.n;
+  const proTick = Math.max(1, Math.ceil(sichtbar * Math.max(verzoegerung(), bildDauer) / TEMPO[tempo].dauer));
   for (let k = 0; k < proTick && sIdx < ende; k++) {
     sIdx++;
     if (!$("optPruefen").checked) while (sIdx < ende && schritte[sIdx].e !== undefined) sIdx++;
@@ -2288,7 +2344,8 @@ function wegAnimation() {
   wegLinie.setLatLngs([pts[0]]).addTo(map);
   $("statusText").innerHTML = `<i class="punkt ok"></i>Ziel erreicht – zeichne die Route über die Vorgänger …`;
   let i = 0;
-  const pause = Math.min(220, Math.max(40, 2500 / pts.length));
+  const gesamt = { langsam: 2500, normal: 1500, schnell: 700, turbo: 300 }[tempo] || 1500;   // Route einzeichnen, je nach Tempo
+  const pause = Math.min(220, Math.max(10, gesamt / pts.length));
   const weiter = () => {
     i++;
     wegLinie.setLatLngs(segmente(pts.slice(0, i + 1)));
@@ -2302,6 +2359,11 @@ $("sZurueck").onclick = () => gehe(sIdx - 1);
 $("sWeiter").onclick = () => gehe(sIdx + 1);
 $("sEnde").onclick = () => gehe(schritte.length - 1);
 $("sPlay").onclick = abspielen;
+$("sRegler").oninput = e => gehe(+e.target.value);
+document.querySelectorAll("#tempoSeg button").forEach(b => b.onclick = () => setzeTempo(b.dataset.t));
+setzeTempo(tempo);
+$("kSchneller").onclick = () => setzeTempo({ langsam: "normal", normal: "schnell", schnell: "turbo", turbo: "turbo" }[tempo]);
+$("kUeberspringen").onclick = () => { gehe(schritte.length - 1); zeigeTab("ergebnis"); };
 document.addEventListener("keydown", e => {
   if (["INPUT", "SELECT"].includes(e.target.tagName)) return;
   if (e.key === "ArrowRight") gehe(sIdx + 1);
