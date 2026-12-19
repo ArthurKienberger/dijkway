@@ -277,6 +277,43 @@
   body.dunkel #vorschlag div.an, body.dunkel #vorschlag div:hover { background: #253650; }
   #vorschlag small { color: var(--leise); margin-left: auto; white-space: nowrap; }
   #druckKopf { display: none; }
+  /* --- Runde 12: Statusleiste fest, Schalter, Veraltet-Hinweis, Container --- */
+  #status { left: 290px; right: 64px; transform: none; width: auto; min-width: 0 !important; max-width: 640px !important; }
+  .summen { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 820px) { #status { left: 4%; right: auto; width: 92%; max-width: 92% !important; } }
+  #statusText, #status { font-variant-numeric: tabular-nums; }
+  .suche { margin-top: 12px !important; }
+  #panel label.chk { align-items: center; line-height: 1.35; }
+  #panel label.chk input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 32px; height: 18px; border-radius: 999px; background: #d0d5dd; position: relative;
+    flex: none; margin: 0 6px 0 0; cursor: pointer; transition: background .15s; border: none; }
+  #panel label.chk input[type=checkbox]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 2px rgba(16,24,40,.3); transition: transform .15s; }
+  #panel label.chk input[type=checkbox]:checked { background: var(--akzent); }
+  #panel label.chk input[type=checkbox]:checked::after { transform: translateX(14px); }
+  #panel label.chk input[type=checkbox]:focus-visible { box-shadow: 0 0 0 3px rgba(61,127,240,.3); }
+  #panel label.chk input[type=checkbox]:disabled { opacity: .45; cursor: not-allowed; }
+  body.dunkel #panel label.chk input[type=checkbox] { background: #3f4756; } body.dunkel #panel label.chk input[type=checkbox]:checked { background: var(--akzent); }
+  label.schalter > span small, label.chk small { color: var(--leise); font-size: 12px; font-weight: 400; }
+  .row:has(> #zwPlus) { display: flex; gap: 6px; flex-wrap: wrap; }
+  .row:has(> #zwPlus) button { display: inline-flex; align-items: center; gap: 5px; }
+  #veraltetBox { display: none; align-items: center; gap: 10px; background: #fffaeb; border: 1px solid #fedf89; color: #93370d; border-radius: 10px; padding: 9px 12px; margin: 2px 0 10px; font-size: 13px; line-height: 1.35; }
+  #veraltetBox span { flex: 1; } #veraltetBox svg { flex: none; }
+  body.veraltet #veraltetBox { display: flex; }
+  body.dunkel #veraltetBox { background: #3a2a10; border-color: #7a5a1a; color: #fcd9a0; }
+  body.veraltet #summen, body.veraltet #reise, body.veraltet #etappen, body.veraltet #aufschluesselung, body.veraltet #laenge, body.veraltet #namen { opacity: .4; filter: grayscale(.7); transition: opacity .2s; }
+  body.veraltet .routeLinie { opacity: .35; }
+  body.veraltet #status::after { content: "Nicht mehr aktuell – Einstellungen geändert"; display: block; margin-top: 6px; font-size: 12px; color: #b54708; font-weight: 600; }
+  tr.klickbar { cursor: pointer; } tr.klickbar:hover > td { background: var(--akzent-hell) !important; }
+  #vergleichBox tr[data-vk] { cursor: default; } #vergleichBox tr.an > td { background: var(--akzent-hell); }
+  body.druckt #map { width: 180mm !important; height: 105mm !important; flex: none !important; }
+  #containerBox { margin: 0 0 4px; }
+  .cZeile { display: flex; gap: 6px; align-items: center; margin: 2px 0 4px; } .cZeile select { flex: 1; min-width: 0; } .cZeile input { width: 72px; }
+  #cInfo { margin: 0 0 6px; }
+  .summen small { display: block; font-size: 11.5px; color: var(--leise); font-weight: 400; margin-top: 2px; }
+  #modi .modus.gesperrt { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+  #konsole.route { display: none; }
+  #vorschlag .iata { font: 600 11px "JetBrains Mono", Consolas, monospace; background: var(--akzent-hell); color: var(--akzent); padding: 1px 5px; border-radius: 4px; }
+  .leaflet-bottom.leaflet-right .leaflet-control-zoom { margin-bottom: 8px; }
   @media print {
     @page { size: A4; margin: 12mm; }
     html, body { height: auto; background: #fff !important; color: #000; }
@@ -420,15 +457,20 @@
 
     <section>
       <h2>Auftrag</h2>
-      <div class="feld mitKnopf"><span>Von</span><input type="text" id="start" autocomplete="off" placeholder="z. B. SHA oder Shanghai"><button class="klein icon" data-zeige="start" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
+      <div class="feld mitKnopf"><span>Von</span><input type="text" id="start" autocomplete="off" placeholder="Stadt oder Flughafen, z. B. Shanghai"><button class="klein icon" data-zeige="start" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
       <div id="zwischen"></div>
-      <div class="feld mitKnopf"><span>Nach</span><input type="text" id="ziel" autocomplete="off" placeholder="z. B. BUD oder Budapest"><button class="klein icon" data-zeige="ziel" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
+      <div class="feld mitKnopf"><span>Nach</span><input type="text" id="ziel" autocomplete="off" placeholder="Stadt oder Flughafen, z. B. Wien oder VIE"><button class="klein icon" data-zeige="ziel" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
       <div class="row" style="margin:-2px 0 6px 48px"><button class="klein" id="zwPlus" title="Zwischenziel einfügen">＋ Zwischenziel</button></div>
       <datalist id="liste"></datalist>
       <div class="zeile"><span>Verkehr</span><select id="profil"><option value="fracht">Güterverkehr (Fracht)</option><option value="reisen">Personenverkehr (Reisen)</option></select></div>
       <div class="zeile"><span><span id="mengeText">Menge (Tonnen)</span><i class="tip" tabindex="0" data-tip="Bei Fracht in Tonnen (0,1 = 100 kg), bei Reisen die Anzahl der Personen. Kleine Mengen sind pro Tonne teurer – wie beim Paket im Vergleich zur LKW-Ladung.">i</i></span><input type="number" id="menge" value="20" min="0.001" step="any"></div>
-      <div class="zeile nurFracht"><span>Ware</span><select id="ware"></select></div>
+      <div class="zeile nurFracht"><span>Ladung<i class="tip" tabindex="0" data-tip="Was wird transportiert? Davon hängt ab, welche Fahrzeuge in Frage kommen (Tanker für Öl, Massengutfrachter für Getreide, Autofrachter für Autos …), was es kostet und ob Fliegen erlaubt ist.">i</i></span><select id="ware"></select></div>
       <div id="wareInfo" class="hint nurFracht" style="margin:-2px 0 6px"></div>
+      <div id="containerBox" class="nurFracht">
+        <label class="chk schalter"><input type="checkbox" id="optContainer"><span>In eigenen Containern <small>(FCL, ganzer Container nur für dich)</small></span><i class="tip" tabindex="0" data-tip="FCL = Full Container Load: Du mietest ganze Container. Bezahlt wird je Container, nicht je Tonne. TEU = Maß für Containergröße: ein 20-Fuß-Container ist 1 TEU, ein 40-Fuß-Container 2 TEU. Ohne Häkchen: Sammelgut – deine Ware teilt sich den Platz mit anderen.">i</i></label>
+        <div id="cZeile" class="cZeile"><select id="cTyp"><option value="20">20-Fuß (1 TEU, bis 21,7 t)</option><option value="40" selected>40-Fuß (2 TEU, bis 26,5 t)</option></select><span>×</span><input type="number" id="cAnz" min="1" step="1" value="1" title="Anzahl Container"></div>
+        <div id="cInfo" class="hint"></div>
+      </div>
       <div class="zeile"><span>Optimieren nach<i class="tip" tabindex="0" data-tip="Was dir am wichtigsten ist. Dijkstra findet genau für dieses Ziel den besten Weg: Kosten = billigster, Zeit = schnellster, CO₂ = umweltfreundlichster, Distanz = kürzester Weg.">i</i></span>
         <select id="kriterium">
           <option value="kosten">Kosten (günstigster Weg)</option>
@@ -444,7 +486,7 @@
       <label class="chk" id="hybridZeile"><input type="checkbox" id="optHybrid" checked> Fahrpläne bevorzugen – Lücken mit geschätzten Verbindungen füllen<i class="tip" tabindex="0" data-tip="Wo es echte Linien gibt, werden sie genutzt. Wo keine echte Schiffs- oder Fluglinie bekannt ist, nimmt DijkWay eine geschätzte Verbindung (Zubringer: Schiff ca. alle 14 Tage, Flug alle 2 Tage, 30 % langsamer und teurer) – so ist jede Stadt erreichbar. Solche Abschnitte sind als „geschätzt“ markiert.">i</i></label>
       <div class="zeile"><span>Abfahrt am</span><input type="datetime-local" id="abfahrt"></div>
       <div id="fahrplanInfo" class="hint" style="margin-top:-2px"></div>
-      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optSofort"> Sofort berechnen (ohne grafische Suche)<i class="tip" tabindex="0" data-tip="Normalerweise siehst du Schritt für Schritt, wie Dijkstra sucht. Mit Häkchen kommt gleich das Ergebnis.">i</i></label>
+      <label class="chk schalter" style="margin-top:4px"><input type="checkbox" id="optSofort"><span>Ergebnis sofort zeigen <small>ohne Such-Animation</small></span><i class="tip" tabindex="0" data-tip="Normalerweise siehst du nach „Route berechnen“ Schritt für Schritt, wie Dijkstra sucht. Eingeschaltet kommt gleich das Ergebnis. Wenn du danach etwas änderst (z. B. ein Verkehrsmittel), wird ohnehin sofort neu gerechnet.">i</i></label>
       <div class="row" style="margin-top:6px"><button id="tauschen">⇅ Tauschen</button><button id="berechnen" class="primary">Route berechnen</button></div>
       <details><summary>Parameter pro Verkehrsmittel (je Tonne) anpassen</summary>
         <table id="paramTab"></table>
@@ -489,6 +531,8 @@
     </section>
 
     <section class="druck">
+      <div id="veraltetBox"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        <span><b>Nicht mehr aktuell.</b> Du hast Einstellungen geändert – das Ergebnis unten passt noch zur alten Eingabe.</span><button class="primary klein" id="veraltetNeu">Neu berechnen</button></div>
       <div id="druckKopf"></div>
       <h2>Ergebnis (Konsole)</h2>
       <pre id="konsole">–</pre>
@@ -500,6 +544,7 @@
       <div id="aufschluesselung" style="margin-top:8px"></div>
       <div class="row nichtDrucken" style="margin-top:8px"><button id="vergleich">Kosten / Zeit / CO₂ / km vergleichen</button><button id="drucken" title="Route als PDF speichern oder drucken"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg> Als PDF speichern</button></div>
       <div id="vergleichBox" style="margin-top:6px"></div>
+      <details class="klapp nichtDrucken" id="konsoleKlapp" style="display:none"><summary>Ausgabe wie im Python-Programm <small>interne Kürzel</small></summary><pre id="konsole2"></pre></details>
     </section>
 
     <section>
@@ -537,14 +582,17 @@
 // er laeuft im Hintergrund (Web Worker) und, falls das nicht moeglich ist, direkt auf der Seite.
 var KG = null;    // Graph: { n, NM, kanten: [{a, b, km, modus, faehre, sperrKey, fp}], aus: [[ids]], linien: [{modus, roro, bus}] }
 var CFG = null;   // Einstellungen der aktuellen Berechnung
-var K_MODI = ["Straße", "Bahn", "See", "Luft"], K_START = 4;
+var K_MODI = ["Straße", "Bahn", "See", "Luft"], K_START = 4, K_TAXI = 5, K_BINNEN = 6, K_LO = 7;   // 5 = Taxi/Regionalbus (Reisen), 6 = Binnenschiff (Fluss), ab 7 = Linien
 function kModusIndex(m) { return K_MODI.indexOf(m); }
-function kModusVonZustand(m) { return m < 4 ? K_MODI[m] : (m === K_START ? null : KG.linien[m - 5].modus); }
-function kZustandFuerKante(e) { return e.fp ? 5 + e.fp.li : kModusIndex(e.modus); }
+function kModusVonZustand(m) { return m < 4 ? K_MODI[m] : m === K_START ? null : m === K_TAXI ? "Straße" : m === K_BINNEN ? "See" : KG.linien[m - K_LO].modus; }
+function kZustandFuerKante(e) { return e.fp ? K_LO + e.fp.li : kModusIndex(e.modus); }
+// Reisen: das eigene Auto gibt es nur ab dem Start. Wer schon mit Zug/Flug/Faehre unterwegs war, faehrt auf der Strasse Taxi/Regionalbus.
+function kIstTaxi(e, m) { return !!CFG.taxi && !e.fp && e.modus === "Straße" && m !== K_START && m !== 0; }
+function kZielZustand(e, m) { return e.binnen ? K_BINNEN : kIstTaxi(e, m) ? K_TAXI : kZustandFuerKante(e); }
 // Art fuer den Umschlag: LKW-Faehre zaehlt wie Strasse (LKW faehrt mit), Fernbus als eigenes "Bus"
 function kArtLinie(l) { return l.bus ? "Bus" : l.roro ? "Straße" : l.modus; }
-function kUmschlagModus(m) { return m >= 5 ? kArtLinie(KG.linien[m - 5]) : kModusVonZustand(m); }
-function kKantenArt(e) { return e.fp ? kArtLinie(KG.linien[e.fp.li]) : e.modus; }
+function kUmschlagModus(m) { return m >= K_LO ? kArtLinie(KG.linien[m - K_LO]) : m === K_BINNEN ? "Binnen" : kModusVonZustand(m); }
+function kKantenArt(e) { return e.fp ? kArtLinie(KG.linien[e.fp.li]) : e.binnen ? "Binnen" : e.modus; }
 var KHeap = class {      // Prioritaetswarteschlange: liefert immer den Zustand mit dem kleinsten Wert
   constructor() { this.a = []; }
   get size() { return this.a.length; }
@@ -577,10 +625,13 @@ function kNutzbar(e) {
   if (e.fp) {
     if (!CFG.fahrplan) return false;
     const l = KG.linien[e.fp.li];
+    if (CFG.tramp && e.modus === "See" && !l.roro) return false;       // Tanker/Bulker fahren nicht im Containerlinien-Fahrplan
     if (l.bus ? !CFG.aktiv.Bus : !CFG.aktiv[e.modus]) return false;
   } else {
     if (!CFG.aktiv[e.modus]) return false;
-    if (CFG.fahrplan && (e.modus === "See" || e.modus === "Luft")) {
+    if (e.binnen) { if (!CFG.modi.Binnen) return false; }        // Flussschiff: nur Fracht, ohne Linienfahrplan
+    else if (CFG.tramp && e.modus === "See" && !e.faehre) { /* Massengut/Tanker: Charter, unabhaengig von Linienfahrplaenen */ }
+    else if (CFG.fahrplan && (e.modus === "See" || e.modus === "Luft")) {
       if (!CFG.hybrid) return false;
       // Fahrplaene bevorzugen: geschaetzt nur an Orten OHNE echte Linie dieses Verkehrsmittels
       const S = KG.fpOrte[e.modus];
@@ -597,10 +648,10 @@ function kUmschlagWerte(alt, neu) {   // Wechsel: halber Umschlag des alten + ha
 }
 function kUmschlagFuer(m, e) {
   if (m === K_START || !CFG.umschlag) return null;
-  if (e.fp && m === 5 + e.fp.li) return null;                       // gleiches Schiff/Flugzeug/Zug faehrt weiter
+  if (e.fp && m === K_LO + e.fp.li) return null;                       // gleiches Schiff/Flugzeug/Zug faehrt weiter
   const alt = kUmschlagModus(m), neu = kKantenArt(e);
   if (alt !== neu) return kUmschlagWerte(alt, neu);                  // anderes Verkehrsmittel
-  if (m >= 5 || e.fp) return neu === "Straße" ? null : kUmschlagWerte(neu, neu);   // Umsteigen/Umladen auf andere Linie
+  if (m >= K_LO || e.fp) return neu === "Straße" ? null : kUmschlagWerte(neu, neu);   // Umsteigen/Umladen auf andere Linie
   return null;
 }
 function kWartezeit(t, deps) {   // Stunden bis zur naechsten Abfahrt
@@ -611,22 +662,26 @@ function kWartezeit(t, deps) {   // Stunden bis zur naechsten Abfahrt
 }
 // Kosten einer Kante, wenn die Ware/Person zur Zeit t (Stunden ab Abfahrt) mit Zustand m angekommen ist
 function kKosten(e, m, t) {
-  const art = e.fp && KG.linien[e.fp.li].bus ? "Bus" : e.modus, M = CFG.modi[art], mult = CFG.mult[e.modus] || {};
+  const taxi = kIstTaxi(e, m), zz = kZielZustand(e, m);
+  const art = taxi ? "Taxi" : e.binnen ? "Binnen" : e.fp && KG.linien[e.fp.li].bus ? "Bus" : e.modus, M = CFG.modi[art], mult = CFG.mult[e.modus] || {};
   const u = kUmschlagFuer(m, e);
   // Fahrplaene bevorzugen: geschaetzte Schiffs-/Flugverbindung ohne echte Linie -> angenommene Wartezeit (Schiff 1x/Woche, Flug 1x/Tag im Mittel)
   // Geschaetzte Verbindung (keine echte Linie): Zubringer/Charter – seltener (Schiff ~ alle 14 Tage, Flug ~ alle 2 Tage),
   // langsamer und teurer als eine echte Linie. So gewinnen echte Linien, wo es sie gibt.
-  const ohneLinie = CFG.fahrplan && CFG.hybrid && !e.fp && (e.modus === "See" || e.modus === "Luft");
-  const geschaetzt = ohneLinie && kZustandFuerKante(e) !== m;
-  const warten = e.fp ? kWartezeit(t + (u ? u.h : 0), e.fp.deps) : geschaetzt ? (e.modus === "See" ? 168 : 24) : 0;
+  const charter = !!CFG.tramp && !e.fp && e.modus === "See" && !e.faehre && !e.binnen;
+  const ohneLinie = !charter && !e.binnen && CFG.fahrplan && CFG.hybrid && !e.fp && (e.modus === "See" || e.modus === "Luft");
+  const geschaetzt = ohneLinie && zz !== m;
+  const warten = e.fp ? kWartezeit(t + (u ? u.h : 0), e.fp.deps) : geschaetzt ? (e.modus === "See" ? 168 : 24) : charter && zz !== m ? 72 : e.binnen && zz !== m ? 24 : 0;
   const zuschlag = ohneLinie ? 1.3 : 1;
   const fahrt = e.fp ? e.fp.dauer : e.km / M.v * zuschlag;
   const T = CFG.tarif[art];
   // Fahrt: abgerechnete Menge (Kleinmengen-Tarif) bzw. Ticketpreis je Person
   const fahrEur = e.fp && e.fp.preis != null ? e.fp.preis * CFG.menge : e.km * M.eur * (mult.eur ?? 1) * T.bill * zuschlag;
-  const pausch = kZustandFuerKante(e) !== m ? T.pausch : 0;      // neue Etappe/Buchung: Sendungspauschale
-  return { u, warten, fahrt, pausch, dt: (u ? u.h : 0) + warten + fahrt, km: e.km,
-           eur: fahrEur + pausch + (u ? u.eur : 0), co2: e.km * M.co2 * (mult.co2 ?? 1) * (T.co2m ?? CFG.menge) + (u ? u.co2 : 0) };
+  const pausch = zz !== m ? T.pausch : 0;      // neue Etappe/Buchung: Sendungspauschale
+  // Reisen mit dem eigenen Auto: nach je 12 h Fahrt (10 h am Steuer + Pausen) eine Uebernachtung je Person
+  const nacht = CFG.hotel && !taxi && !e.fp && e.modus === "Straße" ? (Math.floor((t + fahrt) / 12) - Math.floor(t / 12)) * CFG.hotel * CFG.menge : 0;
+  return { u, warten, fahrt, pausch, nacht, taxi, zs: zz, dt: (u ? u.h : 0) + warten + fahrt, km: e.km,
+           eur: fahrEur + pausch + nacht + (u ? u.eur : 0), co2: e.km * M.co2 * (mult.co2 ?? 1) * (T.co2m ?? CFG.menge) + (u ? u.co2 : 0) };
 }
 function kBewertung(k, krit) {
   if (krit === "zeit") return k.dt;
@@ -654,7 +709,8 @@ function kSuche(s, z, krit, st) {
     for (const id of aus[akt]) {
       const e = kanten[id];
       if (!kNutzbar(e)) continue;
-      const zz = e.b * NM + kZustandFuerKante(e);
+      if (CFG.taxi && e.km > 250 && kIstTaxi(e, m)) continue;     // Taxi/Regionalbus nur fuer kurze Stuecke
+      const zz = e.b * NM + kZielZustand(e, m);
       if (fertig[zz]) continue;
       const k = kKosten(e, m, t);
       if (t + k.dt > CFG.maxH) continue;          // waere zu lange unterwegs
@@ -706,7 +762,7 @@ function kSuche(s, z, krit, st) {
   const modiBlock = neu("div", "block", `<div class="titel">Verkehrsmittel</div>`);
   modiBlock.appendChild(g("modi"));
   const los = neu("div", "losRow");
-  los.append(g("tauschen"), g("berechnen"));
+  los.append(g("berechnen"));
   const alteLosZeile = auftrag.querySelector(".row:not(:has(#zwPlus))");
   const hinweis = neu("div", "", ""); hinweis.id = "planHinweis";
   const sofort = zeileVon("optSofort");
@@ -720,9 +776,12 @@ function kSuche(s, z, krit, st) {
   const zw = g("zwPlus").closest(".row");
   auftrag.prepend(profilSeg);
   g("ziel").closest(".feld").after(zw);
+  const tb = g("tauschen"); tb.className = "klein"; tb.title = "Von und Nach tauschen";
+  tb.innerHTML = `<svg class="ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg> Tauschen`;
+  zw.append(tb);
   zw.after(zeileVon("menge"));
   zeileVon("menge").after(zeileVon("ware"), g("wareInfo"));
-  g("wareInfo").after(kritSeg, modiBlock, los, hinweis, sofort, erweitert, sperren);
+  g("wareInfo").after(g("containerBox"), kritSeg, modiBlock, los, hinweis, sofort, erweitert, sperren);
   if (alteLosZeile && !alteLosZeile.children.length) alteLosZeile.remove();
   seite.planen.appendChild(auftrag);
 
@@ -765,7 +824,7 @@ const F = {
 // Werte je Tonne: v = km/h (inkl. Pausen), eur = Euro je t*km, co2 = kg CO2 je t*km, faktor = Umweg gegenueber Luftlinie
 // Umschlag (Ein-/Ausladen in Hafen, Flughafen, Terminal): uh = Stunden, ueur = Euro/t, uco2 = kg CO2/t
 const MODI = {
-  "Straße": { name: "LKW (Straße)", farbe: "#6b7280", v: 45,  eur: 0.09,  co2: 0.075, faktor: 1.2, uh: 1, ueur: 2, uco2: 0.5 },
+  "Straße": { name: "LKW", farbe: "#6b7280", v: 45,  eur: 0.09,  co2: 0.075, faktor: 1.2, uh: 1, ueur: 2, uco2: 0.5 },
   "Bahn":   { name: "Güterzug",     farbe: "#a0522d", v: 30,  eur: 0.045, co2: 0.025, faktor: 1.25, uh: 10, ueur: 8, uco2: 1 },
   "See":    { name: "Containerschiff", farbe: "#1e88e5", v: 28, eur: 0.008, co2: 0.012, faktor: 1.05, uh: 36, ueur: 15, uco2: 3 },
   "Luft":   { name: "Frachtflugzeug",  farbe: "#8e44ad", v: 700, eur: 0.50, co2: 0.60, faktor: 1.05, uh: 8, ueur: 60, uco2: 5 },
@@ -781,7 +840,9 @@ const MODI_REISEN = {
   "Luft":   { name: "Flug",        v: 750, eur: 0.10, co2: 0.20,  uh: 2,    ueur: 0, uco2: 0 },
 };
 const BUS = { name: "Fernbus", v: 70, eur: 0.06, co2: 0.03, uh: 0.25, ueur: 0, uco2: 0 };
-let personenText = "", frachtFpText = "";
+// Taxi/Regionalbus: Strassenstueck NACH einer Zug-/Flug-/Faehrfahrt (das eigene Auto steht zu Hause). Je Person, Mischwert Regionalbus/Taxi.
+const TAXI = { name: "Taxi/Regionalbus", farbe: "#9e9e9e", v: 50, eur: 0.30, co2: 0.09 };
+let personenText = "", frachtFpText = "", iataText = "";
 function takt(p) {     // "2 pro Stunde", "stündlich", "alle 2 h", "mehrmals täglich" -> Abfahrtszeiten (Annahme 05–22 Uhr)
   const zeiten = [...p.matchAll(/(\d{1,2}):(\d{2})/g)].map(x => +x[1] + x[2] / 60);
   let abst = null;
@@ -828,8 +889,7 @@ function setzeProfil(pr) {
   document.querySelectorAll(".nurFracht").forEach(el => el.style.display = r ? "none" : "");
   $("kriterium").options[0].text = r ? "Preis (günstigste Reise)" : "Kosten (günstigster Weg)";
   if (r) $("optFahrplan").checked = true;
-  baueModusAuswahl();
-  legende.remove(); legende.addTo(map);     // Legende mit den neuen Namen (Auto, Zug, Fähre, Flug)
+  setzeFahrzeugNamen();                     // Modus-Auswahl und Legende mit den neuen Namen (Auto, Zug, Fähre, Flug bzw. Tanker …)
   uebernimm(originalText, dateiName, r ? personenAlsFahrplan(personenText) : frachtFpText);
 }
 
@@ -842,15 +902,19 @@ const TARIF = {
   "Bahn":   { voll: 25, exp: 0.5,  minT: 1,    pausch: 150, minU: 1,   text: "Sammelcontainer, Wagenladung ab 25 t" },
   "See":    { voll: 20, exp: 0.25, minT: 1,    pausch: 250, minU: 1,   text: "LCL (mind. 1 t/m³), FCL-Container ab 20 t" },
   "Luft":   { voll: 5,  exp: 0.1,  minT: 0.045, pausch: 80, minU: 0.3, text: "Gewichtsstufen ab 45 kg, AWB/Sicherheitsgebühr" },
+  "Binnen": { voll: 40, exp: 0.4,  minT: 1,    pausch: 150, minU: 1,   text: "Binnenschiff: Container oder Partie ab 40 t" },
 };
+// Binnenschiff (Fluesse/Kanaele): langsam, aber billig und sparsam; Umschlag im Binnenhafen (Richtwerte)
+const BINNEN = { name: "Binnenschiff", v: 11, eur: 0.022, co2: 0.02, uh: 12, ueur: 6, uco2: 1 };
 function reiseCfg() {     // Personenverkehr: keine Ware, Tickets je Person, Auto je Fahrzeug
   const n = Math.max(1, Math.round(menge())), autos = Math.ceil(n / 5);
   const modi = {};
   for (const [m, x] of Object.entries(MODI)) modi[m] = { v: x.v, eur: x.eur, co2: x.co2, uh: x.uh, ueur: 0, uco2: 0 };
-  modi.Bus = { ...BUS };
+  modi.Bus = { ...BUS }; modi.Taxi = { v: TAXI.v, eur: TAXI.eur, co2: TAXI.co2, uh: 0.25, ueur: 0, uco2: 0 };
   const tarif = { "Straße": { bill: autos, pausch: 0, minU: 0, co2m: autos } };
-  for (const m of ["Bahn", "See", "Luft", "Bus"]) tarif[m] = { bill: n, pausch: 0, minU: 0 };
-  return { modi, tarif, menge: n, verboten: [], fahrplan: true, nurFahrplanBahn: true, maxH: Infinity, zeitwert: 0, mult: {}, umschlagFaktor: 1 };
+  for (const m of ["Bahn", "See", "Luft", "Bus", "Taxi"]) tarif[m] = { bill: n, pausch: 0, minU: 0 };
+  return { modi, tarif, menge: n, verboten: [], fahrplan: true, nurFahrplanBahn: true, maxH: Infinity, zeitwert: 0, mult: {}, umschlagFaktor: 1,
+           taxi: true, hotel: 60, tramp: false };
 }
 function tarifFuer(m, menge) {
   const T = TARIF[m], x = Math.max(menge, T.minT);
@@ -871,6 +935,13 @@ const GLOSSAR = {
   rola: "Rollende Landstraße: Der ganze LKW fährt auf einem Zug mit, der Fahrer im Schlafwagen.",
   d: "d = bisher bester gefundener Wert (Kosten, Zeit, CO₂ oder km) vom Start bis zu diesem Ort. Fertige Orte haben ihren endgültigen Wert.",
   kmh: "Durchschnittstempo inklusive Warten und Umladen – deshalb oft viel langsamer als das Fahrzeug selbst.",
+  binnen: "Binnenschiffe fahren auf Flüssen und Kanälen (z. B. Rhein, Donau, Mississippi). Langsam (ca. 11 km/h im Schnitt), aber billig und klimafreundlich. Ein Schiff trägt so viel wie 100 LKW. Zwischen Seeschiff und Flussschiff wird umgeladen.",
+  hotel: "Wer mit dem eigenen Auto weit fährt, muss unterwegs schlafen: je 12 h Fahrt (ca. 10 h am Steuer + Pausen) wird eine Übernachtung mit ca. 60 € pro Person gerechnet (Annahme).",
+  taxi: "Das eigene Auto steht zu Hause. Wer mit Zug, Flug oder Fähre angekommen ist, fährt die letzten Kilometer mit Taxi oder Regionalbus (Mischpreis ca. 0,30 € pro Person und km, Annahme).",
+  tramp: "Trampschifffahrt: Tanker und Massengutfrachter fahren nicht nach festem Fahrplan, sondern werden für eine Ladung gechartert. Bis das Schiff im Hafen bereitliegt, vergehen im Modell ca. 3 Tage.",
+  strecke: "Gefahrene Kilometer entlang der Route (Straßen, Schienen, Seewege, Flugrouten). Die Luftlinie ist die kürzeste Entfernung auf der Erdkugel.",
+  dauer: "Links: wenn alles nach Plan läuft. Rechts: realistisch mit Verspätungen, Pausen und verpassten Anschlüssen.",
+  
 };
 const erkl = k => `<i class="tip" tabindex="0" data-tip="${GLOSSAR[k].replace(/"/g, "&quot;")}">i</i>`;
 aktiv.Bus = true;
@@ -894,23 +965,73 @@ function gewicht(km, modus, krit = kriterium()) {
 // Modellannahmen (grobe Richtwerte): zeitwert = Kapitalbindung in Euro je Tonne und Tag,
 // mult = Aufpreis/Abschlag je Verkehrsmittel, verboten = nicht erlaubte Verkehrsmittel, maxTage = Hoechstdauer
 const KUEHL = { "Straße": { eur: 1.3, co2: 1.3 }, "Bahn": { eur: 1.4, co2: 1.3 }, "See": { eur: 1.8, co2: 1.4 }, "Luft": { eur: 1.15, co2: 1.05 } };
+// fz = Fahrzeug je Verkehrsmittel (Name in der Anzeige), cont = in Containern moeglich,
+// tramp = ab dieser Menge (t) faehrt ein eigenes Schiff ohne Linienfahrplan (Charter: Tanker, Massengutfrachter)
+const KUEHL_FZ = { "Straße": "Kühl-LKW", "Bahn": "Kühlcontainer-Zug", "See": "Kühlcontainerschiff (Reefer)", "Luft": "Frachtflugzeug (gekühlt)" };
 const WAREN = {
-  standard:   { name: "Stückgut im Container (Standard)", zeitwert: 1, text: "Alle Verkehrsmittel erlaubt, keine Aufpreise." },
-  elektronik: { name: "Elektronik / hochwertige Ware", zeitwert: 40,
+  standard:   { name: "Stückgut / Paletten (Standard)", zeitwert: 1, cont: true, text: "Kisten, Paletten, Konsumgüter – fährt im Container, alle Verkehrsmittel erlaubt." },
+  elektronik: { name: "Elektronik / hochwertige Ware", zeitwert: 40, cont: true,
                 text: "Hoher Warenwert: Jeder Tag unterwegs bindet Kapital (40 €/t pro Tag) – schnelle Wege lohnen sich eher." },
-  kuehl:      { name: "Kühlware (Kühlcontainer, z. B. Obst)", zeitwert: 5, maxTage: 50, mult: KUEHL,
-                text: "Kühlen kostet Aufpreis und Energie (mehr CO₂). Höchstens 50 Tage unterwegs." },
-  frisch:     { name: "Frischware (Schnittblumen, Fisch, Beeren)", zeitwert: 400, maxTage: 4, mult: KUEHL,
+  kuehl:      { name: "Kühlware (z. B. Obst, Fleisch)", zeitwert: 5, maxTage: 50, mult: KUEHL, cont: true, fz: KUEHL_FZ,
+                text: "Im Kühlcontainer: Kühlen kostet Aufpreis und Energie (mehr CO₂). Höchstens 50 Tage unterwegs." },
+  frisch:     { name: "Frischware (Schnittblumen, Fisch, Beeren)", zeitwert: 400, maxTage: 4, mult: KUEHL, cont: true, fz: KUEHL_FZ,
                 text: "Verdirbt schnell: höchstens 4 Tage unterwegs – meist nur mit Flugzeug + LKW möglich." },
-  gefahr:     { name: "Gefahrgut (z. B. Chemikalien)", zeitwert: 2, verboten: ["Luft"], umschlag: 1.5,
+  gefahr:     { name: "Gefahrgut (z. B. Chemikalien, Batterien)", zeitwert: 2, verboten: ["Luft"], umschlag: 1.5, cont: true,
+                fz: { "Straße": "Gefahrgut-LKW (ADR)", "Bahn": "Güterzug (RID)", "See": "Containerschiff (IMDG)" },
                 mult: { "Straße": { eur: 1.35 }, "Bahn": { eur: 1.2 }, "See": { eur: 1.25 } },
-                text: "Im Modell nicht per Flugzeug. Sicherheitsaufschläge, Umschlag 1,5× so teuer." },
-  bulk:       { name: "Massengut (Getreide, Erz, Kohle)", zeitwert: 0.1, verboten: ["Luft"],
-                mult: { "See": { eur: 0.4, co2: 0.7 }, "Bahn": { eur: 0.7, co2: 0.9 } },
-                text: "Lose in Massengutschiffen und Güterwagen: See und Bahn deutlich billiger, kein Flugzeug." },
+                text: "Mit Sondergenehmigung und Kennzeichnung. Im Modell nicht per Flugzeug, Sicherheitsaufschläge, Umschlag 1,5× so teuer." },
+  fluessig:   { name: "Flüssiggut (Rohöl, Diesel, Chemikalien)", zeitwert: 0.6, verboten: ["Luft"], tramp: 3000,
+                fz: { "Straße": "Tank-LKW", "Bahn": "Kesselwagen-Zug", "See": mg => mg >= 3000 ? "Tanker" : "Containerschiff (Tankcontainer)" },
+                mult: { "See": { eur: 0.15, co2: 0.55 }, "Bahn": { eur: 0.8, co2: 0.9 }, "Straße": { eur: 1.15 } },
+                multKlein: { "See": { eur: 1.2 }, "Bahn": { eur: 0.9 }, "Straße": { eur: 1.15 } },
+                text: "Lose im Tank. Ab ca. 3000 t fährt ein eigener Tanker (Charter, ohne Linienfahrplan, sehr billig pro Tonne); kleinere Mengen reisen im Tankcontainer. Pipelines sind nicht im Modell." },
+  bulk:       { name: "Schüttgut / Massengut (Getreide, Erz, Kohle)", zeitwert: 0.1, verboten: ["Luft"], tramp: 2000,
+                fz: { "Straße": "Kipper / Silo-LKW", "Bahn": "Schüttgut-Zug", "See": mg => mg >= 2000 ? "Massengutfrachter (Bulker)" : "Containerschiff (Big Bags)" },
+                mult: { "See": { eur: 0.2, co2: 0.7 }, "Bahn": { eur: 0.7, co2: 0.9 } },
+                multKlein: { "Bahn": { eur: 0.85 } },
+                text: "Lose geschüttet. Ab ca. 2000 t ein eigener Massengutfrachter (Charter, ohne Linienfahrplan); kleinere Mengen in Säcken/Big Bags im Container. Kein Flugzeug." },
+  fahrzeuge:  { name: "Fahrzeuge (Autos, Baumaschinen)", zeitwert: 15, verboten: ["Luft"],
+                fz: { "Straße": "Autotransporter", "Bahn": "Autozug", "See": "Autofrachter (RoRo)" },
+                mult: { "See": { eur: 1.3 }, "Straße": { eur: 1.1 } },
+                text: "Fahrzeuge rollen auf eigenen Rädern aufs Schiff (RoRo) oder auf Autotransporter/Autozüge. Kein Flugzeug." },
 };
+// Container (FCL): Preis je Container und km, Umschlag je Container (Richtwerte 2025/26, Modellannahmen)
+const CONTAINER = {
+  "20": { name: "20-Fuß-Container", teu: 1, max: 21.7, tara: 2.3, eur: { "Straße": 1.5, "Bahn": 0.5, "See": 0.07, "Binnen": 0.55 }, u: { "Straße": 60, "Bahn": 110, "See": 180, "Binnen": 90 } },
+  "40": { name: "40-Fuß-Container", teu: 2, max: 26.5, tara: 3.8, eur: { "Straße": 1.7, "Bahn": 0.65, "See": 0.10, "Binnen": 0.75 }, u: { "Straße": 70, "Bahn": 130, "See": 220, "Binnen": 110 } },
+};
+const PAUSCH_C = { "Straße": 50, "Bahn": 120, "See": 150, "Luft": 0, "Binnen": 120 };
+const containerAn = () => PROFIL === "fracht" && !!$("optContainer") && $("optContainer").checked && !!ware().cont;
+function anzahlContainer() {
+  const C = CONTAINER[$("cTyp").value] || CONTAINER["40"];
+  return Math.max(1, Math.round(+$("cAnz").value || 1), Math.ceil(menge() / C.max));
+}
+function pruefeContainer() {
+  const box = $("containerBox"); if (!box) return;
+  const w = ware();
+  box.style.display = PROFIL === "fracht" && w.cont ? "" : "none";
+  $("cZeile").style.display = containerAn() ? "" : "none";
+  if (!containerAn()) { $("cInfo").textContent = PROFIL === "fracht" && w.cont ? "" : ""; return; }
+  const C = CONTAINER[$("cTyp").value], mg = menge(), min = Math.ceil(mg / C.max), n = anzahlContainer();
+  if (+$("cAnz").value !== n) $("cAnz").value = n;
+  const ausl = mg / (n * C.max) * 100;
+  $("cInfo").innerHTML = `${n} × ${C.name} = ${n * C.teu} TEU · Auslastung ${Math.round(ausl)} %` +
+    (n === min && mg > (n - 1) * C.max && min > 1 ? ` (mindestens ${min} nötig für ${fmt(mg)} t)` : "") +
+    (mg < 8 ? `<br><b>Wenig Ladung:</b> Ein eigener Container lohnt sich meist erst ab ca. 8–10 t – darunter ist Sammelgut (ohne Häkchen) günstiger.` : "") +
+    `<br>Container fliegen nicht – Flugzeug ist dann aus.`;
+}
 const ware = () => WAREN[$("ware").value] || WAREN.standard;
-const modusErlaubt = m => aktiv[m] && !(ware().verboten || []).includes(m);
+const wareErlaubt = m => PROFIL === "reisen" || (!(ware().verboten || []).includes(m) && !(m === "Luft" && containerAn()));
+const modusErlaubt = m => aktiv[m] && wareErlaubt(m);
+function setzeFahrzeugNamen() {      // Fahrzeugnamen passend zur Ladung (Tanker, Bulker, Autotransporter …)
+  if (PROFIL === "fracht") {
+    const w = ware(), mg = menge();
+    for (const m of MODUS_NAMEN) { const f = (w.fz || {})[m]; MODI[m].name = typeof f === "function" ? f(mg) : f || MODI_FRACHT[m].name; }
+  }
+  baueModusAuswahl();
+  if (typeof legende !== "undefined") { legende.remove(); legende.addTo(map); }
+  pruefeContainer();
+}
 
 // --------------------------------------------------------- Fahrplaene (echt) ---
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -1062,6 +1183,14 @@ const paarKey = (a, b, m) => (a < b ? `${a}-${b}` : `${b}-${a}`) + "-" + m;
 const fmt = x => x === Infinity ? "∞" : String(Math.round(x * 100) / 100);
 const code = i => knoten[i].code;
 const nameVon = i => knoten[i].name;
+let IATA = new Map(), iataIndex = new Map();      // interner Ortscode -> echter IATA-Code (iata.txt)
+const iata = i => IATA.get(knoten[i].code) || "";
+const ortText = i => iata(i) ? `${nameVon(i)} (${iata(i)})` : nameVon(i);
+function ladeIata(text) {
+  IATA = new Map(); iataIndex = new Map();
+  for (const z of (text || "").split(/\r?\n/)) { const m = z.match(/^([A-Z0-9_]+)\s+([A-Z0-9]{3})\b/); if (m) IATA.set(m[1], m[2]); }
+  knoten.forEach((k, i) => { const c = IATA.get(k.code); if (c && !iataIndex.has(c)) iataIndex.set(c, i); });
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const einheit = () => KRIT[kriterium()].einheit;
 
@@ -1120,7 +1249,7 @@ function parse(text) {
                 (/strasse|lkw|land/i.test(modusText) ? "Straße" : null);
         if (!modus) throw new Error(`Zeile ${nr + 1}: unbekanntes Verkehrsmittel '${modusText}'`);
       }
-      ka.push({ id: ka.length, a: idx.get(a), b: idx.get(b), km, modus, faehre: /f(ä|ae)hre/i.test(kommentar.join("#")) });
+      ka.push({ id: ka.length, a: idx.get(a), b: idx.get(b), km, modus, faehre: /f(ä|ae)hre/i.test(kommentar.join("#")), binnen: /binnen/i.test(kommentar.join("#")) });
     }
   });
   if (!kn.length) throw new Error("Keine Knoten gefunden.");
@@ -1141,7 +1270,7 @@ function alsText() {
   const z = ["# Fracht-Netz (exportiert aus fracht.html)", "", "Knoten:"];
   knoten.forEach(k => z.push(`${k.code}: ${k.name}; ${k.lat}; ${k.lon}${k.typ.length ? "; " + k.typ.join(" ") : ""}`));
   z.push("", "Wege:");
-  kanten.filter(e => !e.fp).forEach(e => z.push(`${code(e.a)},${code(e.b)}: ${fmt(e.km)}; ${e.modus}${e.faehre ? "  # Fähre" : ""}`));
+  kanten.filter(e => !e.fp).forEach(e => z.push(`${code(e.a)},${code(e.b)}: ${fmt(e.km)}; ${e.modus}${e.faehre ? "  # Fähre" : e.binnen ? "  # Binnenschiff" : ""}`));
   return z.join("\n") + "\n";
 }
 
@@ -1149,13 +1278,13 @@ function alsText() {
 // Ein Zustand ist (Ort, Verkehrsmittel, mit dem die Ware dort angekommen ist).
 // Index = Ort * 5 + Modus (0..3 = Straße, Bahn, See, Luft; 4 = Start, noch nicht verladen).
 // So weiss Dijkstra, ob beim naechsten Schritt umgeladen werden muss.
-let NM = 5;             // wird beim Laden auf 5 + Anzahl Fahrplan-Linien gesetzt
+let NM = 6;             // wird beim Laden auf 6 + Anzahl Fahrplan-Linien gesetzt (5 = Taxi/Regionalbus)
 const START_M = 4;
 // Verkehrsmittel eines Zustands (null = Start)
-const modusVonZustand = m => m < 4 ? MODUS_NAMEN[m] : (m === START_M ? null : linien[m - 5].modus);
-const zustandFuerKante = e => e.fp ? 5 + e.fp.li : modusIndex(e.modus);
+const modusVonZustand = m => m < 4 ? MODUS_NAMEN[m] : m === START_M ? null : m === K_TAXI ? "Straße" : m === K_BINNEN ? "See" : linien[m - K_LO].modus;
+const zustandFuerKante = e => e.fp ? K_LO + e.fp.li : modusIndex(e.modus);
 // LKW-Faehren (RoRo): der LKW faehrt mit aufs Schiff, das zaehlt beim Umschlag wie Strasse
-const umschlagModus = m => m >= 5 && linien[m - 5].roro ? "Straße" : modusVonZustand(m);
+const umschlagModus = m => m >= K_LO && linien[m - K_LO].roro ? "Straße" : modusVonZustand(m);
 const modusIndex = m => MODUS_NAMEN.indexOf(m);
 
 // ---------------- Rechnen im Hintergrund (Web Worker), mit demselben Rechenkern
@@ -1196,7 +1325,7 @@ function sendeGraph() {
     n: knoten.length, NM, aus, linien: linien.map(l => ({ modus: l.modus, roro: !!l.roro, bus: !!l.bus })),
     fpOrte: { See: new Set(kanten.filter(e => e.fp && e.modus === "See" && !e.fp.roro).flatMap(e => [e.a, e.b])),
               Luft: new Set(kanten.filter(e => e.fp && e.modus === "Luft").flatMap(e => [e.a, e.b])) },
-    kanten: kanten.map(e => ({ a: e.a, b: e.b, km: e.km, modus: e.modus, faehre: !!e.faehre, sperrKey: e.sperrKey,
+    kanten: kanten.map(e => ({ a: e.a, b: e.b, km: e.km, modus: e.modus, faehre: !!e.faehre, binnen: !!e.binnen, sperrKey: e.sperrKey,
       fp: e.fp ? { li: e.fp.li, deps: e.fp.deps, dauer: e.fp.dauer, geoKeys: e.fp.geoKeys, roro: !!e.fp.roro, preis: e.fp.preis ?? null } : null })),
   };
   if (worker) { worker.postMessage({ typ: "graph", graph: KG }); graphGesendet = true; }
@@ -1212,14 +1341,28 @@ function baueCfg() {
   const w = ware();
   const modi = {};
   for (const [m, x] of Object.entries(MODI)) modi[m] = { v: x.v, eur: x.eur, co2: x.co2, uh: x.uh, ueur: x.ueur, uco2: x.uco2 };
-  return {
+  const cfg = {
     aktiv: { ...aktiv }, verboten: (w.verboten || []).slice(), fahrplan: fahrplanAn(), umschlag: $("optUmschlag").checked,
     startH, maxH: $("optMaxDauer").checked && w.maxTage ? w.maxTage * 24 : Infinity, zeitwert: w.zeitwert, mult: w.mult || {},
     umschlagFaktor: w.umschlag ?? 1, modi, gesperrt: new Set(gesperrt), gesperrteOrte: new Set(gesperrteOrte),
     bahnGrenzKeys, roroPaare, nurFahrplanBahn: false, menge: menge(), hybrid: $("optHybrid").checked,
     tarif: Object.fromEntries(Object.keys(TARIF).map(m => [m, tarifFuer(m, menge())])),
+    tramp: !!(w.tramp && menge() >= w.tramp),
     ...(PROFIL === "reisen" ? reiseCfg() : {}),
   };
+  if (PROFIL === "fracht") cfg.modi.Binnen = { ...BINNEN };
+  if (PROFIL === "fracht" && w.tramp && menge() < w.tramp) cfg.mult = w.multKlein || {};
+  if (containerAn()) {        // eigene Container: Preis je Container, Flugzeug nicht moeglich, Leergewicht zaehlt beim CO2 mit
+    const C = CONTAINER[$("cTyp").value], n = anzahlContainer(), mg = menge();
+    cfg.verboten = [...new Set([...cfg.verboten, "Luft"])];
+    for (const m of ["Straße", "Bahn", "See", "Binnen"]) {
+      if (!cfg.modi[m]) continue;
+      cfg.modi[m].eur = C.eur[m]; cfg.modi[m].ueur = C.u[m] * n / mg;
+      cfg.tarif[m] = { bill: n, pausch: PAUSCH_C[m], minU: 0, co2m: mg + n * C.tara };
+    }
+    cfg.container = { n, typ: $("cTyp").value };
+  }
+  return cfg;
 }
 
 // Zustand nach Schritt i nachspielen und pro Ort den besten Zustand zusammenfassen
@@ -1250,10 +1393,10 @@ function resetZustand() { Z.dist = null; Z.idx = -1; }
 
 function schrittText(i) {
   const s = schritte[i];
-  const C = k => `${code(k)} (${nameVon(k)})`;
-  const per = zs => { const m = zs % NM; return m === START_M ? "" : m >= 5 ? ` (mit Linie ${linien[m - 5].code})` : ` (per ${MODUS_NAMEN[m]})`; };
+  const C = k => ortText(k);
+  const per = zs => { const m = zs % NM; return m === START_M ? "" : m === K_TAXI ? " (per Taxi/Regionalbus)" : m === K_BINNEN ? " (per Binnenschiff)" : m >= K_LO ? ` (mit Linie ${linien[m - K_LO].code})` : ` (per ${MODUS_NAMEN[m]})`; };
   if (s.t === "start" && s.legs > 1) return `Etappe ${s.leg + 1} von ${s.legs}: neue Dijkstra-Suche ab ${C(s.s)} – d = 0, alle anderen = ∞.`;
-  if (s.t === "start") return `Start in ${C(startI)} am ${datum(0)}: d = 0, alle anderen = ∞. Optimiert nach ${KRIT[kriterium()].text}, Ware: ${ware().name}` +
+  if (s.t === "start") return `Start in ${C(startI)} am ${datum(0)}: d = 0, alle anderen = ∞. Optimiert nach ${KRIT[kriterium()].text}, Ladung: ${ware().name}` +
     `${fahrplanAn() ? ", echte Fahrpläne" : ""}.`;
   if (s.t === "fest") return `${C(s.akt)}${per(s.zs)} hat den kleinsten vorläufigen Wert (${dText(s.d)}) → wird festgelegt.`;
   if (s.t === "ziel") return `${C(s.akt)}${per(s.zs)} hat den kleinsten Wert (${dText(s.d)}) → ${s.akt === zielI ? "Ziel" : "Zwischenziel"} erreicht!`;
@@ -1266,7 +1409,7 @@ function schrittText(i) {
 }
 
 // ------------------------------------------------------------------ Karte ---
-const map = L.map("map", { zoomSnap: 0.5, minZoom: 2, worldCopyJump: false, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1 }).setView([35, 40], 3);
+const map = L.map("map", { zoomControl: false, zoomSnap: 0.5, minZoom: 2, worldCopyJump: false, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1 }).setView([35, 40], 3);
 const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
 const basis = {
   "Grau (ohne Beschriftung)": L.tileLayer(ESRI + "Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
@@ -1278,12 +1421,14 @@ const basis = {
 };
 basis["Grau (ohne Beschriftung)"].addTo(map);
 L.control.layers(basis, null, { position: "topright" }).addTo(map);
-L.control.scale({ imperial: false }).addTo(map);
+L.control.zoom({ position: "bottomright", zoomInTitle: "Hineinzoomen", zoomOutTitle: "Herauszoomen" }).addTo(map);
+L.control.scale({ imperial: false, position: "bottomright" }).addTo(map);
 
 const legende = L.control({ position: "bottomleft" });
 legende.onAdd = () => {
   const d = L.DomUtil.create("div", "legende");
-  d.innerHTML = MODUS_NAMEN.map(m => `<div><i class="l" style="border-color:${MODI[m].farbe}"></i>${MODI[m].name}</div>`).join("") + `
+  d.innerHTML = MODUS_NAMEN.map(m => `<div><i class="l" style="border-color:${MODI[m].farbe}"></i>${MODI[m].name}</div>`).join("") +
+    (PROFIL === "fracht" ? `<div><i class="l" style="border-color:#0f766e"></i>Binnenschiff (Fluss)</div>` : "") + `
     <div><i style="background:#fff;border:3px solid ${F.start}"></i>Start &nbsp; <i style="background:#fff;border:3px solid ${F.ziel}"></i>Ziel</div>
     <div><i style="background:${F.aktuell}"></i>aktueller Ort (pulsiert)</div>
     <div><i style="background:${F.fertig}"></i>fertig &nbsp; <i style="background:${F.entdeckt}"></i>entdeckt</div>
@@ -1526,7 +1671,7 @@ function naechsteKante(cp, maxPx) {
 function ortTooltip(i) {
   const k = knoten[i], st = schritte.length ? zustand(sIdx) : null;
   const netze = [...k.netze].map(m => MODI[m].name).join(", ");
-  return `<b>${esc(k.name)}</b> (${esc(k.code)})<br>${k.meer ? "Wegpunkt auf See" : esc(netze)}<br>d = ${st ? dText(st.dist[i]) : "–"}`;
+  return `<b>${esc(k.name)}</b>${IATA.get(k.code) ? ` (${esc(IATA.get(k.code))})` : ""}<br>${k.meer ? "Wegpunkt auf See" : esc(netze)}<br>d = ${st ? dText(st.dist[i]) : "–"}`;
 }
 const tip = L.tooltip({ direction: "top", offset: [0, -6] });
 let maus = null, mausGeplant = false;
@@ -1718,14 +1863,17 @@ function zeichneRoute(letzter) {
   for (const id of pfadKanten) {
     const e = kanten[id], g = (e.geo || [pt(e.a), pt(e.b)]).map(x => [x[0] ?? x.lat, x[1] ?? x.lng]);
     const letztes = stuecke[stuecke.length - 1];
-    if (letztes && letztes.modus === e.modus) letztes.pts.push(...g.slice(1));
-    else stuecke.push({ modus: e.modus, pts: g });
+    if (letztes && letztes.modus === e.modus && letztes.binnen === !!e.binnen) letztes.pts.push(...g.slice(1));
+    else stuecke.push({ modus: e.modus, binnen: !!e.binnen, pts: g });
   }
   const dunkel = document.body.classList.contains("dunkel");
   for (const st of stuecke) {
     const segs = segmente(st.pts);
-    L.polyline(segs, { renderer: routeRenderer, interactive: false, color: MODI[st.modus].farbe, weight: 5, opacity: 1, lineJoin: "round", lineCap: "round", className: "routeLinie",
-                       dashArray: st.modus === "Luft" ? "10 8" : null }).addTo(routeGruppe);
+    L.polyline(segs, { renderer: routeRenderer, interactive: true, bubblingMouseEvents: false, color: st.binnen ? "#0f766e" : MODI[st.modus].farbe, weight: 5, opacity: 1, lineJoin: "round", lineCap: "round", className: "routeLinie",
+                       dashArray: st.modus === "Luft" ? "10 8" : null })
+      .on("click", () => zoomZuPunkte(st.pts.map(p => L.latLng(p))))
+      .bindTooltip(`${st.binnen ? binnenName() : MODI[st.modus].name} – Klick zoomt auf diesen Abschnitt`, { sticky: true, direction: "top", className: "routeTip" })
+      .addTo(routeGruppe);
   }
 }
 
@@ -1764,30 +1912,45 @@ function zeichneAnimation(st, letzter) {
 function aktualisiereLabels() {
   const z = map.getZoom();
   const st = schritte.length ? zustand(sIdx) : null;
-  const letzter = sIdx === schritte.length - 1;
-  const wichtig = new Set([startI, zielI, st ? st.akt : -1]);
-  if (letzter && pfad && z >= 3.5) pfad.forEach(i => { if (!knoten[i].meer || z >= 5) wichtig.add(i); });
-  if (st && st.kante !== null && z >= 4) wichtig.add(kanten[st.kante].b);
+  const letzter = sIdx === schritte.length - 1, route = !!(letzter && pfad);
+  // immer: Start, Ziel, Zwischenziele, aktueller Ort; bei fertiger Route zusaetzlich die Umsteige-/Umschlagorte
+  const wichtig = new Set([startI, zielI, ...(viaI || []), st ? st.akt : -1]);
+  if (route && z >= 4) pfadKanten.forEach((id, n) => { if (n && kanten[pfadKanten[n - 1]].modus !== kanten[id].modus) wichtig.add(kanten[id].a); });
+  if (st && st.kante !== null && !letzter && z >= 4) wichtig.add(kanten[st.kante].b);
   const alle = $("optNamen").checked && z >= 7, alleD = $("optD").checked && z >= 7;
-  const sicht = map.getBounds().pad(0.15);      // nur Beschriftungen im sichtbaren Ausschnitt
+  const sicht = map.getBounds().pad(0.15);
+  // Namen: wichtige immer, weitere nur, wenn sie sich nicht ueberdecken (Pixel-Kollision)
+  const belegt = [], frei = (i, w) => {
+    const p = map.latLngToContainerPoint([knoten[i].lat, knoten[i].lon]), b = [p.x - 4, p.y - 18, p.x + w, p.y + 4];
+    if (belegt.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) return false;
+    belegt.push(b); return true;
+  };
+  const namen = new Set(), werte = new Set();
+  for (const i of wichtig) if (i >= 0 && i !== null) { namen.add(i); frei(i, knoten[i].name.length * 7.2 + 70); }
+  const kand = [];
+  if (route && z >= 6) pfad.forEach(i => { if (!knoten[i].meer && !wichtig.has(i) && sicht.contains([knoten[i].lat, knoten[i].lon])) kand.push(i); });
+  if (alle) for (let i = 0; i < knoten.length; i++) if (!knoten[i].meer && !wichtig.has(i) && sicht.contains([knoten[i].lat, knoten[i].lon])) kand.push(i);
+  for (const i of kand) if (!namen.has(i) && frei(i, knoten[i].name.length * 7.2 + 8)) namen.add(i);
+  // Werte (d): bei fertiger Route nur Start/Ziel/Zwischenziele und Umstiege, waehrend der Suche wie gehabt
+  if (st) for (let i = 0; i < knoten.length; i++) {
+    if (!(st.dist[i] < Infinity)) continue;
+    if (wichtig.has(i)) werte.add(i);
+    else if (!route && alleD && namen.has(i)) werte.add(i);
+  }
   for (let i = 0; i < knotenLayer.length; i++) {
-    const o = knotenLayer[i], kn = knoten[i];
-    const imBild = (alle || alleD) && sicht.contains([kn.lat, kn.lon]);
-    const zeigen = (alle && imBild && (!kn.meer || z >= 8)) || wichtig.has(i);
-    if (zeigen) {
+    const o = knotenLayer[i];
+    if (namen.has(i)) {
       const l = ortLabel(i);
       if (!map.hasLayer(l)) l.addTo(map);
       const el = l.getElement();
       if (el) el.classList.toggle("wichtig", wichtig.has(i));
     } else if (o.label && map.hasLayer(o.label)) o.label.remove();
-    const d = st ? st.dist[i] : Infinity;
-    const dZeigen = d < Infinity && ((alleD && imBild) || wichtig.has(i)) && !(kn.meer && !wichtig.has(i));
-    if (dZeigen) {
+    if (werte.has(i)) {
       const l = ortDLabel(i);
       if (!map.hasLayer(l)) l.addTo(map);
       const de = l.getElement();
       if (de) {
-        de.firstChild.textContent = dText(d);
+        de.firstChild.textContent = dText(st.dist[i]);
         de.classList.toggle("fertig", !!st.fertig[i]);
         de.classList.toggle("entdeckt", !st.fertig[i]);
         de.classList.toggle("neu", !!(st.kante !== null && kanten[st.kante].b === i && st.vorK[i] === st.kante && !letzter));
@@ -1795,9 +1958,9 @@ function aktualisiereLabels() {
     } else if (o.dLabel && map.hasLayer(o.dLabel)) o.dLabel.remove();
   }
   const kmZeigen = $("optKm").checked && z >= 8;
-  const routeKeys = new Set(letzter && pfad ? pfadKanten.map(id => kanten[id].sperrKey) : []);
+  const routeKeys = new Set(route ? pfadKanten.map(id => kanten[id].sperrKey) : []);
   for (const k of kantenLayer) {
-    const zeigen = k.sichtbar && ((kmZeigen && sicht.contains(k.mitte)) || (routeKeys.has(k.k) && z >= 5));
+    const zeigen = k.sichtbar && ((kmZeigen && sicht.contains(k.mitte)) || (routeKeys.has(k.k) && z >= 9 && sicht.contains(k.mitte)));
     if (zeigen) {
       const l = kantenLabel(k);
       if (!map.hasLayer(l)) { l.addTo(map); l.getElement().classList.toggle("pfad", routeKeys.has(k.k)); }
@@ -1849,8 +2012,8 @@ function panel(st, letzter) {
     else if (i === st.akt) { status = "aktuell"; cls = "akt"; }
     else if (st.fertig[i]) { status = "fertig"; cls = "fertig"; }
     const v = st.vorK[i] >= 0 ? kanten[st.vorK[i]] : null;
-    return `<tr class="${cls}" data-i="${i}"><td>${esc(code(i))} ${esc(nameVon(i))}</td><td>${dText(st.dist[i])}</td>` +
-           `<td>${v ? esc(code(v.a)) + " " + KURZ[v.modus] : "–"}</td><td>${status}</td></tr>`;
+    return `<tr class="${cls}" data-i="${i}"><td>${esc(ortText(i))}</td><td>${dText(st.dist[i])}</td>` +
+           `<td>${v ? esc(nameVon(v.a)) + " · " + KURZ[v.modus] : "–"}</td><td>${status}</td></tr>`;
   }).join("") || `<tr><td colspan="4">–</td></tr>`;
 }
 $("tabelle").addEventListener("click", e => {
@@ -1870,8 +2033,8 @@ function reiseplan(pk) {
   const rows = [];
   for (const id of pk) {
     const e = kanten[id], k = kKosten(KG.kanten[id], m, t);
-    rows.push({ e, ...k, start: t, ab: t + (k.u ? k.u.h : 0) + k.warten, an: t + k.dt });
-    t += k.dt; m = zustandFuerKante(e);
+    rows.push({ e, id, ...k, start: t, ab: t + (k.u ? k.u.h : 0) + k.warten, an: t + k.dt });
+    t += k.dt; m = k.zs;
   }
   return { rows, t };
 }
@@ -1880,9 +2043,9 @@ function etappen(pk) {
   const et = [];
   for (const r of reiseplan(pk).rows) {
     const last = et[et.length - 1], linie = r.e.fp ? r.e.fp.linie : null;
-    if (last && last.modus === r.e.modus && last.linie === linie && !r.u && r.warten < 0.01) {
-      last.bis = r.e.b; last.km += r.km; last.an = r.an; last.fahrt += r.fahrt; last.eur += r.eur - (r.u ? r.u.eur : 0);
-    } else et.push({ von: r.e.a, bis: r.e.b, modus: r.e.modus, linie, fp: r.e.fp, km: r.km, ab: r.ab, an: r.an,
+    if (last && last.modus === r.e.modus && last.linie === linie && last.taxi === r.taxi && last.binnen === !!r.e.binnen && !r.u && r.warten < 0.01) {
+      last.bis = r.e.b; last.km += r.km; last.an = r.an; last.fahrt += r.fahrt; last.eur += r.eur - (r.u ? r.u.eur : 0); last.ids.push(r.id); last.nacht += r.nacht;
+    } else et.push({ von: r.e.a, bis: r.e.b, modus: r.e.modus, linie, fp: r.e.fp, km: r.km, ab: r.ab, an: r.an, taxi: r.taxi, binnen: !!r.e.binnen, ids: [r.id], nacht: r.nacht,
                      u: r.u, warten: r.warten, fahrt: r.fahrt, start: r.start, eur: r.eur - (r.u ? r.u.eur : 0) });
   }
   return et;
@@ -1932,12 +2095,12 @@ function realistisch(pk) {
     t += real; lkwKm = 0; lkwPlan = 0;
   };
   for (const r of rows) {
-    const e = r.e, zs = zustandFuerKante(e), neuLeg = zs !== m;
+    const e = r.e, zs = r.zs, neuLeg = zs !== m;
     const lkw = !e.fp && e.modus === "Straße";
     if (!lkw) lkwEnde();
     if (r.u) {
       t += r.u.h * P.umschlag; plus("Umschlag/Umsteigen dauert länger", r.u.h * (P.umschlag - 1));
-      const container = x => x >= 5 ? linien[x - 5].modus === "See" && !linien[x - 5].roro : x === 2;
+      const container = x => x >= K_LO ? linien[x - K_LO].modus === "See" && !linien[x - K_LO].roro : x === 2;
       if (P.hafenstau && (container(m) || (e.fp && e.modus === "See" && !e.fp.roro))) { t += P.hafenstau; plus("Wartezeit vor dem Containerhafen", P.hafenstau); }
     }
     if (e.fp) {
@@ -1966,17 +2129,24 @@ function realistisch(pk) {
 }
 
 // Aufschluesselung je Verkehrsmittel + Umschlag + Warten + Zeitwert + gesamt
+function luftlinie(a, b) {
+  const r = Math.PI / 180, A = knoten[a], B = knoten[b];
+  const h = Math.sin((B.lat - A.lat) * r / 2) ** 2 + Math.cos(A.lat * r) * Math.cos(B.lat * r) * Math.sin((B.lon - A.lon) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
+}
 function aufschluesselung(pk) {
   const menge = CFG.menge, p = reiseplan(pk), zeilen = new Map();
   const U = { name: "Umschlag", farbe: "#b7791f", km: 0, h: 0, eur: 0, co2: 0, n: 0 };
   const P = { name: "Pauschalen", farbe: "#c0a060", km: 0, h: 0, eur: 0, co2: 0, n: 0 };
+  const N = { name: "Übernachtungen", farbe: "#7a6fb0", km: 0, h: 0, eur: 0, co2: 0, n: 0 };
   let warten = 0;
   for (const r of p.rows) {
-    const m = MODI[r.e.modus];
-    const z = zeilen.get(r.e.modus) || { name: m.name, farbe: m.farbe, km: 0, h: 0, eur: 0, co2: 0 };
+    const m = MODI[r.e.modus], key = r.taxi ? "Taxi" : r.e.binnen ? "Binnen" : r.e.modus;
+    const z = zeilen.get(key) || { name: r.taxi ? TAXI.name : r.e.binnen ? binnenName() : m.name, farbe: r.taxi ? TAXI.farbe : r.e.binnen ? "#0f766e" : m.farbe, km: 0, h: 0, eur: 0, co2: 0 };
     z.km += r.km; z.h += r.fahrt;
-    z.eur += r.eur - (r.u ? r.u.eur : 0) - r.pausch; z.co2 += r.co2 - (r.u ? r.u.co2 : 0);
-    zeilen.set(r.e.modus, z);
+    z.eur += r.eur - (r.u ? r.u.eur : 0) - r.pausch - (r.nacht || 0); z.co2 += r.co2 - (r.u ? r.u.co2 : 0);
+    zeilen.set(key, z);
+    if (r.nacht) { N.n++; N.eur += r.nacht; }
     if (r.u) { U.n++; U.h += r.u.h; U.eur += r.u.eur; U.co2 += r.u.co2; }
     if (r.pausch) { P.n++; P.eur += r.pausch; }
     warten += r.warten;
@@ -1984,6 +2154,7 @@ function aufschluesselung(pk) {
   const liste = [...zeilen.values()];
   if (U.n) liste.push({ ...U, name: `${PROFIL === "reisen" ? "Umsteigen" : "Umschlag"} (${U.n}×)`, tipp: PROFIL === "reisen" ? "umsteigen" : "umschlag" });
   if (P.n) liste.push({ ...P, name: PROFIL === "reisen" ? `Buchungen (${P.n}×)` : `Sendungspauschalen (${P.n}×)`, tipp: "pauschale" });
+  if (N.n) liste.push({ ...N, name: `Übernachtungen unterwegs (Autofahrt)`, tipp: "hotel" });
   if (warten > 0.01) liste.push({ name: "Warten auf Abfahrt", farbe: "#5b7db1", km: 0, h: warten, eur: 0, co2: 0, tipp: "warten" });
   const zw = ware().zeitwert * p.t / 24 * menge;
   if (zw >= 0.5) liste.push({ name: `Zeitwert der Ware (${fmt(ware().zeitwert)} €/t·Tag)`, farbe: "#888", km: 0, h: 0, eur: zw, co2: 0, tipp: "zeitwert" });
@@ -1994,7 +2165,7 @@ function aufschluesselung(pk) {
     `<td>${z.km ? Math.round(z.km).toLocaleString("de-AT") : "–"}</td><td>${z.h ? zeitText(z.h) : "–"}</td>` +
     `<td>${z.km && z.h ? Math.round(z.km / z.h) : "–"}</td><td>${z.eur ? euro(z.eur) : "–"}</td><td>${proKm(z.eur, z.km)}</td>` +
     `<td>${z.co2 ? kg(z.co2) : "–"}</td><td>${menge > 0 && z.eur ? (z.eur / menge).toLocaleString("de-AT", { maximumFractionDigits: 2 }) : "–"}</td></tr>`;
-  return `<h2 style="margin:10px 0 6px">Aufschlüsselung (${mengeText(menge)}${PROFIL === "reisen" ? "" : ", " + esc(ware().name)})</h2><div style="overflow-x:auto"><table>` +
+  return `<h2 style="margin:10px 0 6px">Aufschlüsselung (${mengeText(menge)}${PROFIL === "reisen" ? "" : ", " + esc(ware().name) + (CFG.container ? `, ${CFG.container.n} × ${CFG.container.typ}-Fuß-Container` : "")})</h2><div style="overflow-x:auto"><table>` +
     `<thead><tr><th>Posten</th><th>km</th><th>Dauer</th><th>Ø km/h${erkl("kmh")}</th><th>Kosten</th><th>€/km</th><th>CO₂${erkl("co2")}</th><th>${PROFIL === "reisen" ? "€/Pers." : "€/t"}</th></tr></thead><tbody>` +
     liste.map(z => zeile(z, false)).join("") + zeile({ name: "Gesamt", ...ges }, true) + `</tbody></table></div>` +
     `<p class="hint">Ø km/h gesamt = Strecke ÷ Gesamtdauer (inkl. Umschlag und Warten). Zeitwert = Kapitalbindung der Ware während der Reise. ` +
@@ -2007,20 +2178,21 @@ function aufschluesselung(pk) {
 function reiseStuecke(pk) {
   const st = [];
   for (const r of reiseplan(pk).rows) {
-    const e = r.e, zs = zustandFuerKante(e);
+    const e = r.e, zs = r.zs;
     if (r.u) st.push({ typ: "u", t0: r.start, t1: r.start + r.u.h, ort: e.a });
     if (r.warten > 0.01) st.push({ typ: "w", t0: r.ab - r.warten, t1: r.ab, ort: e.a, linie: e.fp ? e.fp.linie : null });
     const pts = (e.geo || [pt(e.a), pt(e.b)]).map(x => L.latLng(x));
     const last = st[st.length - 1];
     if (last && last.typ === "f" && last.zs === zs && !r.u && r.warten <= 0.01) {
       last.t1 = r.an; last.pts.push(...pts.slice(1)); last.bis = e.b; last.km += r.km;
-    } else st.push({ typ: "f", t0: r.ab, t1: r.an, zs, modus: e.modus, fp: e.fp, von: e.a, bis: e.b, pts, km: r.km });
+    } else st.push({ typ: "f", t0: r.ab, t1: r.an, zs, modus: e.modus, fp: e.fp, von: e.a, bis: e.b, pts, km: r.km, taxi: r.taxi, binnen: !!e.binnen });
   }
   return st;
 }
 function stueckSymbol(x) {
   if (x.typ === "u") return "🏗";
   if (x.typ === "w") return "⏳";
+  if (x.taxi) return "🚕";
   if (x.fp && x.fp.roro) return x.modus === "Bahn" ? "🚛" : "⛴";
   if (PROFIL === "reisen" && x.modus === "Straße") return x.fp ? "🚌" : "🚗";
   if (PROFIL === "reisen" && x.modus === "See") return "⛴";
@@ -2030,9 +2202,14 @@ function stueckText(x) {
   const dauer = `${datum(x.t0)} → ${datum(x.t1)} (${zeitText(x.t1 - x.t0)})`;
   if (x.typ === "u") return `${PROFIL === "reisen" ? "Umsteigen" : "Umschlag"} in ${esc(nameVon(x.ort))}: ${dauer}`;
   if (x.typ === "w") return `Warten in ${esc(nameVon(x.ort))}${x.linie ? ` auf ${esc(x.linie)}` : ""}: ${dauer}`;
-  return `${chip(x.modus)} ${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))} · ${esc(x.fp ? x.fp.linie + " (" + linienArt(x.modus, x.fp) + ")" : MODI[x.modus].name)} · ${Math.round(x.km).toLocaleString("de-AT")} km · ${dauer}`;
+  return `${x.taxi ? `<span class="chip" style="--c:${TAXI.farbe}">Taxi</span>` : chip(x.modus)} ${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))} · ${esc(x.fp ? x.fp.linie + " (" + linienArt(x.modus, x.fp) + ")" : x.taxi ? TAXI.name : x.binnen ? binnenName() : MODI[x.modus].name)} · ${Math.round(x.km).toLocaleString("de-AT")} km · ${dauer}`;
 }
 const hervorGruppe = L.layerGroup().addTo(map);
+// Zoomen auf einen Routenteil bzw. eine Stadt – mit Augenmass (nicht bis auf Strassenebene)
+function zoomZuOrt(i) { const z = map.getZoom(); map.flyTo(pt(i), z >= 8 && z <= 10 ? z : 9, { duration: 0.6 }); }
+function zoomZuPunkte(pts) { map.flyToBounds(L.latLngBounds(pts), { padding: [50, 50], maxZoom: 10, duration: 0.6 }); }
+const binnenName = () => ware().fz && /Tank/.test(MODI.See.name) ? "Tankschiff (Fluss)" : "Binnenschiff";
+const etappenPunkte = x => x.ids.flatMap((id, n) => { const e = kanten[id]; const g = (e.geo || [pt(e.a), pt(e.b)]).map(p => L.latLng(p)); return n ? g.slice(1) : g; });
 function hebeHervor(x) {
   hervorGruppe.clearLayers();
   if (!x) return;
@@ -2048,13 +2225,13 @@ function zeigeReise() {
   if (!pfad || !pfadKanten.length) { box.innerHTML = ""; reiseDaten = null; return; }
   const st = reiseStuecke(pfadKanten), T = st.length ? st[st.length - 1].t1 : 0;
   reiseDaten = { st, T };
-  const farbe = x => x.typ === "f" ? MODI[x.modus].farbe : "";
+  const farbe = x => x.typ === "f" ? (x.taxi ? TAXI.farbe : x.binnen ? "#0f766e" : MODI[x.modus].farbe) : "";
   // Anteile an der Reisedauer: je Verkehrsmittel, Umschlag/Umsteigen und Warten
   const sum = new Map();
   for (const x of st) {
-    const key = x.typ === "f" ? x.modus : x.typ;
-    const a = sum.get(key) || { h: 0, name: x.typ === "f" ? MODI[x.modus].name : x.typ === "u" ? (PROFIL === "reisen" ? "Umsteigen" : "Umschlag") : "Warten",
-                                farbe: x.typ === "f" ? MODI[x.modus].farbe : x.typ === "u" ? "#e0a800" : "#9fb3d6" };
+    const key = x.typ === "f" ? (x.taxi ? "Taxi" : x.binnen ? "Binnen" : x.modus) : x.typ;
+    const a = sum.get(key) || { h: 0, name: x.typ === "f" ? (x.taxi ? TAXI.name : x.binnen ? binnenName() : MODI[x.modus].name) : x.typ === "u" ? (PROFIL === "reisen" ? "Umsteigen" : "Umschlag") : "Warten",
+                                farbe: x.typ === "f" ? farbe(x) : x.typ === "u" ? "#e0a800" : "#9fb3d6" };
     a.h += x.t1 - x.t0; sum.set(key, a);
   }
   const anteile = [...sum.values()].filter(a => a.h > 0.01).map(a => ({ ...a, pz: T ? a.h / T * 100 : 0 })).sort((a, b) => b.h - a.h);
@@ -2068,10 +2245,7 @@ function zeigeReise() {
     const x = st[+el.dataset.i];
     el.onmouseenter = () => { hebeHervor(x); $("zlInfo").innerHTML = stueckText(x); };
     el.onmouseleave = () => { if (!fahrt) hebeHervor(null); };
-    el.onclick = () => {
-      if (x.typ === "f") map.fitBounds(L.latLngBounds(x.pts), { padding: [60, 60], maxZoom: 8 });
-      else map.setView(pt(x.ort), Math.max(map.getZoom(), 7));
-    };
+    el.onclick = () => { if (x.typ === "f") zoomZuPunkte(x.pts); else zoomZuOrt(x.ort); };
   });
   $("fahrtKnopf").onclick = () => fahrt ? stoppeFahrt() : starteFahrt();
 }
@@ -2135,7 +2309,7 @@ function konsolenText() {
 
 function zeigeErgebnis(fertig = true) {
   const kon = $("konsole");
-  kon.classList.remove("sucht", "keinweg");
+  kon.classList.remove("sucht", "keinweg", "route"); $("konsoleKlapp").style.display = "none";
   $("summen").innerHTML = ""; $("etappen").innerHTML = ""; $("aufschluesselung").innerHTML = "";
   stoppeFahrt(); if (!fertig || !pfad) { $("reise").innerHTML = ""; reiseDaten = null; }
   if (!fertig) {
@@ -2144,6 +2318,7 @@ function zeigeErgebnis(fertig = true) {
     $("namen").textContent = ""; $("laenge").textContent = "";
   } else if (pfad) {
     kon.textContent = pfad.filter(i => !knoten[i].meer).map(code).join("->") + "\n" + konsolenText();
+    $("konsole2").textContent = kon.textContent; kon.classList.add("route"); $("konsoleKlapp").style.display = "";
     $("namen").textContent = pfad.filter(i => !knoten[i].meer).map(nameVon).join(" → ");
     const s = summen(pfadKanten), real = realistisch(pfadKanten);
     const w = ware();
@@ -2154,26 +2329,47 @@ function zeigeErgebnis(fertig = true) {
       (gruende ? `<details class="gruende"><summary>Warum realistisch +${zeitText(real.t - s.h)}?${real.verpasst ? ` (${real.verpasst}× Anschluss verpasst)` : ""}</summary><ul>${gruende}</ul>` +
         `<p class="hint">Erfahrungswerte: ${esc(PUFFER[PROFIL].text)}. Eis nur im Winter in Häfen mit regelmäßigem Eisbrecher-Einsatz.</p></details>` : "") +
       (w.maxTage && s.h > w.maxTage * 24 ? `<div class="warnung">${esc(w.name)} darf höchstens ${w.maxTage} Tage unterwegs sein – diese Route dauert ${zeitText(s.h)}.</div>` : "");
-    $("summen").innerHTML = `<div>Strecke<b>${Math.round(s.km).toLocaleString("de-AT")} km</b></div><div>Dauer${s.anzahlU || s.wh > 0.01 ? " (inkl. Umschlag/Warten)" : ""}<b>${zeitText(s.h)} – ${zeitText(real.t)}</b></div>` +
-      `<div>${PROFIL === "reisen" ? "Preis" : "Kosten"} (${mengeText(s.menge)})<b>${euro(s.eur)}</b></div><div>CO₂ (${mengeText(s.menge)})<b>${kg(s.co2)}</b></div>`;
+    const rs = PROFIL === "reisen", n = Math.max(s.menge, 1e-9), luft = luftlinie(startI, zielI);
+    const proText = x => rs ? (Math.round(s.menge) > 1 ? `${x} pro Person` : "") : `${x} pro Tonne`;
+    const co2Tip = `CO₂ = Treibhausgas aus dem Transport. Diese Route: ${kg(s.co2)}${rs ? `, ${kg(s.co2 / n)} pro Person` : `, ${kg(s.co2 / n)} pro Tonne`}. ` +
+      `Zum Vergleich: so viel wie ca. ${Math.round(s.co2 / 0.15).toLocaleString("de-AT")} km Autofahrt (Benziner, ca. 150 g/km) – oder ${(s.co2 / 7000 * 100).toLocaleString("de-AT", { maximumFractionDigits: 1 })} % dessen, was eine Person in Österreich pro Jahr ausstößt (ca. 7 t). Ein Baum bindet ca. 10 kg CO₂ pro Jahr.`;
+    const kostenTip = rs ? `Summe aller Tickets (Preis ab …) bzw. Autokosten (ca. 0,25 €/km je Auto, bis 5 Personen pro Auto) für ${mengeText(s.menge)}. Pro Person: ${euro(s.eur / n)}.`
+      : `Transportkosten für ${mengeText(s.menge)}${CFG.container ? ` in ${CFG.container.n} Container(n)` : ""}: Fahrt, Umschlag, Pauschalen${ware().zeitwert >= 1 ? " und Zeitwert der Ware" : ""}. Pro Tonne: ${euro(s.eur / n)}, pro Tonne und km: ${(s.eur / n / Math.max(s.km, 1)).toLocaleString("de-AT", { maximumFractionDigits: 3 })} €. Modell-Richtwerte, keine Angebote.`;
+    $("summen").innerHTML = `<div>Strecke${erkl("strecke")}<b>${Math.round(s.km).toLocaleString("de-AT")} km</b><small>Luftlinie ${Math.round(luft).toLocaleString("de-AT")} km · Umweg ${luft > 0 ? Math.round((s.km / luft - 1) * 100) : 0} %</small></div>` +
+      `<div>Dauer${erkl("dauer")}<b>${zeitText(s.h)} – ${zeitText(real.t)}</b><small>${s.anzahlU ? `${s.anzahlU}× ${rs ? "Umsteigen" : "Umschlag"}` : "ohne Umsteigen"}${s.wh > 0.01 ? ` · ${zeitText(s.wh)} Warten` : ""}</small></div>` +
+      `<div>${rs ? "Preis" : "Kosten"} (${mengeText(s.menge)})<i class="tip" tabindex="0" data-tip="${esc(kostenTip)}">i</i><b>${euro(s.eur)}</b><small>${proText(euro(s.eur / n))}</small></div>` +
+      `<div>CO₂ (${mengeText(s.menge)})<i class="tip" tabindex="0" data-tip="${esc(co2Tip)}">i</i><b>${kg(s.co2)}</b><small>${proText(kg(s.co2 / n))}</small></div>`;
     zeigeReise();
     // Etappen-Tabelle: jede Spalte hat genau eine Bedeutung (km, Dauer, Kosten, Zeitraum)
     const zeit2 = (a, b) => `<div class="zr">${datum(a)} → ${datum(b)}</div>`;
-    $("etappen").innerHTML = `<div style="overflow-x:auto"><table class="etappenTab"><thead><tr><th>Abschnitt</th><th>Verkehrsmittel</th><th class="r">km</th><th class="r">Dauer</th><th class="r">${PROFIL === "reisen" ? "Preis" : "Kosten"}</th></tr></thead><tbody>` +
-      etappen(pfadKanten).map(x => {
+    const etDaten = etappen(pfadKanten); window.etDaten = etDaten;
+    $("etappen").innerHTML = `<div style="overflow-x:auto"><p class="hint" style="margin:6px 0 4px">Klick auf eine Zeile zoomt auf den Abschnitt bzw. die Stadt.</p><table class="etappenTab"><thead><tr><th>Abschnitt</th><th>Verkehrsmittel</th><th class="r">km</th><th class="r">Dauer</th><th class="r">${PROFIL === "reisen" ? "Preis" : "Kosten"}</th></tr></thead><tbody>` +
+      etDaten.map((x, n) => {
         const vorher = MODI[MODUS_NAMEN[modusIndexVorher(x)]]?.name || "";
         const uName = PROFIL === "reisen" ? "Umsteigen" : vorher === MODI[x.modus].name ? "Umladen" : "Umschlag";
-        const u = x.u ? `<tr class="umschlag"><td>⇄ ${uName} in ${esc(nameVon(x.von))}${erkl(PROFIL === "reisen" ? "umsteigen" : "umschlag")}${zeit2(x.start, x.start + x.u.h)}</td><td>${vorher} → ${MODI[x.modus].name}</td>` +
+        const u = x.u ? `<tr class="umschlag klickbar" data-ort="${x.von}" title="Klick: auf ${esc(nameVon(x.von))} zoomen"><td>⇄ ${uName} in ${esc(nameVon(x.von))}${erkl(PROFIL === "reisen" ? "umsteigen" : "umschlag")}${zeit2(x.start, x.start + x.u.h)}</td><td>${vorher} → ${MODI[x.modus].name}</td>` +
                         `<td class="r">–</td><td class="r">${zeitText(x.u.h)}</td><td class="r">${euro(x.u.eur)}</td></tr>` : "";
-        const w = x.warten > 0.01 ? `<tr class="warten"><td>Warten in ${esc(nameVon(x.von))}${erkl("warten")}${zeit2(x.ab - x.warten, x.ab)}</td><td>auf ${x.linie ? esc(x.linie) : CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft") ? "geschätzte Abfahrt" : "Abfahrt"}</td>` +
+        const w = x.warten > 0.01 ? `<tr class="warten klickbar" data-ort="${x.von}" title="Klick: auf ${esc(nameVon(x.von))} zoomen"><td>Warten in ${esc(nameVon(x.von))}${erkl("warten")}${zeit2(x.ab - x.warten, x.ab)}</td><td>auf ${x.linie ? esc(x.linie) : CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft") ? "geschätzte Abfahrt" : "Abfahrt"}</td>` +
                         `<td class="r">–</td><td class="r">${zeitText(x.warten)}</td><td class="r">–</td></tr>` : "";
-        const geschaetzt = !x.fp && CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft");
-        const mit = `<span class="etappe-modus" style="background:${MODI[x.modus].farbe}">${linienArt(x.modus, x.fp)}</span>` +
+        const charter = !x.fp && !x.binnen && CFG && CFG.tramp && x.modus === "See";
+        const geschaetzt = !charter && !x.binnen && !x.fp && CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft");
+        const mit = (x.taxi ? `<span class="etappe-modus" style="background:${TAXI.farbe}">${TAXI.name}</span><br><small>Das eigene Auto ist nur ab dem Start dabei</small>`
+                             : x.binnen ? `<span class="etappe-modus" style="background:#0f766e">${binnenName()}</span><br><small>auf Fluss/Kanal, ohne festen Fahrplan</small>${erkl("binnen")}`
+                             : `<span class="etappe-modus" style="background:${MODI[x.modus].farbe}">${linienArt(x.modus, x.fp)}</span>`) +
+                    (x.nacht ? `<br><small>inkl. Übernachtungen ${euro(x.nacht)}${erkl("hotel")}</small>` : "") +
                     (geschaetzt ? `<br><small style="color:#b26a00">geschätzt – keine echte Linie bekannt</small>` : "") +
+                    (charter ? `<br><small>Charter (eigenes Schiff, ca. 3 Tage bis es bereitliegt)${erkl("tramp")}</small>` : "") +
                     (x.fp ? `<br><small>${esc(x.linie)} · ${esc(x.fp.name)}${x.fp.geschaetzt ? " (Zeit teils geschätzt)" : ""}</small>` : "");
-        return u + w + `<tr class="fahrt"><td><b>${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))}</b>${zeit2(x.ab, x.an)}</td><td style="white-space:normal">${mit}</td>` +
+        return u + w + `<tr class="fahrt klickbar" data-et="${n}" title="Klick: auf diesen Abschnitt zoomen"><td><b>${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))}</b>${zeit2(x.ab, x.an)}</td><td style="white-space:normal">${mit}</td>` +
           `<td class="r">${Math.round(x.km).toLocaleString("de-AT")}</td><td class="r">${zeitText(x.an - x.ab)}</td><td class="r">${euro(x.eur)}</td></tr>`;
       }).join("") + `</tbody></table></div>`;
+    $("etappen").querySelectorAll("tr.klickbar").forEach(tr => {
+      const x = tr.dataset.et !== undefined ? etDaten[+tr.dataset.et] : null, ort = tr.dataset.ort !== undefined ? +tr.dataset.ort : null;
+      const pts = x ? etappenPunkte(x) : null;
+      tr.onmouseenter = () => hebeHervor(x ? { typ: "f", pts, modus: x.modus } : { typ: "u", ort });
+      tr.onmouseleave = () => { if (!fahrt) hebeHervor(null); };
+      tr.onclick = () => x ? zoomZuPunkte(pts) : zoomZuOrt(ort);
+    });
     $("aufschluesselung").innerHTML = aufschluesselung(pfadKanten);
   } else {
     kon.textContent = `Kein Weg von ${code(startI)} nach ${code(zielI)}`;
@@ -2192,6 +2388,7 @@ function zeigeErgebnis(fertig = true) {
       : CFG.fahrplan && PROFIL !== "reisen" ? ["ohneFp", "Ohne Fahrpläne berechnen"] : ["alle", "Alle Verkehrsmittel erlauben"];
     $("laenge").innerHTML = `<div class="row" style="margin-top:6px"><button class="primary" id="keinWegKnopf">${knopf[1]}</button></div>`;
     $("keinWegKnopf").onclick = () => {
+      rechenSig = null;
       if (knopf[0] === "hybrid") $("optHybrid").checked = true;
       else if (knopf[0] === "ohneFp") { $("optFahrplan").checked = false; aktualisiereSichtbarkeit(); zeigeFahrplanInfo(); }
       else { MODUS_NAMEN.forEach(m => aktiv[m] = true); baueModusAuswahl(); aktualisiereSichtbarkeit(); }
@@ -2202,8 +2399,12 @@ function zeigeErgebnis(fertig = true) {
 
 // ------------------------------------------------------------- Berechnen ---
 function findeStadt(text) {
-  const t = text.split(" – ")[0].trim();
+  let t = text.split(" – ")[0].trim();
   if (!t) return null;
+  const klam = t.match(/^(.*?)\s*\(([A-Z0-9]{3})\)$/);           // "Wien (VIE)"
+  if (klam && iataIndex.has(klam[2])) return iataIndex.get(klam[2]);
+  if (klam) t = klam[1];
+  if (/^[A-Z]{3}$/.test(t) && iataIndex.has(t)) return iataIndex.get(t);     // echter IATA-Code zuerst
   if (codeIndex.has(t.toUpperCase())) return codeIndex.get(t.toUpperCase());
   if (codeIndex.has(t)) return codeIndex.get(t);
   const klein = t.toLowerCase();
@@ -2212,7 +2413,7 @@ function findeStadt(text) {
   const treffer = knoten.map((k, j) => [k, j]).filter(([k]) => !k.meer && k.name.toLowerCase().startsWith(klein));
   return treffer.length === 1 ? treffer[0][1] : null;
 }
-function setzeFeld(feld, i) { $(feld).value = `${code(i)} – ${nameVon(i)}`; $(feld).classList.remove("fehler"); }
+function setzeFeld(feld, i) { if (i === null || i === undefined) return; $(feld).value = ortText(i); $(feld).classList.remove("fehler"); }
 
 let viaI = [];                // Zwischenziele (Ortsindizes)
 function neuesZwischenziel(wert = "") {
@@ -2220,9 +2421,9 @@ function neuesZwischenziel(wert = "") {
   d.className = "feld mitKnopf";
   d.innerHTML = `<span>über</span><input type="text" class="zwFeld" autocomplete="off" placeholder="Zwischenziel, z. B. Hamburg"><button class="klein" title="Zwischenziel entfernen">✕</button>`;
   d.querySelector("input").value = wert;
-  d.querySelector("input").addEventListener("change", () => { if (gestartet) berechne(); });
+  d.querySelector("input").addEventListener("change", e => { if (!e.target.value.trim() || findeStadt(e.target.value) !== null) autoNeu(true); else pruefeAktuell(); });
   d.querySelector("input").addEventListener("keydown", e => { if (e.key === "Enter") { gestartet = true; berechne(); } });
-  d.querySelector("button").onclick = () => { d.remove(); if (gestartet) berechne(); };
+  d.querySelector("button").onclick = () => { d.remove(); autoNeu(true); };
   $("zwischen").appendChild(d);
   return d.querySelector("input");
 }
@@ -2263,6 +2464,27 @@ function warteAufStart() {
   $("konsole").className = "sucht";
   if (!schritte.length) zeichne();
 }
+// Einstellungen als Fingerabdruck: aendert sich etwas nach der Berechnung, ist das Ergebnis "nicht mehr aktuell"
+function einstellSig() {
+  const v = id => { const e = $(id); return e ? (e.type === "checkbox" ? e.checked : e.value) : ""; };
+  return JSON.stringify([PROFIL, v("start"), v("ziel"), [...document.querySelectorAll(".zwFeld")].map(x => x.value), v("menge"), v("ware"), v("kriterium"),
+    aktiv, v("optFahrplan"), v("optHybrid"), v("optUmschlag"), v("optMaxDauer"), v("abfahrt"), v("optContainer"), v("cTyp"), v("cAnz"),
+    [...gesperrt].sort(), [...gesperrteOrte].sort(), aenderungen, MODUS_NAMEN.map(m => [MODI[m].v, MODI[m].eur, MODI[m].co2, MODI[m].uh, MODI[m].ueur])]);
+}
+let rechenSig = null, autoTimer = null;
+function pruefeAktuell() {
+  const hat = !!(schritte.length && (pfad || schritte.length > 1));
+  const alt = hat && rechenSig !== null && einstellSig() !== rechenSig;
+  document.body.classList.toggle("veraltet", alt);
+  return alt;
+}
+// Planungs-Einstellung geaendert: kurz "nicht mehr aktuell" zeigen und gleich neu rechnen (ohne Such-Animation)
+function autoNeu(zoomen = false) {
+  if (!gestartet) return;
+  pruefeAktuell();
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => berechne(zoomen, false), 120);
+}
 async function berechne(zoomen = true, animieren = true) {
   aktualisiereSegmente();
   if (!gestartet) { warteAufStart(); return; }
@@ -2275,8 +2497,8 @@ async function berechne(zoomen = true, animieren = true) {
   if (s === null) unbekannt.push($("start").value.trim() || "(Von ist leer)");
   if (z === null) unbekannt.push($("ziel").value.trim() || "(Nach ist leer)");
   const zw = [...document.querySelectorAll(".zwFeld")].filter(x => x.value.trim());
-  const via = zw.map(x => { const i = findeStadt(x.value); x.classList.toggle("fehler", i === null); if (i !== null) x.value = `${code(i)} – ${nameVon(i)}`; else unbekannt.push(x.value.trim()); return i; });
-  if (unbekannt.length) { leereErgebnis(`Ort nicht gefunden: ${unbekannt.join(", ")}. Bitte einen Vorschlag aus der Liste wählen.`); return; }
+  const via = zw.map(x => { const i = findeStadt(x.value); x.classList.toggle("fehler", i === null); if (i !== null) x.value = ortText(i); else unbekannt.push(x.value.trim()); return i; });
+  if (unbekannt.length) { rechenSig = null; pruefeAktuell(); leereErgebnis(`Ort nicht gefunden: ${unbekannt.join(", ")}. Bitte einen Vorschlag aus der Liste wählen.`); return; }
   const mengeWert = parseFloat(String($("menge").value).replace(",", "."));
   $("menge").classList.toggle("fehler", !(mengeWert > 0));
   if (!(mengeWert > 0)) { leereErgebnis(PROFIL === "reisen" ? "Bitte mindestens 1 Person eingeben." : "Bitte eine Menge größer als 0 eingeben (z. B. 0,1 für 100 kg)."); return; }
@@ -2292,12 +2514,13 @@ async function berechne(zoomen = true, animieren = true) {
   if (!r) return;                                     // inzwischen wurde neu gestartet
   rechenZeit = performance.now() - t0;
   schritte = r.st; pfad = r.p; pfadKanten = r.pk; laenge = r.l;
+  rechenSig = einstellSig(); pruefeAktuell();
   resetZustand(); routeGezeichnet = null; panelIdx = -1;
   $("vergleichBox").innerHTML = ""; vergleichGruppe.clearLayers();
   sIdx = schritte.length - 1;
   console.log(`Eingabe: ${code(s)}, ${code(z)}  ->  ${pfad ? konsolenText() : "kein Weg"}  (${Math.round(rechenZeit)} ms)`);
   aktualisiereLink();
-  if (!$("optSofort").checked && schritte.length > 2) {
+  if (animieren && !$("optSofort").checked && schritte.length > 2) {
     if (zoomen && $("optZoom").checked) {
       const ende = zustand(schritte.length - 1), pts = [];
       ende.fertig.forEach((f, i) => { if (f) pts.push(pt(i)); });
@@ -2326,7 +2549,7 @@ async function vergleiche() {
   const out = {};
   for (const k of Object.keys(KRIT)) { const r = await routeUeber([startI, ...viaI, zielI], k, false); out[k] = r.p ? r.pk : null; }
   vergleichGruppe.clearLayers();
-  const grenzen = [];
+  const grenzen = [], linienJe = {};
   const zeilen = Object.keys(KRIT).map((k, nr) => {
     const pk = out[k];
     const farbe = VERGLEICH_FARBEN[k];
@@ -2334,17 +2557,24 @@ async function vergleiche() {
     // Route auf der Karte: leicht versetzt, damit sich gleiche Abschnitte nicht ganz verdecken
     for (const id of pk) {
       const e = kanten[id], segs = segmente(e.geo || [pt(e.a), pt(e.b)]);
-      L.polyline(segs, { renderer: routeRenderer, interactive: false, color: farbe, weight: 5 - nr * .8, opacity: .9,
-                         dashArray: VERGLEICH_STRICH[k], lineCap: "round" }).addTo(vergleichGruppe);
+      (linienJe[k] = linienJe[k] || []).push(L.polyline(segs, { renderer: routeRenderer, interactive: false, color: farbe, weight: 5 - nr * .8, opacity: .9,
+                         dashArray: VERGLEICH_STRICH[k], lineCap: "round" }).addTo(vergleichGruppe));
       segs.forEach(sg => sg.forEach(x => grenzen.push(x)));
     }
     const s = summen(pk), mittel = [...new Set(pk.map(id => kanten[id].modus))].map(chip).join(" ");
-    return `<tr><td><button class="klein" data-k="${k}" title="Diese Route anzeigen"><span class="etappe-modus" style="background:${farbe}">&nbsp;</span> ${KRIT[k].text}</button></td><td>${mittel}</td>` +
+    return `<tr data-vk="${k}"><td><button class="klein" data-k="${k}" title="Diese Route anzeigen"><span class="etappe-modus" style="background:${farbe}">&nbsp;</span> ${KRIT[k].text}</button></td><td>${mittel}</td>` +
       `<td>${Math.round(s.km).toLocaleString("de-AT")} km<br>${zeitText(s.h)}</td><td>${euro(s.eur)}</td><td>${kg(s.co2)}</td></tr>`;
   });
   $("vergleichBox").innerHTML = `<table><thead><tr><th>optimiert</th><th>mit</th><th>Strecke / Dauer</th><th>${PROFIL === "reisen" ? "Preis" : "Kosten"}</th><th>CO₂</th></tr></thead>` +
     `<tbody>${zeilen.join("")}</tbody></table><p class="hint">Alle vier Routen sind auf der Karte eingezeichnet (Farbe wie links). Klick auf ein Kriterium zeigt die Route im Detail.</p>`;
-  $("vergleichBox").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => { $("kriterium").value = b.dataset.k; berechne(true, false); });
+  $("vergleichBox").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => { $("kriterium").value = b.dataset.k; aktualisiereSegmente(); berechne(true, false); });
+  const breite = {};
+  Object.entries(linienJe).forEach(([k, ls]) => breite[k] = ls[0].options.weight);
+  const hebe = k => Object.entries(linienJe).forEach(([kk, ls]) => ls.forEach(l => {
+    l.setStyle(k === null ? { opacity: .9, weight: breite[kk] } : kk === k ? { opacity: 1, weight: breite[kk] + 3 } : { opacity: .15, weight: breite[kk] });
+    if (k === kk) l.bringToFront();
+  }));
+  $("vergleichBox").querySelectorAll("tr[data-vk]").forEach(tr => { tr.onmouseenter = () => { tr.classList.add("an"); hebe(tr.dataset.vk); }; tr.onmouseleave = () => { tr.classList.remove("an"); hebe(null); }; });
   if (grenzen.length) map.fitBounds(L.latLngBounds(grenzen), { padding: [60, 60], maxZoom: 8 });
 }
 
@@ -2444,7 +2674,7 @@ function knotenKlick(i, latlng) {
   if (verbindenVon !== null) { verbinde(i); return; }
   const k = knoten[i], st = schritte.length ? zustand(sIdx) : null;
   const netze = k.meer ? "Wegpunkt auf See" : [...k.netze].map(m => MODI[m].name).join(", ");
-  const html = `<div class="pop"><b>${esc(k.name)} (${esc(k.code)})</b>
+  const html = `<div class="pop"><b>${esc(k.name)}${IATA.get(k.code) ? ` · Flughafen ${esc(IATA.get(k.code))}` : ""}</b>
     <div class="leise">${k.lat.toFixed(2)}°, ${k.lon.toFixed(2)}° · ${esc(netze)}${st ? ` · d = ${dText(st.dist[i])}` : ""}</div>
     <div class="row"><button id="pStart">Als Start</button><button id="pZiel" class="primary">Als Ziel</button></div>
     <div class="row"><button id="pNeu">Neue Strecke von hier…</button><button id="pOrtSperren">${gesperrteOrte.has(i) ? "Ort freigeben" : "Ort sperren"}</button></div></div>`;
@@ -2527,17 +2757,18 @@ function geaendert() {
   aenderungen++;
   $("aenderungen").textContent = `${aenderungen} Änderung(en) – nur im Browser. Mit „Speichern unter…“ als neue Datei sichern.`;
   neuIndizieren(); sendeGraph(); baueKanten(); aktualisiereInfo();
-  berechne(false, false);
+  autoNeu();
 }
 
 // ------------------------------------------------- Verkehrsmittel & Parameter ---
 function baueModusAuswahl() {
-  $("modi").innerHTML = MODUS_NAMEN.map(m => `<label class="modus" style="--c:${MODI[m].farbe}" title="${MODI[m].name} an/aus"><input type="checkbox" data-m="${m}" ${aktiv[m] ? "checked" : ""}>` +
-    `<i></i>${MODI[m].name}</label>`).join("");
+  $("modi").innerHTML = MODUS_NAMEN.map(m => { const ok = typeof wareErlaubt !== "function" || wareErlaubt(m);
+    return `<label class="modus${ok ? "" : " gesperrt"}" style="--c:${MODI[m].farbe}" title="${ok ? MODI[m].name + " an/aus" : "Mit dieser Ladung nicht möglich" + (m === "Luft" && containerAn() ? " (Container fliegen nicht)" : "")}"><input type="checkbox" data-m="${m}" ${aktiv[m] && ok ? "checked" : ""} ${ok ? "" : "disabled"}>` +
+    `<i></i>${MODI[m].name}</label>`; }).join("");
   $("modi").querySelectorAll("input").forEach(cb => cb.onchange = () => {
     aktiv[cb.dataset.m] = cb.checked;
     aktualisiereSichtbarkeit();
-    berechne(false, false);
+    autoNeu();
   });
   const felder = [["v", "km/h"], ["eur", "€/t·km"], ["co2", "kg CO₂/t·km"], ["uh", "Umschlag h"], ["ueur", "Umschlag €/t"], ["uco2", "Umschlag kg/t"]];
   $("paramTab").innerHTML = `<tr><th></th>${felder.map(f => `<th>${f[1]}</th>`).join("")}</tr>` +
@@ -2546,7 +2777,7 @@ function baueModusAuswahl() {
     const x = parseFloat(inp.value);
     if (!(x > 0 || (x === 0 && inp.dataset.f !== "v"))) { inp.value = MODI[inp.dataset.m][inp.dataset.f]; return; }
     MODI[inp.dataset.m][inp.dataset.f] = x;
-    berechne(false, false);
+    autoNeu();
   });
 }
 baueModusAuswahl();
@@ -2557,13 +2788,13 @@ function baueWarenAuswahl() {
     const w = ware();
     $("wareInfo").textContent = w.text + (w.maxTage ? ` Höchstdauer: ${w.maxTage} Tage.` : "") + " (Modellannahmen)";
   };
-  $("ware").onchange = () => { info(); aktualisiereSichtbarkeit(); berechne(false, false); };
-  info();
+  $("ware").onchange = () => { info(); setzeFahrzeugNamen(); aktualisiereSichtbarkeit(); autoNeu(); };
+  info(); pruefeContainer();
 }
 baueWarenAuswahl();
 
 function sperreUmschalten(key) { gesperrt.has(key) ? gesperrt.delete(key) : gesperrt.add(key); nachSperre(); }
-function nachSperre() { aktualisiereSichtbarkeit(); zeigeSperrListe(); berechne(false, false); }
+function nachSperre() { aktualisiereSichtbarkeit(); zeigeSperrListe(); autoNeu(); }
 function stoerungKeys(st) {
   return st.paare.filter(([a, b]) => codeIndex.has(a) && codeIndex.has(b)).map(([a, b]) => paarKey(codeIndex.get(a), codeIndex.get(b), "See"));
 }
@@ -2586,7 +2817,7 @@ function zeigeSperrListe() {
   const vordef = new Set(STOERUNGEN.flatMap(stoerungKeys));
   const eigene = [...gesperrt].filter(k => !vordef.has(k)).map(k => {
     const l = kantenLayerIndex.get(k);
-    return l ? `${esc(code(l.a))}–${esc(code(l.b))} (${l.modus}${l.fp ? " " + esc(kanten[l.ids[0]].fp.linie) : ""})` : esc(k);
+    return l ? `${esc(nameVon(l.a))}–${esc(nameVon(l.b))} (${l.modus}${l.fp ? " " + esc(kanten[l.ids[0]].fp.linie) : ""})` : esc(k);
   });
   const orte = [...gesperrteOrte].map(i => esc(nameVon(i)));
   $("sperrListe").innerHTML = eigene.length || orte.length ? `Gesperrt: ${[...eigene, ...orte].join(", ")}` : "";
@@ -2602,21 +2833,23 @@ function zeigeFahrplanInfo() {
 }
 (() => { const d = new Date(); const p = x => String(x).padStart(2, "0");
          $("abfahrt").value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T08:00`; })();
-$("optFahrplan").onchange = () => { aktualisiereSichtbarkeit(); zeigeFahrplanInfo(); berechne(false, false); };
-$("abfahrt").onchange = () => berechne(false, false);
-$("optMaxDauer").onchange = () => berechne(false, false);
-$("optHybrid").onchange = () => berechne(false, false);
+$("optFahrplan").onchange = () => { aktualisiereSichtbarkeit(); zeigeFahrplanInfo(); autoNeu(); };
+$("abfahrt").onchange = () => autoNeu();
+$("optMaxDauer").onchange = () => autoNeu();
+$("optHybrid").onchange = () => autoNeu();
 
 // ---------------------------------------------------------------- Dateien ---
 function uebernimm(text, name, fpText = fahrplanText) {
   stoppe(); stoppeFahrt();
   schritte = []; pfad = null; pfadKanten = []; laenge = Infinity; sIdx = 0; viaI = []; resetZustand();
   const g = parse(text);
+  suchIndex = null;
   knoten = g.kn; codeIndex = g.idx; kanten = g.ka;
   neuIndizieren();
   fahrplanText = fpText || "";
   linien = fahrplanText ? parseFahrplaene(fahrplanText) : [];
-  NM = 5 + linien.length;
+  NM = K_LO + linien.length;
+  ladeIata(iataText);
   if (linien.length) { kanten.push(...fahrplanKanten()); neuIndizieren(); }
   roroPaare = new Set(kanten.filter(e => e.fp && e.fp.roro).map(e => ortPaar(e.a, e.b)));
   sendeGraph();
@@ -2650,13 +2883,16 @@ function aktualisiereInfo() {
 }
 
 $("berechnen").onclick = () => { gestartet = true; berechne(); };
+$("veraltetNeu").onclick = () => { gestartet = true; berechne(false, false); };
 $("zwPlus").onclick = () => neuesZwischenziel().focus();
-["start", "ziel"].forEach(f => $(f).addEventListener("change", () => berechne()));
+["start", "ziel"].forEach(f => $(f).addEventListener("change", () => { if (findeStadt($(f).value) !== null) autoNeu(true); else pruefeAktuell(); }));
 ["start", "ziel"].forEach(f => $(f).addEventListener("keydown", e => { if (e.key === "Enter") { gestartet = true; berechne(); } }));
 ["start", "ziel"].forEach(f => $(f).addEventListener("focus", e => e.target.select()));
-$("kriterium").onchange = () => berechne();
-$("optUmschlag").onchange = () => berechne(false, false);
-$("menge").onchange = () => { if (startI !== null) berechne(false, false); };   // Menge aendert Tarif und evtl. die Route
+$("kriterium").onchange = () => autoNeu();
+$("optUmschlag").onchange = () => autoNeu();
+$("optContainer").onchange = () => { setzeFahrzeugNamen(); aktualisiereSichtbarkeit(); autoNeu(); };
+$("cTyp").onchange = $("cAnz").onchange = () => { pruefeContainer(); autoNeu(); };
+$("menge").onchange = () => { setzeFahrzeugNamen(); autoNeu(); };   // Menge aendert Tarif und evtl. die Route
 $("vergleich").onclick = vergleiche;
 // Druckansicht / PDF: Kopf mit Auftrag, Karte auf die Route zoomen, dann Druckdialog (dort „Als PDF speichern“)
 $("drucken").onclick = () => {
@@ -2667,11 +2903,30 @@ $("drucken").onclick = () => {
   $("druckKopf").innerHTML = `<h1>DijkWay · ${esc(halte)}</h1><p>${PROFIL === "reisen" ? `${mengeText(menge())}` : `${mengeText(menge())}, ${esc(ware().name)}`} · optimiert nach ${esc(KRIT[kriterium()].text)} · ` +
     `Abfahrt ${esc(datum(0))} · ${fahrplanAn() ? "echte Fahrpläne" : "ohne Fahrpläne"} · erstellt ${new Date().toLocaleDateString("de-AT")} mit https://arthurkienberger.github.io/dijkway/</p>`;
   document.querySelectorAll("details.gruende").forEach(d => d.open = true);
-  setTimeout(() => window.print(), 150);
+  // Karte vorher auf Druckgroesse bringen und genau auf die Route (mit etwas Rand) zoomen, dann auf die Kacheln warten
+  document.body.classList.add("druckt");
+  map.invalidateSize();
+  druckAusschnitt();
+  let fertig = false;
+  const los = () => { if (fertig) return; fertig = true; window.print(); };
+  map.eachLayer(l => { if (l instanceof L.TileLayer) l.once("load", () => setTimeout(los, 400)); });
+  setTimeout(los, 2500);
 };
-addEventListener("beforeprint", () => { map.invalidateSize(); if (pfad) map.fitBounds(L.latLngBounds(pfad.map(pt)), { padding: [20, 20] }); });
-addEventListener("afterprint", () => setTimeout(() => map.invalidateSize(), 100));
-$("tauschen").onclick = () => { const s = $("start").value; $("start").value = $("ziel").value; $("ziel").value = s; berechne(); };
+function routenGrenzen() {
+  const pts = [];
+  pfadKanten.forEach(id => { const e = kanten[id]; (e.geo || [pt(e.a), pt(e.b)]).forEach(p => pts.push(L.latLng(p))); });
+  return pts.length ? L.latLngBounds(pts) : null;
+}
+function druckAusschnitt() {
+  const g = pfad ? routenGrenzen() : null;
+  if (!g) return;
+  const w = g.getEast() - g.getWest();
+  if (w > 300) map.fitWorld({ animate: false });                       // Route rund um die Welt: ganze Welt zeigen
+  else map.fitBounds(g.pad(0.12), { animate: false, padding: [12, 12], maxZoom: 10 });
+}
+addEventListener("beforeprint", () => { if (!document.body.classList.contains("druckt")) { document.body.classList.add("druckt"); map.invalidateSize(); druckAusschnitt(); } });
+addEventListener("afterprint", () => { document.body.classList.remove("druckt"); setTimeout(() => map.invalidateSize(), 100); });
+$("tauschen").onclick = () => { const s = $("start").value; $("start").value = $("ziel").value; $("ziel").value = s; if (gestartet) autoNeu(true); };
 $("optNamen").onchange = $("optKm").onchange = $("optD").onchange = aktualisiereLabels;
 $("optGebiet").onchange = () => zeichne();
 // Zuruecksetzen bzw. Klick aufs Logo: saubere Startseite ohne Route und ohne lange Adresse
@@ -2710,9 +2965,9 @@ function ladeDatensatz(datei) {
   stoppe();
   $("info").textContent = `lade ${datei} …`;
   const fr = datei === "fracht.txt";
-  Promise.all([holeText(datei), fr ? holeText("fahrplaene.txt").catch(() => "") : "", fr ? holeText("personenverkehr.txt").catch(() => "") : ""])
-    .then(([t, fp, pv]) => {
-      frachtFpText = fp; personenText = pv;
+  Promise.all([holeText(datei), fr ? holeText("fahrplaene.txt").catch(() => "") : "", fr ? holeText("personenverkehr.txt").catch(() => "") : "", holeText("iata.txt").catch(() => "")])
+    .then(([t, fp, pv, ia]) => {
+      frachtFpText = fp; personenText = pv; iataText = ia;
       $("profil").disabled = !pv;
       if (PROFIL === "reisen" && !pv) setzeProfil("fracht");
       uebernimm(t, datei, PROFIL === "reisen" ? personenAlsFahrplan(pv) : fp);
@@ -2766,6 +3021,7 @@ aktualisiereLink = function () {
   q.set("von", code(startI)); q.set("nach", code(zielI)); q.set("krit", kriterium());
   if (viaI.length) q.set("via", viaI.map(code).join(","));
   q.set("t", $("menge").value); q.set("ware", $("ware").value);
+  if (containerAn()) q.set("c", `${$("cTyp").value}x${anzahlContainer()}`);
   if (fahrplanAn()) q.set("fp", "1");
   q.set("ab", $("abfahrt").value);
   const ohne = Object.keys(aktiv).filter(m => !aktiv[m]); if (ohne.length) q.set("ohne", ohne.join(","));
@@ -2792,12 +3048,15 @@ function urlEinstellungenAnwenden() {     // einmal nach dem ersten Laden
   const g = k => URLP.get(k);
   if (g("von")) $("start").value = g("von");
   if (g("nach")) $("ziel").value = g("nach");
-  ["start", "ziel"].forEach(f => { const i = findeStadt($(f).value); if (i !== null) setzeFeld(f, i); });
-  (g("via") || "").split(",").filter(Boolean).forEach(c => neuesZwischenziel(c));
+  const ausCode = c => codeIndex.has(c) ? codeIndex.get(c) : findeStadt(c);      // Links enthalten interne Kuerzel
+  ["start", "ziel"].forEach(f => { const i = ausCode($(f).value); if (i !== null) setzeFeld(f, i); });
+  (g("via") || "").split(",").filter(Boolean).forEach(c => { const i = ausCode(c); neuesZwischenziel(i !== null ? ortText(i) : c); });
   if (g("krit") && KRIT[g("krit")]) $("kriterium").value = g("krit");
   if (g("t")) $("menge").value = g("t");
   if (g("ware") && WAREN[g("ware")]) { $("ware").value = g("ware"); $("ware").dispatchEvent(new Event("change")); }
   if (g("ab")) $("abfahrt").value = g("ab");
+  const cm = (g("c") || "").match(/^(20|40)x(\d+)$/);
+  if (cm) { $("optContainer").checked = true; $("cTyp").value = cm[1]; $("cAnz").value = cm[2]; setzeFahrzeugNamen(); }
   $("optFahrplan").checked = g("fp") === "1" && linien.length > 0;
   (g("ohne") || "").split(",").filter(m => m in aktiv).forEach(m => { aktiv[m] = false; const cb = document.querySelector(`#modi input[data-m="${m}"]`); if (cb) cb.checked = false; });
   (g("sperr") || "").split(",").forEach(id => {
@@ -2817,7 +3076,9 @@ function schliesseIntro(wahl) {
   lsSet("dijkIntroNie", $("introNie").checked ? "1" : "0");
   if (wahl === "reisen") { setzeProfil("reisen"); $("start").value = "SZG"; $("ziel").value = "ROM"; $("kriterium").value = "zeit"; }
   else if (wahl === "fracht") { if (PROFIL !== "fracht") setzeProfil("fracht"); $("start").value = "SHA"; $("ziel").value = "WIE"; $("kriterium").value = "kosten"; $("menge").value = 20; }
-  if (gestartet) berechne(true, true); else { setzeFeld("start", findeStadt($("start").value)); setzeFeld("ziel", findeStadt($("ziel").value)); warteAufStart(); }
+  const ci = f => codeIndex.has($(f).value) ? codeIndex.get($(f).value) : findeStadt($(f).value);
+  if (wahl) { setzeFeld("start", ci("start")); setzeFeld("ziel", ci("ziel")); }
+  if (gestartet) berechne(true, true); else warteAufStart();
   if (lsGet("dijkTourFertig") !== "1") setTimeout(starteTour, 600);
 }
 document.querySelectorAll("[data-intro]").forEach(b => b.onclick = () => {
@@ -2827,7 +3088,7 @@ document.querySelectorAll("[data-intro]").forEach(b => b.onclick = () => {
 $("intro").addEventListener("click", e => { if (e.target.id === "intro") schliesseIntro(null); });
 $("hilfeKnopf").onclick = () => { lsSet("dijkTourFertig", "0"); zeigeIntro(); };
 const TOUR = [
-  ["#start", "Hier gibst du ein, <b>wo es losgeht</b> – Stadtname oder Kürzel, z. B. „Salzburg“ oder „SZG“. Beim Tippen kommen Vorschläge."],
+  ["#start", "Hier gibst du ein, <b>wo es losgeht</b> – Stadtname oder Flughafen-Code (IATA), z. B. „Salzburg“ oder „SZG“. Beim Tippen kommen Vorschläge."],
   ["#ziel", "Und hier, <b>wohin</b> es gehen soll."],
   ["#profilSeg", "Hier wählst du: <b>Güter verschicken</b> oder <b>selbst reisen</b>."],
   ["#menge", "Wie viel? Bei Fracht in <b>Tonnen</b> (0,1 = 100 kg), bei Reisen die Anzahl <b>Personen</b>."],
@@ -2876,7 +3137,7 @@ $("logo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") zurStartsei
 const ohneAkzent = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 let suchIndex = null, vsFeld = null, vsListe = [], vsNr = -1;
 function vorschlaege(text) {
-  if (!suchIndex) suchIndex = knoten.map((k, i) => k.meer ? null : [ohneAkzent(k.name), k.code.toLowerCase(), i]).filter(Boolean);
+  if (!suchIndex) suchIndex = knoten.map((k, i) => k.meer ? null : [ohneAkzent(k.name), (IATA.get(k.code) || "#").toLowerCase(), i]).filter(Boolean);
   const t = ohneAkzent(text.split(" – ")[0].trim());
   if (!t) return [];
   const a = [], b = [];
@@ -2891,19 +3152,20 @@ function zeigeVorschlaege(feld) {
   const box = $("vorschlag");
   vsFeld = feld; vsListe = vorschlaege(feld.value); vsNr = -1;
   if (!vsListe.length || document.activeElement !== feld) { box.style.display = "none"; return; }
-  box.innerHTML = vsListe.map((i, n) => `<div data-n="${n}"><b>${esc(nameVon(i))}</b><small>${esc(code(i))}${hubSym[i] && hubSym[i].text ? " · " + hubSym[i].text : ""}</small></div>`).join("");
+  box.innerHTML = vsListe.map((i, n) => `<div data-n="${n}"><b>${esc(nameVon(i))}</b><small>${iata(i) ? `<span class="iata">${esc(iata(i))}</span>` : ""}${hubSym[i] && hubSym[i].text ? (iata(i) ? " · " : "") + hubSym[i].text : ""}</small></div>`).join("");
   const r = feld.getBoundingClientRect();
   box.style.left = r.left + "px"; box.style.top = r.bottom + 3 + "px"; box.style.width = Math.max(r.width, 240) + "px"; box.style.display = "block";
 }
 function waehleVorschlag(n) {
   const i = vsListe[n];
   if (i === undefined || !vsFeld) return;
-  vsFeld.value = `${code(i)} – ${nameVon(i)}`;
+  vsFeld.value = ortText(i);
   $("vorschlag").style.display = "none";
   vsFeld.dispatchEvent(new Event("change"));
 }
 $("vorschlag").addEventListener("mousedown", e => { const d = e.target.closest("[data-n]"); if (d) { e.preventDefault(); waehleVorschlag(+d.dataset.n); } });
-document.addEventListener("input", e => { if (e.target.matches?.("#start, #ziel, .zwFeld, #ortSuche")) zeigeVorschlaege(e.target); });
+document.addEventListener("input", e => { if (e.target.matches?.("#start, #ziel, .zwFeld, #ortSuche")) zeigeVorschlaege(e.target); if (e.target.closest?.("#panel")) setTimeout(pruefeAktuell, 0); });
+document.addEventListener("change", e => { if (e.target.closest?.("#panel")) setTimeout(pruefeAktuell, 0); });
 document.addEventListener("focusout", e => { if (e.target === vsFeld) setTimeout(() => $("vorschlag").style.display = "none", 120); });
 document.addEventListener("keydown", e => {
   if ($("vorschlag").style.display !== "block" || e.target !== vsFeld) return;
