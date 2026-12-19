@@ -582,13 +582,13 @@
 // er laeuft im Hintergrund (Web Worker) und, falls das nicht moeglich ist, direkt auf der Seite.
 var KG = null;    // Graph: { n, NM, kanten: [{a, b, km, modus, faehre, sperrKey, fp}], aus: [[ids]], linien: [{modus, roro, bus}] }
 var CFG = null;   // Einstellungen der aktuellen Berechnung
-var K_MODI = ["Straße", "Bahn", "See", "Luft"], K_START = 4, K_TAXI = 5, K_BINNEN = 6, K_LO = 7;   // 5 = Taxi/Regionalbus (Reisen), 6 = Binnenschiff (Fluss), ab 7 = Linien
+var K_MODI = ["Straße", "Bahn", "See", "Luft"], K_START = 4, K_TAXI = 5, K_BINNEN = 6, K_TAXI2 = 7, K_LO = 8;   // 5 = Taxi/Regionalbus (Reisen), 6 = Binnenschiff (Fluss), ab 7 = Linien
 function kModusIndex(m) { return K_MODI.indexOf(m); }
-function kModusVonZustand(m) { return m < 4 ? K_MODI[m] : m === K_START ? null : m === K_TAXI ? "Straße" : m === K_BINNEN ? "See" : KG.linien[m - K_LO].modus; }
+function kModusVonZustand(m) { return m < 4 ? K_MODI[m] : m === K_START ? null : m === K_TAXI || m === K_TAXI2 ? "Straße" : m === K_BINNEN ? "See" : KG.linien[m - K_LO].modus; }
 function kZustandFuerKante(e) { return e.fp ? K_LO + e.fp.li : kModusIndex(e.modus); }
 // Reisen: das eigene Auto gibt es nur ab dem Start. Wer schon mit Zug/Flug/Faehre unterwegs war, faehrt auf der Strasse Taxi/Regionalbus.
 function kIstTaxi(e, m) { return !!CFG.taxi && !e.fp && e.modus === "Straße" && m !== K_START && m !== 0; }
-function kZielZustand(e, m) { return e.binnen ? K_BINNEN : kIstTaxi(e, m) ? K_TAXI : kZustandFuerKante(e); }
+function kZielZustand(e, m) { return e.binnen ? K_BINNEN : kIstTaxi(e, m) ? (m === K_TAXI ? K_TAXI2 : K_TAXI) : kZustandFuerKante(e); }
 // Art fuer den Umschlag: LKW-Faehre zaehlt wie Strasse (LKW faehrt mit), Fernbus als eigenes "Bus"
 function kArtLinie(l) { return l.bus ? "Bus" : l.roro ? "Straße" : l.modus; }
 function kUmschlagModus(m) { return m >= K_LO ? kArtLinie(KG.linien[m - K_LO]) : m === K_BINNEN ? "Binnen" : kModusVonZustand(m); }
@@ -709,7 +709,7 @@ function kSuche(s, z, krit, st) {
     for (const id of aus[akt]) {
       const e = kanten[id];
       if (!kNutzbar(e)) continue;
-      if (CFG.taxi && e.km > 250 && kIstTaxi(e, m)) continue;     // Taxi/Regionalbus nur fuer kurze Stuecke
+      if (CFG.taxi && (e.km > 250 || m === K_TAXI2) && kIstTaxi(e, m)) continue;     // Taxi/Regionalbus: hoechstens 2 kurze Stuecke
       const zz = e.b * NM + kZielZustand(e, m);
       if (fertig[zz]) continue;
       const k = kKosten(e, m, t);
@@ -1282,7 +1282,7 @@ function alsText() {
 let NM = 6;             // wird beim Laden auf 6 + Anzahl Fahrplan-Linien gesetzt (5 = Taxi/Regionalbus)
 const START_M = 4;
 // Verkehrsmittel eines Zustands (null = Start)
-const modusVonZustand = m => m < 4 ? MODUS_NAMEN[m] : m === START_M ? null : m === K_TAXI ? "Straße" : m === K_BINNEN ? "See" : linien[m - K_LO].modus;
+const modusVonZustand = m => m < 4 ? MODUS_NAMEN[m] : m === START_M ? null : m === K_TAXI || m === K_TAXI2 ? "Straße" : m === K_BINNEN ? "See" : linien[m - K_LO].modus;
 const zustandFuerKante = e => e.fp ? K_LO + e.fp.li : modusIndex(e.modus);
 // LKW-Faehren (RoRo): der LKW faehrt mit aufs Schiff, das zaehlt beim Umschlag wie Strasse
 const umschlagModus = m => m >= K_LO && linien[m - K_LO].roro ? "Straße" : modusVonZustand(m);
@@ -1395,7 +1395,7 @@ function resetZustand() { Z.dist = null; Z.idx = -1; }
 function schrittText(i) {
   const s = schritte[i];
   const C = k => ortText(k);
-  const per = zs => { const m = zs % NM; return m === START_M ? "" : m === K_TAXI ? " (per Taxi/Regionalbus)" : m === K_BINNEN ? " (per Binnenschiff)" : m >= K_LO ? ` (mit Linie ${linien[m - K_LO].code})` : ` (per ${MODUS_NAMEN[m]})`; };
+  const per = zs => { const m = zs % NM; return m === START_M ? "" : m === K_TAXI || m === K_TAXI2 ? " (per Taxi/Regionalbus)" : m === K_BINNEN ? " (per Binnenschiff)" : m >= K_LO ? ` (mit Linie ${linien[m - K_LO].code})` : ` (per ${MODUS_NAMEN[m]})`; };
   if (s.t === "start" && s.legs > 1) return `Etappe ${s.leg + 1} von ${s.legs}: neue Dijkstra-Suche ab ${C(s.s)} – d = 0, alle anderen = ∞.`;
   if (s.t === "start") return `Start in ${C(startI)} am ${datum(0)}: d = 0, alle anderen = ∞. Optimiert nach ${KRIT[kriterium()].text}, Ladung: ${ware().name}` +
     `${fahrplanAn() ? ", echte Fahrpläne" : ""}.`;

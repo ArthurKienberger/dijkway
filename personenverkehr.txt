@@ -5374,3 +5374,417 @@ CHC: 5.83
 CHC: 0
 PCN: 5.67
 # Nur September–April.
+
+# ============================================================ RUNDE 12 (Recherche 19.12.2026): Wladiwostok, Transsib, Österreich, Chicago
+# ============================================================ NEU r12 (Recherche 19.12.2026)
+# Wladiwostok (Flüge), Transsib "Rossija", Flüge ab österreichischen Regionalflughäfen, Dubuque.
+# Flugzeiten = Blockzeit laut info.flightmapper.net (Zeitzonen herausgerechnet). Codes = interne Codes aus fracht.txt.
+# "ohne Enddatum" = Flugplaneintrag gilt laut flightmapper ab dem genannten Datum offen weiter (also auch Winter 2026/27).
+
+# ============================================================ NACHTZUG Transsib
+[002E-MOW-VVO] Rossija Moskau–Wladiwostok (Zug 002Э) | RZD | Nachtzug | täglich, Abfahrt 01:00 (Moskau Jaroslawler Bf) | Quelle: https://rasp.yandex.ru/train/moscow--vladivostok ; Einzelhalte https://rasp.yandex.ru/train/moscow--novosibirsk usw. (Stand 19.12.2026; Fahrplan ab 19.12.2026, Winter 2026/27)
+MOW: 0
+KVX: 17.2
+PEE: 26.45
+SVX: 32.58
+TJM: 38.3
+OMS: 46.25
+OVB: 54.9
+KJA: 68.53
+IKT: 87.35
+UUD: 96.02
+HTA: 107.23
+KHV: 151.83
+VVO: 166.28
+# Zeiten aus Yandex-Rasp (Ankunft in Moskauer Zeit): Kirow 18:12, Perm 03:27 MSK, Jekaterinburg 09:35 MSK, Tjumen 15:18 MSK, Omsk 23:15 MSK,
+# Nowosibirsk 07:54 MSK, Krasnojarsk 21:32 MSK, Irkutsk 16:21 MSK, Ulan-Ude 01:01 MSK, Tschita 12:14 MSK, Chabarowsk 08:50 MSK, Wladiwostok 23:17 MSK (6 Tg 22 h).
+
+[001E-VVO-MOW] Rossija Wladiwostok–Moskau (Zug 001Э) | RZD | Nachtzug | täglich, Abfahrt 22:25 | Quelle: https://rasp.yandex.ru/train/vladivostok--moscow ; Einzelhalte https://rasp.yandex.ru/train/vladivostok--irkutsk usw. (Stand 19.12.2026; Fahrplan ab 19.12.2026, Winter 2026/27)
+VVO: 0
+KHV: 13.85
+IKT: 78.45
+OVB: 110.07
+SVX: 130.82
+MOW: 163.75
+# Abfahrt 22:25 Ortszeit = 15:25 MSK; Chabarowsk 05:16 MSK, Irkutsk 21:52 MSK (+3 Tg), Nowosibirsk 05:29 MSK (+4 Tg), Jekaterinburg 02:14 MSK (+5 Tg), Moskau 11:10 (6 Tg 20 h).
+
+# ============================================================ FLUG Wladiwostok
+[SU1704] Aeroflot Moskau–Wladiwostok | Aeroflot | Flug | täglich, Abflug 18:25 | Quelle: https://info.flightmapper.net/route/YY_SVO_VVO (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+MOW: 0
+VVO: 8.33
+
+[SU1705] Aeroflot Wladiwostok–Moskau | Aeroflot | Flug | täglich, Abflug 12:05 | Quelle: https://info.flightmapper.net/route/YY_VVO_SVO (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+VVO: 0
+MOW: 8.58
+
+[SU1726] Aeroflot Moskau–Wladiwostok | Aeroflot | Flug | Do So, Abflug 22:40 | Quelle: https://info.flightmapper.net/route/YY_SVO_VVO (Stand 19.12.2026; gültig ab 01.10.2026, Winter 2026/27)
+MOW: 0
+VVO: 8.33
+
+[SU1727] Aeroflot Wladiwostok–Moskau | Aeroflot | Flug | Mo Fr, Abflug 15:45 | Quelle: https://info.flightmapper.net/route/YY_VVO_SVO (Stand 19.12.2026; gültig ab 02.10.2026, Winter 2026/27)
+VVO: 0
+MOW: 8.75
+
+[SU1756] Aeroflot Moskau–Wladiwostok | Aeroflot | Flug | Mo Do, Abflug 17:00 | Quelle: https://info.flightmapper.net/route/YY_SVO_VVO (Stand 19.12.2026; gültig ab 01.10.2026, Winter 2026/27)
+MOW: 0
+VVO: 8.33
+
+[SU1755] Aeroflot Wladiwostok–Moskau | Aeroflot | Flug | Mi Sa, Abflug 05:20 | Quelle: https://info.flightmapper.net/route/YY_VVO_SVO (Stand 19.12.2026; gültig ab 01.04.2026 ohne Enddatum)
+VVO: 0
+MOW: 8.92
+
+[SU6251] Aeroflot Moskau–Wladiwostok | Aeroflot | Flug | Mi Do Sa, Abflug 01:20 (Do 00:55) | Quelle: https://info.flightmapper.net/route/YY_SVO_VVO (Stand 19.12.2026; gültig ab 21.10.2026, Winter 2026/27)
+MOW: 0
+VVO: 8.08
+
+[SU6252] Aeroflot Wladiwostok–Moskau | Aeroflot | Flug | Mi Do Sa, Abflug 18:25 (Do 18:00) | Quelle: https://info.flightmapper.net/route/YY_VVO_SVO (Stand 19.12.2026; gültig ab 03.10./21.10.2026, Winter 2026/27)
+VVO: 0
+MOW: 8.38
+
+[S75204] S7 Airlines Wladiwostok–Nowosibirsk | S7 Airlines | Flug | täglich, Abflug 08:55 | Quelle: https://info.flightmapper.net/route/YY_VVO_OVB (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+VVO: 0
+OVB: 6.0
+
+[S75208] S7 Airlines Wladiwostok–Nowosibirsk | S7 Airlines | Flug | Mo Mi Do Sa So, Abflug 11:15 | Quelle: https://info.flightmapper.net/route/YY_VVO_OVB (Stand 19.12.2026; gültig ab 23.09.2026 ohne Enddatum)
+VVO: 0
+OVB: 6.0
+
+[S76404] S7 Airlines Wladiwostok–Irkutsk | S7 Airlines | Flug | täglich, Abflug 07:50 | Quelle: https://info.flightmapper.net/route/YY_VVO_IKT (Stand 19.12.2026; gültig ab 30.03./03.05./08.09.2026 ohne Enddatum)
+VVO: 0
+IKT: 4.33
+
+[SU6555] Aeroflot Wladiwostok–Chabarowsk | Aeroflot | Flug | täglich, Abflug 06:25 | Quelle: https://info.flightmapper.net/route/YY_VVO_KHV (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+VVO: 0
+KHV: 1.5
+
+[HZ5602] Aurora Wladiwostok–Chabarowsk | Aurora | Flug | Mo Di Mi Do Fr Sa, Abflug 16:35 | Quelle: https://info.flightmapper.net/route/YY_VVO_KHV (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+VVO: 0
+KHV: 1.42
+
+[CA812] Air China Wladiwostok–Peking | Air China | Flug | Di Do Sa So, Abflug 18:10 | Quelle: https://info.flightmapper.net/route/YY_VVO_PEK (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+VVO: 0
+PEK: 2.58
+# Do 2:50 h statt 2:35 h.
+
+[HU406] Hainan Airlines Wladiwostok–Peking | Hainan Airlines | Flug | Di Fr So, Abflug 12:20 | Quelle: https://info.flightmapper.net/route/YY_VVO_PEK (Stand 19.12.2026; gültig ab 10.03.2026 ohne Enddatum)
+VVO: 0
+PEK: 2.83
+
+[KN878] China United Airlines Wladiwostok–Peking Daxing | China United Airlines | Flug | Mi Fr So, Abflug 19:05 | Quelle: https://info.flightmapper.net/route/YY_VVO_PKX (Stand 19.12.2026; ohne Enddatum)
+VVO: 0
+PEK: 2.83
+
+[HZ5468] Aurora Wladiwostok–Peking Daxing | Aurora | Flug | Mo Di Do Sa So, Abflug 00:30 | Quelle: https://info.flightmapper.net/route/YY_VVO_PKX (Stand 19.12.2026; gültig ab 03.01.2026 ohne Enddatum)
+VVO: 0
+PEK: 2.83
+
+[HZ5472] Aurora Wladiwostok–Harbin | Aurora | Flug | Mi Sa, Abflug 01:50 (Mi 02:45) | Quelle: https://info.flightmapper.net/route/YY_VVO_HRB (Stand 19.12.2026; Sa ab 04.04.2026, Mi ab 07.01.2026, ohne Enddatum)
+VVO: 0
+HRB: 1.42
+
+[SU6645] Aeroflot Wladiwostok–Harbin | Aeroflot | Flug | Mi Sa, Abflug 00:35 | Quelle: https://info.flightmapper.net/route/YY_VVO_HRB (Stand 19.12.2026; gültig ab 01.04.2026 ohne Enddatum)
+VVO: 0
+HRB: 1.5
+
+[S76245] S7 Airlines Wladiwostok–Shanghai | S7 Airlines | Flug | Mo Do Sa, Abflug 03:50 | Quelle: https://info.flightmapper.net/route/YY_VVO_PVG (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+VVO: 0
+SHA: 3.25
+
+[SU6647] Aeroflot Wladiwostok–Shanghai | Aeroflot | Flug | Di Fr Sa, Abflug 22:40 | Quelle: https://info.flightmapper.net/route/YY_VVO_PVG (Stand 19.12.2026; gültig ab 31.03.2026 ohne Enddatum)
+VVO: 0
+SHA: 3.42
+
+[SU644] Aeroflot Wladiwostok–Bangkok | Aeroflot | Flug | Di Do So, Abflug 11:00 (Di 11:50) | Quelle: https://info.flightmapper.net/route/YY_VVO_BKK (Stand 19.12.2026; gültig ab 31.03./02.04.2026 ohne Enddatum)
+VVO: 0
+BKK: 7.33
+# Di 6:55 h.
+
+[S76261] S7 Airlines Wladiwostok–Bangkok | S7 Airlines | Flug | Di Fr, Abflug 15:00 | Quelle: https://info.flightmapper.net/route/YY_VVO_BKK (Stand 19.12.2026; gültig ab 22.09.2026 ohne Enddatum)
+VVO: 0
+BKK: 6.75
+
+[HZ5680] Aurora Wladiwostok–Juschno-Sachalinsk | Aurora | Flug | täglich, Abflug 10:40 | Quelle: https://info.flightmapper.net/route/YY_VVO_UUS (Stand 19.12.2026; gültig ab 02.01.2026 ohne Enddatum)
+VVO: 0
+UUS: 1.67
+
+[S76201] S7 Airlines Wladiwostok–Juschno-Sachalinsk | S7 Airlines | Flug | täglich, Abflug 13:20 (Mo 14:55) | Quelle: https://info.flightmapper.net/route/YY_VVO_UUS (Stand 19.12.2026; gültig ab 29.03./07.09.2026 ohne Enddatum)
+VVO: 0
+UUS: 1.58
+
+[HZ5614] Aurora Wladiwostok–Petropawlowsk-Kamtschatski | Aurora | Flug | Mi Fr So, Abflug 07:10 | Quelle: https://info.flightmapper.net/route/YY_VVO_PKC (Stand 19.12.2026; gültig ab 02.01.2026 ohne Enddatum)
+VVO: 0
+PKC: 3.25
+
+[S76207] S7 Airlines Wladiwostok–Jakutsk | S7 Airlines | Flug | Di Do Fr So, Abflug 18:50 (Do 19:15) | Quelle: https://info.flightmapper.net/route/YY_VVO_YKS (Stand 19.12.2026; gültig ab 31.03.2026 ohne Enddatum)
+VVO: 0
+YKS: 3.25
+
+[HY708] Uzbekistan Airways Wladiwostok–Taschkent | Uzbekistan Airways | Flug | Mi, Abflug 20:40 | Quelle: https://info.flightmapper.net/route/YY_VVO_TAS (Stand 19.12.2026; Winter 2026/27, gültig ab 21.10.2026)
+VVO: 0
+TAS: 7.75
+
+# ============================================================ FLUG Graz
+[OS120] Austrian Graz–Wien | Austrian | Flug | Mo Di Mi Do Fr Sa, Abflug 06:00 | Quelle: https://info.flightmapper.net/route/YY_GRZ_VIE (Stand 19.12.2026; Winter 2026/27, gültig ab 26.10.2026)
+GRZ: 0
+WIE: 0.58
+
+[OS118] Austrian Graz–Wien | Austrian | Flug | täglich, Abflug 15:45 (So 15:15) | Quelle: https://info.flightmapper.net/route/YY_GRZ_VIE (Stand 19.12.2026; Winter 2026/27, gültig ab 25./26.10.2026)
+GRZ: 0
+WIE: 0.58
+
+[OS116] Austrian Graz–Wien | Austrian | Flug | Mi Do Fr, Abflug 18:35 | Quelle: https://info.flightmapper.net/route/YY_GRZ_VIE (Stand 19.12.2026; Winter 2026/27, gültig ab 28.10.2026)
+GRZ: 0
+WIE: 0.67
+
+[EN8067] Air Dolomiti (Lufthansa) Graz–Frankfurt | Air Dolomiti | Flug | täglich, Abflug 06:00 | Quelle: https://info.flightmapper.net/route/YY_GRZ_FRA (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+GRZ: 0
+FRA: 1.42
+
+[EN8061] Air Dolomiti (Lufthansa) Graz–Frankfurt | Air Dolomiti | Flug | täglich, Abflug 10:25 | Quelle: https://info.flightmapper.net/route/YY_GRZ_FRA (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+GRZ: 0
+FRA: 1.42
+
+[EN8063] Air Dolomiti (Lufthansa) Graz–Frankfurt | Air Dolomiti | Flug | täglich, Abflug 14:45 | Quelle: https://info.flightmapper.net/route/YY_GRZ_FRA (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+GRZ: 0
+FRA: 1.42
+
+[EN8065] Air Dolomiti (Lufthansa) Graz–Frankfurt | Air Dolomiti | Flug | Mo Di Mi Do Fr So, Abflug 19:00 | Quelle: https://info.flightmapper.net/route/YY_GRZ_FRA (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+GRZ: 0
+FRA: 1.42
+
+[EN8011] Air Dolomiti (Lufthansa) Graz–München | Air Dolomiti | Flug | Mo Di Mi Do Fr Sa, Abflug 09:50 | Quelle: https://info.flightmapper.net/route/YY_GRZ_MUC (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+GRZ: 0
+MUC: 0.92
+
+[EN8013] Air Dolomiti (Lufthansa) Graz–München | Air Dolomiti | Flug | täglich, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_GRZ_MUC (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+GRZ: 0
+MUC: 0.92
+
+[EN8015] Air Dolomiti (Lufthansa) Graz–München | Air Dolomiti | Flug | täglich, Abflug 16:55 | Quelle: https://info.flightmapper.net/route/YY_GRZ_MUC (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+GRZ: 0
+MUC: 0.92
+
+[LX1513] Swiss Graz–Zürich | Swiss | Flug | Mo Mi Do Fr So, Abflug 15:25 (Mo 10:45, Mi Do 19:00) | Quelle: https://info.flightmapper.net/route/YY_GRZ_ZRH (Stand 19.12.2026; Winter 2026/27, gültig ab 25.–28.10.2026)
+GRZ: 0
+ZUR: 1.25
+
+[EW8347] Eurowings Graz–Berlin | Eurowings | Flug | Fr So, Abflug 19:00 (So 21:45) | Quelle: https://info.flightmapper.net/route/YY_GRZ_BER (Stand 19.12.2026; Winter 2026/27, gültig ab 25./30.10.2026)
+GRZ: 0
+BER: 1.33
+
+[EW4500] Eurowings Graz–Hamburg | Eurowings | Flug | Fr So, Abflug 18:15 (So 18:05) | Quelle: https://info.flightmapper.net/route/YY_GRZ_HAM (Stand 19.12.2026; Winter 2026/27, gültig ab 25./30.10.2026)
+GRZ: 0
+HAM: 1.5
+
+[EW9725] Eurowings Graz–Düsseldorf | Eurowings | Flug | Mo Di Mi Do Fr So, Abflug 07:00 (Mi 10:10, Do 16:25, Fr 19:00, So 14:35) | Quelle: https://info.flightmapper.net/route/YY_GRZ_DUS (Stand 19.12.2026; Winter 2026/27, gültig ab 25.–30.10.2026)
+GRZ: 0
+DUS: 1.42
+
+[BA2633] British Airways Graz–London Gatwick | British Airways | Flug | Mo Mi Fr, Abflug 12:20 (Mi 11:45, Fr 17:05) | Quelle: https://info.flightmapper.net/route/YY_GRZ_LGW (Stand 19.12.2026; Winter 2026/27, gültig ab 26.–30.10.2026)
+GRZ: 0
+LON: 2.33
+
+# ============================================================ FLUG Klagenfurt
+[OS110] Austrian Klagenfurt–Wien | Austrian | Flug | täglich, Abflug 14:50 | Quelle: https://info.flightmapper.net/route/YY_KLU_VIE (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+KLU: 0
+WIE: 0.92
+
+[OS112] Austrian Klagenfurt–Wien | Austrian | Flug | Mo Di Mi Do Fr Sa, Abflug 05:45 | Quelle: https://info.flightmapper.net/route/YY_KLU_VIE (Stand 19.12.2026; gültig ab 08.06.2026 ohne Enddatum)
+KLU: 0
+WIE: 0.83
+
+[FR1269] Ryanair Klagenfurt–London Stansted | Ryanair | Flug | Mo, Abflug 10:00 | Quelle: https://info.flightmapper.net/route/YY_KLU_STN (Stand 19.12.2026; Winter 2026/27, gültig ab 26.10.2026)
+KLU: 0
+LON: 2.17
+
+# ============================================================ FLUG Linz
+[FR1694] Ryanair Linz–London Stansted | Ryanair | Flug | Mo Sa, Abflug 15:55 (Sa 15:05) | Quelle: https://info.flightmapper.net/route/YY_LNZ_STN (Stand 19.12.2026; Muster Winter 2025/26)
+LNZ: 0
+LON: 2.0
+
+# ============================================================ FLUG Innsbruck
+[OS102] Austrian Innsbruck–Wien | Austrian | Flug | Mo Di Mi Do, Abflug 08:25 | Quelle: https://info.flightmapper.net/route/YY_INN_VIE (Stand 19.12.2026; Winter 2026/27, gültig ab 26.10.2026)
+INN: 0
+WIE: 1.0
+
+[OS106] Austrian Innsbruck–Wien | Austrian | Flug | täglich, Abflug 15:15 | Quelle: https://info.flightmapper.net/route/YY_INN_VIE (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+INN: 0
+WIE: 1.0
+
+[OS108] Austrian Innsbruck–Wien | Austrian | Flug | täglich, Abflug 18:50 | Quelle: https://info.flightmapper.net/route/YY_INN_VIE (Stand 19.12.2026; gültig ab 19.09.2026 ohne Enddatum)
+INN: 0
+WIE: 1.0
+
+[U28698] EasyJet Innsbruck–London Gatwick | EasyJet | Flug | Mo, Abflug 15:15 | Quelle: https://info.flightmapper.net/route/YY_INN_LGW (Stand 19.12.2026; Winter 2026/27, gültig ab 26.10.2026)
+INN: 0
+LON: 2.0
+
+[U28694] EasyJet Innsbruck–London Gatwick | EasyJet | Flug | Di Fr So, Abflug 10:55 | Quelle: https://info.flightmapper.net/route/YY_INN_LGW (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+LON: 2.0
+
+[BA2621] British Airways Innsbruck–London Gatwick | British Airways | Flug | Mo Di Mi Do Fr, Abflug 11:10 (Mo 13:20, Di 15:10, Do 13:10, Fr 11:35) | Quelle: https://info.flightmapper.net/route/YY_INN_LGW (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+LON: 1.92
+
+[BA687] British Airways Innsbruck–London Heathrow | British Airways | Flug | Mo Do Fr Sa So, Abflug 13:15 (Mo 19:25, Do 15:50, Sa 14:15, So 12:30) | Quelle: https://info.flightmapper.net/route/YY_INN_LHR (Stand 19.12.2026; Muster Winter 2025/26, Jan–März)
+INN: 0
+LON: 2.17
+
+[OS323] Austrian Innsbruck–Amsterdam | Austrian | Flug | Sa, Abflug 15:05 | Quelle: https://info.flightmapper.net/route/YY_INN_AMS (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+AMS: 1.67
+
+[OS301] Austrian Innsbruck–Brüssel | Austrian | Flug | Sa, Abflug 16:00 | Quelle: https://info.flightmapper.net/route/YY_INN_BRU (Stand 19.12.2026; Muster Winter 2025/26, Jan–Feb)
+INN: 0
+BRU: 1.5
+
+[OS677] Austrian Innsbruck–Warschau | Austrian | Flug | Sa, Abflug 14:30 | Quelle: https://info.flightmapper.net/route/YY_INN_WAW (Stand 19.12.2026; Muster Winter 2025/26, Jan–März)
+INN: 0
+WAW: 1.5
+
+[OS987] Austrian Innsbruck–Kopenhagen | Austrian | Flug | Sa So, Abflug 15:15 | Quelle: https://info.flightmapper.net/route/YY_INN_CPH (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+CPH: 1.58
+
+[AY1494] Finnair Innsbruck–Helsinki | Finnair | Flug | Sa, Abflug 08:50 | Quelle: https://info.flightmapper.net/route/YY_INN_HEL (Stand 19.12.2026; Muster Winter 2025/26, Jan–März)
+INN: 0
+HEL: 2.83
+
+[BT284] airBaltic Innsbruck–Riga | airBaltic | Flug | So, Abflug 10:35 | Quelle: https://info.flightmapper.net/route/YY_INN_RIX (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+RIX: 2.33
+
+[IB802] Iberia Innsbruck–Madrid | Iberia | Flug | Mi So, Abflug 15:20 | Quelle: https://info.flightmapper.net/route/YY_INN_MAD (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+MAD: 2.58
+
+[FI577] Icelandair Innsbruck–Keflavík | Icelandair | Flug | Sa, Abflug 16:05 | Quelle: https://info.flightmapper.net/route/YY_INN_KEF (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+KEF: 4.58
+
+[LS788] Jet2 Innsbruck–Edinburgh | Jet2 | Flug | Sa, Abflug 18:50 | Quelle: https://info.flightmapper.net/route/YY_INN_EDI (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+EDI: 2.5
+
+[LS940] Jet2 Innsbruck–Manchester | Jet2 | Flug | Sa So, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_INN_MAN (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+MCR: 2.33
+
+[U22952] EasyJet Innsbruck–Bristol | EasyJet | Flug | Do Fr So, Abflug 10:05 (Do 10:50, Fr 11:00) | Quelle: https://info.flightmapper.net/route/YY_INN_BRS (Stand 19.12.2026; Muster Winter 2025/26)
+INN: 0
+BRI: 2.17
+
+# ============================================================ FLUG Salzburg (zusätzlich zu den bestehenden)
+[JU321] Air Serbia Salzburg–Belgrad | Air Serbia | Flug | Fr, Abflug 09:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_BEG (Stand 19.12.2026; gültig ab 03.04.2026 ohne Enddatum)
+SZG: 0
+BEG: 1.75
+
+[JU325] Air Serbia Salzburg–Belgrad | Air Serbia | Flug | Mo, Abflug 20:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_BEG (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+SZG: 0
+BEG: 1.75
+
+[BT282] airBaltic Salzburg–Riga | airBaltic | Flug | Sa, Abflug 19:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_RIX (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+RIX: 2.17
+
+[BT836] airBaltic Salzburg–Tallinn | airBaltic | Flug | Sa, Abflug 11:50 | Quelle: https://info.flightmapper.net/route/YY_SZG_TLL (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+TLL: 2.42
+
+[FI575] Icelandair Salzburg–Keflavík | Icelandair | Flug | Sa, Abflug 14:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_KEF (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+KEF: 4.5
+
+[LS778] Jet2 Salzburg–Edinburgh | Jet2 | Flug | Sa, Abflug 10:30 | Quelle: https://info.flightmapper.net/route/YY_SZG_EDI (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+EDI: 2.58
+
+[LS346] Jet2 Salzburg–Belfast | Jet2 | Flug | Sa, Abflug 11:40 | Quelle: https://info.flightmapper.net/route/YY_SZG_BFS (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+BEL: 2.67
+
+[LS424] Jet2 Salzburg–Leeds/Bradford | Jet2 | Flug | Sa, Abflug 13:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_LBA (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+LEE: 2.33
+
+[LS1292] Jet2 Salzburg–Birmingham | Jet2 | Flug | Sa, Abflug 10:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_BHX (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+BIR: 2.25
+
+[FR4258] Ryanair Salzburg–Birmingham | Ryanair | Flug | Sa, Abflug 17:50 | Quelle: https://info.flightmapper.net/route/YY_SZG_BHX (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+BIR: 2.08
+
+[U23488] EasyJet Salzburg–Liverpool | EasyJet | Flug | Sa, Abflug 15:10 | Quelle: https://info.flightmapper.net/route/YY_SZG_LPL (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+LIV: 2.33
+
+[EW4304] Eurowings Salzburg–Marrakesch | Eurowings | Flug | Di Fr Sa, Abflug 11:25 (Fr 11:20, Sa 11:10) | Quelle: https://info.flightmapper.net/route/YY_SZG_RAK (Stand 19.12.2026; Muster Winter 2025/26)
+SZG: 0
+RAK: 3.83
+
+# ============================================================ FLUG Chicago O'Hare – Europa/Nahost (noch nicht in personenverkehr.txt)
+# Flugzeit = Blockzeit im Sommerflugplan 2026 (beide Seiten Sommerzeit, daher zeitzonensicher); Abflugzeit = Winterflugplan ab 24./25.10.2026.
+[EI122] Aer Lingus Chicago–Dublin | Aer Lingus | Flug | täglich, Abflug 15:45 | Quelle: https://info.flightmapper.net/route/YY_ORD_DUB (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+CHI: 0
+DUB: 7.42
+
+[EI124] Aer Lingus Chicago–Dublin | Aer Lingus | Flug | täglich, Abflug 20:50 | Quelle: https://info.flightmapper.net/route/YY_ORD_DUB (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+CHI: 0
+DUB: 7.42
+
+[EI123] Aer Lingus Dublin–Chicago | Aer Lingus | Flug | täglich, Abflug 11:35 | Quelle: https://info.flightmapper.net/route/YY_DUB_ORD (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+DUB: 0
+CHI: 8.42
+
+[EI125] Aer Lingus Dublin–Chicago | Aer Lingus | Flug | täglich, Abflug 16:40 | Quelle: https://info.flightmapper.net/route/YY_DUB_ORD (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+DUB: 0
+CHI: 8.33
+
+[TK6] Turkish Airlines Chicago–Istanbul | Turkish Airlines | Flug | täglich, Abflug 21:20 | Quelle: https://info.flightmapper.net/route/YY_ORD_IST (Stand 19.12.2026; Winter 2026/27, gültig ab 24.10.2026)
+CHI: 0
+IST: 10.67
+
+[TK186] Turkish Airlines Chicago–Istanbul | Turkish Airlines | Flug | täglich, Abflug 12:50 | Quelle: https://info.flightmapper.net/route/YY_ORD_IST (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+CHI: 0
+IST: 10.33
+
+[TK5] Turkish Airlines Istanbul–Chicago | Turkish Airlines | Flug | täglich, Abflug 15:35 | Quelle: https://info.flightmapper.net/route/YY_IST_ORD (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+IST: 0
+CHI: 11.5
+
+[TK185] Turkish Airlines Istanbul–Chicago | Turkish Airlines | Flug | täglich, Abflug 07:35 | Quelle: https://info.flightmapper.net/route/YY_IST_ORD (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+IST: 0
+CHI: 11.17
+
+[IB342] Iberia Chicago–Madrid | Iberia | Flug | täglich, Abflug 18:40 | Quelle: https://info.flightmapper.net/route/YY_ORD_MAD (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+CHI: 0
+MAD: 8.42
+
+[SK944] SAS Chicago–Kopenhagen | SAS | Flug | Mo Mi Do Fr Sa So, Abflug 20:20 | Quelle: https://info.flightmapper.net/route/YY_ORD_CPH (Stand 19.12.2026; Winter 2026/27, gültig ab 24.10.2026)
+CHI: 0
+CPH: 8.5
+
+[FI852] Icelandair Chicago–Keflavík | Icelandair | Flug | täglich, Abflug 19:30 | Quelle: https://info.flightmapper.net/route/YY_ORD_KEF (Stand 19.12.2026; Winter 2026/27, gültig ab 24./25.10.2026)
+CHI: 0
+KEF: 6.25
+
+[FI856] Icelandair Chicago–Keflavík | Icelandair | Flug | Mi Fr So, Abflug 22:40 | Quelle: https://info.flightmapper.net/route/YY_ORD_KEF (Stand 19.12.2026; gültig ab 16.09.2026 ohne Enddatum)
+CHI: 0
+KEF: 6.08
+
+[EK236] Emirates Chicago–Dubai | Emirates | Flug | täglich, Abflug 19:45 | Quelle: https://info.flightmapper.net/route/YY_ORD_DXB (Stand 19.12.2026; Muster Winter 2025/26)
+CHI: 0
+DXB: 13.42
+
+# ============================================================ NICHT AUFGENOMMEN / FEHLEND
+# Dubuque (DBQ): KEIN Linienflug mehr. American Eagle DBQ–ORD endete 09/2022; Nachfolger Denver Air Connection (Key Lime Air KG 5680,
+#   tgl. 06:00, 0:50 h nach Chicago O'Hare) wurde am 15.01.2026 eingestellt (Quellen: https://info.flightmapper.net/route/YY_DBQ_ORD ,
+#   https://airlinegeeks.com/2025/12/17/iowa-airport-loses-air-service-again/). Nur Fernbus Burlington Trailways Dubuque–Chicago (~4:50 h,
+#   1x täglich laut Aggregatoren), aber ohne verlässlichen Betreiberfahrplan -> nicht eingetragen.
+# Wladiwostok–Seoul/Incheon: derzeit kein Linienflug gelistet (flightmapper Airport-Seite VVO, 19.12.2026).
+# Fehlende Codes in fracht.txt (daher übersprungen): Gran Canaria (GRZ–LPA EW4520, SZG–LPA EW4380), Teneriffa (SZG–TFS EW4376), Rhodos, Kos, Korfu,
+#   Karpathos, Zakynthos, Billund, Istanbul Sabiha Gökçen (GRZ–SAW Pegasus PC910/916 – könnte auf IST gelegt werden), Monastir, Mulhouse.
+# Weggelassen wegen unbekannter Zwischenzeiten: IrAero IO106/IO110 Wladiwostok–(Blagoweschtschensk/Tschita)–Irkutsk, Ural U6 572 Wladiwostok–Jekaterinburg–St. Petersburg.
+# Hinweis Codes: interner Code für Keflavík = KEF, Belfast = BEL, Leeds = LEE, Birmingham (UK) = BIR, Bristol = BRI, Liverpool = LIV, Manchester = MCR, Chicago = CHI.
