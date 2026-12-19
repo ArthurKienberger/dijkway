@@ -1142,7 +1142,8 @@ let startH = 0;   // Abfahrt als Stunde der Woche (Montag 0:00 = 0)
 function aktualisiereStart() { const d = startDatum(); startH = ((d.getDay() + 6) % 7) * 24 + d.getHours() + d.getMinutes() / 60; }
 // Anzeigename einer Fahrplan-Linie: LKW-Faehre bzw. Rollende Landstrasse statt Containerschiff/Gueterzug
 const linienArt = (modus, fp) => PROFIL === "reisen" ? ((fp && linien[fp.li]?.art) || (fp && modus === "Straße" ? "Fernbus" : MODI[modus].name))
-  : fp && fp.roro ? (modus === "Bahn" ? "Rollende Landstraße (LKW auf Zug)" : "LKW-Fähre") : MODI[modus].name;
+  : fp && fp.roro ? (modus === "Bahn" ? "Rollende Landstraße (LKW auf Zug)" : "LKW-Fähre")
+  : fp && /Binnenschiff/i.test((linien[fp.li] && linien[fp.li].name) || fp.name || "") ? "Binnenschiff" : MODI[modus].name;
 const abfahrtenText = deps => deps.length <= 12 ? deps.map(wochenzeit).join(", ")
   : `${deps.length} pro Woche (${Math.round(deps.length / 7)} pro Tag), z. B. ${deps.slice(0, 4).map(wochenzeit).join(", ")} …`;
 const wochenzeit = h => `${TAGE[Math.floor(h / 24) % 7]} ${String(Math.floor(h % 24)).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`;

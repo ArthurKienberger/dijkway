@@ -1157,3 +1157,582 @@ KHH: 3
 YVR: 19
 SEA: 23
 
+
+# ====================================================================== GÜTERZÜGE (Runde 12, Recherche 19.12.2026)
+# ============================================================ ERGÄNZUNG 19.12.2026 (Güterzüge, Runde 12)
+# Recherche 19.12.2026. Format wie fahrplaene.txt.
+# Europa: "Einheit: Stunden"; "Abfahrt" = Annahmeschluss (Last Check-in / Cargo Closure), Zeit bis Bereitstellung (Ready for pick-up).
+# Nordamerika/Übersee: Versatz in TAGEN.
+# "(geschätzt)" = Wert nicht veröffentlicht.
+# Duisburg ist jetzt DUI (nicht mehr DUS).
+
+# ===================== Rail Cargo Group (TransFER) =====================
+
+[B12-01] TransFER Budapest–Koper | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 14:00 | Quelle: https://www.railcargo.com/it/dms/factsheets/factsheet-transfer-budapest-koper-en.pdf (Stand 12/2025, gültig bis 31.12.2026; BILK → Luka Koper)
+BUD: 0
+KPE: 31
+[B12-02] TransFER Koper–Budapest | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do, Abfahrt 12:00 | Quelle: https://www.railcargo.com/it/dms/factsheets/factsheet-transfer-budapest-koper-en.pdf (Stand 12/2025, gültig bis 31.12.2026; Fr 15:00 → Di 08:00)
+KPE: 0
+BUD: 44
+
+[B12-03] TransFER Budapest–Duisburg | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do, Abfahrt 18:00 | Quelle: https://www.railcargo.com/ru/dms/factsheets/factsheet-transfer-budapest-duisburg-en.pdf (Stand 12/2025, gültig bis 31.12.2026; BILK → DKT; Sa 12:00 → Mo 08:00)
+BUD: 0
+DUI: 38
+[B12-04] TransFER Duisburg–Budapest | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 18:00 | Quelle: https://www.railcargo.com/ru/dms/factsheets/factsheet-transfer-budapest-duisburg-en.pdf (Stand 12/2025, gültig bis 31.12.2026)
+DUI: 0
+BUD: 44
+
+[B12-05] TransFER Wels–Bremerhaven | Rail Cargo Group | Bahn | Einheit: Stunden | Mi, Abfahrt 10:00 | Quelle: https://www.railcargo.com/de/dms/factsheets/factsheet-transfer-wels-hamburg-bremmerhaven-de.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; Bereitstellung CT1-3 Sa 23:30)
+WEL: 0
+BRR: 85.5
+[B12-06] TransFER Bremerhaven–Wels | Rail Cargo Group | Bahn | Einheit: Stunden | Sa, Abfahrt 09:30 | Quelle: https://www.railcargo.com/de/dms/factsheets/factsheet-transfer-wels-hamburg-bremmerhaven-de.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; Bereitstellung Mi 20:00)
+BRR: 0
+WEL: 106.5
+
+[B12-07] TransFER Hamburg–Wels | Rail Cargo Group | Bahn | Einheit: Stunden | Di, Abfahrt 12:00 | Quelle: https://www.railcargo.com/de/dms/factsheets/factsheet-transfer-wels-hamburg-bremmerhaven-de.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; CTA/CTB/EKOM → Wels Mi 20:00)
+HAM: 0
+WEL: 32
+[B12-08] TransFER Wels–Hamburg | Rail Cargo Group | Bahn | Einheit: Stunden | Mi, Abfahrt 10:00 | Quelle: https://www.railcargo.com/de/dms/factsheets/factsheet-transfer-wels-hamburg-bremmerhaven-de.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; Bereitstellung CTA Fr 22:00, CTB Sa 01:00)
+WEL: 0
+HAM: 60
+
+[B12-09] TransFER Duisburg–Villach | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 21:00 | Quelle: https://www.railcargo.com/sr/dms/factsheets/factsheet-transfer-duisburg-villach-ljubljana-en.pdf (Stand 02/2026, gültig bis 31.12.2026; Fr 21:00 → Mo 06:00)
+DUI: 0
+VIA: 33
+[B12-10] TransFER Villach–Duisburg | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 16:00 | Quelle: https://www.railcargo.com/sr/dms/factsheets/factsheet-transfer-duisburg-villach-ljubljana-en.pdf (Stand 02/2026, gültig bis 31.12.2026; Fr 16:00 → Mo 06:00)
+VIA: 0
+DUI: 38
+
+[B12-11] TransFER Duisburg–Ljubljana | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 21:00 | Quelle: https://www.railcargo.com/sr/dms/factsheets/factsheet-transfer-duisburg-villach-ljubljana-en.pdf (Stand 02/2026, gültig bis 31.12.2026)
+DUI: 0
+LJU: 35
+[B12-12] TransFER Ljubljana–Duisburg | Rail Cargo Group | Bahn | Einheit: Stunden | Mi Do Fr, Abfahrt 16:00 | Quelle: https://www.railcargo.com/sr/dms/factsheets/factsheet-transfer-duisburg-villach-ljubljana-en.pdf (Stand 02/2026, gültig bis 31.12.2026; Mo Di Annahmeschluss 12:30, 41,5 h)
+LJU: 0
+DUI: 38
+
+[B12-13] TransFER Budapest–Belgrad | Rail Cargo Group | Bahn | Einheit: Stunden | Sa, Abfahrt 10:00 | Quelle: https://www.railcargo.com/bs/dms/factsheets/factsheet-transfer-budapest-belgrade-en.pdf (Stand 07/2026, gültig 01.01.–31.12.2026; Zug fährt So 10:50, Bereitstellung "Monday" ohne Uhrzeit)
+BUD: 0
+BEG: 46    (geschätzt: Bereitstellung Mo 08:00 angenommen)
+[B12-14] TransFER Belgrad–Budapest | Rail Cargo Group | Bahn | Einheit: Stunden | Mo, Abfahrt 17:00 | Quelle: https://www.railcargo.com/bs/dms/factsheets/factsheet-transfer-budapest-belgrade-en.pdf (Stand 07/2026; Zug fährt Di 03:00, Bereitstellung "Wednesday" ohne Uhrzeit)
+BEG: 0
+BUD: 39    (geschätzt: Bereitstellung Mi 08:00 angenommen)
+
+[B12-15] TransFER Koper–Villach | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 10:00 | Quelle: https://www.railcargo.com/bs/dms/factsheets/factsheet-transfer-villach-koper-antennen-en.pdf (Stand 01/2026, gültig bis 31.12.2026; Abfahrten je nach Menge optional; Fr 10:00 → Mo 08:00)
+KPE: 0
+VIA: 22
+[B12-16] TransFER Villach–Koper | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do, Abfahrt 18:00 | Quelle: https://www.railcargo.com/bs/dms/factsheets/factsheet-transfer-villach-koper-antennen-en.pdf (Stand 01/2026, gültig bis 31.12.2026; Abfahrten je nach Menge optional)
+VIA: 0
+KPE: 46
+
+[B12-17] TransFER Triest–Villach | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Mi Do Fr Sa, Abfahrt 12:00 | Quelle: https://www.railcargo.com/tr/dms/factsheets/factsheet-transfer-villach-trieste-antennen-en.pdf (Stand 01/2026, gültig bis 31.12.2026; Mi/Fr optional; Fr/Sa → Mo 08:00)
+TRS: 0
+VIA: 20
+[B12-18] TransFER Villach–Triest | Rail Cargo Group | Bahn | Einheit: Stunden | Di Mi Do Sa, Abfahrt 09:00 | Quelle: https://www.railcargo.com/tr/dms/factsheets/factsheet-transfer-villach-trieste-antennen-en.pdf (Stand 01/2026, gültig bis 31.12.2026; Di/Do optional)
+VIA: 0
+TRS: 24
+
+[B12-19] TransFER Wien–Bludenz | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 17:30 | Quelle: https://www.railcargo.com/hu/dms/factsheets/factsheet-transfer-vienna-wels-hall-bludenz-wolfurt-en.pdf (Stand 01/2026, gültig bis 31.12.2026; Wien/Wels gemeinsam, Bereitstellung 07:30)
+WIE: 0
+BLU: 14
+[B12-20] TransFER Bludenz–Wien | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 17:30 | Quelle: https://www.railcargo.com/hu/dms/factsheets/factsheet-transfer-vienna-wels-hall-bludenz-wolfurt-en.pdf (Stand 01/2026, gültig bis 31.12.2026; Bereitstellung 07:00)
+BLU: 0
+WIE: 13.5
+
+[B12-21] TransFER Linz–Bremerhaven | Rail Cargo Group | Bahn | Einheit: Stunden | Di Fr, Abfahrt 10:00 | Quelle: https://www.railcargo.com/hr/dms/factsheets/factsheet-transfer-linz-hamburg-bremerhaven-en.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; Di → Do 00:00, Fr → Sa 23:30)
+LNZ: 0
+BRR: 38
+[B12-22] TransFER Bremerhaven–Linz | Rail Cargo Group | Bahn | Einheit: Stunden | Mi, Abfahrt 10:00 | Quelle: https://www.railcargo.com/hr/dms/factsheets/factsheet-transfer-linz-hamburg-bremerhaven-en.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; Sa 09:30 → Di 16:00 = 78,5 h)
+BRR: 0
+LNZ: 58
+
+[B12-23] TransFER Linz–Hamburg | Rail Cargo Group | Bahn | Einheit: Stunden | Mo, Abfahrt 08:00 | Quelle: https://www.railcargo.com/hr/dms/factsheets/factsheet-transfer-linz-hamburg-bremerhaven-en.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; Bereitstellung CTB Di 20:30; weitere Abfahrten Di Do Sa, Zeiten aus PDF-Layout unsicher)
+LNZ: 0
+HAM: 36.5
+[B12-24] TransFER Hamburg–Linz | Rail Cargo Group | Bahn | Einheit: Stunden | Di, Abfahrt 12:00 | Quelle: https://www.railcargo.com/hr/dms/factsheets/factsheet-transfer-linz-hamburg-bremerhaven-en.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; Bereitstellung Do 14:00; weitere Abfahrten Mi Do, Layout unsicher)
+HAM: 0
+LNZ: 50
+
+[B12-25] TransFER Wien–Bremerhaven | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Do, Abfahrt 18:00 | Quelle: https://www.railcargo.com/sl/dms/factsheets/factsheet-transfer-vienna-hamburg-bremerhaven-en.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; Mo → Do 00:00, Do → Sa 23:30)
+WIE: 0
+BRR: 54
+[B12-26] TransFER Wien–Hamburg | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Mi Do, Abfahrt 18:00 | Quelle: https://www.railcargo.com/sl/dms/factsheets/factsheet-transfer-vienna-hamburg-bremerhaven-en.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; z. B. Do 18:00 → CTB Sa 01:00; Spanne 26–50 h, Layout unsicher)
+WIE: 0
+HAM: 31
+
+[B12-27] TransFER Linz–Rotterdam | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Di, Abfahrt 15:00 | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-linz-duisburg-rotterdam-en.pdf (Stand 05/2025, Fahrplan 15.12.2024–13.12.2025, neuere Fassung nicht gefunden; Mo → RSC Mi 13:00, Di → RSC Do 11:00)
+LNZ: 0
+ROT: 45
+[B12-28] TransFER Rotterdam–Linz | Rail Cargo Group | Bahn | Einheit: Stunden | Di, Abfahrt 22:00 | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-linz-duisburg-rotterdam-en.pdf (Stand 05/2025, Fahrplan bis 13.12.2025; RSC Di 22:00 → Linz Fr 08:00)
+ROT: 0
+LNZ: 58
+
+# ===================== Hutchison Ports Europe Intermodal (Rotterdam) =====================
+
+[B12-29] Rail BX61 Rotterdam–München | Hutchison Ports Europe Intermodal | Bahn | Einheit: Stunden | Mi, Abfahrt 09:30 | Quelle: https://a.storyblok.com/f/296214567212766/x/79a2e63f23/munich-schedule-2027.pdf (Stand 10.12.2026; Rail Service Center Rotterdam; 2. Zug So: Annahmeschluss Sa 08:30 → Mo 15:00)
+ROT: 0
+MUC: 29.5
+[B12-30] Rail XB61 München–Rotterdam | Hutchison Ports Europe Intermodal | Bahn | Einheit: Stunden | Mo Do, Abfahrt 21:30 | Quelle: https://a.storyblok.com/f/296214567212766/x/79a2e63f23/munich-schedule-2027.pdf (Stand 10.12.2026; Mo → Mi 10:00, Do → Sa 09:00)
+MUC: 0
+ROT: 36
+[B12-31] Rail NR31/NR51 Nürnberg–Rotterdam | Hutchison Ports Europe Intermodal | Bahn | Einheit: Stunden | Di Do, Abfahrt 18:00 | Quelle: https://a.storyblok.com/f/296214567212766/x/a5d08b5355/nurnberg-schedule-2027.pdf (Stand 15.07.2026; Bereitstellung Mi/Fr 23:00; NR11 Mo 10:00 → Di 21:00)
+NUE: 0
+ROT: 29
+
+# ===================== METRANS (HHLA) — Tage veröffentlicht, Fahrzeit nicht =====================
+
+[B12-32] METRANS Hamburg–Prag | METRANS (HHLA) | Bahn | Einheit: Stunden | täglich (Mo Fr Sa 2 Züge) | Quelle: https://metrans.eu/solutions/metrans-rail-solutions/timetable/ (abgerufen 19.12.2026; nur Zugzahl je Wochentag veröffentlicht)
+HAM: 0
+PRG: 24    (geschätzt)
+[B12-33] METRANS Prag–Hamburg | METRANS (HHLA) | Bahn | Einheit: Stunden | täglich | Quelle: https://metrans.eu/solutions/metrans-rail-solutions/timetable/ (abgerufen 19.12.2026)
+PRG: 0
+HAM: 24    (geschätzt)
+[B12-34] METRANS Rotterdam–Prag | METRANS (HHLA) | Bahn | Einheit: Stunden | Mo Di Mi Do Fr Sa (Di 2 Züge) | Quelle: https://metrans.eu/solutions/metrans-rail-solutions/timetable/ (abgerufen 19.12.2026; Rotterdam RSC)
+ROT: 0
+PRG: 36    (geschätzt)
+[B12-35] METRANS Salzburg–Hamburg | METRANS (HHLA) | Bahn | Einheit: Stunden | Di Mi Do | Quelle: https://metrans.eu/solutions/metrans-rail-solutions/timetable/ (abgerufen 19.12.2026; Salzburg CTS → Hamburg CTA)
+SZG: 0
+HAM: 30    (geschätzt)
+[B12-36] METRANS Prag–Salzburg | METRANS (HHLA) | Bahn | Einheit: Stunden | Mo Di Mi Do Fr (Di 2 Züge) | Quelle: https://metrans.eu/solutions/metrans-rail-solutions/timetable/ (abgerufen 19.12.2026)
+PRG: 0
+SZG: 16    (geschätzt)
+[B12-37] METRANS Salzburg–Prag | METRANS (HHLA) | Bahn | Einheit: Stunden | Mo Mi Fr | Quelle: https://metrans.eu/solutions/metrans-rail-solutions/timetable/ (abgerufen 19.12.2026)
+SZG: 0
+PRG: 16    (geschätzt)
+
+# ===================== NORDAMERIKA (Versatz in Tagen) =====================
+
+[B12-40] UP Inland Empire–Chicago (Z-Zug) | Union Pacific | Bahn | Mo Di Mi Do Fr (5 pro Woche) | Quelle: https://www.up.com/press-releases/service/la-chicago-intermodal-nr-250807 (Stand 07.08.2025, Start 03.09.2025; IEIT → Global 2; Wochentage nicht veröffentlicht)
+ONT: 0
+CHI: 3
+[B12-41] UP City of Industry–Chicago (Premium) | Union Pacific | Bahn | täglich | Quelle: https://www.up.com/press-releases/service/la-chicago-service-nr-240503 (Stand 03.05.2024; City of Industry (Los Angeles) → Global 2 Northlake)
+LAX: 0
+CHI: 3
+
+[B12-42] BNSF/CSX Los Angeles–Northwest Ohio (expedited) | BNSF + CSX | Bahn | 5 pro Woche | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (BNSF-Pressemitteilung 14.11.2025, gültig ab 17.11.2025; Hobart → Northwest Ohio, 89 h; Toledo als nächster Knoten)
+LAX: 0
+TLD: 3.71
+[B12-43] BNSF/CSX Los Angeles–Columbus | BNSF + CSX | Bahn | 5 pro Woche | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 115 h)
+LAX: 0
+CMH: 4.79
+[B12-44] BNSF/CSX Los Angeles–Louisville | BNSF + CSX | Bahn | 5 pro Woche | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 109 h)
+LAX: 0
+SDF: 4.54
+[B12-45] BNSF/CSX Los Angeles–South Kearny (New York) | BNSF + CSX | Bahn | 5 pro Woche | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 126 h; South Kearny NJ als NYC)
+LAX: 0
+NYC: 5.25
+[B12-46] BNSF/CSX Los Angeles–Philadelphia | BNSF + CSX | Bahn | 5 pro Woche | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 158 h)
+LAX: 0
+PHL: 6.58
+[B12-47] BNSF/CSX Los Angeles–Springfield (MA) | BNSF + CSX | Bahn | 5 pro Woche | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 136 h)
+LAX: 0
+SFY: 5.67
+[B12-48] BNSF Los Angeles–Houston (Z-LACCLO/Z-CLOPEA) | BNSF | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.freightwaves.com/?p=551043 (Stand 15.07.2025; Hobart → Pearland, "third-day service")
+LAX: 0
+HOU: 2.5    (geschätzt aus "Zustellung am 3. Tag")
+
+[B12-49] CN Prince Rupert–Chicago | CN | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.cn.ca/en/stories/20240214-the-port-of-prince-rupert (Stand 14.02.2024; Durchschnitt)
+YPR: 0
+CHI: 4.5
+[B12-50] CN Prince Rupert–Toronto | CN | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.cn.ca/en/stories/20240214-the-port-of-prince-rupert (Stand 14.02.2024; Durchschnitt)
+YPR: 0
+YYZ: 5.5
+[B12-51] CN Prince Rupert–Memphis | CN | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.cn.ca/en/stories/20240214-the-port-of-prince-rupert (Stand 14.02.2024; Durchschnitt)
+YPR: 0
+MEM: 5.5
+
+[B12-52] CPKC MMX-180 Mexico Midwest Express (Chicago–San Luis Potosí) | CPKC | Bahn | täglich | Quelle: https://investor.cpkcr.com/news/press-release-details/2023/CPKC-launches-Mexico-Midwest-Express-premium-intermodal-service/default.aspx (Stand 11.05.2023; Laredo "3. Tag", Monterrey "4. Tag", San Luis Potosí 98 h)
+CHI: 0
+MKC: 1    (geschätzt)
+LRD: 2.5    (geschätzt aus "third-day")
+MTY: 3.5    (geschätzt aus "fourth-day")
+SLP: 4.08
+[B12-53] CPKC MMX-181 Mexico Midwest Express (San Luis Potosí–Chicago) | CPKC | Bahn | täglich | Quelle: https://investor.cpkcr.com/news/press-release-details/2023/CPKC-launches-Mexico-Midwest-Express-premium-intermodal-service/default.aspx (Stand 11.05.2023; Gesamtzeit 98 h, Zwischenzeiten nicht veröffentlicht)
+SLP: 0
+MTY: 0.6    (geschätzt)
+LRD: 1.6    (geschätzt)
+MKC: 3.1    (geschätzt)
+CHI: 4.08
+
+[B12-54] UP Houston–Chicago (Port Houston on-dock) | Union Pacific | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://magazine.joc.com/march-25-2024/0715764001710437438/p38 (Stand 25.03.2024; "approximately four days"; Global 4 seit 01.12.2023)
+HOU: 0
+CHI: 4
+[B12-55] UP Houston–Memphis (Port Houston on-dock) | Union Pacific | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://magazine.joc.com/march-25-2024/0715764001710437438/p38 (Stand 25.03.2024; "five days")
+HOU: 0
+MEM: 5
+
+[B12-56] BNSF/NS Tacoma–Chicago (NWSA-Express) | BNSF + Norfolk Southern | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.freightwaves.com/news/bnsf-ns-northwestern-ports-trim-3-days-from-intermodal-speed-service-to-chicago (Stand 04.04.2025; 6 Tage ab Schiffsankunft inkl. Hafenumschlag, reine Bahnfahrt nicht veröffentlicht; Übergabe NS-Ashland)
+AFH: 0
+CHI: 6
+[B12-57] BNSF/NS Seattle–Chicago (NWSA-Express) | BNSF + Norfolk Southern | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.freightwaves.com/news/bnsf-ns-northwestern-ports-trim-3-days-from-intermodal-speed-service-to-chicago (Stand 04.04.2025; Seattle T18; 6 Tage ab Schiffsankunft inkl. Hafenumschlag)
+SEA: 0
+CHI: 6
+
+# ===================== ÜBRIGE REGIONEN (Versatz in Tagen) =====================
+
+[B12-60] Intermodal Melbourne–Perth (schnellster Zug) | Pacific National u. a. (ARTC-Netz) | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.bitre.gov.au/sites/default/files/train_006.pdf (BITRE Trainline 6, Daten 2018; fahrplanmäßig 46 h 55 min)
+MEL: 0
+PTH: 1.95
+[B12-61] Containerzug Durban–Johannesburg (City Deep) | Transnet Freight Rail | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.engineeringnews.co.za/article/transnet-battling-several-fronts-as-it-works-to-stabilise-the-rail-network-2022-04-08 (Stand 08.04.2022; Ist-Durchschnitt 36 h, Plan 18 h)
+DBN: 0
+JNB: 1.5
+[B12-62] DFC-Containerzug Pipavav–Delhi (NCR) | APM Terminals Pipavav / Indian Railways (Western DFC) | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.apmterminals.com/en/pipavav/about/news/2023/230515-dedicated-freight-corridor (Stand 15.05.2023; "less than 24 hours" NCR–Pipavav)
+PPV: 0
+DEL: 1
+
+# ===================== BAHN China–Europa (Ergänzung) =====================
+
+[B12-63] Zhengzhou–Hamburg (fester Fahrplan) | China Railway Zhengzhou Group | Bahn | Sa, 1 pro Woche | Route: über Małaszewicze | Quelle: https://www.ecns.cn/cns-wire/2026-08-11/detail-ihfifqmx7358394.shtml (Stand 11.08.2026; von 15 auf 11 Tage verkürzt; Wochentag widersprüchlich)
+CGO: 0
+HAM: 11
+[B12-64] Changsha–Posen (fester Fahrplan) | China Railway Guangzhou Group (Changsha Nord) | Bahn | 1 pro Woche (geschätzt) | Quelle: https://enghunan.gov.cn/hneng/News/FMEH/202607/t20260715_34026681.html (Stand 15.07.2026; 12 Tage 17 h; seit 11/2025)
+CSX: 0
+POZ: 12.71
+[B12-65] Hefei–Hamburg | China-Europe Railway Express (Anhui) | Bahn | Häufigkeit nicht veröffentlicht | Quelle: https://www.hellenicshippingnews.com/china-europe-freight-trains-get-off-to-a-strong-start-in-2026-with-rail-network-boosting-cargo-reliability-amid-global-uncertainties/ (Stand 02.03.2026; "about 20 days")
+HFE: 0
+HAM: 20
+
+# ===================== Nicht übernommen (Ort fehlt in fracht.txt oder Daten zu alt/unklar) =====================
+# - LKW Walter Novi Sad–Herne (3 pro Woche, 45 h, DP World 05.03.2026): Herne fehlt.
+# - RCG Budapest–Zeebrugge, Budapest–Curtici: Zeebrugge, Curtici fehlen.
+# - RCG Wien/Wels–Hall in Tirol, Wels–Wolfurt, Wolfurt–Rotterdam: Hall, Wolfurt fehlen.
+# - METRANS Linz/Prag–Česká Třebová, Koper/Budapest–Dunajská Streda: Česká Třebová, Dunajská Streda fehlen.
+# - BNSF/CSX Los Angeles–Chambersburg PA (123 h), –Syracuse (140 h): Chambersburg fehlt; Syracuse (SYE) ohne Bahn, weggelassen.
+# - RCG Budapest–Istanbul (Halkalı): Fahrplan 2026 vorhanden, Bereitstellung nur als Wochentag ohne Fahrzeit lesbar, weggelassen.
+# - RCG Bremerhaven–Wien: Bereitstellung "next calendar week", unklar, weggelassen.
+# - RCG Budapest–Neuss (Fahrplan bis 31.12.2024) und Linz–Wels–Duisburg (bis 09.12.2023): veraltet.
+
+# ====================================================================== SCHIFFSLINIEN + BINNENSCHIFF (Runde 12, Recherche 19.12.2026)
+# ====================================================================== SEE / BINNENSCHIFF (Runde 12)
+# Recherche am 19.12.2026. Werte = Tage seit Abfahrt am ersten Ort (Abfahrtsdatum erster Hafen -> Ankunftsdatum Folgehafen).
+# "(geschätzt)" = Einzelwert nicht veröffentlicht.
+
+# ---------------------------------------------------------------------- Europa <-> US-Golf / Mobile (Evergreen-Fahrplantexte)
+# TAE3 ostwärts, Reise APL MINNESOTA VIC0H0E19 (Veracruz ab 05.12.). Altamira (Mexiko) fehlt im Netz -> weggelassen.
+[TAE3-O] North Europe – US Gulf (ostwärts) | ONE/OOCL/APL/CMA CGM | See | wöchentlich, Abfahrt Sa | Route: Atlantik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/TAE3_E.txt (Stand 19.12.2026)
+VER: 0
+HOU: 4
+MSY: 9
+SOU: 27
+ROT: 31
+ANT: 32
+BRR: 35
+
+# AUG westwärts, Reise ONE ARCADIA 079W (Houston ab 09.11.). Panamakanal-Passage ist kein Hafenanlauf; Cai Mep -> SGN, Yantian -> SZX.
+[AUG] Asia – U.S. Gulf Service (Golf -> Asien) | ONE/Evergreen | See | wöchentlich, Abfahrt Mo | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/AUG_W.txt (Stand 19.12.2026)
+HOU: 0
+MOB: 3
+KHH: 33
+SGN: 38
+SZX: 42
+NGB: 46
+SHA: 50
+PUS: 53
+
+# TAE2: Datei enthält nur eine Reise (ARGUS 235W/235E, März/April 2026) – Dienst evtl. nur saisonal.
+[TAE2] Trans-South Atlantic Express (westwärts) | Evergreen | See | wöchentlich, Abfahrt Mi | Route: Atlantik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/TAE2_W.txt (Stand 19.12.2026, letzte Reise ARGUS 235W)
+LEH: 0
+ANT: 4
+BRR: 6
+SOU: 10
+CHS: 20
+SAV: 22
+
+[TAE2-O] Trans-South Atlantic Express (ostwärts) | Evergreen | See | wöchentlich, Abfahrt Mi | Route: Atlantik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/TAE2_E.txt (Stand 19.12.2026, letzte Reise ARGUS 235E)
+CHS: 0
+SAV: 1
+LEH: 14
+SOU: 17
+ANT: 24
+BRR: 28
+
+# ---------------------------------------------------------------------- Europa <-> Kanada / St.-Lorenz / Große Seen
+# ACL A-Service: Wochentage + veröffentlichte Transitzeiten (Hamburg->Halifax 14, Antwerpen->Halifax 11, Liverpool->Halifax 8,
+# Liverpool->New York 10, ->Baltimore 12, ->Norfolk 14). Wallhamn/Esbjerg (RoRo, ohne Zeiten) und Dublin/Belfast-Feeder weggelassen.
+[ACL-A] Atlantic Container Line A-Service (westwärts) | Atlantic Container Line (ACL) | See | wöchentlich, Abfahrt Mo | Route: Atlantik | Quelle: https://www.aclcargo.com/schedules/ (Stand 19.12.2026)
+HAM: 0
+ANT: 3
+LIV: 6
+YHZ: 14
+NYC: 16
+BWI: 18
+ORF: 20
+
+# ostwärts: Halifax->Liverpool 6, ->Hamburg 10, ->Antwerpen 13; Baltimore->Liverpool 11; Norfolk->Liverpool 10; New York->Hamburg 17, ->Antwerpen 20
+[ACL-A-O] Atlantic Container Line A-Service (ostwärts) | Atlantic Container Line (ACL) | See | wöchentlich, Abfahrt Do | Route: Atlantik | Quelle: https://www.aclcargo.com/schedules/ (Stand 19.12.2026)
+NYC: 0
+BWI: 2
+ORF: 3
+YHZ: 7
+LIV: 13
+HAM: 17
+ANT: 20
+
+# ACL "West African Transhipment Service": veröffentlicht sind nur die Gesamt-Transitzeiten bis Halifax (Umschlag in Antwerpen auf ACL,
+# Antwerpen->Halifax 11 Tage). Antwerpen-Wert daraus abgeleitet.
+[ACL-WAF-LOS] ACL West Africa Transhipment (Lagos–Antwerpen–Halifax) | Grimaldi / Atlantic Container Line | See | Frequenz nicht veröffentlicht | Route: Atlantik | Quelle: https://www.aclcargo.com/schedules/ (Stand 19.12.2026)
+LOS: 0
+ANT: 18   (geschätzt)
+YHZ: 31
+
+[ACL-WAF-TMA] ACL West Africa Transhipment (Tema–Antwerpen–Halifax) | Grimaldi / Atlantic Container Line | See | Frequenz nicht veröffentlicht | Route: Atlantik | Quelle: https://www.aclcargo.com/schedules/ (Stand 19.12.2026)
+TMA: 0
+ANT: 13   (geschätzt)
+YHZ: 26
+
+[ACL-WAF-DKR] ACL West Africa Transhipment (Dakar–Antwerpen–Halifax) | Grimaldi / Atlantic Container Line | See | Frequenz nicht veröffentlicht | Route: Atlantik | Quelle: https://www.aclcargo.com/schedules/ (Stand 19.12.2026)
+DKR: 0
+ANT: 9   (geschätzt)
+YHZ: 22
+
+# Maersk/CMA CGM Canada Express (CAE, bei CMA CGM "Saint Laurent"): Wochentage/Uhrzeiten veröffentlicht (Notiz 21.07.2025);
+# Antwerpen Do 23:00 ab, Bremerhaven Sa an, Rotterdam Mo an / Di ab, Montreal Do an / So 03:00 ab, Halifax Mi an, Antwerpen Do an.
+# Atlantik-Überfahrt Rotterdam (Di) -> Montreal (Do) = 9 Tage (nur Wochentag veröffentlicht).
+[CAE-W] Canada Express / Saint Laurent (westwärts) | Maersk / CMA CGM | See | wöchentlich, Abfahrt Do 23:00 | Route: Atlantik | Quelle: https://maersk.com/news/articles/2025/07/21/europe-to-north-america-services-cae-service-changes (Stand 19.12.2026)
+ANT: 0
+BRR: 2
+ROT: 4
+YUL: 14
+
+[CAE-O] Canada Express / Saint Laurent (ostwärts) | Maersk / CMA CGM | See | wöchentlich, Abfahrt So 03:00 | Route: Atlantik | Quelle: https://maersk.com/news/articles/2025/07/21/europe-to-north-america-services-cae-service-changes (Stand 19.12.2026)
+YUL: 0
+YHZ: 3
+ANT: 11
+BRR: 13
+ROT: 15
+
+# Greencarrier Consolidators (LCL-Direktdienst): Hamburg ab 17.02./24.02./03.03.2026 (Di) -> Montreal an 03.03./10.03./17.03.
+[GCC-YUL] Greencarrier Consolidators Hamburg–Montreal (LCL) | Greencarrier Consolidators | See | wöchentlich, Abfahrt Di | Route: Atlantik | Quelle: https://consolidators.greencarrier.com/2026/02/04/greencarrier-consolidators-launches-new-direct-service-from-hamburg-to-montreal/ (Stand 19.12.2026)
+HAM: 0
+YUL: 14
+
+# Spliethoff Europa–Große Seen: "fortnightly year-round sailings", "typically 15-day transit time" (Spliethoff);
+# Antwerpen->Picton 12 Tage, ->Cleveland 15 Tage (Spliethoff-Meldung zur Peyton Lynn C, 2021).
+# ACHTUNG Frequenz: alle 14 Tage – der Planer kennt nur wöchentlich (rechnet hier zu oft).
+[SPL-CLE] Spliethoff Cleveland-Europe Express (westwärts) | Spliethoff | See | alle 14 Tage | Route: Atlantik | Quelle: https://spliethoff.com/liner-service-europe-great-lakes (Stand 19.12.2026); https://www.marinelink.com/news/clevelandeurope-sailing377474
+ANT: 0
+PCN: 12
+CVL: 15
+
+# Port of Cleveland: "arrive at the Port of Antwerp in 14 to 15 days"
+[SPL-CLE-O] Spliethoff Cleveland-Europe Express (ostwärts) | Spliethoff | See | alle 14 Tage | Route: Atlantik | Quelle: https://www.portofcleveland.com/cleveland-europe-express/ (Stand 19.12.2026)
+CVL: 0
+ANT: 15
+
+# Spliethoff Antwerpen–Duluth: monatlicher Liniendienst (Transitzeit nicht veröffentlicht). Planer kennt nur wöchentlich.
+[SPL-DLH] Spliethoff Antwerpen–Duluth (monatlich) | Spliethoff | See | monatlich | Route: Atlantik | Quelle: https://maritimemag.com/en/spliethoff-launching-monthly-liner-service-to-duluth/ (Stand 19.12.2026)
+ANT: 0
+DLH: 19   (geschätzt)
+
+# ---------------------------------------------------------------------- Westafrika
+# Grimaldi Southern Express Loop 2: Rotation und "every 7 days", Umlauf 50 Tage veröffentlicht (Hafen Hamburg Liniendienst-Seite);
+# Zwischenzeiten nach Entfernung auf 50 Tage Umlauf verteilt. Leixões -> OPO (Porto).
+[GRI-SEL2] Grimaldi Southern Express Loop 2 (Hamburg–Westafrika) | Grimaldi | See | wöchentlich | Route: Atlantik | Quelle: https://www.hafen-hamburg.de/en/services/southern-express-loop-2/ (Stand 19.12.2026; Umlauf 50 Tage)
+HAM: 0
+LEH: 2   (geschätzt)
+OPO: 5   (geschätzt)
+DKR: 12   (geschätzt)
+NKC: 13   (geschätzt)
+CKY: 16   (geschätzt)
+LFW: 20   (geschätzt)
+LAD: 24   (geschätzt)
+PNR: 26   (geschätzt)
+BSG: 29   (geschätzt)
+SSG: 30   (geschätzt)
+DLA: 31   (geschätzt)
+LBV: 33   (geschätzt)
+BJL: 39   (geschätzt)
+ANT: 48   (geschätzt)
+HAM: 50
+
+# ---------------------------------------------------------------------- Mittelmeer / Nordafrika (Evergreen-Feeder)
+# Valencia->Casablanca: 8/9/4/9/7 Tage in 5 Reisen -> 8
+[NAFM] North Africa Morocco Service | Evergreen | See | wöchentlich | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NAFM_9.txt (Stand 19.12.2026)
+VLC: 0
+CAS: 8
+
+# Valencia->Algier: 2/3/2/2 Tage
+[NAFR] North Africa Service (Valencia–Algier) | Evergreen | See | wöchentlich | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NAFR_9.txt (Stand 19.12.2026)
+VLC: 0
+ALG: 2
+
+# ---------------------------------------------------------------------- Lateinamerika / Karibik (Evergreen)
+# PNC Reise ALIOTH 26049S/N. Chancay (Peru) fehlt im Netz -> weggelassen.
+[PNC-S] Peru North Chile Service (südwärts) | Evergreen | See | wöchentlich, Abfahrt Fr | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/PNC_9.txt (Stand 19.12.2026)
+CLL: 0
+IQQ: 4
+ARI: 5
+
+[PNC-N] Peru North Chile Service (nordwärts) | Evergreen | See | wöchentlich, Abfahrt Do | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/PNC_9.txt (Stand 19.12.2026)
+ARI: 0
+CLL: 8
+
+# LAE südwärts, Reise MIA SCHULTE 149S. Caldera (Costa Rica) fehlt im Netz (CDR = Caldera/Chile) -> weggelassen.
+[LAE-S] Latin America Express (südwärts) | Evergreen | See | wöchentlich | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/LAE_9.txt (Stand 19.12.2026)
+LZC: 0
+ZLO: 1
+PQZ: 4
+ACJ: 6
+GYE: 14
+
+# LAE nordwärts, Reise MARY SCHULTE 147N. Balboa -> PTY.
+[LAE-N] Latin America Express (nordwärts) | Evergreen | See | wöchentlich | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/LAE_9.txt (Stand 19.12.2026)
+GYE: 0
+PTY: 1
+CIO: 3
+SNZ: 5
+LZC: 9
+ZLO: 10
+
+# CAN Reise SEASPAN FUZHOU 1836-066N. Caucedo (bei Santo Domingo) -> SDQ; Rio Haina (ebenfalls Santo Domingo) zusammengefasst.
+[EG-CAN] Caribbean Sea Regional Service-North | Evergreen | See | wöchentlich, Abfahrt Mi | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/CAN_9.txt (Stand 19.12.2026)
+ONX: 0
+CTG: 1
+SDQ: 5
+SJU: 8
+
+# CAW Reise MAGELLAN STAR 26051N. Moín (Costa Rica) und Puerto Santo Tomás (Guatemala) fehlen im Netz -> weggelassen.
+[EG-CAW] Caribbean Sea Regional Service-West | Evergreen | See | wöchentlich, Abfahrt Di | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/CAW_9.txt (Stand 19.12.2026)
+CTG: 0
+ONX: 1
+PCO: 5
+
+# ---------------------------------------------------------------------- Australien / Ozeanien (Swire Shipping, Service-Flyer mit Transitzeiten)
+# NAX südwärts (Stand Juni 2026); Nansha -> CAN, Motukea -> POM (Port Moresby). Motukea/Townsville nur 14-täglich.
+# Nordwärts nicht übernommen: Flyer nennt Townsville 7 / Shanghai 9 Tage (offensichtlich fehlerhaft).
+[SW-NAX] Swire North Asia Express (südwärts) | Swire Shipping | See | wöchentlich | Quelle: https://files.swireshipping.com/assets/Service_Framework/Service_Framework_NAX.pdf (Stand Juni 2026)
+SHA: 0
+NGB: 3
+CAN: 7
+HKG: 8
+ANB: 18
+POM: 23
+TSV: 28
+
+# PNG Service (Stand Juli 2024), 14-täglich (Planer kennt nur wöchentlich)
+[SW-PNG] Swire Papua New Guinea Service (nordwärts) | Swire Shipping | See | alle 14 Tage | Quelle: https://files.swireshipping.com/assets/Service_Framework/Service_Framework_PNG.pdf (Stand Juli 2024)
+SYD: 0
+MEL: 2
+BNE: 6
+POM: 11
+ANB: 15
+HNI: 20
+
+[SW-PNG-S] Swire Papua New Guinea Service (südwärts) | Swire Shipping | See | alle 14 Tage | Quelle: https://files.swireshipping.com/assets/Service_Framework/Service_Framework_PNG.pdf (Stand Juli 2024)
+POM: 0
+ANB: 3
+HNI: 7
+SYD: 15
+MEL: 18
+BNE: 22
+
+# SEA Loop 1 (Stand Dez. 2022, Flyer weiterhin online), 14-täglich
+[SW-SEA1] Swire South East Asia Service Loop 1 (südwärts) | Swire Shipping | See | alle 14 Tage | Quelle: https://files.swireshipping.com/assets/Service_Framework/Service_Framework_SEA.pdf (Stand Dez. 2022)
+PKG: 0
+SIN: 1
+CGK: 5
+SUB: 7
+POM: 15
+ANB: 18
+RAB: 22
+ANJ: 26
+
+[SW-SEA1-N] Swire South East Asia Service Loop 1 (nordwärts) | Swire Shipping | See | alle 14 Tage | Quelle: https://files.swireshipping.com/assets/Service_Framework/Service_Framework_SEA.pdf (Stand Dez. 2022)
+POM: 0
+ANB: 3
+RAB: 6
+ANJ: 11
+PKG: 25
+SIN: 28
+CGK: 31
+SUB: 34
+
+# ---------------------------------------------------------------------- BINNENSCHIFF Rhein (veröffentlichte Pro-forma-Fahrpläne)
+# Hutchison Ports Europe Intermodal, Barge-Fahrplan Duisburg (Latest update 1-3-2026): Abfahrt -> Ankunft (Wochentage).
+# Rotterdam Di -> Duisburg Mi, Sa -> So (zusätzlich RWG-Barge Mi -> Do).
+[HPE-RD] Hutchison Rotterdam–Duisburg (Binnenschiff) | Hutchison Ports Europe Intermodal | See | Abfahrt Di Mi Sa | Quelle: https://a.storyblok.com/f/296214567212766/x/862b2fff5b/duisburg-barge-schedule-2027.pdf (Stand 01.03.2026)
+ROT: 0
+DUI: 1
+
+# Duisburg Mi -> Rotterdam Do, Sa -> So (zusätzlich RWG-Barge Fr -> Mo)
+[HPE-DR] Hutchison Duisburg–Rotterdam (Binnenschiff) | Hutchison Ports Europe Intermodal | See | Abfahrt Mi Sa | Quelle: https://a.storyblok.com/f/296214567212766/x/862b2fff5b/duisburg-barge-schedule-2027.pdf (Stand 01.03.2026)
+DUI: 0
+ROT: 1
+
+# Antwerpen Di -> Duisburg Fr, Fr -> Mo
+[HPE-AD] Hutchison Antwerpen–Duisburg (Binnenschiff) | Hutchison Ports Europe Intermodal | See | Abfahrt Di Fr | Quelle: https://a.storyblok.com/f/296214567212766/x/862b2fff5b/duisburg-barge-schedule-2027.pdf (Stand 01.03.2026)
+ANT: 0
+DUI: 3
+
+# Duisburg Di -> Antwerpen Mi, Sa -> So
+[HPE-DA] Hutchison Duisburg–Antwerpen (Binnenschiff) | Hutchison Ports Europe Intermodal | See | Abfahrt Di Sa | Quelle: https://a.storyblok.com/f/296214567212766/x/862b2fff5b/duisburg-barge-schedule-2027.pdf (Stand 01.03.2026)
+DUI: 0
+ANT: 1
+
+# DP World Mannheim Barge-Fahrplan (gültig bei Pegel Kaub >= 80 cm). Germersheim (Zwischenhalt) fehlt im Netz.
+# Antwerpen Mi/Do -> Mannheim Mo; Sa/So -> Do; Mo/Di -> Sa  (je 4 Tage ab dem späteren Abfahrtstag)
+[DPW-AM] DP World Antwerpen–Mannheim (Binnenschiff) | DP World (EU Intermodal) | See | Abfahrt Do So Di | Quelle: https://www.dpworld.com/en/ports-terminals/eu-intermodal/mannheim/tools-and-resources/schedules (Stand 19.12.2026)
+ANT: 0
+MAN: 4
+
+# Mannheim Mo -> Antwerpen Mi/Do; Do -> Sa/So; Sa -> Mo/Di
+[DPW-MA] DP World Mannheim–Antwerpen (Binnenschiff) | DP World (EU Intermodal) | See | Abfahrt Mo Do Sa | Quelle: https://www.dpworld.com/en/ports-terminals/eu-intermodal/mannheim/tools-and-resources/schedules (Stand 19.12.2026)
+MAN: 0
+ANT: 2.5
+
+# Rotterdam Do/Fr -> Mannheim Di; Mo/Di -> Sa
+[DPW-RM] DP World Rotterdam–Mannheim (Binnenschiff) | DP World (EU Intermodal) | See | Abfahrt Fr Di | Quelle: https://www.dpworld.com/en/ports-terminals/eu-intermodal/mannheim/tools-and-resources/schedules (Stand 19.12.2026)
+ROT: 0
+MAN: 4
+
+# Mannheim Mo -> Rotterdam Do/Fr
+[DPW-MR1] DP World Mannheim–Rotterdam (Binnenschiff, Montag) | DP World (EU Intermodal) | See | Abfahrt Mo | Quelle: https://www.dpworld.com/en/ports-terminals/eu-intermodal/mannheim/tools-and-resources/schedules (Stand 19.12.2026)
+MAN: 0
+ROT: 3.5
+
+# Mannheim Sa -> Rotterdam Mo/Di
+[DPW-MR2] DP World Mannheim–Rotterdam (Binnenschiff, Samstag) | DP World (EU Intermodal) | See | Abfahrt Sa | Quelle: https://www.dpworld.com/en/ports-terminals/eu-intermodal/mannheim/tools-and-resources/schedules (Stand 19.12.2026)
+MAN: 0
+ROT: 2.5
+
+# Danser / Swissterminal / DP World: gekoppelte Schubverbände Basel/Birsfelden–Ottmarsheim–Straßburg <-> Rotterdam/Antwerpen, 2 Abfahrten pro Woche.
+# Transitzeit nicht veröffentlicht; Port of Rotterdam nennt allgemein "four days ... from Rotterdam to Basel".
+[DAN-BSL] Danser/Swissterminal Oberrhein-Shuttle (Binnenschiff, bergwärts) | Danser Group / Swissterminal / DP World | See | 2 pro Woche | Quelle: https://www.dpworld.com/en/news/eu-intermodal/new-collaboration-between-danser-group-swissterminal-and-dp-world-join-strengthens-rhine-shipping (Stand 19.12.2026); https://portofrotterdam.com/en/logistics/connections/intermodal-transportation/inland-shipping
+ROT: 0
+STB: 3   (geschätzt)
+BSL: 4   (geschätzt)
+
+[DAN-BSL-R] Danser/Swissterminal Oberrhein-Shuttle (Binnenschiff, talwärts) | Danser Group / Swissterminal / DP World | See | 2 pro Woche | Quelle: https://www.dpworld.com/en/news/eu-intermodal/new-collaboration-between-danser-group-swissterminal-and-dp-world-join-strengthens-rhine-shipping (Stand 19.12.2026)
+BSL: 0
+STB: 0.5   (geschätzt)
+ROT: 3   (geschätzt)
+
+# ---------------------------------------------------------------------- BINNENSCHIFF USA
+# Port of Virginia "Richmond Express": Containerbarge James River, 3 Barges, 6 Tage pro Woche (Fact Sheet 2026);
+# Transitzeit 12 Stunden, fährt nachts (Meldung zum Start 2017).
+[RVA-B] Richmond Express Norfolk–Richmond (Binnenschiff) | Port of Virginia | See | 6 pro Woche | Quelle: https://www.portofvirginia.com/wp-content/uploads/2026/07/POV_2026-RMT.pdf (Stand 2026); https://www.maritimeprofessional.com/amp/news/richmond-express-starts-operation-301569
+ORF: 0
+RIC: 0.5
+
+[RVA-B-R] Richmond Express Richmond–Norfolk (Binnenschiff) | Port of Virginia | See | 6 pro Woche | Quelle: https://www.portofvirginia.com/wp-content/uploads/2026/07/POV_2026-RMT.pdf (Stand 2026); https://www.maritimeprofessional.com/amp/news/richmond-express-starts-operation-301569
+RIC: 0
+ORF: 0.5
+
+# Port NOLA Container-on-Barge (Ingram Marine Group, mit Port of Greater Baton Rouge): Leercontainer Memphis -> Baton Rouge,
+# beladen Baton Rouge -> New Orleans. Kein veröffentlichter Fahrplan, Zeiten geschätzt (Mississippi talwärts).
+[NOLA-COB] Port NOLA Container-on-Barge (Binnenschiff, talwärts) | Ingram Marine Group / Port NOLA | See | Frequenz nicht veröffentlicht | Quelle: https://www.freightwaves.com/news/port-of-new-orleans-container-on-barge-service-has-record-year (Stand 19.12.2026)
+MEM: 0
+BTR: 4   (geschätzt)
+MSY: 5   (geschätzt)
+
+[NOLA-COB-R] Port NOLA Container-on-Barge (Binnenschiff, bergwärts) | Ingram Marine Group / Port NOLA | See | Frequenz nicht veröffentlicht | Quelle: https://www.freightwaves.com/news/port-of-new-orleans-container-on-barge-service-has-record-year (Stand 19.12.2026)
+MSY: 0
+BTR: 1.5   (geschätzt)
+MEM: 7   (geschätzt)
+
+# ---------------------------------------------------------------------- Hinweise
+# Fehlende Häfen (nicht in fracht.txt, daher weggelassen): Chancay (Peru), Altamira (Mexiko; ATM = Altamira/Brasilien),
+#   Caldera (Costa Rica; CDR = Caldera/Chile), Moín/Limón (Costa Rica), Puerto Santo Tomás de Castilla (Guatemala),
+#   Caucedo und Rio Haina (als SDQ zusammengefasst), Leixões (als OPO), Burns Harbor (Indiana), Valleyfield (Québec),
+#   Ramey's Bend (Ontario), Wallhamn (Schweden), Zeebrugge, Germersheim, Lázaro-Cárdenas-Nachbarhafen nicht nötig.
+# Nicht gefunden (kein veröffentlichter Fahrplan): Donau-Containerlinie (Constanța–Budapest–Wien–Linz), American Patriot Holdings
+#   (Projekt gestoppt), SEACOR AMH, Contargo-Fahrpläne (nur als Download hinter Portal), Hapag-Lloyd AT1/AT2 und CMA CGM (Seiten gesperrt).
