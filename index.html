@@ -654,10 +654,10 @@ function kUmschlagFuer(m, e) {
   if (m >= K_LO || e.fp) return neu === "Straße" ? null : kUmschlagWerte(neu, neu);   // Umsteigen/Umladen auf andere Linie
   return null;
 }
-function kWartezeit(t, deps) {   // Stunden bis zur naechsten Abfahrt
-  const jetzt = CFG.startH + t;
+function kWartezeit(t, deps, per) {   // Stunden bis zur naechsten Abfahrt; per = Takt der Linie (168 = woechentlich, 336 = alle 14 Tage ...)
+  const P = per || 168, jetzt = CFG.startAbs + t;      // startAbs = Stunden seit Montag, 5.1.2026, 0:00
   let best = Infinity;
-  for (const d of deps) { let w = (((d - jetzt) % 168) + 168) % 168; if (w > 167.999) w = 0; if (w < best) best = w; }
+  for (const d of deps) { let w = (((d - jetzt) % P) + P) % P; if (w > P - 0.001) w = 0; if (w < best) best = w; }
   return best;
 }
 // Kosten einer Kante, wenn die Ware/Person zur Zeit t (Stunden ab Abfahrt) mit Zustand m angekommen ist
@@ -671,7 +671,7 @@ function kKosten(e, m, t) {
   const charter = !!CFG.tramp && !e.fp && e.modus === "See" && !e.faehre && !e.binnen;
   const ohneLinie = !charter && !e.binnen && CFG.fahrplan && CFG.hybrid && !e.fp && (e.modus === "See" || e.modus === "Luft");
   const geschaetzt = ohneLinie && zz !== m;
-  const warten = e.fp ? kWartezeit(t + (u ? u.h : 0), e.fp.deps) : geschaetzt ? (e.modus === "See" ? 168 : 24) : charter && zz !== m ? 72 : e.binnen && zz !== m ? 24 : 0;
+  const warten = e.fp ? kWartezeit(t + (u ? u.h : 0), e.fp.deps, e.fp.per) : geschaetzt ? (e.modus === "See" ? 168 : 24) : charter && zz !== m ? 72 : e.binnen && zz !== m ? 24 : 0;
   const zuschlag = ohneLinie ? 1.3 : 1;
   const fahrt = e.fp ? e.fp.dauer : e.km / M.v * zuschlag;
   const T = CFG.tarif[art];
@@ -1052,7 +1052,7 @@ function parseFahrplaene(text) {
       const modus = modusT[0].toUpperCase() + modusT.slice(1).toLowerCase();
       const quelle = (teile.find(t => /^Quelle/i.test(t)) || "").replace(/^Quelle:\s*/i, "");
       const route = (teile.find(t => /^Route/i.test(t)) || "").replace(/^Route:\s*/i, "");
-      const plan = teile.find(t => !/^(Quelle|Route|Einheit)/i.test(t) && /(wöchentlich|täglich|pro Woche|Abfahrt|Abflug|\b(Mo|Di|Mi|Do|Fr|Sa|So)\b)/i.test(t)) || "";
+      const plan = teile.find((t, i) => i > 0 && !/^(Quelle|Route|Einheit)/i.test(t) && /(wöchentlich|täglich|pro Woche|Abfahrt|Abflug|monatlich|alle\s*\d+\s*(Tage|Wochen)|alle\s*(zwei|drei|vier)\s*Wochen|14-t(ä|ae)g|zweiw|\b(Mo|Di|Mi|Do|Fr|Sa|So)\b)/i.test(t)) || "";
       const proTag = plan.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*(?:[A-Za-zÄÖÜäöü]+\s+)?pro Tag/i);
       let tage = /täglich|daily/i.test(plan) || proTag ? [0, 1, 2, 3, 4, 5, 6]
         : TAGE.map((t, i) => new RegExp(`\\b(${t}|${TAGE_LANG[i]})\\b`).test(plan) ? i : -1).filter(i => i >= 0);
@@ -1069,11 +1069,22 @@ function parseFahrplaene(text) {
         annahmen.push(`Abfahrtszeiten nicht veröffentlicht – ${n} pro Tag gleichmäßig verteilt angenommen`);
       }
       if (!zeiten.length) { zeiten.push(12); annahmen.push("Uhrzeit nicht veröffentlicht – 12:00 angenommen"); }
+      // Takt: alle 14 Tage / alle 3 Wochen / monatlich (= alle 4 Wochen). Bezugswoche: "erste Abfahrt: TT.MM.JJJJ", sonst angenommen
+      const per = /alle\s*(14\s*Tage|2\s*Wochen|zwei\s*Wochen)|14-t(ä|ae)g|zweiw(ö|oe)chentlich|fortnightly|biweekly/i.test(plan) ? 336
+                : /alle\s*(3|drei)\s*Wochen|alle\s*21\s*Tage/i.test(plan) ? 504
+                : /monatlich|alle\s*(4|vier)\s*Wochen|alle\s*(28|30)\s*Tage|monthly/i.test(plan) ? 672 : 168;
+      let versatz = 0;
+      if (per > 168) {
+        const ea = kopf[2].match(/erste Abfahrt:\s*(\d{1,2})\.(\d{1,2})\.(\d{4})/i);
+        if (ea) versatz = Math.floor((Date.UTC(+ea[3], +ea[2] - 1, +ea[1]) - Date.UTC(2026, 0, 5)) / 36e5 / 168) * 168;
+        else annahmen.push(`fährt ${per === 336 ? "alle 14 Tage" : per === 504 ? "alle 3 Wochen" : "etwa monatlich (alle 4 Wochen)"} – welche Woche, ist nicht veröffentlicht (angenommen)`);
+        if (!tage.length) tage = [0];
+      }
       const einheitT = kopf[2].match(/Einheit:\s*(Stunden|Tage)/i);
       const einheit = einheitT ? (/Stunden/i.test(einheitT[1]) ? 1 : 24) : (modus === "Luft" ? 1 : 24);
       const namen = teile.filter(t => t !== modusT && t !== plan && !/^(Quelle|Route|Einheit)/i.test(t));
-      akt = { code: kopf[1], name: namen[0] || kopf[1], betreiber: namen[1] || "", modus, tage, zeiten, einheit,
-              roro: modus !== "Straße" && /Fähre|RoRo|Ro-Ro/i.test(kopf[2]), bus: modus === "Straße",
+      akt = { code: kopf[1], name: namen[0] || kopf[1], betreiber: namen[1] || "", modus, tage, zeiten, einheit, per, versatz,
+              roro: modus !== "Straße" && modus !== "Luft" && /Fähre|\bRoRo\b|Ro-Ro/i.test(teile.filter(t => !/^Quelle/i.test(t)).join(" | ")),   // nicht in der Quellen-Adresse suchen (z. B. "aeroroutes") bus: modus === "Straße",
               art: (kopf[2].match(/Art:\s*([^|]+)/) || [])[1]?.trim() || "",
               preis: (x => x ? parseFloat(x.replace(/\./g, "").replace(",", ".")) : null)((kopf[2].match(/Preis ab:\s*([\d.,]+)/) || [])[1]),
               route, quelle, annahme: annahmen.join("; "), stops: [] };
@@ -1121,7 +1132,8 @@ function fahrplanKanten() {
       const a = codeIndex.get(st[i].code), b = codeIndex.get(st[i + 1].code);
       const dauer = (st[i + 1].off - st[i].off) * einheit;
       if (a === b || !(dauer > 0)) continue;
-      const deps = l.tage.flatMap(t => l.zeiten.map(h => (((t * 24 + h + st[i].off * einheit) % 168) + 168) % 168));
+      const P = l.per || 168;
+      const deps = l.tage.flatMap(t => l.zeiten.map(h => (((t * 24 + h + (l.versatz || 0) + st[i].off * einheit) % P) + P) % P));
       let w = null;
       // Linien "ums Kap": Linienfuehrung ohne Suezkanal/Rotes Meer berechnen
       if (l.modus === "See") w = netzWeg(a, b, ["See"], /Kap/i.test(l.route) ? kapSperre() : null);
@@ -1130,7 +1142,7 @@ function fahrplanKanten() {
       if (!w) w = { km: Math.round(luftlinie(a, b) * MODI[l.modus].faktor), geo: [pt(a), pt(b)], geoKeys: [] };
       neu.push({ a, b, km: w.km, modus: l.modus, geo: w.geo,
                  fp: { li: linien.indexOf(l), roro: l.roro, linie: l.code, name: l.name, betreiber: l.betreiber, route: l.route, quelle: l.quelle, annahme: l.annahme,
-                       deps, dauer, geoKeys: w.geoKeys, geschaetzt: st[i].geschaetzt || st[i + 1].geschaetzt,
+                       deps, per: P, dauer, geoKeys: w.geoKeys, geschaetzt: st[i].geschaetzt || st[i + 1].geschaetzt,
                        preis: l.preis != null ? l.preis * (st[i + 1].off - st[i].off) / (st[st.length - 1].off - st[0].off) : null } });
     }
   }
@@ -1138,14 +1150,22 @@ function fahrplanKanten() {
 }
 
 const startDatum = () => { const d = new Date($("abfahrt").value); return isNaN(d) ? new Date() : d; };
-let startH = 0;   // Abfahrt als Stunde der Woche (Montag 0:00 = 0)
-function aktualisiereStart() { const d = startDatum(); startH = ((d.getDay() + 6) % 7) * 24 + d.getHours() + d.getMinutes() / 60; }
+let startH = 0, startAbs = 0;   // Abfahrt als Stunde der Woche (Montag 0:00 = 0) bzw. Stunden seit Montag, 5.1.2026, 0:00 (Bezug fuer 14-Tage-Takte)
+function aktualisiereStart() { const d = startDatum(); startH = ((d.getDay() + 6) % 7) * 24 + d.getHours() + d.getMinutes() / 60;
+  startAbs = (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes()) - Date.UTC(2026, 0, 5)) / 36e5; }   // ohne Sommerzeit-Sprung
 // Anzeigename einer Fahrplan-Linie: LKW-Faehre bzw. Rollende Landstrasse statt Containerschiff/Gueterzug
 const linienArt = (modus, fp) => PROFIL === "reisen" ? ((fp && linien[fp.li]?.art) || (fp && modus === "Straße" ? "Fernbus" : MODI[modus].name))
   : fp && fp.roro ? (modus === "Bahn" ? "Rollende Landstraße (LKW auf Zug)" : "LKW-Fähre")
   : fp && /Binnenschiff/i.test((linien[fp.li] && linien[fp.li].name) || fp.name || "") ? "Binnenschiff" : MODI[modus].name;
-const abfahrtenText = deps => deps.length <= 12 ? deps.map(wochenzeit).join(", ")
+const abfahrtenText = (deps, per = 168) => per > 168 ? `${per === 336 ? "alle 14 Tage" : per === 504 ? "alle 3 Wochen" : "etwa monatlich"}, nächste z. B. ${naechsteAbfahrten(deps, per)}`
+  : deps.length <= 12 ? deps.map(wochenzeit).join(", ")
   : `${deps.length} pro Woche (${Math.round(deps.length / 7)} pro Tag), z. B. ${deps.slice(0, 4).map(wochenzeit).join(", ")} …`;
+function naechsteAbfahrten(deps, per) {     // echte Kalenderdaten ab der gewaehlten Abfahrt
+  aktualisiereStart();
+  return [...deps].map(d => { let w = (((d - startAbs) % per) + per) % per; return w; }).sort((a, b) => a - b).slice(0, 1)
+    .flatMap(w => [0, 1, 2].map(k => new Date(startDatum().getTime() + (w + k * per) * 36e5)))
+    .map(x => x.toLocaleDateString("de-AT", { weekday: "short", day: "numeric", month: "numeric" })).join(", ");
+}
 const wochenzeit = h => `${TAGE[Math.floor(h / 24) % 7]} ${String(Math.floor(h % 24)).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`;
 const datum = t => new Date(startDatum().getTime() + t * 3600e3).toLocaleString("de-AT",
   { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
@@ -1327,7 +1347,7 @@ function sendeGraph() {
     fpOrte: { See: new Set(kanten.filter(e => e.fp && e.modus === "See" && !e.fp.roro).flatMap(e => [e.a, e.b])),
               Luft: new Set(kanten.filter(e => e.fp && e.modus === "Luft").flatMap(e => [e.a, e.b])) },
     kanten: kanten.map(e => ({ a: e.a, b: e.b, km: e.km, modus: e.modus, faehre: !!e.faehre, binnen: !!e.binnen, sperrKey: e.sperrKey,
-      fp: e.fp ? { li: e.fp.li, deps: e.fp.deps, dauer: e.fp.dauer, geoKeys: e.fp.geoKeys, roro: !!e.fp.roro, preis: e.fp.preis ?? null } : null })),
+      fp: e.fp ? { li: e.fp.li, deps: e.fp.deps, per: e.fp.per || 168, dauer: e.fp.dauer, geoKeys: e.fp.geoKeys, roro: !!e.fp.roro, preis: e.fp.preis ?? null } : null })),
   };
   if (worker) { worker.postMessage({ typ: "graph", graph: KG }); graphGesendet = true; }
 }
@@ -1344,7 +1364,7 @@ function baueCfg() {
   for (const [m, x] of Object.entries(MODI)) modi[m] = { v: x.v, eur: x.eur, co2: x.co2, uh: x.uh, ueur: x.ueur, uco2: x.uco2 };
   const cfg = {
     aktiv: { ...aktiv }, verboten: (w.verboten || []).slice(), fahrplan: fahrplanAn(), umschlag: $("optUmschlag").checked,
-    startH, maxH: $("optMaxDauer").checked && w.maxTage ? w.maxTage * 24 : Infinity, zeitwert: w.zeitwert, mult: w.mult || {},
+    startH, startAbs, maxH: $("optMaxDauer").checked && w.maxTage ? w.maxTage * 24 : Infinity, zeitwert: w.zeitwert, mult: w.mult || {},
     umschlagFaktor: w.umschlag ?? 1, modi, gesperrt: new Set(gesperrt), gesperrteOrte: new Set(gesperrteOrte),
     bahnGrenzKeys, roroPaare, nurFahrplanBahn: false, menge: menge(), hybrid: $("optHybrid").checked,
     tarif: Object.fromEntries(Object.keys(TARIF).map(m => [m, tarifFuer(m, menge())])),
@@ -2105,7 +2125,7 @@ function realistisch(pk) {
       if (P.hafenstau && (container(m) || (e.fp && e.modus === "See" && !e.fp.roro))) { t += P.hafenstau; plus("Wartezeit vor dem Containerhafen", P.hafenstau); }
     }
     if (e.fp) {
-      const w = neuLeg ? kWartezeit(t, e.fp.deps) : r.warten;   // gleiches Schiff/Zug faehrt weiter: ist mit verspaetet
+      const w = neuLeg ? kWartezeit(t, e.fp.deps, e.fp.per) : r.warten;   // gleiches Schiff/Zug faehrt weiter: ist mit verspaetet
       if (neuLeg && w > r.warten + 24 && r.start > 0) verpasst++;
       t += w;
       if (w > r.warten) plus("Anschluss verpasst → nächste Abfahrt", w - r.warten);
@@ -2435,7 +2455,7 @@ async function routeUeber(halte, krit, mitSchritten, nr) {
   let st = [], pk = [], pp = [halte[0]], ll = 0, ok = true, tAbs = 0;
   try {
     for (let k = 0; k + 1 < halte.length; k++) {
-      CFG = { ...basis, startH: (basis.startH + tAbs) % 168 };
+      CFG = { ...basis, startH: (basis.startH + tAbs) % 168, startAbs: basis.startAbs + tAbs };
       const a = await rechne({ typ: "suche", s: halte[k], z: halte[k + 1], krit, schritte: mitSchritten });
       if (nr !== undefined && nr !== rechenNr) return null;
       if (mitSchritten) { a.st[0].s = halte[k]; a.st[0].leg = k; a.st[0].legs = halte.length - 1; st = st.concat(a.st); }
@@ -2716,7 +2736,7 @@ function kantenPopup(k, latlng) {
     const html = `<div class="pop"><b>${linienArt(e0.modus, f)}: ${esc(f.linie)}</b>
       <div class="leise">${esc(f.name)}${f.betreiber ? " · " + esc(f.betreiber) : ""}${f.route ? " · Route: " + esc(f.route) : ""}</div>
       <div style="margin-top:4px">${esc(nameVon(e0.a))} → ${esc(nameVon(e0.b))}: <b>${zeitText(f.dauer)}</b>, ca. ${Math.round(e0.km).toLocaleString("de-AT")} km${f.geschaetzt ? " (Zeit teils geschätzt)" : ""}</div>
-      <div>Abfahrten: ${abfahrtenText(f.deps)}</div>
+      <div>Abfahrten: ${abfahrtenText(f.deps, f.per)}</div>
       ${f.annahme ? `<div class="leise">Hinweis: ${esc(f.annahme)}</div>` : ""}
       <div class="leise" style="margin-top:4px">Quelle: ${quellenLink(f.quelle || "–")}</div>
       <div class="row"><button id="pSperren">${gesperrt.has(k.k) ? "Freigeben" : "Diese Verbindung sperren"}</button></div></div>`;

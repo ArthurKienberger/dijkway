@@ -1507,7 +1507,7 @@ YUL: 14
 
 # Spliethoff Europa–Große Seen: "fortnightly year-round sailings", "typically 15-day transit time" (Spliethoff);
 # Antwerpen->Picton 12 Tage, ->Cleveland 15 Tage (Spliethoff-Meldung zur Peyton Lynn C, 2021).
-# ACHTUNG Frequenz: alle 14 Tage – der Planer kennt nur wöchentlich (rechnet hier zu oft).
+# Frequenz: alle 14 Tage (der Planer rechnet mit echtem 14-Tage-Takt; Woche nicht veröffentlicht = angenommen).
 [SPL-CLE] Spliethoff Cleveland-Europe Express (westwärts) | Spliethoff | See | alle 14 Tage | Route: Atlantik | Quelle: https://spliethoff.com/liner-service-europe-great-lakes (Stand 19.12.2026); https://www.marinelink.com/news/clevelandeurope-sailing377474
 ANT: 0
 PCN: 12
@@ -1518,7 +1518,7 @@ CVL: 15
 CVL: 0
 ANT: 15
 
-# Spliethoff Antwerpen–Duluth: monatlicher Liniendienst (Transitzeit nicht veröffentlicht). Planer kennt nur wöchentlich.
+# Spliethoff Antwerpen–Duluth: monatlicher Liniendienst (Transitzeit nicht veröffentlicht), im Planer alle 4 Wochen.
 [SPL-DLH] Spliethoff Antwerpen–Duluth (monatlich) | Spliethoff | See | monatlich | Route: Atlantik | Quelle: https://maritimemag.com/en/spliethoff-launching-monthly-liner-service-to-duluth/ (Stand 19.12.2026)
 ANT: 0
 DLH: 19   (geschätzt)
@@ -1608,7 +1608,7 @@ ANB: 18
 POM: 23
 TSV: 28
 
-# PNG Service (Stand Juli 2024), 14-täglich (Planer kennt nur wöchentlich)
+# PNG Service (Stand Juli 2024), 14-täglich (im Planer echter 14-Tage-Takt)
 [SW-PNG] Swire Papua New Guinea Service (nordwärts) | Swire Shipping | See | alle 14 Tage | Quelle: https://files.swireshipping.com/assets/Service_Framework/Service_Framework_PNG.pdf (Stand Juli 2024)
 SYD: 0
 MEL: 2
