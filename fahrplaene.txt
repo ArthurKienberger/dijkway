@@ -1160,16 +1160,16 @@ BUN: 40
 CLL: 45
 SNN: 50
 
-[NUE2-O] North Asia – US East Coast Service 2 (ostwärts) | Evergreen | See | wöchentlich | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NUE2_E.txt (Stand 18.12.2026)
+[NUE2-O] North Asia – US East Coast Service 2 (ostwärts) | Evergreen | See | wöchentlich | Route: Panama | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/NUE2_E.txt (Stand 28.12.2026)
 # Xingang = Tianjin (TSN)
 TSN: 0
-TAO: 3
-NGB: 5.5
-SHA: 10.5
-PUS: 11.75 (geschätzt, korrigiert wegen unplausibler Geschwindigkeit)
-NYC: 38
-ORF: 42
-SAV: 45
+TAO: 1
+NGB: 4
+SHA: 6
+PUS: 9
+NYC: 35
+ORF: 39
+SAV: 42
 
 [PNW1-O] North Pacific West Coast 1 (ostwärts) | Evergreen | See | wöchentlich, Abfahrt Do | Route: Pazifik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/PNW1_E.txt (Stand 18.12.2026)
 # Yantian = Shenzhen (SZX)
@@ -1933,57 +1933,57 @@ ITO: 7
 SAN: 0
 OGG: 7
 
-[MA-HNL] Long Beach–Honolulu (Hawaii) | Matson | See | Mi Sa | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.matson.com/matnav/services/hawaii.html
+[MA-HNL] Long Beach–Honolulu (Hawaii) | Matson | See | Mi Sa | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.matson.com/matnav/services/hawaii.html (Stand 28.12.2026)
 LGB: 0
-HNL: 4.5 (geschätzt)
+HNL: 4
 
-[MA-OAK] Oakland–Honolulu (Hawaii) | Matson | See | 2 pro Woche | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.matson.com/matnav/services/hawaii.html
+[MA-OAK] Oakland–Honolulu (Hawaii) | Matson | See | 2 pro Woche | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.matson.com/matnav/services/hawaii.html (Stand 28.12.2026)
 OAK: 0
-HNL: 4.5 (geschätzt)
+HNL: 4
 
-[TOTE-N] Tacoma–Anchorage | TOTE Maritime | See | Mi Fr | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.totemaritime.com/wp-content/uploads/Shipping-to-Alaska-with-TOTE.pdf
+[TOTE-N] Tacoma–Anchorage | TOTE Maritime | See | Mi Fr | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.totemaritime.com/wp-content/uploads/TMAK-Household-Goods-Brochure.pdf (Stand 28.12.2026)
 AFH: 0
-ANH: 3.5 (geschätzt)
+ANH: 2.75
 
-[TOTE-S] Anchorage–Tacoma | TOTE Maritime | See | So Di | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.totemaritime.com/wp-content/uploads/Shipping-to-Alaska-with-TOTE.pdf
+[TOTE-S] Anchorage–Tacoma | TOTE Maritime | See | So Di | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.totemaritime.com/wp-content/uploads/TMAK-Household-Goods-Brochure.pdf (Stand 28.12.2026)
 ANH: 0
-AFH: 3.5 (geschätzt)
+AFH: 2.75
 
-[DFDS-ZBU-ZBT] Paldiski–Kapellskär | DFDS | See | Mo Di Do Fr Sa So | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/paldiski-kapellskar
+[DFDS-ZBU-ZBT] Paldiski–Kapellskär | DFDS | See | Mo Di Do Fr Sa So | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/paldiski-kapellskar (Stand 28.12.2026)
 ZBU: 0
-ZBT: 10 (geschätzt)
+ZBT: 10.5
 
-[DFDS-ZBT-ZBU] Kapellskär–Paldiski | DFDS | See | Mo Di Mi Do Fr So | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/paldiski-kapellskar
+[DFDS-ZBT-ZBU] Kapellskär–Paldiski | DFDS | See | Mo Di Mi Do Fr So | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/paldiski-kapellskar (Stand 28.12.2026)
 ZBT: 0
-ZBU: 10 (geschätzt)
+ZBU: 10
 
-[DFDS-ZBQ-KLJ] Karlshamn–Klaipėda | DFDS | See | täglich | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn
+[DFDS-ZBQ-KLJ] Karlshamn–Klaipėda | DFDS | See | täglich | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn (Stand 28.12.2026)
 ZBQ: 0
-KLJ: 14 (geschätzt)
+KLJ: 14.5
 
-[DFDS-KLJ-ZBQ] Klaipėda–Karlshamn | DFDS | See | täglich | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn
+[DFDS-KLJ-ZBQ] Klaipėda–Karlshamn | DFDS | See | täglich | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn (Stand 28.12.2026)
 KLJ: 0
-ZBQ: 14 (geschätzt)
+ZBQ: 14
 
-[DFDS-ROT-ZBP] Rotterdam–Immingham | DFDS | See | Mo Di Mi Do Fr | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/rotterdam-immingham
+[DFDS-ROT-ZBP] Rotterdam–Immingham | DFDS | See | Mo Di Mi Do Fr | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/rotterdam-immingham (Stand 28.12.2026)
 ROT: 0
-ZBP: 12 (geschätzt)
+ZBP: 11.25
 
-[DFDS-ZBP-ROT] Immingham–Rotterdam | DFDS | See | Mo Di Mi Do Fr | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/rotterdam-immingham
+[DFDS-ZBP-ROT] Immingham–Rotterdam | DFDS | See | Mo Di Mi Do Fr | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/rotterdam-immingham (Stand 28.12.2026)
 ZBP: 0
-ROT: 12 (geschätzt)
+ROT: 12
 
-[DFDS-CUX-ZBP] Cuxhaven–Immingham | DFDS | See | Mo Mi Fr | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/cuxhaven-immingham
+[DFDS-CUX-ZBP] Cuxhaven–Immingham | DFDS | See | Mo Mi Fr | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/cuxhaven-immingham (Stand 28.12.2026)
 CUX: 0
-ZBP: 20 (geschätzt)
+ZBP: 20
 
-[DFDS-ZBP-CUX] Immingham–Cuxhaven | DFDS | See | Di Do Sa | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/cuxhaven-immingham
+[DFDS-ZBP-CUX] Immingham–Cuxhaven | DFDS | See | Di Do Sa | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/cuxhaven-immingham (Stand 28.12.2026)
 ZBP: 0
-CUX: 20 (geschätzt)
+CUX: 19
 
-[RCG-SZG-DUI] TransFER Salzburg–Duisburg | Rail Cargo Group | Bahn | 10 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Fahrzeit modelliert. | Einheit: Stunden | Quelle: https://www.railcargo.com/de/news/2026/transfer-updates-wagenladung
+[RCG-SZG-DUI] TransFER Salzburg–Duisburg | Rail Cargo Group | Bahn | 10 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Laufzeit rund 20 h laut Betreiber. | Einheit: Stunden | Quelle: https://www.railcargo.com/de/dms/promotions/rcg-promotion-transfer-salzburg-duisburg-wels-de.pdf (Stand 28.12.2026)
 SZG: 0
-DUI: 24 (geschätzt)
+DUI: 20
 
 [RCG-DUI-WEL] TransFER Duisburg–Wels | Rail Cargo Group | Bahn | 10 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Fahrzeit modelliert. | Einheit: Stunden | Quelle: https://www.railcargo.com/de/news/2026/transfer-updates-wagenladung
 DUI: 0

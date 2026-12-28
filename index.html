@@ -289,6 +289,39 @@
   body.dunkel #vorschlag div.an, body.dunkel #vorschlag div:hover { background: #253650; }
   #vorschlag small { color: var(--leise); margin-left: auto; white-space: nowrap; }
   #druckKopf { display: none; }
+  /* --- Reiseplan (Zeitachse) --- */
+  .planKopf { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 6px; } .planKopf b { font-size: 13px; } .planKopf small { color: var(--leise); font-size: 11.5px; }
+  .plan { list-style: none; margin: 0 0 6px; padding: 0; }
+  .plan li { display: grid; grid-template-columns: 64px 20px minmax(0, 1fr); column-gap: 6px; border-radius: 8px; }
+  .plan li.klickbar { cursor: pointer; }
+  .plan .pZeit { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; line-height: 1.25; padding-top: 1px; }
+  .plan .pZeit small { display: block; color: var(--leise); font-size: 10.5px; font-weight: 400; white-space: nowrap; }
+  .plan .pSpur { position: relative; display: flex; justify-content: center; }
+  .plan .pSpur::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; margin-left: -2px; width: 4px; border-radius: 2px; background: var(--c, transparent); }
+  .plan .pFahrt.luft .pSpur::before { background: repeating-linear-gradient(to bottom, var(--c) 0 7px, transparent 7px 11px); }
+  .plan .pPause .pSpur::before { width: 0; margin-left: -1.5px; border-left: 3px dotted #a3acba; background: none; border-radius: 0; }
+  .plan .pOrt { padding: 1px 0; }
+  .plan .pOrt .pSpur i { width: 13px; height: 13px; border-radius: 50%; border: 3px solid #475467; background: var(--panel); margin-top: 3px; position: relative; z-index: 1; }
+  .plan .pOrt.start .pSpur i { border-color: var(--start); } .plan .pOrt.ziel .pSpur i { border-color: var(--ziel); }
+  .plan .pOrt .pText b { font-size: 14px; } .plan .pOrt .pText small { margin-left: 7px; color: var(--leise); font-size: 11.5px; }
+  .plan .pOrt.klickbar:hover .pText b { text-decoration: underline; }
+  .plan .pFahrt .pText { display: block; padding: 8px 10px; margin: 5px 0; border: 1px solid var(--linie); border-radius: 10px; background: var(--panel); transition: border-color .15s, background .15s; min-width: 0; }
+  .plan .pFahrt.klickbar:hover .pText, .plan .pFahrt:focus-visible .pText { border-color: var(--c); background: color-mix(in srgb, var(--c) 7%, var(--panel)); }
+  .plan .pKopf { display: flex; align-items: center; gap: 7px; font-size: 13.5px; } .plan .pKopf .pIcon { color: var(--c); flex: none; }
+  .plan .pKopf em { margin-left: auto; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .plan .pLinie { display: block; font-size: 12.5px; margin-top: 3px; } .plan .pLinie small { color: var(--leise); margin-left: 4px; }
+  .plan .pWerte { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--leise); margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .plan .pFahrt .pText > small { display: block; font-size: 11.5px; color: var(--leise); margin-top: 3px; } .plan small.warn { color: #b26a00 !important; }
+  .plan .pPause .pText { display: flex; gap: 7px; align-items: flex-start; font-size: 12.5px; padding: 6px 0; color: #475467; } .plan .pPause .pIcon { flex: none; width: 16px; height: 16px; margin-top: 1px; color: #7a8699; }
+  .plan .pPause small { color: var(--leise); } .plan .pPause.klickbar:hover b { text-decoration: underline; }
+  .plan details.quelle { margin-top: 4px; font-size: 11.5px; } .plan details.quelle summary { color: var(--akzent); cursor: pointer; }
+  body.dunkel .plan .pOrt .pSpur i { border-color: #c4ccd8; } body.dunkel .plan .pPause .pText { color: #c4ccd8; }
+  #aufKlapp h2 { display: none; } #aufKlapp { margin-top: 12px; }
+  .routeBadge span { position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2px solid var(--c); color: var(--c);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(16,24,40,.35); }
+  .routeBadge .pIcon { width: 15px; height: 15px; }
+  body.dunkel .routeBadge span { background: #1b2028; }
+  @media print { .plan li { break-inside: avoid; } #aufKlapp > summary { list-style: none; } }
   /* --- Runde 12: Statusleiste fest, Schalter, Veraltet-Hinweis, Container --- */
   #status { left: 290px; right: 64px; transform: none; width: auto; min-width: 0 !important; max-width: 640px !important; }
   .summen { grid-template-columns: repeat(2, 1fr); }
@@ -780,7 +813,9 @@ function kSuche(s, z, krit, st, via = []) {
       if (vorher?.fertig) continue;
       const k = kKosten(e, m, t);
       if (!Number.isFinite(k.dt) || t + k.dt > CFG.maxH) continue;
-      const w = kBewertung(k, krit), neu = d + w;
+      // Winziger Zusatz je Strecke, Umstieg und Taxi-Stück: bei Gleichstand (z. B. gleiche Abfahrt des Anschlusses) gewinnt der direkte Weg.
+      // Ohne ihn entscheidet Rundungsrauschen, und es entstehen Schleifen wie „mit dem Taxi hinaus und wieder zurück“.
+      const w = kBewertung(k, krit) + 1e-7 * (1 + k.km / 1000 + (k.u ? 2 : 0) + (k.taxi ? 2 : 0)), neu = d + w;
       const alt = vorher?.d ?? Infinity;
       const besser = neu < alt || (vorher && neu === alt && t + k.dt < vorher.t);
       if (st) st.push({ t: besser ? "besser" : "nicht", akt, e: id, zs: zz, alt, neu, w, warten: k.warten, u: k.u ? 1 : 0 });
@@ -832,7 +867,7 @@ function kSuche(s, z, krit, st, via = []) {
   const hinweis = neu("div", "", ""); hinweis.id = "planHinweis";
   const sofort = zeileVon("optSofort");
   const erweitert = neu("details", "klapp", `<summary>Erweitert <small>Fahrpläne, Abfahrt, Umschlag …</small></summary>`);
-  for (const id of ["optFahrplan", "optHybrid", "abfahrt", "fahrplanInfo", "optUmschlag", "optMaxDauer"]) erweitert.appendChild(id === "fahrplanInfo" ? g(id) : zeileVon(id));
+  for (const id of ["optFahrplan", "optHybrid", "fahrplanInfo", "optUmschlag", "optMaxDauer"]) erweitert.appendChild(id === "fahrplanInfo" ? g(id) : zeileVon(id));
   erweitert.appendChild(g("paramTab").closest("details"));
   const sperren = neu("details", "klapp", `<summary>Störungen &amp; Sperrungen <small>Suezkanal, Panama …</small></summary>`);
   [...stoer.children].filter(x => x.tagName !== "H2").forEach(x => sperren.appendChild(x));
@@ -847,6 +882,7 @@ function kSuche(s, z, krit, st, via = []) {
   zw.after(zeileVon("menge"));
   zeileVon("menge").after(zeileVon("ware"), g("wareInfo"));
   g("wareInfo").after(g("containerBox"), kritSeg, modiBlock, los, hinweis, sofort, erweitert, sperren);
+  zeileVon("menge").after(zeileVon("abfahrt"));      // Abfahrtszeit gehoert zur Planung, nicht unter "Erweitert"
   if (alteLosZeile && !alteLosZeile.children.length) alteLosZeile.remove();
   seite.planen.appendChild(auftrag);
 
@@ -1016,6 +1052,19 @@ const KURZ = { "Straße": "LKW", "Bahn": "Zug", "See": "Schiff", "Luft": "Flug" 
 function auswahlModi() {
   return PROFIL === "reisen" ? ["Straße", "Bahn", "Bus", "See", "Luft", "Taxi"] : ["Straße", "Bahn", "See", "Binnen", "Luft"];
 }
+const planSvg = d => `<svg class="pIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PLAN_ICON = {
+  "Luft": planSvg('<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>'),
+  "Bahn": planSvg('<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4M9 14h.01M15 14h.01"/>'),
+  "Straße": planSvg('<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.5" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/>'),
+  "Auto": planSvg('<path d="M5 16v-5l2-5h10l2 5v5M3 16h18M7 16v2.5M17 16v2.5M5 11h14"/>'),
+  "Taxi": planSvg('<path d="M5 17v-5l2-4h10l2 4v5M3 17h18M7 17v2M17 17v2M5 12h14M10 8V5h4v3"/>'),
+  "Bus": planSvg('<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 17v2.5M16 17v2.5M8 14h.01M16 14h.01"/>'),
+  "See": planSvg('<path d="M3 17l1.5 3h15L21 17M5 17v-6l7-3 7 3v6M12 8V4M9.5 4h5"/>'),
+  "Binnen": planSvg('<path d="M2 15h20l-2 4H4zM6 15v-4h8v4M14 12h4v3M3 22c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0"/>'),
+  wechsel: planSvg('<path d="M4 8h14l-3-3M20 16H6l3 3"/>'),
+  warten: planSvg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+};
 function fahrzeug(m) {
   if (m === "Binnen") return { name: binnenName(), farbe: "#0f766e" };
   if (m === "Bus") return { ...BUS, farbe: "#b45309" };
@@ -2101,6 +2150,9 @@ function zeichneRoute(letzter) {
       .on("click", () => zoomZuPunkte(st.pts.map(p => L.latLng(p))))
       .bindTooltip(`${fahrtName(st)} – Klick zoomt auf diesen Abschnitt`, { sticky: true, direction: "top", className: "routeTip" })
       .addTo(routeGruppe);
+    const art = fahrzeugArt(st), mitte = st.pts[Math.floor(st.pts.length / 2)];
+    if (mitte && st.pts.length >= 2) L.marker(st.pts.length === 2 ? [(st.pts[0][0] + st.pts[1][0]) / 2, (st.pts[0][1] + st.pts[1][1]) / 2] : mitte, { interactive: false, keyboard: false, pane: "markerPane",
+      icon: L.divIcon({ className: "routeBadge", html: `<span style="--c:${fahrzeug(art).farbe}">${PLAN_ICON[PROFIL === "reisen" && art === "Straße" ? "Auto" : art] || ""}</span>`, iconSize: [0, 0] }) }).addTo(routeGruppe);
   }
 }
 
@@ -2622,7 +2674,7 @@ function zeigeErgebnis(fertig = true) {
         `<p class="hint">Erfahrungswerte: ${esc(PUFFER[PROFIL].text)}. Eis nur im Winter in Häfen mit regelmäßigem Eisbrecher-Einsatz.</p></details>` : "") +
       (w.maxTage && s.h > w.maxTage * 24 ? `<div class="warnung">${esc(w.name)} darf höchstens ${w.maxTage} Tage unterwegs sein – diese Route dauert ${zeitText(s.h)}.</div>` : "");
     const rs = PROFIL === "reisen", n = Math.max(s.menge, 1e-9), luft = luftlinie(startI, zielI);
-    const proText = x => `${x} pro ${rs ? "Person" : "Tonne"}<i class="tip" tabindex="0" data-tip="Gesamtwert geteilt durch ${fmt(n)} ${rs ? "Personen" : "Tonnen"}. Gemeinsame Kosten und Emissionen werden anteilig verteilt.">i</i>`;
+    const proText = x => Math.abs(n - 1) < 1e-9 ? "" : `${x} pro ${rs ? "Person" : "Tonne"}<i class="tip" tabindex="0" data-tip="Gesamtwert geteilt durch ${fmt(n)} ${rs ? "Personen" : "Tonnen"}. Gemeinsame Kosten und Emissionen werden anteilig verteilt.">i</i>`;
     const co2Tip = `CO₂ = Treibhausgas aus dem Transport. Diese Route: ${kg(s.co2)}${rs ? `, ${kg(s.co2 / n)} pro Person` : `, ${kg(s.co2 / n)} pro Tonne`}. ` +
       `Zum Vergleich: so viel wie ca. ${Math.round(s.co2 / 0.15).toLocaleString("de-AT")} km Autofahrt (Benziner, ca. 150 g/km) – oder ${(s.co2 / 7000 * 100).toLocaleString("de-AT", { maximumFractionDigits: 1 })} % dessen, was eine Person in Österreich pro Jahr ausstößt (ca. 7 t). Ein Baum bindet ca. 10 kg CO₂ pro Jahr.`;
     const kostenTip = rs ? `Summe aller Tickets (Preis ab …) bzw. Autokosten (ca. 0,25 €/km je Auto, bis 5 Personen pro Auto) für ${mengeText(s.menge)}. Pro Person: ${euro(s.eur / n)}.`
@@ -2633,39 +2685,61 @@ function zeigeErgebnis(fertig = true) {
       `<div>CO₂ (${mengeText(s.menge)})<i class="tip" tabindex="0" data-tip="${esc(co2Tip)}">i</i><b>${kg(s.co2)}</b><small>${proText(kg(s.co2 / n))}</small></div>`;
     zeigeKilometer(pfadKanten);
     zeigeReise();
-    // Etappen-Tabelle: jede Spalte hat genau eine Bedeutung (km, Dauer, Kosten, Zeitraum)
-    const zeit2 = (a, b) => `<div class="zr">${datum(a)} → ${datum(b)}</div>`;
+    // Reiseplan als Zeitachse (wie in einer Bahn-App): Ort – Umsteigen/Warten – Fahrt – Ort
     const etDaten = etappen(pfadKanten); window.etDaten = etDaten;
-    $("etappen").innerHTML = `<div style="overflow-x:auto"><p class="hint" style="margin:6px 0 4px">Klick auf eine Zeile zoomt auf den Abschnitt bzw. die Stadt.</p><table class="etappenTab"><thead><tr><th>Abschnitt</th><th>Verkehrsmittel</th><th class="r">km</th><th class="r">Dauer</th><th class="r">${PROFIL === "reisen" ? "Preis" : "Kosten"}</th></tr></thead><tbody>` +
-      etDaten.map((x, n) => {
-        const vorher = n ? fahrtName(etDaten[n - 1]) : "";
-        const uName = x.u?.wechsel ? "Flughafenwechsel" : PROFIL === "reisen" ? "Umsteigen" : vorher === fahrtName(x) ? "Umladen" : "Umschlag";
-        const u = x.u ? `<tr class="umschlag klickbar" data-ort="${x.von}" title="Klick: auf ${esc(nameVon(x.von))} zoomen"><td>⇄ ${uName} in ${esc(nameVon(x.von))}${erkl(PROFIL === "reisen" ? "umsteigen" : "umschlag")}${zeit2(x.start, x.start + x.u.h)}</td><td>${x.u.wechsel ? esc(x.u.wechsel) + '<br><small style="white-space:normal">Mind. 6 h angenommen. Transfer separat buchen, Kosten und CO₂ nicht enthalten.</small>' : vorher + " → " + fahrtName(x)}</td>` +
-                        `<td class="r">–</td><td class="r">${zeitText(x.u.h)}</td><td class="r">${euro(x.u.eur)}</td></tr>` : "";
-        const w = x.warten > 0.01 ? `<tr class="warten klickbar" data-ort="${x.von}" title="Klick: auf ${esc(nameVon(x.von))} zoomen"><td>Warten in ${esc(nameVon(x.von))}${erkl("warten")}${zeit2(x.ab - x.warten, x.ab)}</td><td>auf ${x.linie ? esc(x.linie) : CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft") ? "geschätzte Abfahrt" : "Abfahrt"}</td>` +
-                        `<td class="r">–</td><td class="r">${zeitText(x.warten)}</td><td class="r">–</td></tr>` : "";
-        const charter = !x.fp && !x.binnen && CFG && CFG.tramp && x.modus === "See";
-        const geschaetzt = !charter && !x.binnen && !x.fp && ["See","Luft","Bahn"].includes(x.modus);
-        const mit = (x.taxi ? `<span class="etappe-modus" style="background:${TAXI.farbe}">${TAXI.name}</span><br><small>Regionaler Anschluss${erkl("taxi")}</small>`
-                             : x.binnen ? `<span class="etappe-modus" style="background:#0f766e">${binnenName()}</span><br><small>${x.fp ? "Fluss/Kanal mit Fahrplan" : "Fluss/Kanal ohne festen Fahrplan"}</small>${erkl("binnen")}`
-                             : `<span class="etappe-modus" style="background:${fahrzeug(fahrzeugArt(x)).farbe}">${linienArt(x.modus, x.fp)}</span>`) +
-                    (x.nacht ? `<br><small>inkl. Übernachtungen ${euro(x.nacht)}${erkl("hotel")}</small>` : "") +
-                    (geschaetzt ? `<br><small style="color:#b26a00">modellierte Verbindung ohne Fahrplan</small>` : "") +
-                    (charter ? `<br><small>Charter (eigenes Schiff, ca. 3 Tage bis es bereitliegt)${erkl("tramp")}</small>` : "") +
-                    (x.fp ? `<br><small>${esc(x.linie)}${linien[x.fp.li].abflug ? " (" + linien[x.fp.li].abflug + " → " + linien[x.fp.li].ankunft + ")" : ""} · ${esc(x.fp.name)}${x.fp.geschaetzt ? " (Zeit teils geschätzt)" : ""}</small>${x.fp.annahme || x.fp.quelle ? `<details class="quelle"><summary>Fahrplandetails</summary>${esc(x.fp.annahme)} ${quellenLink(x.fp.quelle)}</details>` : ""}` : "");
-        return u + w + `<tr class="fahrt klickbar" data-et="${n}" title="Klick: auf diesen Abschnitt zoomen"><td><b>${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))}</b>${zeit2(x.ab, x.an)}</td><td style="white-space:normal">${mit}</td>` +
-          `<td class="r">${kmZahl(x.km)}</td><td class="r">${zeitText(x.an - x.ab)}</td><td class="r">${euro(x.eur)}</td></tr>`;
-      }).join("") + `</tbody></table></div>`;
-    $("etappen").querySelectorAll("tr.klickbar").forEach(tr => {
+    const uhr = t => { const d = datum(t), i = d.lastIndexOf(", "); return i < 0 ? [d, ""] : [d.slice(i + 2), d.slice(0, i)]; };
+    let letzterTag = "";
+    const zeitSpalte = t => { const [z, tag] = uhr(t), neu = tag !== letzterTag; letzterTag = tag; return `<b>${z}</b>${neu && tag ? `<small>${tag}</small>` : ""}`; };
+    const linienText = x => x.fp ? [...new Set([x.fp.betreiber, x.fp.name].filter(Boolean))].join(" · ") : "";
+    const ortZeile = (i, t, art) => `<li class="pOrt klickbar${art ? " " + art : ""}" data-ort="${i}" title="Klick: auf ${esc(nameVon(i))} zoomen"><span class="pZeit">${zeitSpalte(t)}</span>` +
+      `<span class="pSpur"><i></i></span><span class="pText"><b>${esc(ortText(i))}</b>${art === "start" ? "<small>Start</small>" : art === "ziel" ? "<small>Ziel</small>" : ""}</span></li>`;
+    const preisName = PROFIL === "reisen" ? "Preis" : "Kosten";
+    let plan = "";
+    etDaten.forEach((x, n) => {
+      const vorher = n ? fahrtName(etDaten[n - 1]) : "";
+      const art = fahrzeugArt(x), farbe = fahrzeug(art).farbe, pause = !!x.u || x.warten > 0.01;
+      plan += ortZeile(x.von, x.start, n ? "" : "start");
+      if (x.u) {
+        const uName = x.u.wechsel ? "Flughafenwechsel" : PROFIL === "reisen" ? "Umsteigen" : vorher === fahrtName(x) ? "Umladen" : "Umschlag";
+        plan += `<li class="pPause klickbar" data-ort="${x.von}" title="Klick: auf ${esc(nameVon(x.von))} zoomen"><span class="pZeit"><small>${zeitText(x.u.h)}</small></span><span class="pSpur"></span>` +
+          `<span class="pText">${PLAN_ICON.wechsel}<span><b>${uName}</b>${erkl(PROFIL === "reisen" ? "umsteigen" : "umschlag")} ` +
+          (x.u.wechsel ? `${esc(x.u.wechsel)}<br><small>Mind. 6 h angenommen. Transfer separat buchen, Kosten und CO₂ nicht enthalten.</small>` : `<small>${vorher} → ${fahrtName(x)}${x.u.eur ? " · " + euro(x.u.eur) : ""}</small>`) + `</span></span></li>`;
+      }
+      if (x.warten > 0.01) {
+        const worauf = linienText(x) || (CFG && CFG.fahrplan && (x.modus === "See" || x.modus === "Luft") ? "die geschätzte Abfahrt" : "die Abfahrt");
+        plan += `<li class="pPause klickbar" data-ort="${x.von}" title="Klick: auf ${esc(nameVon(x.von))} zoomen"><span class="pZeit"><small>${zeitText(x.warten)}</small></span><span class="pSpur"></span>` +
+          `<span class="pText">${PLAN_ICON.warten}<span><b>Warten</b>${erkl("warten")} <small>auf ${esc(worauf)}</small></span></span></li>`;
+      }
+      const charter = !x.fp && !x.binnen && CFG && CFG.tramp && x.modus === "See";
+      const geschaetzt = !charter && !x.binnen && !x.fp && ["See", "Luft", "Bahn"].includes(x.modus);
+      const fl = x.fp && linien[x.fp.li];
+      const hinweise = (x.taxi ? `<small>Regionaler Anschluss${erkl("taxi")}</small>` : "") +
+        (x.binnen ? `<small>${x.fp ? "Fluss/Kanal mit Fahrplan" : "Fluss/Kanal ohne festen Fahrplan"}${erkl("binnen")}</small>` : "") +
+        (x.nacht ? `<small>inkl. Übernachtungen ${euro(x.nacht)}${erkl("hotel")}</small>` : "") +
+        (geschaetzt ? `<small class="warn">modellierte Verbindung ohne Fahrplan</small>` : "") +
+        (charter ? `<small>Charter (eigenes Schiff, ca. 3 Tage bis es bereitliegt)${erkl("tramp")}</small>` : "") +
+        (x.fp && x.fp.geschaetzt ? `<small class="warn">Zeit teils geschätzt</small>` : "");
+      plan += `<li class="pFahrt klickbar${x.modus === "Luft" ? " luft" : ""}" data-et="${n}" style="--c:${farbe}" title="Klick: auf diesen Abschnitt zoomen">` +
+        `<span class="pZeit">${pause ? zeitSpalte(x.ab) : ""}</span><span class="pSpur"></span><span class="pText">` +
+        `<span class="pKopf">${PLAN_ICON[PROFIL === "reisen" && art === "Straße" ? "Auto" : art] || ""}<b>${esc(x.taxi ? TAXI.name : x.binnen ? binnenName() : linienArt(x.modus, x.fp))}</b><em>${zeitText(x.an - x.ab)}</em></span>` +
+        (x.fp ? `<span class="pLinie">${esc(linienText(x))}${fl && fl.abflug ? ` <small>${fl.abflug} → ${fl.ankunft}</small>` : ""}</span>` : "") +
+        `<span class="pWerte"><span>${kmZahl(x.km)} km</span><span>${preisName} ${euro(x.eur)}</span>${x.fp ? `<span>Linie ${esc(x.linie)}</span>` : ""}</span>` + hinweise +
+        (x.fp && (x.fp.annahme || x.fp.quelle) ? `<details class="quelle"><summary>Fahrplandetails</summary>${esc(x.fp.annahme)} ${quellenLink(x.fp.quelle)}</details>` : "") +
+        `</span></li>`;
+      if (n === etDaten.length - 1) plan += ortZeile(x.bis, x.an, "ziel");
+    });
+    $("etappen").innerHTML = `<div class="planKopf"><b>Reiseplan</b><small>Klick auf einen Abschnitt zoomt die Karte dorthin.</small></div><ol class="plan">${plan}</ol>`;
+    $("etappen").querySelectorAll("li.klickbar").forEach(tr => {
       const x = tr.dataset.et !== undefined ? etDaten[+tr.dataset.et] : null, ort = tr.dataset.ort !== undefined ? +tr.dataset.ort : null;
       const pts = x ? etappenPunkte(x) : null;
       tr.onmouseenter = () => hebeHervor(x ? { ...x, typ: "f", pts } : { typ: "u", ort });
       tr.onmouseleave = () => { if (!fahrt) hebeHervor(null); };
       tr.tabIndex = 0;
       tr.onclick = e => { if (!e.target.closest(".tip, details, a")) x ? zoomZuPunkte(pts) : zoomZuOrt(ort); };
-      tr.onkeydown = e => { if (e.target === tr && ["Enter"," "].includes(e.key)) { e.stopPropagation(); e.preventDefault(); tr.click(); } };
+      tr.onkeydown = e => { if (e.target === tr && ["Enter", " "].includes(e.key)) { e.stopPropagation(); e.preventDefault(); tr.click(); } };
     });
-    $("aufschluesselung").innerHTML = aufschluesselung(pfadKanten);
+    const aufOffen = $("aufschluesselung").querySelector("details")?.open;
+    $("aufschluesselung").innerHTML = `<details class="klapp" id="aufKlapp"${aufOffen ? " open" : ""}><summary>Aufschlüsselung <small>Kosten, Zeit und CO₂ je Verkehrsmittel</small></summary>${aufschluesselung(pfadKanten)}</details>`;
   } else {
     kon.textContent = `Kein Weg von ${ortText(startI)} nach ${ortText(zielI)}`;
     kon.classList.add("keinweg");
@@ -3229,7 +3303,7 @@ let druckVorher;
 function druckStart() {
   if (druckVorher) return;
   map.stop();
-  const details = [...document.querySelectorAll("details.gruende:not([open])")];
+  const details = [...document.querySelectorAll("details.gruende:not([open]), #aufKlapp:not([open])")];
   druckVorher = { z: map.getZoom(), center: map.getCenter(), details };
   details.forEach(d => d.open = true);
   document.body.classList.add("druckt");

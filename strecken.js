@@ -12,9 +12,11 @@ class Strecken {
       if (!zeile || zeile.startsWith("#")) continue;
       const [typ, a, b, d, linie] = zeile.split(" ");
       if (!linie || !(+d > 0)) continue;
-      const m = typ === "S" || typ === "B" ? typ : "W";
-      this.wege.set(m+a+"-"+b, { typ, km: +d, linie });
-      if (m !== "S") this.wege.set(m+b+"-"+a, { typ, km: +d, linie, umgekehrt: true });
+      // "s" = Straße, in einer Richtung berechnet und für beide Richtungen verwendet (halbe Dateigröße).
+      const beide = typ === "s", art = beide ? "S" : typ;
+      const m = art === "S" || art === "B" ? art : "W";
+      if (!beide || !this.wege.has(m+a+"-"+b)) this.wege.set(m+a+"-"+b, { typ: art, km: +d, linie });
+      if ((m !== "S" || beide) && !(beide && this.wege.has(m+b+"-"+a))) this.wege.set(m+b+"-"+a, { typ: art, km: +d, linie, umgekehrt: true });
     }
   }
   // Polyline mit 4 Nachkommastellen, vorzeichenbehaftete Differenzen in 5-Bit-Gruppen.

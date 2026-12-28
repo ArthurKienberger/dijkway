@@ -5717,45 +5717,97 @@ FRA: 1.0833 (geschätzt)
 FRA: 0
 SZG: 1.0833 (geschätzt)
 
-[SZG-02] Salzburg–Düsseldorf | Eurowings | Flug | täglich, Abflug 07:00 16:25 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-02a] Salzburg–Düsseldorf | Eurowings | Flug | Mo Sa, Abflug 06:45 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_DUS (28.12.2026)
 SZG: 0
-DUS: 1.1667 (geschätzt)
+DUS: 1.17
 
-[SZG-02R] Düsseldorf–Salzburg | Eurowings | Flug | täglich, Abflug 09:00 18:20 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-02b] Salzburg–Düsseldorf | Eurowings | Flug | Mo Di Mi Do, Abflug 17:00 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_DUS (28.12.2026)
+SZG: 0
+DUS: 1.17
+
+[SZG-02Ra] Düsseldorf–Salzburg | Eurowings | Flug | Mo Sa, Abflug 08:40 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_DUS_SZG (28.12.2026)
 DUS: 0
-SZG: 1.1667 (geschätzt)
+SZG: 1.25
 
-[SZG-03] Salzburg–Berlin | Eurowings | Flug | Mo Mi Fr So, Abflug 08:00 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-02Rb] Düsseldorf–Salzburg | Eurowings | Flug | Mo Di Do, Abflug 18:50 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_DUS_SZG (28.12.2026)
+DUS: 0
+SZG: 1.25
+
+[SZG-02Rc] Düsseldorf–Salzburg | Eurowings | Flug | Mi, Abflug 19:00 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_DUS_SZG (28.12.2026)
+DUS: 0
+SZG: 1.25
+
+[SZG-03a] Salzburg–Berlin | Eurowings | Flug | So, Abflug 13:15 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_BER (28.12.2026)
 SZG: 0
-BER: 1.1667 (geschätzt)
+BER: 1.17
 
-[SZG-03R] Berlin–Salzburg | Eurowings | Flug | Mo Mi Fr So, Abflug 10:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-03b] Salzburg–Berlin | Eurowings | Flug | Fr, Abflug 17:35 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_BER (28.12.2026)
+SZG: 0
+BER: 1.17
+
+[SZG-03Ra] Berlin–Salzburg | Eurowings | Flug | So, Abflug 18:50 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_BER_SZG (28.12.2026)
 BER: 0
-SZG: 1.1667 (geschätzt)
+SZG: 1.08
 
-[SZG-04] Salzburg–Hamburg | Eurowings | Flug | täglich, Abflug 07:30 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-03Rb] Berlin–Salzburg | Eurowings | Flug | Fr, Abflug 19:25 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_BER_SZG (28.12.2026)
+BER: 0
+SZG: 1.08
+
+[SZG-04a] Salzburg–Hamburg | Eurowings | Flug | Mo Di, Abflug 07:00 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_HAM (28.12.2026)
 SZG: 0
-HAM: 1.3333 (geschätzt)
+HAM: 1.33
 
-[SZG-04R] Hamburg–Salzburg | Eurowings | Flug | täglich, Abflug 09:30 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-04b] Salzburg–Hamburg | Eurowings | Flug | Mi Do, Abflug 17:30 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_HAM (28.12.2026)
+SZG: 0
+HAM: 1.33
+
+[SZG-04c] Salzburg–Hamburg | Eurowings | Flug | Fr, Abflug 13:15 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_HAM (28.12.2026)
+SZG: 0
+HAM: 1.33
+
+[SZG-04d] Salzburg–Hamburg | Eurowings | Flug | So, Abflug 18:00 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_HAM (28.12.2026)
+SZG: 0
+HAM: 1.33
+
+[SZG-04Ra] Hamburg–Salzburg | Eurowings | Flug | Mo Di, Abflug 09:00 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_HAM_SZG (28.12.2026)
 HAM: 0
-SZG: 1.3333 (geschätzt)
+SZG: 1.25
 
-[SZG-05] Salzburg–Istanbul | Turkish Airlines | Flug | täglich, Abflug 09:35 19:10 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-04Rb] Hamburg–Salzburg | Eurowings | Flug | Mi Do, Abflug 19:30 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_HAM_SZG (28.12.2026)
+HAM: 0
+SZG: 1.25
+
+[SZG-04Rc] Hamburg–Salzburg | Eurowings | Flug | Fr, Abflug 18:30 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_HAM_SZG (28.12.2026)
+HAM: 0
+SZG: 1.25
+
+[SZG-04Rd] Hamburg–Salzburg | Eurowings | Flug | So, Abflug 20:00 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_HAM_SZG (28.12.2026)
+HAM: 0
+SZG: 1.25
+
+[SZG-05a] Salzburg–Istanbul | Turkish Airlines | Flug | Di Do Sa, Abflug 09:45 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/TK_SZG_IST (28.12.2026)
 SZG: 0
-IST: 2.5833 (geschätzt)
+IST: 2.58
 
-[SZG-05R] Istanbul–Salzburg | Turkish Airlines | Flug | täglich, Abflug 08:00 17:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-05b] Salzburg–Istanbul | Turkish Airlines | Flug | Mo Mi Fr So, Abflug 19:15 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/TK_SZG_IST (28.12.2026)
+SZG: 0
+IST: 2.58
+
+[SZG-05Ra] Istanbul–Salzburg | Turkish Airlines | Flug | Di Do Sa, Abflug 08:15 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/TK_IST_SZG (28.12.2026)
 IST: 0
-SZG: 2.5833 (geschätzt)
+SZG: 2.58
 
-[SZG-06] Salzburg–Dubai | flydubai | Flug | Di Do Sa, Abflug 14:00 | Gültig: 25.10.2026–27.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-05Rb] Istanbul–Salzburg | Turkish Airlines | Flug | Mo Mi Fr So, Abflug 17:45 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/TK_IST_SZG (28.12.2026)
+IST: 0
+SZG: 2.58
+
+[SZG-06] Salzburg–Dubai | flydubai | Flug | Di Do Sa, Abflug 13:50 | Gültig: 25.10.2026–27.03.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FZ_SZG_DXB (28.12.2026)
 SZG: 0
-DXB: 6.0833 (geschätzt)
+DXB: 6.08
 
-[SZG-06R] Dubai–Salzburg | flydubai | Flug | Di Do Sa, Abflug 09:00 | Gültig: 25.10.2026–27.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-06R] Dubai–Salzburg | flydubai | Flug | Di Do Sa, Abflug 09:05 | Gültig: 25.10.2026–27.03.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FZ_DXB_SZG (28.12.2026)
 DXB: 0
-SZG: 6.0833 (geschätzt)
+SZG: 6.75
 
 [SZG-07] Salzburg–Dubai | flydubai | Flug | Mo Di Do Sa So, Abflug 14:00 | Gültig: 28.03.2027–30.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
 SZG: 0
@@ -5861,21 +5913,57 @@ KEF: 4.5 (geschätzt)
 KEF: 0
 SZG: 4.5 (geschätzt)
 
-[SZG-20] Salzburg–London | British Airways | Flug | täglich, Abflug 12:00 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-20a] Salzburg–London | British Airways | Flug | Mi Fr, Abflug 13:15 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Gatwick) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/BA_SZG_LGW (28.12.2026)
 SZG: 0
-LON: 2.0833 (geschätzt)
+LON: 2.08
 
-[SZG-20R] London–Salzburg | British Airways | Flug | täglich, Abflug 08:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
-LON: 0
-SZG: 2.0833 (geschätzt)
-
-[SZG-21] Salzburg–London | Ryanair | Flug | Mo Di Mi Fr So, Abflug 10:20 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-20b] Salzburg–London | British Airways | Flug | Mo, Abflug 18:15 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Gatwick) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/BA_SZG_LGW (28.12.2026)
 SZG: 0
-LON: 1.9167 (geschätzt)
+LON: 2.08
 
-[SZG-21R] London–Salzburg | Ryanair | Flug | Mo Di Mi Fr So, Abflug 06:30 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-20Ra] London–Salzburg | British Airways | Flug | Mi, Abflug 09:20 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Gatwick) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/BA_LGW_SZG (28.12.2026)
 LON: 0
-SZG: 1.9167 (geschätzt)
+SZG: 1.92
+
+[SZG-20Rb] London–Salzburg | British Airways | Flug | Fr, Abflug 09:30 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Gatwick) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/BA_LGW_SZG (28.12.2026)
+LON: 0
+SZG: 1.92
+
+[SZG-20Rc] London–Salzburg | British Airways | Flug | Mo, Abflug 14:30 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Gatwick) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/BA_LGW_SZG (28.12.2026)
+LON: 0
+SZG: 1.92
+
+[SZG-21a] Salzburg–London | Ryanair | Flug | Mo, Abflug 10:00 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Stansted) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FR_SZG_STN (28.12.2026)
+SZG: 0
+LON: 1.92
+
+[SZG-21b] Salzburg–London | Ryanair | Flug | Do, Abflug 17:50 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Stansted) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FR_SZG_STN (28.12.2026)
+SZG: 0
+LON: 1.92
+
+[SZG-21c] Salzburg–London | Ryanair | Flug | Fr, Abflug 10:00 16:05 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Stansted) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FR_SZG_STN (28.12.2026)
+SZG: 0
+LON: 1.92
+
+[SZG-21d] Salzburg–London | Ryanair | Flug | So, Abflug 11:50 17:15 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Stansted) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FR_SZG_STN (28.12.2026)
+SZG: 0
+LON: 1.92
+
+[SZG-21Ra] London–Salzburg | Ryanair | Flug | Mo, Abflug 06:25 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Stansted) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FR_STN_SZG (28.12.2026)
+LON: 0
+SZG: 1.92
+
+[SZG-21Rb] London–Salzburg | Ryanair | Flug | Do, Abflug 14:10 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Stansted) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FR_STN_SZG (28.12.2026)
+LON: 0
+SZG: 1.92
+
+[SZG-21Rc] London–Salzburg | Ryanair | Flug | Fr, Abflug 06:05 12:25 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Stansted) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FR_STN_SZG (28.12.2026)
+LON: 0
+SZG: 1.92
+
+[SZG-21Rd] London–Salzburg | Ryanair | Flug | So, Abflug 08:10 13:20 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) (London Stansted) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/FR_STN_SZG (28.12.2026)
+LON: 0
+SZG: 1.92
 
 [SZG-22] Salzburg–Bristol | easyJet | Flug | Sa, Abflug 12:00 | Gültig: 12.12.2026–20.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
 SZG: 0
@@ -5933,13 +6021,21 @@ MCR: 2.1667 (geschätzt)
 MCR: 0
 SZG: 2.1667 (geschätzt)
 
-[SZG-29] Salzburg–Belgrad | Air Serbia | Flug | Mo Mi Fr, Abflug 16:45 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-29a] Salzburg–Belgrad | Air Serbia | Flug | Mo, Abflug 20:20 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/JU_SZG_BEG (28.12.2026)
 SZG: 0
-BEG: 1.75 (geschätzt)
+BEG: 1.75
 
-[SZG-29R] Belgrad–Salzburg | Air Serbia | Flug | Mo Mi Fr, Abflug 14:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-29b] Salzburg–Belgrad | Air Serbia | Flug | Fr, Abflug 09:20 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/JU_SZG_BEG (28.12.2026)
+SZG: 0
+BEG: 1.75
+
+[SZG-29Ra] Belgrad–Salzburg | Air Serbia | Flug | Mo, Abflug 17:50 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/JU_BEG_SZG (28.12.2026)
 BEG: 0
-SZG: 1.75 (geschätzt)
+SZG: 2.08
+
+[SZG-29Rb] Belgrad–Salzburg | Air Serbia | Flug | Fr, Abflug 06:50 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/JU_BEG_SZG (28.12.2026)
+BEG: 0
+SZG: 2.08
 
 [SZG-30] Salzburg–Pristina | GP Aviation | Flug | Do So, Abflug 13:00 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
 SZG: 0
@@ -6005,21 +6101,45 @@ RMF: 4.3333 (geschätzt)
 RMF: 0
 SZG: 4.3333 (geschätzt)
 
-[SZG-38] Salzburg–Palma (Mallorca) | Eurowings | Flug | täglich, Abflug 09:00 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-38a] Salzburg–Palma (Mallorca) | Eurowings | Flug | Mo, Abflug 17:00 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_PMI (28.12.2026)
 SZG: 0
-PMI: 2.0 (geschätzt)
+PMI: 2.00
 
-[SZG-38R] Palma (Mallorca)–Salzburg | Eurowings | Flug | täglich, Abflug 12:00 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-38b] Salzburg–Palma (Mallorca) | Eurowings | Flug | Mi, Abflug 10:35 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_PMI (28.12.2026)
+SZG: 0
+PMI: 2.00
+
+[SZG-38c] Salzburg–Palma (Mallorca) | Eurowings | Flug | Fr, Abflug 12:35 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_PMI (28.12.2026)
+SZG: 0
+PMI: 2.00
+
+[SZG-38d] Salzburg–Palma (Mallorca) | Eurowings | Flug | So, Abflug 06:35 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_PMI (28.12.2026)
+SZG: 0
+PMI: 2.00
+
+[SZG-38Ra] Palma (Mallorca)–Salzburg | Eurowings | Flug | Mo, Abflug 19:45 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_PMI_SZG (28.12.2026)
 PMI: 0
-SZG: 2.0 (geschätzt)
+SZG: 2.08
 
-[SZG-39] Salzburg–Barcelona | Eurowings | Flug | Mo Fr, Abflug 13:00 | Gültig: 18.12.2026–04.01.2027, 12.02.2027–01.11.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-38Rb] Palma (Mallorca)–Salzburg | Eurowings | Flug | Mi, Abflug 13:20 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_PMI_SZG (28.12.2026)
+PMI: 0
+SZG: 2.08
+
+[SZG-38Rc] Palma (Mallorca)–Salzburg | Eurowings | Flug | Fr, Abflug 15:20 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_PMI_SZG (28.12.2026)
+PMI: 0
+SZG: 2.08
+
+[SZG-38Rd] Palma (Mallorca)–Salzburg | Eurowings | Flug | So, Abflug 09:20 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_PMI_SZG (28.12.2026)
+PMI: 0
+SZG: 2.08
+
+[SZG-39] Salzburg–Barcelona | Eurowings | Flug | Mo, Abflug 11:05 | Gültig: 18.12.2026–04.01.2027, 12.02.2027–01.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_BCN (28.12.2026)
 SZG: 0
-BCN: 2.1667 (geschätzt)
+BCN: 2.17
 
-[SZG-39R] Barcelona–Salzburg | Eurowings | Flug | Mo Fr, Abflug 16:00 | Gültig: 18.12.2026–04.01.2027, 12.02.2027–01.11.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-39R] Barcelona–Salzburg | Eurowings | Flug | Mo, Abflug 13:55 | Gültig: 18.12.2026–04.01.2027, 12.02.2027–01.11.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_BCN_SZG (28.12.2026)
 BCN: 0
-SZG: 2.1667 (geschätzt)
+SZG: 2.08
 
 [SZG-40] Salzburg–Alicante | Ryanair | Flug | Mi So, Abflug 13:00 | Gültig: 25.10.2026–09.01.2027, 01.02.2027–31.12.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
 SZG: 0
@@ -6029,21 +6149,21 @@ ALC: 2.5833 (geschätzt)
 ALC: 0
 SZG: 2.5833 (geschätzt)
 
-[SZG-41] Salzburg–Las Palmas de Gran Canaria | Eurowings | Flug | Mi So, Abflug 09:00 | Gültig: 25.10.2026–02.05.2027, 10.10.2027–31.12.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-41] Salzburg–Las Palmas de Gran Canaria | Eurowings | Flug | So, Abflug 06:45 | Gültig: 25.10.2026–02.05.2027, 10.10.2027–31.12.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_LPA (28.12.2026)
 SZG: 0
-ZCX: 4.8333 (geschätzt)
+ZCX: 4.67
 
-[SZG-41R] Las Palmas de Gran Canaria–Salzburg | Eurowings | Flug | Mi So, Abflug 14:00 | Gültig: 25.10.2026–02.05.2027, 10.10.2027–31.12.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-41R] Las Palmas de Gran Canaria–Salzburg | Eurowings | Flug | So, Abflug 11:20 | Gültig: 25.10.2026–02.05.2027, 10.10.2027–31.12.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_LPA_SZG (28.12.2026)
 ZCX: 0
-SZG: 4.8333 (geschätzt)
+SZG: 4.67
 
-[SZG-42] Salzburg–Granadilla (Teneriffa Süd) | Eurowings | Flug | Fr, Abflug 09:00 | Gültig: 25.10.2026–07.05.2027, 05.11.2027–31.12.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-42] Salzburg–Granadilla (Teneriffa Süd) | Eurowings | Flug | Fr, Abflug 06:20 | Gültig: 25.10.2026–07.05.2027, 05.11.2027–31.12.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_SZG_TFS (28.12.2026)
 SZG: 0
-ZCY: 5.0 (geschätzt)
+ZCY: 4.83
 
-[SZG-42R] Granadilla (Teneriffa Süd)–Salzburg | Eurowings | Flug | Fr, Abflug 14:00 | Gültig: 25.10.2026–07.05.2027, 05.11.2027–31.12.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+[SZG-42R] Granadilla (Teneriffa Süd)–Salzburg | Eurowings | Flug | Fr, Abflug 10:55 | Gültig: 25.10.2026–07.05.2027, 05.11.2027–31.12.2027 | Hinweis: Zeiten laut flightmapper.net (Stand 28.12.2026) | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026); https://info.flightmapper.net/route/EW_TFS_SZG (28.12.2026)
 ZCY: 0
-SZG: 5.0 (geschätzt)
+SZG: 4.83
 
 [SZG-43] Salzburg–Rom | SkyAlps | Flug | Mo Fr, Abflug 10:00 | Gültig: 25.10.2026–04.01.2027, 05.03.2027–29.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
 SZG: 0
@@ -6188,3 +6308,428 @@ NNL: 8.42
 [P-F23-N-R] Kapellskär–Naantali über Långnäs | Finnlines | Fähre | täglich, Abfahrt 21:45 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
 ZBT: 0
 NNL: 8.5
+
+# ============================================================ FERNVERKEHR DEUTSCHLAND UND NACHBARN (Recherche 28.12.2026, Fahrplan 2027)
+[ICE-MUC-BER] ICE München–Nürnberg–Erfurt–Berlin | DB | Zug | täglich, stündlich | Hinweis: Stundentakt angenommen, für 2027 nicht mit Quelle belegt (geschätzt). | Preis ab: 85,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/muenchen/berlin.shtml ; https://www.bahn.de/reisen/view/verbindung/muenchen/erfurt.shtml ; https://www.bahn.de/reisen/view/verbindung/muenchen/nuernberg.shtml (Stand 28.12.2026)
+MUC: 0
+NUE: 1.08
+ERF: 2.25
+BER: 3.95
+# Stundentakt laut DB-Meldung zum Fahrplan 2026, für 2027 nicht bestätigt; erster direkter ICE 06:29. Nürnberg-Zeit aus Beispielzug 07:54.
+
+[ICE-BER-MUC] ICE Berlin–Erfurt–Nürnberg–München | DB | Zug | täglich, stündlich | Hinweis: Stundentakt angenommen, für 2027 nicht mit Quelle belegt (geschätzt). | Preis ab: 85,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/berlin/muenchen.shtml ; https://www.bahn.de/reisen/view/verbindung/berlin/erfurt.shtml ; https://www.bahn.de/reisen/view/verbindung/berlin/nuernberg.shtml (Stand 28.12.2026)
+BER: 0
+ERF: 1.63
+NUE: 2.8
+MUC: 4.05
+
+[ICE-MUC-HAM] ICE München–Nürnberg–Würzburg–Hannover–Hamburg | DB | Zug | täglich, stündlich | Hinweis: Stundentakt angenommen, für 2027 nicht mit Quelle belegt (geschätzt). | Preis ab: 71,98 € | Quelle: https://www.bahn.de/reisen/view/verbindung/muenchen/nuernberg.shtml ; https://www.bahn.de/reisen/view/verbindung/muenchen/wuerzburg.shtml ; https://www.bahn.de/reisen/view/verbindung/muenchen/hannover.shtml ; https://www.bahn.de/reisen/view/verbindung/muenchen/hamburg.shtml (Stand 28.12.2026)
+MUC: 0
+NUE: 1.15
+WUE: 2.13
+HAN: 4.23
+HAM: 5.67
+# Zeiten des Zugs ab 06:18.
+
+[ICE-HAM-MUC] ICE Hamburg–Hannover–Würzburg–Nürnberg–München | DB | Zug | täglich, stündlich | Hinweis: Stundentakt angenommen, für 2027 nicht mit Quelle belegt (geschätzt). | Preis ab: 77,98 € | Quelle: https://www.bahn.de/reisen/view/verbindung/hamburg/hannover.shtml ; https://www.bahn.de/reisen/view/verbindung/hamburg/wuerzburg.shtml ; https://www.bahn.de/reisen/view/verbindung/hamburg/nuernberg.shtml ; https://www.bahn.de/reisen/view/verbindung/hamburg/muenchen.shtml (Stand 28.12.2026)
+HAM: 0
+HAN: 1.37
+WUE: 3.45
+NUE: 4.4
+MUC: 5.68
+# Zeiten des Zugs ab 06:01.
+
+[ICE-SPR-MUC-HAM] ICE Sprinter München–Hannover–Hamburg | DB | Zug | täglich, Abfahrt 07:15 13:15 17:15 | Preis ab: 86,99 € | Quelle: https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Fahrplan-2027-stabile-Preise-neue-Sprinter-mehr-europaeische-Verbindungen--14065312 ; https://www.bahn.de/reisen/view/verbindung/muenchen/hannover.shtml ; https://www.bahn.de/reisen/view/verbindung/muenchen/hamburg.shtml (Stand 28.12.2026)
+MUC: 0
+HAN: 4.02
+HAM: 5.37
+# Hält auch in Nürnberg (Zeit nicht veröffentlicht).
+
+[ICE-SPR-HAM-MUC] ICE Sprinter Hamburg–Hannover–Nürnberg–München | DB | Zug | täglich, Abfahrt 07:23 11:23 15:23 | Preis ab: 82,99 € | Quelle: https://www.deutschebahn.com/de/presse/presse-regional/pr-muenchen-de/aktuell/presseinformationen/Fahrplan-2027-stabile-Preise-neue-Sprinter-mehr-europaeische-Verbindungen--14065312 ; https://www.bahn.de/reisen/view/verbindung/hamburg/hannover.shtml ; https://www.bahn.de/reisen/view/verbindung/hamburg/nuernberg.shtml ; https://www.bahn.de/reisen/view/verbindung/hamburg/muenchen.shtml (Stand 28.12.2026)
+HAM: 0
+HAN: 1.25
+NUE: 4.12
+MUC: 5.37
+# 11:23/15:23 aus den DB-Ankunftszeiten 16:45/20:45 minus 5:22.
+
+[ICE-MUC-KOE] ICE München–Stuttgart–Mannheim–Köln | DB | Zug | täglich, Abfahrt 06:20 18:18 | Preis ab: 27,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/muenchen/stuttgart.shtml ; https://www.bahn.de/reisen/view/verbindung/muenchen/mannheim.shtml ; https://www.bahn.de/reisen/view/verbindung/muenchen/koeln.shtml (Stand 28.12.2026)
+MUC: 0
+STR: 2.02
+MAN: 2.77
+KOE: 4.2
+# Zeiten des Zugs ab 18:18; 06:20 bis Mannheim (Köln dann mit Umstieg).
+
+[ICE-KOE-MUC] ICE Köln–München | DB | Zug | täglich, Abfahrt 05:28 | Preis ab: 49,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/koeln/muenchen.shtml (Stand 28.12.2026)
+KOE: 0
+MUC: 4.2
+
+[ICE-STR-MUC] ICE Stuttgart–München | DB | Zug | täglich, 43 pro Tag | Preis ab: 22,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/stuttgart/muenchen.shtml (Stand 28.12.2026)
+STR: 0
+MUC: 1.95
+
+[ICE-MUC-FRA] ICE München–Würzburg–Frankfurt | DB | Zug | täglich, 20 pro Tag | Preis ab: 59,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/muenchen/frankfurt.shtml ; https://www.bahn.de/reisen/view/verbindung/muenchen/wuerzburg.shtml (Stand 28.12.2026)
+MUC: 0
+WUE: 1.97
+FRA: 3.43
+
+[ICE-FRA-MUC] ICE Frankfurt–München | DB | Zug | täglich, 19 pro Tag | Preis ab: 39,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/frankfurt/muenchen.shtml (Stand 28.12.2026)
+FRA: 0
+MUC: 3.4
+
+[ICE-FRA-BER] ICE Frankfurt–Berlin | DB | Zug | täglich, 25 pro Tag | Preis ab: 66,98 € | Quelle: https://www.bahn.de/reisen/view/verbindung/frankfurt/berlin.shtml (Stand 28.12.2026)
+FRA: 0
+BER: 3.8
+
+[ICE-BER-FRA] ICE Berlin–Frankfurt | DB | Zug | täglich, 26 pro Tag | Preis ab: 66,98 € | Quelle: https://www.bahn.de/reisen/view/verbindung/berlin/frankfurt.shtml (Stand 28.12.2026)
+BER: 0
+FRA: 3.75
+
+[ICE-FRA-HAM] ICE Frankfurt–Hamburg | DB | Zug | täglich, 20 pro Tag | Preis ab: 23,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/frankfurt/hamburg.shtml (Stand 28.12.2026)
+FRA: 0
+HAM: 3.53
+
+[ICE-HAM-FRA] ICE Hamburg–Frankfurt | DB | Zug | täglich, 22 pro Tag | Preis ab: 23,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/hamburg/frankfurt.shtml (Stand 28.12.2026)
+HAM: 0
+FRA: 3.58
+
+[ICE-KOE-BER] ICE Köln–Hannover–Berlin | DB | Zug | Mo Di Mi Do Fr, Abfahrt 06:44 08:44 12:44 14:44 16:44 18:44 | Quelle: https://www.seat61.com/Germany.htm (Stand 28.12.2026)
+KOE: 0
+HAN: 2.58
+BER: 5.57
+# Umleitung wegen Sperre Hannover–Berlin bis Dez. 2027 eingerechnet.
+
+[ICE-BER-KOE] ICE Berlin–Köln | DB | Zug | Mo Di Mi Do Fr, Abfahrt 05:39 07:39 09:39 11:39 13:41 17:41 | Quelle: https://www.seat61.com/Germany.htm (Stand 28.12.2026)
+BER: 0
+KOE: 5.58
+
+[ICE-HAM-KOE] ICE Hamburg–Köln | DB | Zug | täglich, 22 pro Tag | Preis ab: 39,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/hamburg/koeln.shtml (Stand 28.12.2026)
+HAM: 0
+KOE: 3.82
+
+[ICE-KOE-HAM] ICE Köln–Hamburg | DB | Zug | täglich, 23 pro Tag | Preis ab: 21,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/koeln/hamburg.shtml (Stand 28.12.2026)
+KOE: 0
+HAM: 3.7
+
+[ICE-FRA-BSL] ICE/ECE Frankfurt–Basel | DB | Zug | täglich, 14 pro Tag | Preis ab: 37,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/frankfurt/basel.shtml (Stand 28.12.2026)
+FRA: 0
+BSL: 2.88
+
+[TGV-STR-PAR] TGV Stuttgart–Paris Est | SNCF/DB | Zug | täglich, Abfahrt 08:55 18:54 | Preis ab: 143,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/stuttgart/paris.shtml (Stand 28.12.2026)
+STR: 0
+PAR: 3.2
+
+[ICE-FRA-PAR] ICE Frankfurt–Paris Est | DB/SNCF | Zug | täglich, Abfahrt 06:55 | Preis ab: 119,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/frankfurt/paris.shtml (Stand 28.12.2026)
+FRA: 0
+PAR: 3.7
+
+[ICE-KOE-BRU] ICE Köln–Brüssel | DB | Zug | täglich, Abfahrt 07:43 | Preis ab: 18,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/koeln/bruessel.shtml ; https://www.seat61.com/Germany.htm (Stand 28.12.2026)
+KOE: 0
+BRU: 1.85
+
+[ICE-BRU-FRA] ICE Brüssel–Köln–Frankfurt | DB | Zug | täglich, mehrmals täglich | Preis ab: 18,99 € | Quelle: https://www.seat61.com/Germany.htm (Stand 28.12.2026)
+BRU: 0
+KOE: 1.83
+FRA: 3.03
+
+[ECE-HAM-CPH] ECE Hamburg–Kopenhagen | DB/DSB | Zug | täglich, Abfahrt 07:04 | Preis ab: 59,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/hamburg/kopenhagen.shtml (Stand 28.12.2026)
+HAM: 0
+CPH: 4.72
+
+[RJ-BER-PRG] Railjet Berlin–Praha | ČD/DB | Zug | täglich, Abfahrt 06:23 11:28 19:28 | Preis ab: 19,98 € | Quelle: https://www.bahn.de/reisen/view/verbindung/berlin/prag.shtml (Stand 28.12.2026)
+BER: 0
+PRG: 3.97
+
+[EC-BER-WAW] EC Berlin–Warszawa | PKP/DB | Zug | täglich, Abfahrt 07:51 | Preis ab: 29,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/berlin/warschau.shtml (Stand 28.12.2026)
+BER: 0
+WAW: 5.18
+
+[ALX-MUC-PRG] ALX München–Praha | Länderbahn/ČD | Zug | täglich, Abfahrt 04:44 | Preis ab: 68,00 € | Quelle: https://www.bahn.de/reisen/view/verbindung/muenchen/prag.shtml (Stand 28.12.2026)
+MUC: 0
+PRG: 5.62
+
+[IC-STR-ZUR] IC Stuttgart–Zürich | DB/SBB | Zug | täglich, 8 pro Tag | Preis ab: 35,99 € | Quelle: https://www.bahn.de/reisen/view/verbindung/stuttgart/zuerich.shtml (Stand 28.12.2026)
+STR: 0
+ZUR: 3.1
+
+# Nicht belegt / fehlt:
+# - Halt Kassel (München–Hamburg) sowie Kassel/Erfurt auf Frankfurt–Berlin/Hamburg; Halle/Leipzig auf München–Berlin
+# - Sprinter Stuttgart–Nürnberg–Berlin (DB nennt 12:57/16:57 bzw. 11:01/15:03, aber keine genaue Fahrzeit)
+# - Stuttgart–Frankfurt, Hamburg–Bremen–Köln (Halt Bremen), Köln–Düsseldorf–Dortmund (Zwischenzeiten)
+# - Basel–Frankfurt (Gegenrichtung), Halte Freiburg/Karlsruhe/Mannheim, Basel–Berlin/Hamburg
+# - Strasbourg-Halt, Frankfurt–Mannheim-Zwischenzeit; Gegenrichtungen Paris–Stuttgart/Frankfurt
+# - Gegenrichtungen København–Hamburg, Praha–Berlin, Warszawa–Berlin, Praha–München, Zürich–Stuttgart
+# - Mailand–Zürich (nur EC-ZUR-MIL vorhanden)
+
+
+# ============================================================ GEGENRICHTUNGEN von Taktlinien (28.12.2026): gleiche Fahrzeiten, gleicher Takt
+[RJX-WIE-SZG] Railjet Xpress Wien–Salzburg | ÖBB | Zug | täglich, 2 pro Stunde | Preis ab: 19,90 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.oebb.at/en/fahrplan/fernreisen-oesterreich ; https://www.seat61.com/international-trains/trains-from-Salzburg.htm (Stand 17.12.2026)
+WIE: 0
+LNZ: 1.29
+SZG: 2.42
+
+[RJ-INN-SZG] Railjet Innsbruck–Salzburg | ÖBB | Zug | täglich, Abfahrt 06:56 10:56 (weitere stündlich) | Preis ab: 9,90 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/international-trains/trains-from-Salzburg.htm (Stand 17.12.2026)
+INN: 0
+SZG: 1.8
+
+[RJ-PRG-WIE] Railjet/Comfortjet Praha–Brno–Wien | ÖBB/ČD | Zug | täglich, alle 2 h, z. B. Abfahrt 05:10 17:10 | Preis ab: 14,90 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+PRG: 0
+BNO: 2.72
+WIE: 4.22
+
+[REX-BTS-WIE] REX Bratislava–Wien | ÖBB/ZSSK | Zug | stündlich | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+BTS: 0
+WIE: 0.93
+
+[RJ-KLU-WIE] Railjet Klagenfurt–Graz–Wien (Koralmbahn) | ÖBB | Zug | täglich, 26 pro Tag | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.oebb.at/en/fahrplan/fernreisen-oesterreich ; https://www.oebb.at/de/neuigkeiten/fahrplan-2026 (Stand 17.12.2026)
+KLU: 0
+GRZ: 0.57
+WIE: 3.17
+
+[RJX-KLU-GRZ] RJX Klagenfurt–Graz (Koralmbahn) | ÖBB | Zug | stündlich | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.oebb.at/en/fahrplan/fernreisen-oesterreich (Stand 17.12.2026)
+KLU: 0
+GRZ: 0.68
+
+[EC-ZUR-MUC] EC Zürich–München | SBB/DB | Zug | täglich, 6 pro Tag | Preis ab: 18,99 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/international-trains/trains-from-Munich.htm (Stand 17.12.2026)
+ZUR: 0
+MUC: 3.5
+
+[EC-MIL-ZUR] EC Mailand–Zürich (Gotthard) | SBB/Trenitalia | Zug | täglich, mehrmals täglich | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/trains-and-routes/switzerland-to-italy-by-train.htm ; https://widgets.oev-info.ch/publikation/jahresfpl/600.pdf (Stand 17.12.2026)
+MIL: 0
+ZUR: 3.3
+
+[EUROSTAR-LON-PAR] Eurostar London–Paris | Eurostar | Zug | täglich, alle 1–2 h | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/trains-and-routes/london-to-paris-by-eurostar.htm (Stand 17.12.2026)
+LON: 0
+PAR: 2.3
+
+[EUROSTAR-BRU-PAR] Eurostar Brüssel–Paris | Eurostar | Zug | täglich, etwa stündlich | Preis ab: 29 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/international-trains/trains-from-Paris.htm (Stand 17.12.2026)
+BRU: 0
+PAR: 1.42
+
+[ICE-KOE-FRA] ICE Köln–Frankfurt | DB | Zug | täglich, 39 pro Tag | Preis ab: 22,99 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.bahn.de/reisen/view/verbindung/frankfurt/koeln.shtml (Stand 16.12.2026)
+KOE: 0
+FRA: 1.08
+
+[ICE-HAM-BER] ICE/RJ Hamburg–Berlin | DB/ÖBB | Zug | täglich, 40 pro Tag | Preis ab: 35,99 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.bahn.de/reisen/view/verbindung/berlin/hamburg.shtml (Stand 16.12.2026)
+HAM: 0
+BER: 1.77
+
+[AVE-BCN-MAD] AVE Barcelona–Madrid | Renfe (auch iryo, Ouigo) | Zug | täglich, 20 pro Tag | Preis ab: 17,05 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/trains-and-routes/barcelona-to-madrid-by-train.htm (Stand 17.12.2026)
+BCN: 0
+MAD: 2.5
+
+[FLIX-PRG-MUC] FlixBus Praha–München | Flix | Fernbus | täglich, 10 pro Tag | Preis ab: 29,38 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://global.flixbus.com/bus-routes/bus-munich-prague (Stand 17.12.2026)
+PRG: 0
+MUC: 4.75
+
+[FLIX-BUD-WIE] FlixBus Budapest–Wien | Flix | Fernbus | täglich, 30 pro Tag | Preis ab: 21,88 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://global.flixbus.com/bus-routes/bus-vienna-budapest (Stand 17.12.2026)
+BUD: 0
+WIE: 2.75
+
+[FLIX-ZAG-SZG] FlixBus Zagreb–Salzburg | Flix | Fernbus | täglich, 4 pro Tag | Preis ab: 31,38 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://global.flixbus.com/bus-routes/bus-salzburg-zagreb (Stand 17.12.2026; kürzeste Fahrzeit)
+ZAG: 0
+SZG: 6.33
+
+[C-TSN-PEK] C-Zug Tianjin–Peking | China Railway | Zug | täglich, alle 10–20 min | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/China.htm (Stand 18.12.2026)
+TSN: 0
+PEK: 0.5
+
+[HSR-KMG-HKG] Hochgeschwindigkeitszug Kunming–Guilin–Hongkong | China Railway / MTR | Zug | täglich, 1 Zug pro Tag | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/HongKong.htm (Stand 18.12.2026)
+KMG: 0
+KWL: 4.31
+HKG: 7.63
+
+[BORAQ-CAS-TNG] Al Boraq Casablanca–Rabat–Tanger | ONCF | Zug | täglich, stündlich 06:00–19:00, 21:00 | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/train-travel-in-morocco.htm (Stand 18.12.2026)
+CAS: 0
+RBA: 0.84
+TNG: 2.17
+
+[ICE-MUC-STR] ICE München–Stuttgart | DB | Zug | täglich, 43 pro Tag | Preis ab: 22,99 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.bahn.de/reisen/view/verbindung/stuttgart/muenchen.shtml (Stand 28.12.2026)
+MUC: 0
+STR: 1.95
+
+[ICE-BSL-FRA] ICE/ECE Basel–Frankfurt | DB | Zug | täglich, 14 pro Tag | Preis ab: 37,99 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.bahn.de/reisen/view/verbindung/frankfurt/basel.shtml (Stand 28.12.2026)
+BSL: 0
+FRA: 2.88
+
+[ICE-FRA-BRU] ICE Frankfurt–Köln–Brüssel | DB | Zug | täglich, mehrmals täglich | Preis ab: 18,99 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.seat61.com/Germany.htm (Stand 28.12.2026)
+FRA: 0
+KOE: 1.2
+BRU: 3.03
+
+[IC-ZUR-STR] IC Zürich–Stuttgart | DB/SBB | Zug | täglich, 8 pro Tag | Preis ab: 35,99 € | Hinweis: Gegenrichtung; Takt und Fahrzeiten wie in der Hinrichtung angenommen (Taktfahrplan). | Quelle: https://www.bahn.de/reisen/view/verbindung/stuttgart/zuerich.shtml (Stand 28.12.2026)
+ZUR: 0
+STR: 3.1
+
+# ============================================================ GEGENRICHTUNGEN mit echten Zeiten (Recherche 28.12.2026)
+[RJ-WIE-MUC] Railjet Wien–Salzburg–München | ÖBB | Zug | täglich, Abfahrt 14:28 16:28 18:28 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 28.12.2026; 8.2.–9.7.2027 Ankunft ca. 50 min später)
+WIE: 0
+MUC: 4.07
+
+[RJ-ZUR-WIE] Railjet Zürich–Salzburg–Wien (Arlberg) | ÖBB | Zug | täglich, Abfahrt 06:40 10:40 12:40 14:40 | Preis ab: 29,90 € | Quelle: https://www.seat61.com/trains-and-routes/zurich-to-innsbruck-via-the-arlberg-railway.htm (Stand 28.12.2026; 8.2.–9.7.2027 länger)
+ZUR: 0
+SZG: 5.38
+WIE: 7.87
+
+[RJ-VRN-SZG] Railjet Verona–Innsbruck | ÖBB/DB | Zug | täglich, Abfahrt 09:01 11:01 13:01 14:58 17:01 | Quelle: https://www.seat61.com/trains-and-routes/munich-to-venice-by-eurocity-train.htm (Stand 28.12.2026)
+VRN: 0
+INN: 3.52
+
+[RJ83-R] Railjet Bologna–Verona–Innsbruck–München | ÖBB/DB/Trenitalia | Zug | täglich, Abfahrt 07:45 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/trains-and-routes/munich-to-venice-by-eurocity-train.htm (Stand 28.12.2026)
+BLQ: 0
+VRN: 1.27
+INN: 4.78
+MUC: 6.7
+
+[RJ83-R2] Railjet Bologna–Verona–Innsbruck–München | ÖBB/DB/Trenitalia | Zug | täglich, Abfahrt 13:52 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/trains-and-routes/munich-to-venice-by-eurocity-train.htm (Stand 28.12.2026)
+BLQ: 0
+VRN: 1.1
+INN: 4.67
+MUC: 6.58
+
+[RJ85-R] Railjet Venedig–Verona–München | ÖBB/DB/Trenitalia | Zug | täglich, Abfahrt 11:35 15:35 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/trains-and-routes/munich-to-venice-by-eurocity-train.htm (Stand 28.12.2026)
+VCE: 0
+VRN: 1.43
+INN: 4.95
+MUC: 6.87
+
+[RJ-BUD-WIE] Railjet Budapest Keleti–Wien | ÖBB/MÁV | Zug | täglich, Abfahrt 06:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 | Preis ab: 19,90 € | Quelle: https://www.seat61.com/trains-and-routes/vienna-to-budapest-by-train.htm (Stand 28.12.2026; 19:30 nicht 6.2.–9.7.2027)
+BUD: 0
+WIE: 2.83
+
+[RJ-VCE-WIE] Railjet Venedig–Wien | ÖBB | Zug | täglich, Abfahrt 09:56 16:56 | Quelle: https://www.seat61.com/international-trains/trains-from-Venice.htm (Stand 28.12.2026)
+VCE: 0
+WIE: 7.18
+
+[EC-EMONA-R] EC Emona Ljubljana–Wien | ÖBB/SŽ | Zug | täglich, Abfahrt 16:00 | Preis ab: 23,30 € | Quelle: https://www.seat61.com/international-trains/trains-from-Ljubljana.htm (Stand 28.12.2026)
+LJU: 0
+WIE: 6.12
+
+[EC-CROATIA-R] EC Croatia Zagreb–Wien | ÖBB/HŽ | Zug | täglich, Abfahrt 07:25 | Preis ab: 29,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Zagreb.htm (Stand 28.12.2026)
+ZAG: 0
+WIE: 6.7
+# Seite nennt an anderer Stelle 07:09 – bitte prüfen.
+
+[ICE-BELVEDERE-R] ICE Berlin–Wien (über Nürnberg) | DB/ÖBB | Zug | täglich, Abfahrt 09:56 13:56 | Quelle: https://www.seat61.com/international-trains/trains-from-Berlin.htm (Stand 28.12.2026)
+BER: 0
+WIE: 7.87
+
+[EC-SOBIESKI-R] EC Sobieski Warszawa–Wien | PKP/ÖBB | Zug | täglich, Abfahrt 14:18 | Preis ab: 42,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Warsaw.htm (Stand 28.12.2026)
+WAW: 0
+WIE: 7.52
+
+[EC-SOBIESKI-R2] EC Polonia Warszawa–Wien | PKP/ÖBB | Zug | täglich, Abfahrt 05:38 | Preis ab: 42,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Warsaw.htm (Stand 28.12.2026)
+WAW: 0
+WIE: 8.18
+
+[EC-KRK-R] EC Porta Moravica Kraków–Wien | PKP/ČD/ÖBB | Zug | täglich, Abfahrt 13:55 | Preis ab: 32,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Krakow.htm (Stand 28.12.2026)
+KRK: 0
+WIE: 5.9
+
+[EC-KRK-R2] EC Kraków–Wien | PKP/ČD/ÖBB | Zug | täglich, Abfahrt 10:27 | Preis ab: 32,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Krakow.htm (Stand 28.12.2026)
+KRK: 0
+WIE: 5.37
+
+[TGV-PAR-MUC] TGV Paris Est–München | SNCF/DB | Zug | täglich, Abfahrt 15:55 | Preis ab: 49,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Paris.htm (Stand 28.12.2026; Sa/So auch 07:42)
+PAR: 0
+MUC: 5.68
+
+[TGV-BCN-PAR] TGV Barcelona–Paris | SNCF/Renfe | Zug | täglich, Abfahrt 09:20 | Preis ab: 39 € | Quelle: https://www.seat61.com/trains-and-routes/paris-to-barcelona-by-train.htm (Stand 28.12.2026)
+BCN: 0
+PAR: 6.98
+
+[TGV-BCN-PAR-R] TGV Barcelona–Paris | SNCF/Renfe | Zug | täglich, Abfahrt 15:16 | Preis ab: 39 € | Quelle: https://www.seat61.com/trains-and-routes/paris-to-barcelona-by-train.htm (Stand 28.12.2026)
+BCN: 0
+PAR: 6.87
+
+[FR-MIL-PAR] Frecciarossa Mailand–Paris | Trenitalia France | Zug | täglich, Abfahrt 06:25 | Preis ab: 35 € | Quelle: https://www.seat61.com/trains-and-routes/paris-to-milan-by-train.htm (Stand 28.12.2026)
+MIL: 0
+PAR: 6.95
+
+[FR-MIL-PAR-R] Frecciarossa Mailand–Paris | Trenitalia France | Zug | täglich, Abfahrt 15:53 | Preis ab: 35 € | Quelle: https://www.seat61.com/trains-and-routes/paris-to-milan-by-train.htm (Stand 28.12.2026)
+MIL: 0
+PAR: 6.72
+
+[FR-MRS-PAR] Frecciarossa Marseille–Paris | Trenitalia France | Zug | täglich, Abfahrt 06:52 09:53 15:40 18:49 | Preis ab: 27 € | Quelle: https://www.sortiraparis.com/en/news/in-paris/articles/322949-tgv-paris-marseille-trenitalia-competes-with-sncf-from-june-15-prices-and-timetables (Stand 28.12.2026; Zeiten vom Start 2025)
+MRS: 0
+PAR: 3.5 (geschätzt)
+# Fahrzeit nur als "ca. 3h30" belegt.
+
+[TGV-PAR-STR] TGV Paris Est–Stuttgart | SNCF/DB | Zug | täglich, Abfahrt 15:55 | Quelle: https://www.economiematin.fr/sncf-db-paris-stuttgart-six-allers-retours-13-decembre-2026 (Stand 28.12.2026; Beispieltag 13.12.2026)
+PAR: 0
+STR: 3.17
+
+[ICE-PAR-FRA] ICE Paris Est–Frankfurt | DB/SNCF | Zug | täglich, Abfahrt 15:20 | Preis ab: 39,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Paris.htm (Stand 28.12.2026)
+PAR: 0
+FRA: 3.68
+
+[ICE-BRU-KOE] ICE Brüssel–Köln | DB | Zug | täglich, Abfahrt 18:25 | Quelle: https://www.seat61.com/international-trains/trains-from-Brussels.htm (Stand 28.12.2026)
+BRU: 0
+KOE: 1.83
+
+[ECE-CPH-HAM] ECE Kopenhagen–Hamburg | DB/DSB | Zug | täglich, Abfahrt 14:13 16:13 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Copenhagen.htm (Stand 28.12.2026; 20.3.–2.7.2027 Bauarbeiten, Busersatz)
+CPH: 0
+HAM: 4.82
+
+[RJ-PRG-BER] ComfortJet Praha–Berlin | ČD/DB | Zug | täglich, Abfahrt 14:31 16:31 17:38 | Preis ab: 46,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Prague.htm (Stand 28.12.2026; 14:31 und 17:38 ab Praha-Holešovice)
+PRG: 0
+BER: 3.97
+
+[EC-WAW-BER] EC Warszawa–Berlin | PKP/DB | Zug | täglich, Abfahrt 06:58 12:58 14:58 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/international-trains/trains-from-Warsaw.htm (Stand 28.12.2026)
+WAW: 0
+BER: 5.15
+
+[ALX-PRG-MUC] Leo Express Praha–München | Leo Express | Zug | täglich, Abfahrt 05:35 07:35 13:35 15:35 17:35 | Preis ab: 16 € | Quelle: https://www.seat61.com/international-trains/trains-from-Prague.htm (Stand 28.12.2026)
+PRG: 0
+MUC: 5.72
+
+[NJ-ROM-WIE] Nightjet Rom–Wien | ÖBB | Nachtzug | täglich, Abfahrt 18:10 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Rome.htm (Stand 28.12.2026; nicht 7.2.–4.5.2027; 5.5.–28.8.2027 ab Bologna 20:30)
+ROM: 0
+WIE: 14.93
+
+[NJ-ROM-MUC] Nightjet Rom–München | ÖBB | Nachtzug | täglich, Abfahrt 18:10 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Rome.htm (Stand 28.12.2026; nicht 7.2.–4.5.2027; 5.5.–28.8.2027 ab Bologna 20:30)
+ROM: 0
+MUC: 15.32
+
+[NJ-ZUR-WIE] Nightjet Zürich–Wien | ÖBB | Nachtzug | täglich, Abfahrt 21:40 | Quelle: https://www.seat61.com/trains-and-routes/zurich-to-innsbruck-via-the-arlberg-railway.htm (Stand 28.12.2026)
+ZUR: 0
+WIE: 10.3
+
+[NJ-BER-WIE] Nightjet Berlin–Wien | ÖBB | Nachtzug | täglich, Abfahrt 20:13 | Quelle: https://www.seat61.com/international-trains/trains-from-Berlin.htm (Stand 28.12.2026)
+BER: 0
+WIE: 11.27
+
+[NJ-BRU-WIE] Nightjet Brüssel–Wien | ÖBB | Nachtzug | Mo Mi Fr, Abfahrt 18:56 | Preis ab: 49,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Brussels.htm (Stand 28.12.2026)
+BRU: 0
+WIE: 14.85
+
+[NJ-AMS-WIE] Nightjet Amsterdam–Wien | ÖBB | Nachtzug | täglich, Abfahrt 19:00 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Amsterdam.htm (Stand 28.12.2026; 13.6.–12.12.2026 abweichend 18:01)
+AMS: 0
+WIE: 14.3
+
+[EN-CHOPIN-R] EN Chopin Warszawa Gdańska–Wien | PKP/ÖBB | Nachtzug | täglich, Abfahrt 19:00 | Quelle: https://www.seat61.com/international-trains/trains-from-Warsaw.htm (Stand 28.12.2026; an manchen Tagen ab Warszawa Centralna 19:52)
+WAW: 0
+WIE: 10.42
+
+[EN-KALMAN-R] EN Kálmán Imre Wien–München Ost | ÖBB/MÁV | Nachtzug | täglich, Abfahrt 22:28 | Quelle: https://www.seat61.com/trains-and-routes/munich-to-budapest-by-sleeper-train.htm (Stand 28.12.2026)
+WIE: 0
+MUC: 7.62 (geschätzt)
+# Tabelle der Quelle schwer lesbar – bitte prüfen (Gültigkeit 7.2.–8.7.2027 abweichend).
+
+[CL-OSL-KIE] Color Line Oslo–Kiel | Color Line | Fähre | täglich, Abfahrt 14:00 | Quelle: https://colorline.com/kiel-oslo/facts (Stand 28.12.2026)
+OSL: 0
+KIE: 20.0
+
+[SILJA-STO-HEL] Silja Line Stockholm–Helsinki | Tallink Silja | Fähre | täglich, Abfahrt 16:30 | Quelle: https://www.myhelsinki.fi/?p=83318 (Stand 28.12.2026; Tourismus-Quelle)
+STO: 0
+HEL: 17.0
+
+[STENA-DUB-HOL] Stena Line Dublin–Holyhead | Stena Line | Fähre | täglich, Abfahrt 02:15 08:15 20:30 | Quelle: https://www.seat61.com/train-and-ferry-to-dublin.htm (Stand 28.12.2026; Mo–Fr auch 14:45)
+DUB: 0
+HOL: 3.5
+
+[MIN-HER-ATH] Minoan Lines Heraklion–Piräus | Minoan Lines | Fähre | täglich, Abfahrt 21:00 | Quelle: https://www.gtp.gr/ferries/heraklioport/piraeusport (Stand 28.12.2026; Verkehrstage je nach Saison)
+HER: 0
+ATH: 9.5
+
+# Nicht gefunden / nicht geprüft: X2000-STO-CPH (Direktzüge ab 20.1.2027, keine Zeiten), TL-HEL-TLL, PO-DOV-CAL, BAL-BCN-PMI;
+# Nachrang (Budget): G1 G79 G87 G817 SHATABDI-DEL-AAM VB-DEL-VNS KTM-9550 KTM-9120 ENR-980 DOGU-ESB-ERZ ONCF-TNG-RAK RAJ-DEL-BOM RAJ-DEL-CCU TNX-DEL-MAA MEWAR-DEL-UDR SRT-9-BKK-CNX ENR-2030 SPIRIT-QLD-BNE-CNS
