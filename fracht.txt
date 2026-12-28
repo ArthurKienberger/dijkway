@@ -63332,3 +63332,13 @@ M244,M243: 96; See # Fähre
 M243,M244: 96; See # Fähre
 M243,ZBT: 96; See # Fähre
 ZBT,M243: 96; See # Fähre
+
+# Durchgehende Straßenkorridore. Bei geladenen Detaildaten gelten die Distanzen aus strecken.txt.
+SZG,WIE: 300; Straße
+WIE,SZG: 300; Straße
+SZG,GRZ: 278; Straße
+GRZ,SZG: 278; Straße
+MUC,WIE: 405; Straße
+WIE,MUC: 405; Straße
+SZG,VIA: 190; Straße
+VIA,SZG: 190; Straße

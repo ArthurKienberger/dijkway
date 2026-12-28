@@ -18,3 +18,7 @@ Statisches Schulmodell ohne Live-Daten. Preise, Emissionen, Abfahrten und Streck
 - Ortsdaten und Zeitzonen teilweise aus [GeoNames](https://download.geonames.org/export/dump/), © GeoNames, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ausgewählt, gerundet und dem Netz zugeordnet.
 - Flughafencodes aus [OurAirports](https://ourairports.com/data/) und [airportsdata](https://github.com/mborsetti/airportsdata) ([MIT-Lizenz](LICENSE-airportsdata.txt)). Mehrere Flughäfen können einer gemeinsamen Stadt zugeordnet sein.
 - Land- und Gewässerflächen von [Natural Earth](https://www.naturalearthdata.com/) zur Prüfung neuer Straßenverbindungen.
+
+## Streckendetails
+
+Die S- und B-Datensätze in [strecken.txt](strecken.txt) stammen aus [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap-Mitwirkende, und stehen unter [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Die Wege wurden mit BRouter 1.7.11 berechnet und für die Anzeige vereinfacht. Keine LKW-Navigation oder garantierten Zugtrassen. Weitere Quellen stehen im Dateikopf. Die Flughafenkoordinaten in flugorte.txt stammen von OurAirports.
