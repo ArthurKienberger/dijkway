@@ -14,7 +14,7 @@ class Strecken {
       if (!linie || !(+d > 0)) continue;
       // "s" = Straße, in einer Richtung berechnet und für beide Richtungen verwendet (halbe Dateigröße).
       const beide = typ === "s", art = beide ? "S" : typ;
-      const m = art === "S" || art === "B" ? art : "W";
+      const m = "SBMK".includes(art) ? art : "W";      // M Seeweg, K Seeweg ums Kap, W Fluss
       if (!beide || !this.wege.has(m+a+"-"+b)) this.wege.set(m+a+"-"+b, { typ: art, km: +d, linie });
       if ((m !== "S" || beide) && !(beide && this.wege.has(m+b+"-"+a))) this.wege.set(m+b+"-"+a, { typ: art, km: +d, linie, umgekehrt: true });
     }
@@ -40,8 +40,8 @@ class Strecken {
     }
     return detail.umgekehrt ? geo.reverse() : geo;
   }
-  finde(a, b, modus, binnen) {
-    const m = binnen ? "W" : modus === "Straße" ? "S" : modus === "Bahn" ? "B" : null;
+  finde(a, b, modus, binnen, kap = false) {
+    const m = binnen ? "W" : modus === "Straße" ? "S" : modus === "Bahn" ? "B" : modus === "See" ? (kap ? "K" : "M") : null;
     return m ? this.wege.get(m+a+"-"+b) : null;
   }
   flug(von, nach, faktor) {

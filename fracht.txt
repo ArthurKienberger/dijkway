@@ -42628,20 +42628,12 @@ APW,M182: 1643; See
 M182,APW: 1643; See
 ASJ,M99: 380; See
 M99,ASJ: 380; See
-ATE,M16: 3075; See
-M16,ATE: 3075; See
 AUK,M181: 1257; See
 M181,AUK: 1257; See
 AVU,M182: 2757; See
 M182,AVU: 2757; See
 AXA,M206: 127; See
 M206,AXA: 127; See
-AZB,M207: 1542; See
-M207,AZB: 1542; See
-AZF,M208: 1011; See
-M208,AZF: 1011; See
-AZG,M208: 839; See
-M208,AZG: 839; See
 AZS,M232: 288; See
 M232,AZS: 288; See
 BBR,M206: 316; See
@@ -42652,8 +42644,6 @@ BCA,M208: 569; See
 M208,BCA: 569; See
 BCO,M232: 590; See
 M232,BCO: 590; See
-BCP,M112: 724; See
-M112,BCP: 724; See
 BCS,M110: 384; See
 M110,BCS: 384; See
 BCZ,M133: 437; See
@@ -42704,8 +42694,6 @@ CLD,M156: 194; See
 M156,CLD: 194; See
 CLG,M156: 655; See
 M156,CLG: 655; See
-CLH,M111: 1284; See
-M111,CLH: 1284; See
 CLL,M112: 166; See
 M112,CLL: 166; See
 CMR,M80: 244; See
@@ -42746,8 +42734,6 @@ DBA,M59: 121; See
 M59,DBA: 121; See
 DBC,M188: 882; See
 M188,DBC: 882; See
-DDA,M16: 2985; See
-M16,DDA: 2985; See
 DGA,M188: 598; See
 M188,DGA: 598; See
 DGT,M156: 717; See
@@ -42788,8 +42774,6 @@ EWE,M101: 2563; See
 M101,EWE: 2563; See
 EYW,M192: 121; See
 M192,EYW: 121; See
-FBA,M207: 1782; See
-M207,FBA: 1782; See
 FCG,M83: 285; See
 M83,FCG: 285; See
 FDF,M206: 480; See
@@ -42906,8 +42890,6 @@ INU,M182: 2452; See
 M182,INU: 2452; See
 IPC,M185: 1614; See
 M185,IPC: 1614; See
-IRZ,M207: 1525; See
-M207,IRZ: 1525; See
 ISG,M85: 485; See
 M85,ISG: 485; See
 ITO,M102: 2992; See
@@ -43002,8 +42984,6 @@ LCN,M156: 213; See
 M156,LCN: 213; See
 LDI,M147: 375; See
 M147,LDI: 375; See
-LDJ,M208: 776; See
-M208,LDJ: 776; See
 LDU,M156: 1107; See
 M156,LDU: 1107; See
 LGB,M107: 96; See
@@ -43030,8 +43010,6 @@ LMU,M148: 240; See
 M148,LMU: 240; See
 LNU,M170: 1135; See
 M170,LNU: 1135; See
-LQM,M111: 850; See
-M111,LQM: 850; See
 LSY,M232: 388; See
 M232,LSY: 388; See
 LWK,M165: 779; See
@@ -43042,8 +43020,6 @@ MAW,M200: 272; See
 M200,MAW: 272; See
 MBT,M156: 494; See
 M156,MBT: 494; See
-MBZ,M207: 1366; See
-M207,MBZ: 1366; See
 MDP,M147: 533; See
 M147,MDP: 533; See
 MEQ,M75: 256; See
@@ -43148,8 +43124,6 @@ NSS,M193: 328; See
 M193,NSS: 328; See
 NUA,M122: 421; See
 M122,NUA: 421; See
-NUT,M111: 939; See
-M111,NUT: 939; See
 NUV,M192: 296; See
 M192,NUV: 296; See
 NVT,M192: 481; See
@@ -43172,8 +43146,6 @@ OIT,M93: 250; See
 M93,OIT: 250; See
 OKA,M86: 617; See
 M86,OKA: 617; See
-OLC,M111: 1473; See
-M111,OLC: 1473; See
 OLO,M156: 74; See
 M156,OLO: 74; See
 OMC,M156: 676; See
@@ -43298,8 +43270,6 @@ RBG,M60: 330; See
 M60,RBG: 330; See
 RCH,M186: 592; See
 M186,RCH: 592; See
-REQ,M111: 923; See
-M111,REQ: 923; See
 RFP,M185: 3134; See
 M185,RFP: 3134; See
 RGA,M119: 225; See
@@ -43332,8 +43302,6 @@ SDN,M226: 149; See
 M226,SDN: 149; See
 SDS,M186: 422; See
 M186,SDS: 422; See
-SDY,M106: 2886; See
-M106,SDY: 2886; See
 SEZ,M151: 976; See
 M151,SEZ: 976; See
 SFE,M156: 265; See
@@ -43414,8 +43382,6 @@ TBU,M182: 1079; See
 M182,TBU: 1079; See
 TCL,M156: 698; See
 M156,TCL: 698; See
-TCU,M208: 849; See
-M208,TCU: 849; See
 TDG,M156: 960; See
 M156,TDG: 960; See
 TDH,M70: 1031; See
@@ -43456,14 +43422,10 @@ TTC,M113: 412; See
 M113,TTC: 412; See
 TTE,M166: 851; See
 M166,TTE: 851; See
-TUW,M89: 3257; See
-M89,TUW: 3257; See
 TYH,M97: 76; See
 M97,TYH: 76; See
 TYL,M111: 186; See
 M111,TYL: 186; See
-TZV,M16: 2694; See
-M16,TZV: 2694; See
 UGL,M92: 1296; See
 M92,UGL: 1296; See
 ULA,M119: 543; See
@@ -63342,3 +63304,1225 @@ MUC,WIE: 405; Straße
 WIE,MUC: 405; Straße
 SZG,VIA: 190; Straße
 VIA,SZG: 190; Straße
+
+# --- Bahn-Hauptstrecken Europa (28.12.2026). OSM = Gleislänge aus OpenStreetMap (strecken.txt), sonst Modell: Luftlinie x 1,25 ---
+BER,LEI: 181; Bahn
+LEI,BER: 181; Bahn
+HAM,LBC: 64; Bahn
+LBC,HAM: 64; Bahn
+IGS,MUC: 85; Bahn
+MUC,IGS: 85; Bahn
+ERF,FRA: 255; Bahn
+FRA,ERF: 255; Bahn
+KAR,STR: 79; Bahn
+STR,KAR: 79; Bahn
+KON,STR: 196; Bahn
+STR,KON: 196; Bahn
+DOR,KAS: 203; Bahn
+KAS,DOR: 203; Bahn
+ERF,LEI: 118; Bahn
+LEI,ERF: 118; Bahn
+DRE,WRO: 270; Bahn
+WRO,DRE: 270; Bahn
+BRE,HAN: 123; Bahn
+HAN,BRE: 123; Bahn
+ERF,NUE: 190; Bahn
+NUE,ERF: 190; Bahn
+BRE,GRO: 171; Bahn
+GRO,BRE: 171; Bahn
+MAN,SAA: 130; Bahn
+SAA,MAN: 130; Bahn
+ERF,WUE: 201; Bahn
+WUE,ERF: 201; Bahn
+ERF,KAS: 160; Bahn
+KAS,ERF: 160; Bahn
+CHE,ERF: 171; Bahn
+ERF,CHE: 171; Bahn
+KAS,KOB: 251; Bahn
+KOB,KAS: 251; Bahn
+LBC,ROS: 136; Bahn
+ROS,LBC: 136; Bahn
+REG,SZG: 191; Bahn
+SZG,REG: 191; Bahn
+BSL,FRE: 59; Bahn
+FRE,BSL: 59; Bahn
+ENC,FRE: 237; Bahn
+FRE,ENC: 237; Bahn
+SAA,TRI: 87; Bahn
+TRI,SAA: 87; Bahn
+MUN,OSN: 51; Bahn
+OSN,MUN: 51; Bahn
+AAC,TRI: 204; Bahn
+TRI,AAC: 204; Bahn
+BUW,WIE: 214; Bahn
+WIE,BUW: 214; Bahn
+PAS,SZG: 144; Bahn
+SZG,PAS: 144; Bahn
+CHU,INN: 217; Bahn
+INN,CHU: 217; Bahn
+GRZ,PEV: 313; Bahn
+PEV,GRZ: 313; Bahn
+CHU,ZUR: 117; Bahn
+ZUR,CHU: 117; Bahn
+BRN,LUZ: 95; Bahn
+LUZ,BRN: 95; Bahn
+GRE,GVA: 169; Bahn
+GVA,GRE: 169; Bahn
+BSL,LUZ: 99; Bahn
+LUZ,BSL: 99; Bahn
+BZO,LUG: 359; Bahn
+LUG,BZO: 359; Bahn
+AOT,LUG: 260; Bahn
+LUG,AOT: 260; Bahn
+GRE,TRN: 243; Bahn
+TRN,GRE: 243; Bahn
+UTR,ZWO: 87; Bahn
+ZWO,UTR: 87; Bahn
+GRO,ZWO: 106; Bahn
+ZWO,GRO: 106; Bahn
+LUX,TRI: 51; Bahn
+TRI,LUX: 51; Bahn
+AOT,TRN: 127; Bahn
+TRN,AOT: 127; Bahn
+UDN,VCE: 125; Bahn
+VCE,UDN: 125; Bahn
+KRK,LDZ: 282; Bahn
+LDZ,KRK: 282; Bahn
+GDN,TOR: 186; Bahn
+TOR,GDN: 186; Bahn
+KAT,WRO: 179; Bahn
+WRO,KAT: 179; Bahn
+LDZ,POZ: 251; Bahn
+POZ,LDZ: 251; Bahn
+KAT,LDZ: 227; Bahn
+LDZ,KAT: 227; Bahn
+HKR,PRG: 118; Bahn
+PRG,HKR: 118; Bahn
+BNO,ILZ: 233; Bahn
+ILZ,BNO: 233; Bahn
+PAS,PLZ: 221; Bahn
+PLZ,PAS: 221; Bahn
+BSY,BTS: 230; Bahn
+BTS,BSY: 230; Bahn
+GYO,ILZ: 277; Bahn
+ILZ,GYO: 277; Bahn
+LJU,UDN: 189; Bahn
+UDN,LJU: 189; Bahn
+OSN,ZWO: 155; Bahn
+ZWO,OSN: 155; Bahn
+CHU,LUZ: 145; Bahn
+LUZ,CHU: 145; Bahn
+BES,LSN: 160; Bahn
+LSN,BES: 160; Bahn
+BES,ENC: 277; Bahn
+ENC,BES: 277; Bahn
+ARN,ZWO: 77; Bahn
+ZWO,ARN: 77; Bahn
+BSY,ILZ: 97; Bahn
+ILZ,BSY: 97; Bahn
+BER,ROS: 234; Bahn
+ROS,BER: 234; Bahn
+BER,CBU: 121; Bahn
+CBU,BER: 121; Bahn
+BWE,HAM: 182; Bahn
+HAM,BWE: 182; Bahn
+DOR,KOE: 96; Bahn
+KOE,DOR: 96; Bahn
+FRA,KAS: 194; Bahn
+KAS,FRA: 194; Bahn
+STR,WUE: 178; Bahn
+WUE,STR: 178; Bahn
+AAC,DUS: 87; Bahn
+DUS,AAC: 87; Bahn
+DOR,MUN: 56; Bahn
+MUN,DOR: 56; Bahn
+LEI,MAG: 118; Bahn
+MAG,LEI: 118; Bahn
+DRE,PLZ: 261; Bahn
+PLZ,DRE: 261; Bahn
+BFE,HAN: 110; Bahn
+HAN,BFE: 110; Bahn
+CHE,NUE: 309; Bahn
+NUE,CHE: 309; Bahn
+BFE,BRE: 161; Bahn
+BRE,BFE: 161; Bahn
+KOB,MAN: 150; Bahn
+MAN,KOB: 150; Bahn
+KAS,WUE: 188; Bahn
+WUE,KAS: 188; Bahn
+ERF,MAG: 166; Bahn
+MAG,ERF: 166; Bahn
+AUG,IGS: 70; Bahn
+IGS,AUG: 70; Bahn
+FLE,KIE: 104; Bahn
+KIE,FLE: 104; Bahn
+PLZ,REG: 190; Bahn
+REG,PLZ: 190; Bahn
+FRE,STB: 89; Bahn
+STB,FRE: 89; Bahn
+SAA,STB: 118; Bahn
+STB,SAA: 118; Bahn
+ENC,SAA: 128; Bahn
+SAA,ENC: 128; Bahn
+ARN,MUN: 162; Bahn
+MUN,ARN: 162; Bahn
+AAC,MST: 46; Bahn
+MST,AAC: 46; Bahn
+INN,SZG: 195; Bahn
+SZG,INN: 195; Bahn
+SZG,UDN: 294; Bahn
+UDN,SZG: 294; Bahn
+GRZ,KLU: 128; Bahn
+KLU,GRZ: 128; Bahn
+KLU,LJU: 109; Bahn
+LJU,KLU: 109; Bahn
+LUZ,ZUR: 56; Bahn
+ZUR,LUZ: 56; Bahn
+BRN,LSN: 97; Bahn
+LSN,BRN: 97; Bahn
+GVA,LSN: 61; Bahn
+LSN,GVA: 61; Bahn
+BSL,MLH: 43; Bahn
+MLH,BSL: 43; Bahn
+ENC,STB: 148; Bahn
+STB,ENC: 148; Bahn
+ARN,EIN: 93; Bahn
+EIN,ARN: 93; Bahn
+LIE,LUX: 159; Bahn
+LUX,LIE: 159; Bahn
+MIL,TRN: 148; Bahn
+TRN,MIL: 148; Bahn
+BZO,VCE: 214; Bahn
+VCE,BZO: 214; Bahn
+BSC,VRN: 104; Bahn
+VRN,BSC: 104; Bahn
+BZO,UDN: 302; Bahn
+UDN,BZO: 302; Bahn
+KAT,KRK: 77; Bahn
+KRK,KAT: 77; Bahn
+BZG,GDN: 160; Bahn
+GDN,BZG: 160; Bahn
+OST,WRO: 197; Bahn
+WRO,OST: 197; Bahn
+POZ,SZZ: 209; Bahn
+SZZ,POZ: 209; Bahn
+LDZ,TOR: 186; Bahn
+TOR,LDZ: 186; Bahn
+PLZ,PRG: 103; Bahn
+PRG,PLZ: 103; Bahn
+BNO,BTS: 143; Bahn
+BTS,BNO: 143; Bahn
+HKR,OST: 260; Bahn
+OST,HKR: 260; Bahn
+BUW,PLZ: 138; Bahn
+PLZ,BUW: 138; Bahn
+BSY,BUD: 237; Bahn
+BUD,BSY: 237; Bahn
+BSY,GYO: 222; Bahn
+GYO,BSY: 222; Bahn
+RIJ,ZAG: 231; Bahn
+ZAG,RIJ: 231; Bahn
+BWE,GOE: 120; Bahn
+GOE,BWE: 120; Bahn
+BSC,TRT: 189; Bahn
+TRT,BSC: 189; Bahn
+BZG,TOR: 53; Bahn
+TOR,BZG: 53; Bahn
+OSI,PEV: 78; Bahn
+PEV,OSI: 78; Bahn
+BER,MAG: 147; Bahn
+MAG,BER: 147; Bahn
+BRE,HAM: 116; Bahn
+HAM,BRE: 116; Bahn
+MUC,SZG: 149; Bahn
+SZG,MUC: 149; Bahn
+KOB,KOE: 89; Bahn
+KOE,KOB: 89; Bahn
+FRA,KOB: 123; Bahn
+KOB,FRA: 123; Bahn
+FRE,STR: 211; Bahn
+STR,FRE: 211; Bahn
+DUS,EIN: 111; Bahn
+EIN,DUS: 111; Bahn
+ARN,DOR: 137; Bahn
+DOR,ARN: 137; Bahn
+CHE,LEI: 85; Bahn
+LEI,CHE: 85; Bahn
+CHE,DRE: 82; Bahn
+DRE,CHE: 82; Bahn
+BWE,HAN: 70; Bahn
+HAN,BWE: 70; Bahn
+NUE,ULM: 169; Bahn
+ULM,NUE: 169; Bahn
+BRE,OSN: 123; Bahn
+OSN,BRE: 123; Bahn
+MAN,TRI: 217; Bahn
+TRI,MAN: 217; Bahn
+GOE,WUE: 233; Bahn
+WUE,GOE: 233; Bahn
+BWE,ERF: 213; Bahn
+ERF,BWE: 213; Bahn
+BFE,KAS: 148; Bahn
+KAS,BFE: 148; Bahn
+KIE,LBC: 82; Bahn
+LBC,KIE: 82; Bahn
+IGS,REG: 77; Bahn
+REG,IGS: 77; Bahn
+FRE,KON: 155; Bahn
+KON,FRE: 155; Bahn
+MET,SAA: 81; Bahn
+SAA,MET: 81; Bahn
+GRO,MUN: 209; Bahn
+MUN,GRO: 209; Bahn
+MUN,ZWO: 147; Bahn
+ZWO,MUN: 147; Bahn
+FLE,GRO: 466; Bahn
+GRO,FLE: 466; Bahn
+GRZ,SZG: 290; Bahn
+SZG,GRZ: 290; Bahn
+INN,KLU: 329; Bahn
+KLU,INN: 329; Bahn
+GRZ,GYO: 237; Bahn
+GYO,GRZ: 237; Bahn
+KLU,UDN: 156; Bahn
+UDN,KLU: 156; Bahn
+BRN,BSL: 106; Bahn
+BSL,BRN: 106; Bahn
+BES,BRN: 155; Bahn
+BRN,BES: 155; Bahn
+BES,GVA: 207; Bahn
+GVA,BES: 207; Bahn
+BES,BSL: 181; Bahn
+BSL,BES: 181; Bahn
+LUG,LUZ: 162; Bahn
+LUZ,LUG: 162; Bahn
+LUX,MET: 62; Bahn
+MET,LUX: 62; Bahn
+EIN,UTR: 87; Bahn
+UTR,EIN: 87; Bahn
+EIN,MST: 100; Bahn
+MST,EIN: 100; Bahn
+LIE,TRI: 210; Bahn
+TRI,LIE: 210; Bahn
+BSC,MIL: 97; Bahn
+MIL,BSC: 97; Bahn
+TRS,VCE: 155; Bahn
+VCE,TRS: 155; Bahn
+PDU,VRN: 83; Bahn
+VRN,PDU: 83; Bahn
+BZO,TRT: 56; Bahn
+TRT,BZO: 56; Bahn
+ILZ,KRK: 186; Bahn
+KRK,ILZ: 186; Bahn
+POZ,WRO: 165; Bahn
+WRO,POZ: 165; Bahn
+BZG,POZ: 153; Bahn
+POZ,BZG: 153; Bahn
+CHE,PRG: 271; Bahn
+PRG,CHE: 271; Bahn
+BNO,BUW: 234; Bahn
+BUW,BNO: 234; Bahn
+ILZ,OST: 104; Bahn
+OST,ILZ: 104; Bahn
+BTS,GYO: 98; Bahn
+GYO,BTS: 98; Bahn
+BUD,PEV: 226; Bahn
+PEV,BUD: 226; Bahn
+GYO,PEV: 302; Bahn
+PEV,GYO: 302; Bahn
+PEV,ZAG: 219; Bahn
+ZAG,PEV: 219; Bahn
+BFE,OSN: 58; Bahn
+OSN,BFE: 58; Bahn
+KON,ULM: 159; Bahn
+ULM,KON: 159; Bahn
+CBU,HKR: 272; Bahn
+HKR,CBU: 272; Bahn
+BES,MLH: 139; Bahn
+MLH,BES: 139; Bahn
+PDU,TRT: 144; Bahn
+TRT,PDU: 144; Bahn
+BER,SZZ: 188; Bahn
+SZZ,BER: 188; Bahn
+HAM,KIE: 109; Bahn
+KIE,HAM: 109; Bahn
+MUC,PAS: 192; Bahn
+PAS,MUC: 192; Bahn
+KOE,TRI: 181; Bahn
+TRI,KOE: 181; Bahn
+NUE,STR: 192; Bahn
+STR,NUE: 192; Bahn
+STR,ULM: 89; Bahn
+ULM,STR: 89; Bahn
+ARN,DUS: 123; Bahn
+DUS,ARN: 123; Bahn
+DRE,LEI: 119; Bahn
+LEI,DRE: 119; Bahn
+CBU,LEI: 151; Bahn
+LEI,CBU: 151; Bahn
+CBU,DRE: 118; Bahn
+DRE,CBU: 118; Bahn
+GOE,HAN: 102; Bahn
+HAN,GOE: 102; Bahn
+IGS,NUE: 89; Bahn
+NUE,IGS: 89; Bahn
+MAN,WUE: 177; Bahn
+WUE,MAN: 177; Bahn
+KAR,SAA: 147; Bahn
+SAA,KAR: 147; Bahn
+ULM,WUE: 220; Bahn
+WUE,ULM: 220; Bahn
+ERF,GOE: 137; Bahn
+GOE,ERF: 137; Bahn
+GOE,KAS: 48; Bahn
+KAS,GOE: 48; Bahn
+ROS,SZZ: 215; Bahn
+SZZ,ROS: 215; Bahn
+BWE,MAG: 87; Bahn
+MAG,BWE: 87; Bahn
+FRE,ZUR: 150; Bahn
+ZUR,FRE: 150; Bahn
+FRE,MLH: 51; Bahn
+MLH,FRE: 51; Bahn
+LUX,SAA: 118; Bahn
+SAA,LUX: 118; Bahn
+BFE,MUN: 76; Bahn
+MUN,BFE: 76; Bahn
+AAC,LUX: 204; Bahn
+LUX,AAC: 204; Bahn
+GRZ,WIE: 240; Bahn
+WIE,GRZ: 240; Bahn
+KLU,SZG: 220; Bahn
+SZG,KLU: 220; Bahn
+INN,KON: 245; Bahn
+KON,INN: 245; Bahn
+GRZ,ZAG: 223; Bahn
+ZAG,GRZ: 223; Bahn
+KON,ZUR: 88; Bahn
+ZUR,KON: 88; Bahn
+BRN,LUG: 253; Bahn
+LUG,BRN: 253; Bahn
+LUG,TRN: 189; Bahn
+TRN,LUG: 189; Bahn
+BSC,LUG: 159; Bahn
+LUG,BSC: 159; Bahn
+ENC,MET: 59; Bahn
+MET,ENC: 59; Bahn
+ARN,UTR: 64; Bahn
+UTR,ARN: 64; Bahn
+GRO,OSN: 216; Bahn
+OSN,GRO: 216; Bahn
+LIE,MST: 34; Bahn
+MST,LIE: 34; Bahn
+AOT,MIL: 222; Bahn
+MIL,AOT: 222; Bahn
+PDU,VCE: 37; Bahn
+VCE,PDU: 37; Bahn
+TRT,VRN: 91; Bahn
+VRN,TRT: 91; Bahn
+RIJ,TRS: 114; Bahn
+TRS,RIJ: 114; Bahn
+GDN,SZZ: 356; Bahn
+SZZ,GDN: 356; Bahn
+LDZ,WRO: 254; Bahn
+WRO,LDZ: 254; Bahn
+HKR,WRO: 199; Bahn
+WRO,HKR: 199; Bahn
+BZG,SZZ: 261; Bahn
+SZZ,BZG: 261; Bahn
+BUW,PRG: 163; Bahn
+PRG,BUW: 163; Bahn
+BNO,HKR: 161; Bahn
+HKR,BNO: 161; Bahn
+CHE,PLZ: 257; Bahn
+PLZ,CHE: 257; Bahn
+BTS,ILZ: 201; Bahn
+ILZ,BTS: 201; Bahn
+GYO,ZAG: 305; Bahn
+ZAG,GYO: 305; Bahn
+LJU,RIJ: 136; Bahn
+RIJ,LJU: 136; Bahn
+NSA,OSI: 113; Bahn
+OSI,NSA: 113; Bahn
+BFE,GOE: 149; Bahn
+GOE,BFE: 149; Bahn
+KOB,TRI: 113; Bahn
+TRI,KOB: 113; Bahn
+CHU,KON: 125; Bahn
+KON,CHU: 125; Bahn
+ENC,MLH: 230; Bahn
+MLH,ENC: 230; Bahn
+TRT,UDN: 247; Bahn
+UDN,TRT: 247; Bahn
+BUW,HKR: 249; Bahn
+HKR,BUW: 249; Bahn
+GVA,LYO: 140; Bahn  # Modell
+LYO,GVA: 140; Bahn  # Modell
+GVA,DIJ: 187; Bahn  # Modell
+DIJ,GVA: 187; Bahn  # Modell
+PAR,DIJ: 328; Bahn  # Modell
+DIJ,PAR: 328; Bahn  # Modell
+PAR,REI: 163; Bahn  # Modell
+REI,PAR: 163; Bahn  # Modell
+PAR,ROU: 140; Bahn  # Modell
+ROU,PAR: 140; Bahn  # Modell
+PAR,ORE: 139; Bahn  # Modell
+ORE,PAR: 139; Bahn  # Modell
+PAR,LME: 231; Bahn  # Modell
+LME,PAR: 231; Bahn  # Modell
+PAR,AMI: 144; Bahn  # Modell
+AMI,PAR: 144; Bahn  # Modell
+LYO,DIJ: 217; Bahn  # Modell
+DIJ,LYO: 217; Bahn  # Modell
+LYO,CLE: 170; Bahn  # Modell
+CLE,LYO: 170; Bahn  # Modell
+LYO,GRE: 118; Bahn  # Modell
+GRE,LYO: 118; Bahn  # Modell
+MRS,TLN: 61; Bahn  # Modell
+TLN,MRS: 61; Bahn  # Modell
+TLS,BOD: 265; Bahn  # Modell
+BOD,TLS: 265; Bahn  # Modell
+TLS,MPL: 245; Bahn  # Modell
+MPL,TLS: 245; Bahn  # Modell
+TLS,LIM: 310; Bahn  # Modell
+LIM,TLS: 310; Bahn  # Modell
+TLS,PER: 194; Bahn  # Modell
+PER,TLS: 194; Bahn  # Modell
+TLS,PUF: 188; Bahn  # Modell
+PUF,TLS: 188; Bahn  # Modell
+BOD,LIM: 227; Bahn  # Modell
+LIM,BOD: 227; Bahn  # Modell
+BOD,BAY: 207; Bahn  # Modell
+BAY,BOD: 207; Bahn  # Modell
+BOD,PIS: 258; Bahn  # Modell
+PIS,BOD: 258; Bahn  # Modell
+BOD,PUF: 215; Bahn  # Modell
+PUF,BOD: 215; Bahn  # Modell
+NTE,REN: 125; Bahn  # Modell
+REN,NTE: 125; Bahn  # Modell
+NTE,ANE: 100; Bahn  # Modell
+ANE,NTE: 100; Bahn  # Modell
+LIL,REI: 210; Bahn  # Modell
+REI,LIL: 210; Bahn  # Modell
+LIL,CAL: 114; Bahn  # Modell
+CAL,LIL: 114; Bahn  # Modell
+LIL,AMI: 123; Bahn  # Modell
+AMI,LIL: 123; Bahn  # Modell
+LIL,GNE: 83; Bahn  # Modell
+GNE,LIL: 83; Bahn  # Modell
+NCE,TRN: 194; Bahn  # Modell
+TRN,NCE: 194; Bahn  # Modell
+NCE,TLN: 157; Bahn  # Modell
+TLN,NCE: 157; Bahn  # Modell
+REN,BRS: 263; Bahn  # Modell
+BRS,REN: 263; Bahn  # Modell
+REN,CFR: 191; Bahn  # Modell
+CFR,REN: 191; Bahn  # Modell
+REN,LME: 175; Bahn  # Modell
+LME,REN: 175; Bahn  # Modell
+REN,ANE: 137; Bahn  # Modell
+ANE,REN: 137; Bahn  # Modell
+MPL,CLE: 311; Bahn  # Modell
+CLE,MPL: 311; Bahn  # Modell
+MPL,AVN: 104; Bahn  # Modell
+AVN,MPL: 104; Bahn  # Modell
+DIJ,REI: 285; Bahn  # Modell
+REI,DIJ: 285; Bahn  # Modell
+DIJ,CLE: 284; Bahn  # Modell
+CLE,DIJ: 284; Bahn  # Modell
+DIJ,BES: 93; Bahn  # Modell
+BES,DIJ: 93; Bahn  # Modell
+DIJ,ENC: 218; Bahn  # Modell
+ENC,DIJ: 218; Bahn  # Modell
+REI,MET: 196; Bahn  # Modell
+MET,REI: 196; Bahn  # Modell
+REI,LUX: 196; Bahn  # Modell
+LUX,REI: 196; Bahn  # Modell
+REI,ENC: 212; Bahn  # Modell
+ENC,REI: 212; Bahn  # Modell
+REI,AMI: 180; Bahn  # Modell
+AMI,REI: 180; Bahn  # Modell
+REI,QNM: 184; Bahn  # Modell
+QNM,REI: 184; Bahn  # Modell
+CAL,AMI: 152; Bahn  # Modell
+AMI,CAL: 152; Bahn  # Modell
+ROU,LEH: 90; Bahn  # Modell
+LEH,ROU: 90; Bahn  # Modell
+ROU,LME: 216; Bahn  # Modell
+LME,ROU: 216; Bahn  # Modell
+ROU,AMI: 125; Bahn  # Modell
+AMI,ROU: 125; Bahn  # Modell
+LIM,CLE: 177; Bahn  # Modell
+CLE,LIM: 177; Bahn  # Modell
+LIM,PIS: 136; Bahn  # Modell
+PIS,LIM: 136; Bahn  # Modell
+CLE,ORE: 316; Bahn  # Modell
+ORE,CLE: 316; Bahn  # Modell
+CLE,AVN: 305; Bahn  # Modell
+AVN,CLE: 305; Bahn  # Modell
+TOU,ORE: 135; Bahn  # Modell
+ORE,TOU: 135; Bahn  # Modell
+TOU,LME: 97; Bahn  # Modell
+LME,TOU: 97; Bahn  # Modell
+TOU,PIS: 118; Bahn  # Modell
+PIS,TOU: 118; Bahn  # Modell
+TOU,ANE: 118; Bahn  # Modell
+ANE,TOU: 118; Bahn  # Modell
+GRE,AVN: 195; Bahn  # Modell
+AVN,GRE: 195; Bahn  # Modell
+PER,BCN: 197; Bahn  # Modell
+BCN,PER: 197; Bahn  # Modell
+BAY,PUF: 115; Bahn  # Modell
+PUF,BAY: 115; Bahn  # Modell
+BRU,ANT: 51; Bahn  # Modell
+ANT,BRU: 51; Bahn  # Modell
+BRU,GNE: 62; Bahn  # Modell
+GNE,BRU: 62; Bahn  # Modell
+BRU,QNM: 70; Bahn  # Modell
+QNM,BRU: 70; Bahn  # Modell
+BRU,MST: 117; Bahn  # Modell
+MST,BRU: 117; Bahn  # Modell
+ANT,ROT: 98; Bahn  # Modell
+ROT,ANT: 98; Bahn  # Modell
+ANT,EIN: 98; Bahn  # Modell
+EIN,ANT: 98; Bahn  # Modell
+ANT,GNE: 64; Bahn  # Modell
+GNE,ANT: 64; Bahn  # Modell
+ANT,MST: 124; Bahn  # Modell
+MST,ANT: 124; Bahn  # Modell
+AMS,ROT: 72; Bahn  # Modell
+ROT,AMS: 72; Bahn  # Modell
+AMS,UTR: 43; Bahn  # Modell
+UTR,AMS: 43; Bahn  # Modell
+AMS,HAG: 66; Bahn  # Modell
+HAG,AMS: 66; Bahn  # Modell
+ROT,UTR: 60; Bahn  # Modell
+UTR,ROT: 60; Bahn  # Modell
+ROT,EIN: 109; Bahn  # Modell
+EIN,ROT: 109; Bahn  # Modell
+ROT,HAG: 25; Bahn  # Modell
+HAG,ROT: 25; Bahn  # Modell
+UTR,HAG: 70; Bahn  # Modell
+HAG,UTR: 70; Bahn  # Modell
+LIE,QNM: 66; Bahn  # Modell
+QNM,LIE: 66; Bahn  # Modell
+LUX,QNM: 164; Bahn  # Modell
+QNM,LUX: 164; Bahn  # Modell
+LON,DOV: 136; Bahn  # Modell
+DOV,LON: 136; Bahn  # Modell
+LON,SOU: 139; Bahn  # Modell
+SOU,LON: 139; Bahn  # Modell
+LON,CBG: 99; Bahn  # Modell
+CBG,LON: 99; Bahn  # Modell
+LON,OXF: 103; Bahn  # Modell
+OXF,LON: 103; Bahn  # Modell
+BIR,MCR: 141; Bahn  # Modell
+MCR,BIR: 141; Bahn  # Modell
+BIR,CDF: 178; Bahn  # Modell
+CDF,BIR: 178; Bahn  # Modell
+BIR,BRI: 155; Bahn  # Modell
+BRI,BIR: 155; Bahn  # Modell
+BIR,NOT: 90; Bahn  # Modell
+NOT,BIR: 90; Bahn  # Modell
+BIR,CBG: 175; Bahn  # Modell
+CBG,BIR: 175; Bahn  # Modell
+BIR,OXF: 115; Bahn  # Modell
+OXF,BIR: 115; Bahn  # Modell
+MCR,LIV: 63; Bahn  # Modell
+LIV,MCR: 63; Bahn  # Modell
+MCR,LEE: 72; Bahn  # Modell
+LEE,MCR: 72; Bahn  # Modell
+MCR,SHF: 66; Bahn  # Modell
+SHF,MCR: 66; Bahn  # Modell
+MCR,CAX: 204; Bahn  # Modell
+CAX,MCR: 204; Bahn  # Modell
+LEE,NCL: 164; Bahn  # Modell
+NCL,LEE: 164; Bahn  # Modell
+LEE,SHF: 59; Bahn  # Modell
+SHF,LEE: 59; Bahn  # Modell
+LEE,HUY: 100; Bahn  # Modell
+HUY,LEE: 100; Bahn  # Modell
+LEE,CAX: 189; Bahn  # Modell
+CAX,LEE: 189; Bahn  # Modell
+NCL,EDI: 183; Bahn  # Modell
+EDI,NCL: 183; Bahn  # Modell
+NCL,CAX: 106; Bahn  # Modell
+CAX,NCL: 106; Bahn  # Modell
+EDI,GLA: 84; Bahn  # Modell
+GLA,EDI: 84; Bahn  # Modell
+EDI,CAX: 149; Bahn  # Modell
+CAX,EDI: 149; Bahn  # Modell
+GLA,IVN: 224; Bahn  # Modell
+IVN,GLA: 224; Bahn  # Modell
+GLA,CAX: 171; Bahn  # Modell
+CAX,GLA: 171; Bahn  # Modell
+ABE,IVN: 166; Bahn  # Modell
+IVN,ABE: 166; Bahn  # Modell
+ABE,DND: 117; Bahn  # Modell
+DND,ABE: 117; Bahn  # Modell
+IVN,DND: 170; Bahn  # Modell
+DND,IVN: 170; Bahn  # Modell
+BRI,SOU: 128; Bahn  # Modell
+SOU,BRI: 128; Bahn  # Modell
+BRI,EXT: 132; Bahn  # Modell
+EXT,BRI: 132; Bahn  # Modell
+BRI,OXF: 122; Bahn  # Modell
+OXF,BRI: 122; Bahn  # Modell
+SOU,EXT: 189; Bahn  # Modell
+EXT,SOU: 189; Bahn  # Modell
+SOU,OXF: 118; Bahn  # Modell
+OXF,SOU: 118; Bahn  # Modell
+PLY,EXT: 72; Bahn  # Modell
+EXT,PLY: 72; Bahn  # Modell
+BEL,LDY: 124; Bahn  # Modell
+LDY,BEL: 124; Bahn  # Modell
+DUB,GAL: 233; Bahn  # Modell
+GAL,DUB: 233; Bahn  # Modell
+DUB,LMK: 220; Bahn  # Modell
+LMK,DUB: 220; Bahn  # Modell
+COR,LMK: 108; Bahn  # Modell
+LMK,COR: 108; Bahn  # Modell
+MAD,ZAZ: 341; Bahn  # Modell
+ZAZ,MAD: 341; Bahn  # Modell
+MAD,VLL: 202; Bahn  # Modell
+VLL,MAD: 202; Bahn  # Modell
+MAD,SAL: 220; Bahn  # Modell
+SAL,MAD: 220; Bahn  # Modell
+MAD,BUR: 268; Bahn  # Modell
+BUR,MAD: 268; Bahn  # Modell
+MAD,TOL: 84; Bahn  # Modell
+TOL,MAD: 84; Bahn  # Modell
+MAD,ABC: 279; Bahn  # Modell
+ABC,MAD: 279; Bahn  # Modell
+BCN,TGN: 104; Bahn  # Modell
+TGN,BCN: 104; Bahn  # Modell
+VLC,ZAZ: 308; Bahn  # Modell
+ZAZ,VLC: 308; Bahn  # Modell
+VLC,ALC: 157; Bahn  # Modell
+ALC,VLC: 157; Bahn  # Modell
+VLC,ABC: 173; Bahn  # Modell
+ABC,VLC: 173; Bahn  # Modell
+SVQ,MLG: 197; Bahn  # Modell
+MLG,SVQ: 197; Bahn  # Modell
+SVQ,BAD: 233; Bahn  # Modell
+BAD,SVQ: 233; Bahn  # Modell
+SVQ,ODB: 150; Bahn  # Modell
+ODB,SVQ: 150; Bahn  # Modell
+ZAZ,PMP: 179; Bahn  # Modell
+PMP,ZAZ: 179; Bahn  # Modell
+ZAZ,TGN: 234; Bahn  # Modell
+TGN,ZAZ: 234; Bahn  # Modell
+ZAZ,RJL: 196; Bahn  # Modell
+RJL,ZAZ: 196; Bahn  # Modell
+BIO,BUR: 150; Bahn  # Modell
+BUR,BIO: 150; Bahn  # Modell
+BIO,SDR: 93; Bahn  # Modell
+SDR,BIO: 93; Bahn  # Modell
+BIO,RJL: 122; Bahn  # Modell
+RJL,BIO: 122; Bahn  # Modell
+SSE,PMP: 78; Bahn  # Modell
+PMP,SSE: 78; Bahn  # Modell
+MLG,GRX: 111; Bahn  # Modell
+GRX,MLG: 111; Bahn  # Modell
+MLG,ODB: 167; Bahn  # Modell
+ODB,MLG: 167; Bahn  # Modell
+GRX,ODB: 163; Bahn  # Modell
+ODB,GRX: 163; Bahn  # Modell
+GRX,AMR: 135; Bahn  # Modell
+AMR,GRX: 135; Bahn  # Modell
+VLL,SAL: 136; Bahn  # Modell
+SAL,VLL: 136; Bahn  # Modell
+VLL,BUR: 143; Bahn  # Modell
+BUR,VLL: 143; Bahn  # Modell
+VLL,LEN: 158; Bahn  # Modell
+LEN,VLL: 158; Bahn  # Modell
+LCG,VGO: 159; Bahn  # Modell
+VGO,LCG: 159; Bahn  # Modell
+LCG,LEN: 308; Bahn  # Modell
+LEN,LCG: 308; Bahn  # Modell
+VGO,LEN: 327; Bahn  # Modell
+LEN,VGO: 327; Bahn  # Modell
+VGO,BGA: 101; Bahn  # Modell
+BGA,VGO: 101; Bahn  # Modell
+OVI,LEN: 110; Bahn  # Modell
+LEN,OVI: 110; Bahn  # Modell
+SAL,COI: 309; Bahn  # Modell
+COI,SAL: 309; Bahn  # Modell
+SAL,LEN: 227; Bahn  # Modell
+LEN,SAL: 227; Bahn  # Modell
+BAD,ODB: 276; Bahn  # Modell
+ODB,BAD: 276; Bahn  # Modell
+BAD,EVO: 110; Bahn  # Modell
+EVO,BAD: 110; Bahn  # Modell
+ALC,MUR: 86; Bahn  # Modell
+MUR,ALC: 86; Bahn  # Modell
+ALC,ABC: 174; Bahn  # Modell
+ABC,ALC: 174; Bahn  # Modell
+MUR,ABC: 160; Bahn  # Modell
+ABC,MUR: 160; Bahn  # Modell
+LIS,COI: 220; Bahn  # Modell
+COI,LIS: 220; Bahn  # Modell
+OPO,COI: 135; Bahn  # Modell
+COI,OPO: 135; Bahn  # Modell
+OPO,BGA: 58; Bahn  # Modell
+BGA,OPO: 58; Bahn  # Modell
+COI,EVO: 233; Bahn  # Modell
+EVO,COI: 233; Bahn  # Modell
+FAO,EVO: 216; Bahn  # Modell
+EVO,FAO: 216; Bahn  # Modell
+ROM,PES: 193; Bahn  # Modell
+PES,ROM: 193; Bahn  # Modell
+ROM,PEG: 168; Bahn  # Modell
+PEG,ROM: 168; Bahn  # Modell
+MIL,PMF: 145; Bahn  # Modell
+PMF,MIL: 145; Bahn  # Modell
+NAP,PES: 224; Bahn  # Modell
+PES,NAP: 224; Bahn  # Modell
+NAP,FOG: 158; Bahn  # Modell
+FOG,NAP: 158; Bahn  # Modell
+TRN,GOA: 155; Bahn  # Modell
+GOA,TRN: 155; Bahn  # Modell
+GOA,PMF: 147; Bahn  # Modell
+PMF,GOA: 147; Bahn  # Modell
+BLQ,FLR: 101; Bahn  # Modell
+FLR,BLQ: 101; Bahn  # Modell
+BLQ,VRN: 136; Bahn  # Modell
+VRN,BLQ: 136; Bahn  # Modell
+BLQ,PSA: 143; Bahn  # Modell
+PSA,BLQ: 143; Bahn  # Modell
+BLQ,PDU: 137; Bahn  # Modell
+PDU,BLQ: 137; Bahn  # Modell
+BLQ,PMF: 109; Bahn  # Modell
+PMF,BLQ: 109; Bahn  # Modell
+FLR,PSA: 86; Bahn  # Modell
+PSA,FLR: 86; Bahn  # Modell
+FLR,PEG: 147; Bahn  # Modell
+PEG,FLR: 147; Bahn  # Modell
+VRN,PMF: 110; Bahn  # Modell
+PMF,VRN: 110; Bahn  # Modell
+PSA,PMF: 151; Bahn  # Modell
+PMF,PSA: 151; Bahn  # Modell
+PSA,LVN: 25; Bahn  # Modell
+LVN,PSA: 25; Bahn  # Modell
+ANC,PEG: 134; Bahn  # Modell
+PEG,ANC: 134; Bahn  # Modell
+PES,FOG: 195; Bahn  # Modell
+FOG,PES: 195; Bahn  # Modell
+BAR,TAR: 99; Bahn  # Modell
+TAR,BAR: 99; Bahn  # Modell
+BAR,FOG: 147; Bahn  # Modell
+FOG,BAR: 147; Bahn  # Modell
+WAW,LDZ: 148; Bahn  # Modell
+LDZ,WAW: 148; Bahn  # Modell
+WAW,LUB: 191; Bahn  # Modell
+LUB,WAW: 191; Bahn  # Modell
+WAW,BYS: 221; Bahn  # Modell
+BYS,WAW: 221; Bahn  # Modell
+WAW,TOR: 231; Bahn  # Modell
+TOR,WAW: 231; Bahn  # Modell
+WAW,OLS: 220; Bahn  # Modell
+OLS,WAW: 220; Bahn  # Modell
+KRK,KSC: 222; Bahn  # Modell
+KSC,KRK: 222; Bahn  # Modell
+KRK,RZE: 183; Bahn  # Modell
+RZE,KRK: 183; Bahn  # Modell
+GDN,OLS: 170; Bahn  # Modell
+OLS,GDN: 170; Bahn  # Modell
+LDZ,RZE: 327; Bahn  # Modell
+RZE,LDZ: 327; Bahn  # Modell
+LUB,LWO: 234; Bahn  # Modell
+LWO,LUB: 234; Bahn  # Modell
+LUB,BQT: 155; Bahn  # Modell
+BQT,LUB: 155; Bahn  # Modell
+LUB,RZE: 175; Bahn  # Modell
+RZE,LUB: 175; Bahn  # Modell
+BYS,BQT: 152; Bahn  # Modell
+BQT,BYS: 152; Bahn  # Modell
+BYS,OLS: 240; Bahn  # Modell
+OLS,BYS: 240; Bahn  # Modell
+BYS,GNA: 93; Bahn  # Modell
+GNA,BYS: 93; Bahn  # Modell
+KSC,BSY: 194; Bahn  # Modell
+BSY,KSC: 194; Bahn  # Modell
+KSC,MCQ: 96; Bahn  # Modell
+MCQ,KSC: 96; Bahn  # Modell
+KSC,UDJ: 95; Bahn  # Modell
+UDJ,KSC: 95; Bahn  # Modell
+BUD,SZE: 202; Bahn  # Modell
+SZE,BUD: 202; Bahn  # Modell
+BUD,MCQ: 183; Bahn  # Modell
+MCQ,BUD: 183; Bahn  # Modell
+BUD,OMR: 279; Bahn  # Modell
+OMR,BUD: 279; Bahn  # Modell
+DEB,SZE: 227; Bahn  # Modell
+SZE,DEB: 227; Bahn  # Modell
+DEB,MCQ: 112; Bahn  # Modell
+MCQ,DEB: 112; Bahn  # Modell
+DEB,OMR: 73; Bahn  # Modell
+OMR,DEB: 73; Bahn  # Modell
+DEB,UDJ: 163; Bahn  # Modell
+UDJ,DEB: 163; Bahn  # Modell
+SZE,NSA: 140; Bahn  # Modell
+NSA,SZE: 140; Bahn  # Modell
+SZE,TSR: 125; Bahn  # Modell
+TSR,SZE: 125; Bahn  # Modell
+SZE,PEV: 185; Bahn  # Modell
+PEV,SZE: 185; Bahn  # Modell
+SZE,MCQ: 264; Bahn  # Modell
+MCQ,SZE: 264; Bahn  # Modell
+SZE,ARW: 113; Bahn  # Modell
+ARW,SZE: 113; Bahn  # Modell
+SZE,OSI: 170; Bahn  # Modell
+OSI,SZE: 170; Bahn  # Modell
+ZAG,BNX: 187; Bahn  # Modell
+BNX,ZAG: 187; Bahn  # Modell
+SPU,BNX: 191; Bahn  # Modell
+BNX,SPU: 191; Bahn  # Modell
+SJJ,BNX: 176; Bahn  # Modell
+BNX,SJJ: 176; Bahn  # Modell
+SJJ,OMO: 94; Bahn  # Modell
+OMO,SJJ: 94; Bahn  # Modell
+SJJ,OSI: 238; Bahn  # Modell
+OSI,SJJ: 238; Bahn  # Modell
+BEG,NSA: 91; Bahn  # Modell
+NSA,BEG: 91; Bahn  # Modell
+BEG,TSR: 153; Bahn  # Modell
+TSR,BEG: 153; Bahn  # Modell
+BEG,CRA: 337; Bahn  # Modell
+CRA,BEG: 337; Bahn  # Modell
+BEG,KGV: 116; Bahn  # Modell
+KGV,BEG: 116; Bahn  # Modell
+NSA,TSR: 150; Bahn  # Modell
+TSR,NSA: 150; Bahn  # Modell
+NIS,SOF: 169; Bahn  # Modell
+SOF,NIS: 169; Bahn  # Modell
+NIS,KGV: 138; Bahn  # Modell
+KGV,NIS: 138; Bahn  # Modell
+SKG,SOF: 289; Bahn  # Modell
+SOF,SKG: 289; Bahn  # Modell
+SOF,CRA: 232; Bahn  # Modell
+CRA,SOF: 232; Bahn  # Modell
+SOF,PVN: 164; Bahn  # Modell
+PVN,SOF: 164; Bahn  # Modell
+PDV,PVN: 179; Bahn  # Modell
+PVN,PDV: 179; Bahn  # Modell
+PDV,SZR: 100; Bahn  # Modell
+SZR,PDV: 100; Bahn  # Modell
+VAR,BOJ: 109; Bahn  # Modell
+BOJ,VAR: 109; Bahn  # Modell
+VAR,RUS: 215; Bahn  # Modell
+RUS,VAR: 215; Bahn  # Modell
+BOJ,RUS: 241; Bahn  # Modell
+RUS,BOJ: 241; Bahn  # Modell
+BOJ,SZR: 188; Bahn  # Modell
+SZR,BOJ: 188; Bahn  # Modell
+RUS,BUH: 80; Bahn  # Modell
+BUH,RUS: 80; Bahn  # Modell
+RUS,CND: 270; Bahn  # Modell
+CND,RUS: 270; Bahn  # Modell
+RUS,CRA: 227; Bahn  # Modell
+CRA,RUS: 227; Bahn  # Modell
+RUS,PVN: 150; Bahn  # Modell
+PVN,RUS: 150; Bahn  # Modell
+RUS,SZR: 202; Bahn  # Modell
+SZR,RUS: 202; Bahn  # Modell
+BUH,CND: 255; Bahn  # Modell
+CND,BUH: 255; Bahn  # Modell
+BUH,BRV: 178; Bahn  # Modell
+BRV,BUH: 178; Bahn  # Modell
+BUH,CRA: 230; Bahn  # Modell
+CRA,BUH: 230; Bahn  # Modell
+BUH,GLZ: 234; Bahn  # Modell
+GLZ,BUH: 234; Bahn  # Modell
+CLJ,OMR: 166; Bahn  # Modell
+OMR,CLJ: 166; Bahn  # Modell
+CLJ,SBZ: 145; Bahn  # Modell
+SBZ,CLJ: 145; Bahn  # Modell
+CLJ,SCV: 277; Bahn  # Modell
+SCV,CLJ: 277; Bahn  # Modell
+TSR,CRA: 322; Bahn  # Modell
+CRA,TSR: 322; Bahn  # Modell
+TSR,SBZ: 285; Bahn  # Modell
+SBZ,TSR: 285; Bahn  # Modell
+TSR,ARW: 62; Bahn  # Modell
+ARW,TSR: 62; Bahn  # Modell
+IAS,BRV: 283; Bahn  # Modell
+BRV,IAS: 283; Bahn  # Modell
+IAS,KIV: 121; Bahn  # Modell
+KIV,IAS: 121; Bahn  # Modell
+IAS,GLZ: 243; Bahn  # Modell
+GLZ,IAS: 243; Bahn  # Modell
+IAS,SCV: 144; Bahn  # Modell
+SCV,IAS: 144; Bahn  # Modell
+CND,GLZ: 188; Bahn  # Modell
+GLZ,CND: 188; Bahn  # Modell
+BRV,CRA: 256; Bahn  # Modell
+CRA,BRV: 256; Bahn  # Modell
+BRV,SBZ: 142; Bahn  # Modell
+SBZ,BRV: 142; Bahn  # Modell
+BRV,GLZ: 236; Bahn  # Modell
+GLZ,BRV: 236; Bahn  # Modell
+CRA,SBZ: 206; Bahn  # Modell
+SBZ,CRA: 206; Bahn  # Modell
+CRA,ARW: 354; Bahn  # Modell
+ARW,CRA: 354; Bahn  # Modell
+CRA,PVN: 151; Bahn  # Modell
+PVN,CRA: 151; Bahn  # Modell
+KIV,ODS: 192; Bahn  # Modell
+ODS,KIV: 192; Bahn  # Modell
+KIV,VIN: 311; Bahn  # Modell
+VIN,KIV: 311; Bahn  # Modell
+KIV,GLZ: 234; Bahn  # Modell
+GLZ,KIV: 234; Bahn  # Modell
+KBP,ZTR: 168; Bahn  # Modell
+ZTR,KBP: 168; Bahn  # Modell
+KBP,CEJ: 160; Bahn  # Modell
+CEJ,KBP: 160; Bahn  # Modell
+LWO,RZE: 184; Bahn  # Modell
+RZE,LWO: 184; Bahn  # Modell
+LWO,RWN: 225; Bahn  # Modell
+RWN,LWO: 225; Bahn  # Modell
+LWO,TNL: 146; Bahn  # Modell
+TNL,LWO: 146; Bahn  # Modell
+LWO,UDJ: 232; Bahn  # Modell
+UDJ,LWO: 232; Bahn  # Modell
+ODS,GLZ: 300; Bahn  # Modell
+GLZ,ODS: 300; Bahn  # Modell
+VIN,ZTR: 143; Bahn  # Modell
+ZTR,VIN: 143; Bahn  # Modell
+VIN,RWN: 276; Bahn  # Modell
+RWN,VIN: 276; Bahn  # Modell
+VIN,TNL: 264; Bahn  # Modell
+TNL,VIN: 264; Bahn  # Modell
+VIN,CWC: 266; Bahn  # Modell
+CWC,VIN: 266; Bahn  # Modell
+MSQ,VNO: 215; Bahn  # Modell
+VNO,MSQ: 215; Bahn  # Modell
+MSQ,DGP: 286; Bahn  # Modell
+DGP,MSQ: 286; Bahn  # Modell
+MSQ,GNA: 308; Bahn  # Modell
+GNA,MSQ: 308; Bahn  # Modell
+MSQ,VTB: 277; Bahn  # Modell
+VTB,MSQ: 277; Bahn  # Modell
+MSQ,MVQ: 227; Bahn  # Modell
+MVQ,MSQ: 227; Bahn  # Modell
+BQT,RWN: 300; Bahn  # Modell
+RWN,BQT: 300; Bahn  # Modell
+VNO,KUN: 114; Bahn  # Modell
+KUN,VNO: 114; Bahn  # Modell
+VNO,RIX: 328; Bahn  # Modell
+RIX,VNO: 328; Bahn  # Modell
+VNO,DGP: 193; Bahn  # Modell
+DGP,VNO: 193; Bahn  # Modell
+VNO,GNA: 183; Bahn  # Modell
+GNA,VNO: 183; Bahn  # Modell
+KUN,RIX: 286; Bahn  # Modell
+RIX,KUN: 286; Bahn  # Modell
+KUN,KGD: 273; Bahn  # Modell
+KGD,KUN: 273; Bahn  # Modell
+KUN,KLJ: 245; Bahn  # Modell
+KLJ,KUN: 245; Bahn  # Modell
+KUN,GNA: 170; Bahn  # Modell
+GNA,KUN: 170; Bahn  # Modell
+RIX,TAY: 278; Bahn  # Modell
+TAY,RIX: 278; Bahn  # Modell
+RIX,DGP: 239; Bahn  # Modell
+DGP,RIX: 239; Bahn  # Modell
+RIX,PKV: 339; Bahn  # Modell
+PKV,RIX: 339; Bahn  # Modell
+TLL,TAY: 204; Bahn  # Modell
+TAY,TLL: 204; Bahn  # Modell
+AAR,AAL: 125; Bahn  # Modell
+AAL,AAR: 125; Bahn  # Modell
+AAR,EBJ: 166; Bahn  # Modell
+EBJ,AAR: 166; Bahn  # Modell
+STO,UPS: 80; Bahn  # Modell
+UPS,STO: 80; Bahn  # Modell
+STO,ORB: 203; Bahn  # Modell
+ORB,STO: 203; Bahn  # Modell
+GOT,KSD: 257; Bahn  # Modell
+KSD,GOT: 257; Bahn  # Modell
+MMX,JKG: 315; Bahn  # Modell
+JKG,MMX: 315; Bahn  # Modell
+JKG,LPI: 138; Bahn  # Modell
+LPI,JKG: 138; Bahn  # Modell
+NRK,LPI: 48; Bahn  # Modell
+LPI,NRK: 48; Bahn  # Modell
+NRK,ORB: 119; Bahn  # Modell
+ORB,NRK: 119; Bahn  # Modell
+KSD,OSL: 207; Bahn  # Modell
+OSL,KSD: 207; Bahn  # Modell
+KSD,ORB: 122; Bahn  # Modell
+ORB,KSD: 122; Bahn  # Modell
+OSL,LHM: 168; Bahn  # Modell
+LHM,OSL: 168; Bahn  # Modell
+HEL,TKU: 188; Bahn  # Modell
+TKU,HEL: 188; Bahn  # Modell
+HEL,TMP: 201; Bahn  # Modell
+TMP,HEL: 201; Bahn  # Modell
+TKU,TMP: 177; Bahn  # Modell
+TMP,TKU: 177; Bahn  # Modell
+LED,TAY: 336; Bahn  # Modell
+TAY,LED: 336; Bahn  # Modell
+LED,PKV: 327; Bahn  # Modell
+PKV,LED: 327; Bahn  # Modell
+LED,NVR: 207; Bahn  # Modell
+NVR,LED: 207; Bahn  # Modell
+KGD,OLS: 130; Bahn  # Modell
+OLS,KGD: 130; Bahn  # Modell
+EDR,SZR: 141; Bahn  # Modell
+SZR,EDR: 141; Bahn  # Modell
+EDR,AXD: 135; Bahn  # Modell
+AXD,EDR: 135; Bahn  # Modell
+CFR,LME: 172; Bahn  # Modell
+LME,CFR: 172; Bahn  # Modell
+ORE,LME: 160; Bahn  # Modell
+LME,ORE: 160; Bahn  # Modell
+LME,ANE: 102; Bahn  # Modell
+ANE,LME: 102; Bahn  # Modell
+PIS,ANE: 151; Bahn  # Modell
+ANE,PIS: 151; Bahn  # Modell
+PMP,RJL: 95; Bahn  # Modell
+RJL,PMP: 95; Bahn  # Modell
+BUR,LEN: 195; Bahn  # Modell
+LEN,BUR: 195; Bahn  # Modell
+BUR,RJL: 130; Bahn  # Modell
+RJL,BUR: 130; Bahn  # Modell
+LEN,SDR: 215; Bahn  # Modell
+SDR,LEN: 215; Bahn  # Modell
+BSC,PMF: 103; Bahn  # Modell
+PMF,BSC: 103; Bahn  # Modell
+TAR,LCC: 99; Bahn  # Modell
+LCC,TAR: 99; Bahn  # Modell
+FOG,SLR: 136; Bahn  # Modell
+SLR,FOG: 136; Bahn  # Modell
+CAG,SSR: 217; Bahn  # Modell
+SSR,CAG: 217; Bahn  # Modell
+CAG,OLB: 240; Bahn  # Modell
+OLB,CAG: 240; Bahn  # Modell
+SSR,OLB: 102; Bahn  # Modell
+OLB,SSR: 102; Bahn  # Modell
+SHF,NOT: 65; Bahn  # Modell
+NOT,SHF: 65; Bahn  # Modell
+SHF,HUY: 106; Bahn  # Modell
+HUY,SHF: 106; Bahn  # Modell
+NOT,CBG: 150; Bahn  # Modell
+CBG,NOT: 150; Bahn  # Modell
+CBG,NWI: 116; Bahn  # Modell
+NWI,CBG: 116; Bahn  # Modell
+UPS,ORB: 189; Bahn  # Modell
+ORB,UPS: 189; Bahn  # Modell
+UPS,GVX: 118; Bahn  # Modell
+GVX,UPS: 118; Bahn  # Modell
+ORB,GVX: 236; Bahn  # Modell
+GVX,ORB: 236; Bahn  # Modell
+TAY,PKV: 141; Bahn  # Modell
+PKV,TAY: 141; Bahn  # Modell
+DGP,VTB: 304; Bahn  # Modell
+VTB,DGP: 304; Bahn  # Modell
+DGP,PKV: 303; Bahn  # Modell
+PKV,DGP: 303; Bahn  # Modell
+TOR,OLS: 189; Bahn  # Modell
+OLS,TOR: 189; Bahn  # Modell
+BSY,MCQ: 174; Bahn  # Modell
+MCQ,BSY: 174; Bahn  # Modell
+OMR,ARW: 133; Bahn  # Modell
+ARW,OMR: 133; Bahn  # Modell
+SBZ,ARW: 280; Bahn  # Modell
+ARW,SBZ: 280; Bahn  # Modell
+SCV,CWC: 94; Bahn  # Modell
+CWC,SCV: 94; Bahn  # Modell
+PVN,SZR: 173; Bahn  # Modell
+SZR,PVN: 173; Bahn  # Modell
+BNX,OSI: 183; Bahn  # Modell
+OSI,BNX: 183; Bahn  # Modell
+ZTR,RWN: 219; Bahn  # Modell
+RWN,ZTR: 219; Bahn  # Modell
+ZTR,TNL: 291; Bahn  # Modell
+TNL,ZTR: 291; Bahn  # Modell
+RWN,TNL: 159; Bahn  # Modell
+TNL,RWN: 159; Bahn  # Modell
+TNL,CWC: 178; Bahn  # Modell
+CWC,TNL: 178; Bahn  # Modell
+CWC,UDJ: 339; Bahn  # Modell
+UDJ,CWC: 339; Bahn  # Modell
+CEJ,GME: 134; Bahn  # Modell
+GME,CEJ: 134; Bahn  # Modell
+GME,MVQ: 210; Bahn  # Modell
+MVQ,GME: 210; Bahn  # Modell
+VTB,MVQ: 179; Bahn  # Modell
+MVQ,VTB: 179; Bahn  # Modell
+VTB,PKV: 393; Bahn  # Modell
+PKV,VTB: 393; Bahn  # Modell
+PKV,NVR: 237; Bahn  # Modell
+NVR,PKV: 237; Bahn  # Modell
+
+# --- Entlegene Flussorte (28.12.2026): Fluss = Luftlinie x 1,5 (Mäander), Flug = Luftlinie x 1,05, Modell ---
+AZB,MAO: 223; See  # Binnenschiff (Madeira)
+MAO,AZB: 223; See  # Binnenschiff (Madeira)
+MBZ,MAO: 386; See  # Binnenschiff (Amazonas)
+MAO,MBZ: 386; See  # Binnenschiff (Amazonas)
+IRZ,MAO: 947; See  # Binnenschiff (Rio Negro)
+MAO,IRZ: 947; See  # Binnenschiff (Rio Negro)
+TFF,MAO: 782; See  # Binnenschiff (Amazonas)
+MAO,TFF: 782; See  # Binnenschiff (Amazonas)
+FBA,TFF: 269; See  # Binnenschiff (Amazonas)
+TFF,FBA: 269; See  # Binnenschiff (Amazonas)
+OLC,FBA: 485; See  # Binnenschiff (Amazonas)
+FBA,OLC: 485; See  # Binnenschiff (Amazonas)
+LET,OLC: 225; See  # Binnenschiff (Amazonas)
+OLC,LET: 225; See  # Binnenschiff (Amazonas)
+CLH,LET: 107; See  # Binnenschiff (Amazonas)
+LET,CLH: 107; See  # Binnenschiff (Amazonas)
+IQT,CLH: 456; See  # Binnenschiff (Amazonas)
+CLH,IQT: 456; See  # Binnenschiff (Amazonas)
+NUT,IQT: 138; See  # Binnenschiff (Marañón)
+IQT,NUT: 138; See  # Binnenschiff (Marañón)
+REQ,NUT: 103; See  # Binnenschiff (Ucayali)
+NUT,REQ: 103; See  # Binnenschiff (Ucayali)
+BCP,REQ: 425; See  # Binnenschiff (Ucayali)
+REQ,BCP: 425; See  # Binnenschiff (Ucayali)
+PCL,BCP: 190; See  # Binnenschiff (Ucayali)
+BCP,PCL: 190; See  # Binnenschiff (Ucayali)
+STM,MAO: 892; See  # Binnenschiff (Amazonas)
+MAO,STM: 892; See  # Binnenschiff (Amazonas)
+AZF,STM: 129; See  # Binnenschiff (Amazonas)
+STM,AZF: 129; See  # Binnenschiff (Amazonas)
+AZG,AZF: 261; See  # Binnenschiff (Amazonas)
+AZF,AZG: 261; See  # Binnenschiff (Amazonas)
+LDJ,AZG: 122; See  # Binnenschiff (Rio Jari)
+AZG,LDJ: 122; See  # Binnenschiff (Rio Jari)
+TCU,BLM: 433; See  # Binnenschiff (Tocantins)
+BLM,TCU: 433; See  # Binnenschiff (Tocantins)
+LQM,LET: 1048; See  # Binnenschiff (Putumayo)
+LET,LQM: 1048; See  # Binnenschiff (Putumayo)
+DDA,KJA: 2289; See  # Binnenschiff (Jenissei)
+KJA,DDA: 2289; See  # Binnenschiff (Jenissei)
+TUW,KJA: 1506; See  # Binnenschiff (Jenissei)
+KJA,TUW: 1506; See  # Binnenschiff (Jenissei)
+ATE,TOF: 562; See  # Binnenschiff (Ob)
+TOF,ATE: 562; See  # Binnenschiff (Ob)
+SDY,CYX: 522; See  # Binnenschiff (Kolyma)
+CYX,SDY: 522; See  # Binnenschiff (Kolyma)
+SDY,YKS: 1342; Luft
+YKS,SDY: 1342; Luft
+TZV,NUX: 187; Luft
+NUX,TZV: 187; Luft
+TUW,KJA: 1054; Luft
+KJA,TUW: 1054; Luft
+DDA,KJA: 1602; Luft
+KJA,DDA: 1602; Luft
+ATE,TOF: 393; Luft
+TOF,ATE: 393; Luft
+FBA,MAO: 711; Luft
+MAO,FBA: 711; Luft
+OLC,LET: 157; Luft
+LET,OLC: 157; Luft
+IRZ,MAO: 663; Luft
+MAO,IRZ: 663; Luft
+MBZ,MAO: 270; Luft
+MAO,MBZ: 270; Luft
+AZB,MAO: 156; Luft
+MAO,AZB: 156; Luft
+LQM,LET: 734; Luft
+LET,LQM: 734; Luft
