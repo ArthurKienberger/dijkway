@@ -289,6 +289,40 @@
   body.dunkel #vorschlag div.an, body.dunkel #vorschlag div:hover { background: #253650; }
   #vorschlag small { color: var(--leise); margin-left: auto; white-space: nowrap; }
   #druckKopf { display: none; }
+  /* --- Ergebnis-Kopf, Alternativen, Beispiele, Karten-Knoepfe --- */
+  #map { background: #d0cfd4; } body.dunkel #map { background: #232227; }
+  .ergTitel { font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+  .ergKette { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; margin: 7px 0 4px; }
+  .ergKette span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 7px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--c);
+    background: color-mix(in srgb, var(--c) 11%, var(--panel)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  body.dunkel .ergKette span { color: color-mix(in srgb, var(--c) 45%, #fff); background: color-mix(in srgb, var(--c) 30%, var(--panel)); }
+  .ergKette i { font-style: normal; color: var(--leise); } .ergKette .pIcon { width: 15px; height: 15px; flex: none; }
+  .ergOrte { font-size: 12.5px; color: var(--leise); } .ergOrte summary { cursor: pointer; }
+  .ergSub { font-size: 13px; font-weight: 400; color: var(--leise); margin: 10px 0 6px; }
+  #alternativen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; } #alternativen:empty { display: none; }
+  .altKarte { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 9px 6px; text-align: left; border: 1px solid var(--linie); border-radius: 10px; background: var(--panel); color: var(--text); min-width: 0; }
+  .altKarte > b, .altKarte > small { white-space: nowrap; }
+  @media screen and (max-width: 480px) { #alternativen { grid-template-columns: repeat(2, minmax(0, 1fr)); } .altKarte { position: relative; } .altKarte > i { position: absolute; right: 9px; top: 7px; margin: 0; } }
+  .altKarte > span { font-size: 11.5px; color: var(--leise); font-weight: 500; }
+  .altKarte > b { font-size: 14px; line-height: 1.25; font-variant-numeric: tabular-nums; } .altKarte > small { font-size: 11.5px; color: var(--leise); font-variant-numeric: tabular-nums; }
+  .altKarte > i { display: flex; gap: 3px; margin-top: 3px; min-height: 16px; } .altKarte em { display: inline-flex; } .altKarte .pIcon { width: 16px; height: 16px; }
+  button.altKarte:not(.an):hover { border-color: var(--akzent); background: var(--akzent-hell); }
+  .altKarte.an { border-color: var(--akzent); box-shadow: inset 0 0 0 1px var(--akzent); cursor: default; } .altKarte.an > span { color: var(--akzent); font-weight: 600; }
+  .altKarte.laedt { opacity: .6; } body.veraltet #alternativen { opacity: .4; pointer-events: none; }
+  .beispiele { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .beispiele:empty { display: none; }
+  .beispiele > span { font-size: 12px; color: var(--leise); }
+  .beispiele button { border-radius: 999px; font-size: 12.5px; padding: 4px 11px; }
+  #status { transition: opacity .4s; } #status.fertig .balken { display: none; } #status.fertig { opacity: 0; transition: opacity .6s 3.5s; }
+  body.veraltet #status.fertig { opacity: 1; transition: opacity .2s; }
+  #schnellwahl { margin: 0 0 12px 48px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #schnellwahl > * { flex: none; } #schnellwahl::-webkit-scrollbar { display: none; } #abfahrtWahl { margin: -2px 0 8px; justify-content: flex-end; }
+  #leerBox { display: none; flex-direction: column; align-items: center; text-align: center; padding: 34px 16px 26px; color: var(--leise); }
+  #leerBox b { color: var(--text); font-size: 15px; margin-top: 8px; } #leerBox p { margin: 4px 0 14px; font-size: 13px; max-width: 300px; } #leerBox .beispiele { justify-content: center; }
+  body.ohneRoute #leerBox { display: flex; } body.ohneRoute .ergAktionen, body.ohneRoute #konsole.sucht { display: none; }
+  .legende summary { cursor: pointer; font-weight: 600; } .legende details[open] summary { margin-bottom: 3px; }
+  .kartenKnoepfe a { display: flex !important; align-items: center; justify-content: center; } body:not(.hatRoute) #kRoute { display: none !important; }
+  body.panelZu #panel { display: none; } body.panelZu #kPanel { background: var(--akzent-hell) !important; }
+  @media screen and (max-width: 820px) { #kPanel { display: none !important; } body.panelZu #panel { display: flex; } body:not(.hatRoute) .kartenKnoepfe { display: none; } }
+  @media print { .kartenKnoepfe { display: none !important; } body.panelZu #panel { display: block !important; } }
   /* --- Reiseplan (Zeitachse) --- */
   .planKopf { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 6px; } .planKopf b { font-size: 13px; } .planKopf small { color: var(--leise); font-size: 11.5px; }
   .plan { list-style: none; margin: 0 0 6px; padding: 0; }
@@ -587,14 +621,17 @@
       <div id="druckKopf"></div>
       <h2>Ergebnis (Konsole)</h2>
       <pre id="konsole">–</pre>
+      <div id="leerBox" class="nichtDrucken"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="M8 18.5h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/></svg>
+        <b>Noch keine Route</b><p>Wähle im Reiter „Planen“ Start und Ziel – oder probier ein Beispiel aus:</p><div class="beispiele" id="leerBeispiele"></div></div>
       <div id="namen"></div>
+      <div id="alternativen" class="nichtDrucken" role="group" aria-label="Alternative Routen"></div>
       <div id="laenge"></div>
       <div id="summen" class="summen"></div>
       <div id="kmDetails"></div>
       <div id="reise"></div>
       <div id="etappen" style="margin-top:8px"></div>
       <div id="aufschluesselung" style="margin-top:8px"></div>
-      <div class="row nichtDrucken" style="margin-top:8px"><button id="vergleich">Kosten / Zeit / CO₂ / km vergleichen</button><button id="drucken" title="Route als PDF speichern oder drucken"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg> Als PDF speichern</button></div>
+      <div class="row nichtDrucken ergAktionen" style="margin-top:8px"><button id="vergleich">Alle vier Routen auf der Karte zeigen</button><button id="drucken" title="Route als PDF speichern oder drucken"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg> Als PDF speichern</button></div>
       <div id="vergleichBox" style="margin-top:6px"></div>
       <details class="klapp nichtDrucken" id="konsoleKlapp" style="display:none"><summary>Ausgabe wie im Python-Programm <small>interne Kürzel</small></summary><pre id="konsole2"></pre></details>
     </section>
@@ -883,6 +920,16 @@ function kSuche(s, z, krit, st, via = []) {
   zeileVon("menge").after(zeileVon("ware"), g("wareInfo"));
   g("wareInfo").after(g("containerBox"), kritSeg, modiBlock, los, hinweis, sofort, erweitert, sperren);
   zeileVon("menge").after(zeileVon("abfahrt"));      // Abfahrtszeit gehoert zur Planung, nicht unter "Erweitert"
+  const sw = neu("div", "beispiele"); sw.id = "schnellwahl"; zw.after(sw);
+  const abf = neu("div", "beispiele", `<button type="button" class="klein" data-ab="0">Jetzt</button><button type="button" class="klein" data-ab="1">Morgen 8:00</button><button type="button" class="klein" data-ab="7">In 1 Woche</button>`);
+  abf.id = "abfahrtWahl"; zeileVon("abfahrt").after(abf);
+  abf.onclick = e => {
+    const b = e.target.closest("[data-ab]"); if (!b) return;
+    const d = new Date(), t = +b.dataset.ab, p = x => String(x).padStart(2, "0");
+    if (t) { d.setDate(d.getDate() + t); d.setHours(8, 0); } else d.setMinutes(Math.ceil(d.getMinutes() / 5) * 5);
+    g("abfahrt").value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+    g("abfahrt").dispatchEvent(new Event("change", { bubbles: true }));
+  };
   if (alteLosZeile && !alteLosZeile.children.length) alteLosZeile.remove();
   seite.planen.appendChild(auftrag);
 
@@ -1662,14 +1709,17 @@ L.control.zoom({ position: "bottomright", zoomInTitle: "Hineinzoomen", zoomOutTi
 L.control.scale({ imperial: false, position: "bottomright" }).addTo(map);
 
 const legende = L.control({ position: "bottomleft" });
+let legendeOffen = innerHeight >= 860;
 legende.onAdd = () => {
   const d = L.DomUtil.create("div", "legende");
-  d.innerHTML = auswahlModi().map(m => `<div><i class="l" style="border-color:${fahrzeug(m).farbe}"></i>${fahrzeug(m).name}</div>`).join("") + `
+  L.DomEvent.disableClickPropagation(d);
+  d.innerHTML = `<details${legendeOffen ? " open" : ""}><summary>Legende</summary>` + auswahlModi().map(m => `<div><i class="l" style="border-color:${fahrzeug(m).farbe}"></i>${fahrzeug(m).name}</div>`).join("") + `
     <div><i style="background:#fff;border:3px solid ${F.start}"></i>Start &nbsp; <i style="background:#fff;border:3px solid ${F.ziel}"></i>Ziel</div>
     <div><i style="background:${F.aktuell}"></i>aktueller Ort (pulsiert)</div>
     <div><i style="background:${F.fertig}"></i>fertig &nbsp; <i style="background:${F.entdeckt}"></i>entdeckt</div>
     <div><i class="l" style="border-color:${F.pruefen}"></i>wird geprüft</div>
-    <div><i class="l" style="border-color:${F.pfad}"></i>gefundene Route</div>`;
+    <div><i class="l" style="border-color:${F.pfad}"></i>gefundene Route</div></details>`;
+  d.querySelector("details").ontoggle = e => { legendeOffen = e.target.open; };
   return d;
 };
 legende.addTo(map);
@@ -2066,6 +2116,8 @@ function stil(color, weight, opacity, dash, ebene) {
 function zeichne() {
   if (!knoten.length) return;
   document.body.classList.toggle("fokus", nurRoute());
+  document.body.classList.toggle("ohneRoute", !schritte.length);
+  document.body.classList.toggle("hatRoute", !!pfad && sIdx === schritte.length - 1);
   const leer = !schritte.length;        // noch nichts berechnet: nur das Netz zeichnen
   const st = leer ? { dist: new Float64Array(knoten.length).fill(Infinity), vorK: new Int32Array(knoten.length).fill(-1),
                       fertig: new Uint8Array(knoten.length), akt: -1, kante: null } : zustand(sIdx);
@@ -2084,7 +2136,8 @@ function zeichne() {
     if (k.gesperrt) k.s = stil("#e53935", 2.5, .95, [5, 5], 4);
     else if (k.k === pruef) k.s = stil(F.pruefen, 5, 1, k.dash, 5);
     else if (baum.has(k.k)) k.s = letzter ? stil(farbe, 2, .5, k.dash, 3) : stil(farbe, 3, .95, k.dash, 3);   // untersucht: sichtbar, aber gedaempft
-    else if (k.fp) k.s = stil(farbe, 2, routeKeys.size ? .35 : .6, null, 2);
+    else if (k.fp) k.s = k.modus === "Luft" ? stil(farbe, zoom < 4 ? .8 : zoom < 6 ? 1.2 : 1.8, (zoom < 4 ? .13 : zoom < 6 ? .26 : .5) * (routeKeys.size ? .6 : 1), null, 1)
+      : stil(farbe, zoom < 4 ? 1.4 : 2, routeKeys.size ? .35 : .6, null, 2);
     else if (k.modus === "Luft") k.s = stil(farbe, 1, .2 * gedimmt, k.dash, 0);
     else k.s = stil(farbe, duenn, .4 * gedimmt, k.dash, 1);
   }
@@ -2151,10 +2204,22 @@ function zeichneRoute(letzter) {
       .bindTooltip(`${fahrtName(st)} – Klick zoomt auf diesen Abschnitt`, { sticky: true, direction: "top", className: "routeTip" })
       .addTo(routeGruppe);
     const art = fahrzeugArt(st), mitte = st.pts[Math.floor(st.pts.length / 2)];
-    if (mitte && st.pts.length >= 2) L.marker(st.pts.length === 2 ? [(st.pts[0][0] + st.pts[1][0]) / 2, (st.pts[0][1] + st.pts[1][1]) / 2] : mitte, { interactive: false, keyboard: false, pane: "markerPane",
-      icon: L.divIcon({ className: "routeBadge", html: `<span style="--c:${fahrzeug(art).farbe}">${PLAN_ICON[PROFIL === "reisen" && art === "Straße" ? "Auto" : art] || ""}</span>`, iconSize: [0, 0] }) }).addTo(routeGruppe);
+    if (mitte && st.pts.length >= 2) { const badge = L.marker(st.pts.length === 2 ? [(st.pts[0][0] + st.pts[1][0]) / 2, (st.pts[0][1] + st.pts[1][1]) / 2] : mitte, { interactive: false, keyboard: false, pane: "markerPane",
+      icon: L.divIcon({ className: "routeBadge", html: `<span style="--c:${fahrzeug(art).farbe}">${PLAN_ICON[PROFIL === "reisen" && art === "Straße" ? "Auto" : art] || ""}</span>`, iconSize: [0, 0] }) }).addTo(routeGruppe); badge.enden = [st.pts[0], st.pts.at(-1), mitte]; }
   }
+  pruefeBadges();
 }
+// Symbole auf der Route ausblenden, wenn der Abschnitt auf dem Bildschirm zu kurz ist (sonst verdecken sie Start und Ziel)
+function pruefeBadges() {
+  routeGruppe.eachLayer(l => {
+    if (!l.enden) return;
+    const [a, b, m] = l.enden.map(p => map.latLngToContainerPoint(p));
+    l.setOpacity(Math.max(a.distanceTo(b), a.distanceTo(m) + m.distanceTo(b)) < 64 ? 0 : 1);
+  });
+}
+map.on("zoomend", pruefeBadges);
+const iconVon = art => PLAN_ICON[PROFIL === "reisen" && art === "Straße" ? "Auto" : art] || "";
+function dimmeRoute(an) { routeGruppe.eachLayer(l => l.setStyle ? l.setStyle({ opacity: an ? .12 : 1 }) : 0); if (!an) pruefeBadges(); }
 
 function zeichneAnimation(st, letzter) {
   if ($("optGebiet").checked) {
@@ -2184,6 +2249,7 @@ function zeichneAnimation(st, letzter) {
   else if (st.akt >= 0) text = `<i class="punkt suche"></i>Schritt ${sIdx + 1}/${schritte.length} · aktuell: <b>${esc(nameVon(st.akt))}</b> (${dText(st.dist[st.akt])}) · ${nFertig} fertig · ${nEntdeckt} entdeckt`;
   else text = `<i class="punkt start"></i>Start in <b>${esc(nameVon(startI))}</b> – Ziel: <b>${esc(nameVon(zielI))}</b> – optimiert nach ${KRIT[kriterium()].text}`;
   $("statusText").innerHTML = text;
+  $("status").classList.toggle("fertig", !!(letzter && pfad));      // verschwindet nach ein paar Sekunden, damit die Route frei ist
   $("statusBalken").style.width = `${((sIdx + 1) / schritte.length) * 100}%`;
   $("status").style.display = "block";
 }
@@ -2493,7 +2559,7 @@ function kartenRand(maxZoom, x = 50, y = 55) {
   const mobil = matchMedia("(max-width: 820px)").matches;
   if (mobil) $("panel").classList.remove("offen");
   return { maxZoom, paddingTopLeft: mobil ? [30, 112] : [x, Math.max(75, y)],
-           paddingBottomRight: mobil ? [42, 0.4 * innerHeight + 20] : [x, y] };
+           paddingBottomRight: mobil ? [42, 0.4 * innerHeight + 20] : [x + 35, y] };
 }
 function zoomZuOrt(i) {
   const z = map.getZoom();
@@ -2650,7 +2716,7 @@ function zeigeKilometer(pk) {
 function zeigeErgebnis(fertig = true) {
   const kon = $("konsole");
   kon.classList.remove("sucht", "keinweg", "route"); $("konsoleKlapp").style.display = "none";
-  $("kmDetails").innerHTML = "";
+  $("kmDetails").innerHTML = ""; $("alternativen").innerHTML = "";
   $("summen").innerHTML = ""; $("etappen").innerHTML = ""; $("aufschluesselung").innerHTML = "";
   stoppeFahrt(); if (!fertig || !pfad) { $("reise").innerHTML = ""; reiseDaten = null; }
   if (!fertig) {
@@ -2662,12 +2728,15 @@ function zeigeErgebnis(fertig = true) {
     $("konsole2").textContent = kon.textContent; kon.classList.add("route"); $("konsoleKlapp").style.display = "";
     const orte = pfad.filter(i => !knoten[i].meer).map(nameVon);
     const kurz = [startI, ...viaI, zielI].map(nameVon).join(" → ");
-    $("namen").innerHTML = orte.length > 8 ? `<details><summary>${esc(kurz)} · ${orte.length} Orte</summary>${esc(orte.join(" → "))}</details>` : esc(orte.join(" → "));
+    const kette = etappen(pfadKanten);
+    $("namen").innerHTML = `<div class="ergTitel">${esc(kurz)}</div>` +
+      `<div class="ergKette">${kette.map(x => { const a = fahrzeugArt(x); return `<span style="--c:${fahrzeug(a).farbe}" title="${esc(fahrtName(x))}: ${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))}">${iconVon(a)}${zeitText(x.an - x.ab)}</span>`; }).join('<i>›</i>')}</div>` +
+      (orte.length > 2 ? `<details class="ergOrte"><summary>über ${orte.length - 2} ${orte.length === 3 ? "Ort" : "Orte"}</summary>${esc(orte.join(" → "))}</details>` : "");
     const s = summen(pfadKanten), real = realistisch(pfadKanten);
     const w = PROFIL === "reisen" ? {} : ware();
     const gruende = [...real.gruende].sort((a, b) => b[1] - a[1]).map(([g, h]) => `<li>${esc(g)}: +${zeitText(h)}</li>`).join("");
-    $("laenge").innerHTML = `Optimiert nach ${KRIT[kriterium()].text}: ${dText(laenge)} · Abfahrt ${datum(0)}` +
-      `<div class="hint">Zeitbasis: ${zonen.has(code(startI)) ? esc(nameVon(startI)) + " (UTC-Versatz am Starttag)" : "einheitliche Modellzeit"}<i class="tip" tabindex="0" data-tip="Fahrpläne verwenden die Zeit des ersten Halts. Die Anzeige bleibt in der Startzeit. Fehlende Zeitzonen und Zeitumstellungen unterwegs werden nicht verrechnet.">i</i></div>` +
+    $("laenge").innerHTML = `<div class="ergSub">${{ kosten: "Günstigster Weg", zeit: "Schnellster Weg", co2: "Weg mit dem wenigsten CO₂", km: "Kürzester Weg" }[kriterium()]} · Abfahrt ${datum(0)}` +
+      `<i class="tip" tabindex="0" data-tip="Zeitbasis: ${zonen.has(code(startI)) ? esc(nameVon(startI)) + " (UTC-Versatz am Starttag)" : "einheitliche Modellzeit"}. Fahrpläne verwenden die Zeit des ersten Halts. Die Anzeige bleibt in der Startzeit. Fehlende Zeitzonen und Zeitumstellungen unterwegs werden nicht verrechnet.">i</i></div>` +
       `<div class="dauerband"><div><span>optimistisch (planmäßig)${erkl("optimistisch")}</span><b>${zeitText(s.h)}</b><small>Ankunft ${datum(s.h)}</small></div>` +
       `<div class="real"><span>realistisch${erkl("realistisch")}</span><b>${zeitText(real.t)}</b><small>Ankunft ${datum(real.t)}</small></div></div>` +
       (gruende && Number.isFinite(real.t) ? `<details class="gruende"><summary>Warum realistisch +${zeitText(real.t - s.h)}?${real.verpasst ? ` (${real.verpasst}× Anschluss verpasst)` : ""}</summary><ul>${gruende}</ul>` +
@@ -2680,9 +2749,10 @@ function zeigeErgebnis(fertig = true) {
     const kostenTip = rs ? `Summe aller Tickets (Preis ab …) bzw. Autokosten (ca. 0,25 €/km je Auto, bis 5 Personen pro Auto) für ${mengeText(s.menge)}. Pro Person: ${euro(s.eur / n)}.`
       : `Transportkosten für ${mengeText(s.menge)}${CFG.container ? ` in ${CFG.container.n} Container(n)` : ""}: Fahrt, Umschlag, Pauschalen${ware().zeitwert >= 1 ? " und Zeitwert der Ware" : ""}. Pro Tonne: ${euro(s.eur / n)}, pro Tonne und km: ${(s.eur / n / Math.max(s.km, 1)).toLocaleString("de-AT", { maximumFractionDigits: 3 })} €. Modell-Richtwerte, keine Angebote.`;
     $("summen").innerHTML = `<div>Strecke${erkl("strecke")}<b>${kmZahl(s.km)} km</b><small>Luftlinie ${kmZahl(luft)} km${luft > 0 && s.km >= luft ? " · +" + Math.round((s.km / luft - 1) * 100) + " %" : ""}</small></div>` +
-      `<div>Dauer${erkl("dauer")}<b>${zeitText(s.h)} – ${zeitText(real.t)}</b><small>${s.anzahlU ? `${s.anzahlU}× ${rs ? "Umsteigen" : "Umschlag"}` : rs ? "ohne Umsteigen" : "ohne Umschlag"}${s.wh > 0.01 ? ` · ${zeitText(s.wh)} Warten` : ""}</small></div>` +
+      `<div>${rs ? "Umstiege" : "Umschlag"}${erkl(rs ? "umsteigen" : "umschlag")}<b>${s.anzahlU ? `${s.anzahlU}×` : rs ? "keine" : "keiner"}</b><small>${s.wh > 0.01 ? `${zeitText(s.wh)} Warten` : "keine Wartezeit"}</small></div>` +
       `<div>${rs ? "Preis" : "Kosten"} (${mengeText(s.menge)})<i class="tip" tabindex="0" data-tip="${esc(kostenTip)}">i</i><b>${euro(s.eur)}</b><small>${proText(euro(s.eur / n))}</small></div>` +
       `<div>CO₂ (${mengeText(s.menge)})<i class="tip" tabindex="0" data-tip="${esc(co2Tip)}">i</i><b>${kg(s.co2)}</b><small>${proText(kg(s.co2 / n))}</small></div>`;
+    zeigeAlternativen();
     zeigeKilometer(pfadKanten);
     zeigeReise();
     // Reiseplan als Zeitachse (wie in einer Bahn-App): Ort – Umsteigen/Warten – Fahrt – Ort
@@ -2804,7 +2874,7 @@ function leereErgebnis(meldung) {
   stoppe(); stoppeFahrt();
   schritte = []; pfad = null; pfadKanten = []; laenge = Infinity; sIdx = 0; resetZustand();
   routeGruppe.clearLayers(); routeGezeichnet = null; vergleichGruppe.clearLayers(); hervorGruppe.clearLayers();
-  ["summen", "kmDetails", "etappen", "aufschluesselung", "reise", "vergleichBox", "namen", "laenge"].forEach(id => $(id).innerHTML = "");
+  ["summen", "alternativen", "kmDetails", "etappen", "aufschluesselung", "reise", "vergleichBox", "namen", "laenge"].forEach(id => $(id).innerHTML = "");
   $("konsole").textContent = meldung; $("konsole").className = "keinweg";
   $("planHinweis").textContent = meldung;
   $("status").style.display = "none";
@@ -2813,6 +2883,22 @@ function leereErgebnis(meldung) {
 }
 let rechenNr = 0;
 let gestartet = false;     // erst rechnen, wenn jemand aktiv auf "Route berechnen" drueckt
+const BEISPIELE = { reisen: [["SZG", "ROM"], ["WIE", "NYC"], ["MUC", "HAM"]], fracht: [["SHA", "WIE"], ["ROT", "BUD"], ["LAX", "CHI"]] };
+const leseZuletzt = () => { try { return JSON.parse(localStorage.getItem("dijkZuletzt") || "[]").filter(x => x && x.length === 3); } catch (e) { return []; } };
+function merkeZuletzt(a, b) {      // nur im Browser gespeichert
+  const neu = [PROFIL, code(a), code(b)];
+  try { localStorage.setItem("dijkZuletzt", JSON.stringify([neu, ...leseZuletzt().filter(x => x.join() !== neu.join())].slice(0, 8))); } catch (e) {}
+  zeigeSchnellwahl();
+}
+function zeigeSchnellwahl() {
+  const da = c => codeIndex.has(c), knopf = ([a, b]) => `<button type="button" class="klein" data-von="${esc(a)}" data-nach="${esc(b)}">${esc(nameVon(codeIndex.get(a)))} → ${esc(nameVon(codeIndex.get(b)))}</button>`;
+  const beispiele = BEISPIELE[PROFIL].filter(x => x.every(da)), zuletzt = leseZuletzt().filter(x => x[0] === PROFIL && da(x[1]) && da(x[2])).slice(0, 3).map(x => x.slice(1));
+  $("leerBeispiele").innerHTML = beispiele.map(knopf).join("");
+  $("schnellwahl").innerHTML = zuletzt.length || beispiele.length ? `<span>${zuletzt.length ? "Zuletzt" : "Beispiele"}</span>` + (zuletzt.length ? zuletzt : beispiele).map(knopf).join("") : "";
+  const fuelle = b => { setzeFeld("start", codeIndex.get(b.dataset.von)); setzeFeld("ziel", codeIndex.get(b.dataset.nach)); document.querySelectorAll(".zwFeld").forEach(x => x.closest(".feld").remove()); };
+  $("leerBeispiele").querySelectorAll("button").forEach(b => b.onclick = () => { fuelle(b); gestartet = true; berechne(); });
+  $("schnellwahl").querySelectorAll("button").forEach(b => b.onclick = () => { fuelle(b); autoNeu(true); });     // fuellt nur aus; gerechnet wird erst nach dem ersten Klick auf „Route berechnen“
+}
 function warteAufStart() {
   $("konsole").textContent = "▶ Start und Ziel wählen, dann auf „Route berechnen“ klicken.";
   $("konsole").className = "sucht";
@@ -2846,6 +2932,7 @@ async function berechne(zoomen = true, animieren = true, automatisch = false) {
   clearTimeout(autoTimer);
   const nr = ++rechenNr;
   aktualisiereSegmente();
+  zeigeSchnellwahl();
   if (!gestartet) { warteAufStart(); return; }
   $("planHinweis").textContent = "";
   stoppe();
@@ -2878,6 +2965,8 @@ async function berechne(zoomen = true, animieren = true, automatisch = false) {
   resetZustand(); routeGezeichnet = null; panelIdx = -1;
   $("vergleichBox").innerHTML = ""; vergleichGruppe.clearLayers();
   sIdx = schritte.length - 1;
+  if (pfad && !automatisch) merkeZuletzt(s, z);
+  ladeAlternativen(nr);
   console.log(`Eingabe: ${code(s)}, ${code(z)}  ->  ${pfad ? konsolenText() : "kein Weg"}  (${Math.round(rechenZeit)} ms)`);
   aktualisiereLink();
   if (animieren && !$("optSofort").checked && schritte.length > 2) {
@@ -2897,6 +2986,56 @@ async function berechne(zoomen = true, animieren = true, automatisch = false) {
 let rechenZeit = 0;
 let aktualisiereLink = () => {};
 let teilLink = "";   // wird unten (Teilen-Link) ersetzt
+
+// Alternativen: nach jeder Berechnung im Hintergrund auch die drei anderen Ziele rechnen und als Karten zeigen
+const ALT_NAME = { kosten: "Günstig", zeit: "Schnell", co2: "Umwelt", km: "Kurz" };
+let altDaten = null;
+async function ladeAlternativen(nr) {
+  altDaten = null;
+  if (!pfad) return;
+  const krit = kriterium(), out = { [krit]: pfadKanten };
+  for (const k of Object.keys(KRIT)) {
+    if (k === krit) continue;
+    const r = await routeUeber([startI, ...viaI, zielI], k, false, nr);
+    if (!r || nr !== rechenNr) return;
+    out[k] = r.p ? r.pk : null;
+  }
+  altDaten = { nr, krit, out };
+  zeigeAlternativen();
+}
+function zeigeAlternativen() {
+  const box = $("alternativen");
+  altGruppe.clearLayers();
+  if (!pfad || sIdx !== schritte.length - 1) { box.innerHTML = ""; return; }
+  if (!altDaten || altDaten.nr !== rechenNr) {
+    box.innerHTML = Object.keys(KRIT).map(k => `<div class="altKarte laedt"><span>${ALT_NAME[k]}</span><b>…</b><small>rechnet</small></div>`).join("");
+    return;
+  }
+  const { krit, out } = altDaten, eigene = pfadKanten.join(), kurzZeit = h => zeitText(h).replace(" Tage", " T");
+  box.innerHTML = Object.keys(KRIT).map(k => {
+    const pk = out[k];
+    if (!pk) return `<div class="altKarte laedt"><span>${ALT_NAME[k]}</span><b>–</b><small>kein Weg</small></div>`;
+    const x = summen(pk), an = k === krit, gleich = !an && pk.join() === eigene;
+    const gross = k === "kosten" ? euro(x.eur) : k === "zeit" ? kurzZeit(x.h) : k === "co2" ? kg(x.co2).replace(" CO₂", "") : `${Math.round(x.km).toLocaleString("de-AT")} km`;
+    const klein = k === "zeit" ? euro(x.eur) : kurzZeit(x.h);
+    const arten = [...new Set(etappen(pk).map(fahrzeugArt))].slice(0, 4);
+    return `<button type="button" class="altKarte${an ? " an" : ""}" data-alt="${k}" aria-pressed="${an}" title="${an ? "Diese Route wird gerade gezeigt" : gleich ? "Führt über dieselbe Route" : "Diese Route anzeigen"}">` +
+      `<span>${ALT_NAME[k]}</span><b>${gross}</b><small>${gleich ? "gleiche Route" : klein}</small><i>${arten.map(a => `<em style="color:${fahrzeug(a).farbe}">${iconVon(a)}</em>`).join("")}</i></button>`;
+  }).join("");
+  box.querySelectorAll("[data-alt]").forEach(b => {
+    const k = b.dataset.alt;
+    if (k === krit) return;
+    b.onclick = () => { $("kriterium").value = k; aktualisiereSegmente(); berechne(true, false); };
+    b.onmouseenter = b.onfocus = () => {          // Vorschau auf der Karte
+      if (pruefeAktuell()) return;
+      altGruppe.clearLayers(); dimmeRoute(true);
+      for (const id of out[k]) L.polyline(segmente(streckenPunkte(kanten[id])), { renderer: routeRenderer, interactive: false, weight: 5, lineCap: "round",
+        color: fahrzeug(fahrzeugArt(kanten[id])).farbe, dashArray: kanten[id].modus === "Luft" ? "10 8" : null }).addTo(altGruppe);
+    };
+    b.onmouseleave = b.onblur = () => { altGruppe.clearLayers(); dimmeRoute(false); };
+  });
+}
+const altGruppe = L.layerGroup().addTo(map);
 
 // Vergleich: beste Route je Kriterium, alle gleichzeitig auf der Karte in eigenen Farben
 const VERGLEICH_FARBEN = { kosten: "#2e7d32", zeit: "#d32f2f", co2: "#00897b", km: "#7b1fa2" };
@@ -2931,7 +3070,7 @@ async function vergleiche() {
   $("vergleichBox").querySelectorAll("button[data-k]").forEach(b => b.onclick = () => { $("kriterium").value = b.dataset.k; aktualisiereSegmente(); berechne(true, false); });
   const breite = {};
   Object.entries(linienJe).forEach(([k, ls]) => breite[k] = ls[0].options.weight);
-  const hebe = k => { routeGruppe.eachLayer(l => l.setStyle({opacity: k ? .08 : 1})); Object.entries(linienJe).forEach(([kk, ls]) => ls.forEach(l => {
+  const hebe = k => { dimmeRoute(!!k); Object.entries(linienJe).forEach(([kk, ls]) => ls.forEach(l => {
     l.setStyle(k === null ? { opacity: .9, weight: breite[kk] } : kk === k ? { opacity: 1, weight: breite[kk] + 3 } : { opacity: .15, weight: breite[kk] });
     if (k === kk) l.bringToFront();
   })); };
@@ -3393,6 +3532,17 @@ sucheCtl.onAdd = () => {
 };
 sucheCtl.addTo(map);
 const markierung = L.layerGroup().addTo(map);
+const kartenKnoepfe = L.control({ position: "bottomright" });
+kartenKnoepfe.onAdd = () => {
+  const d = L.DomUtil.create("div", "leaflet-bar kartenKnoepfe"), ic = p => `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  d.innerHTML = `<a href="#" role="button" id="kRoute" title="Ganze Route zeigen" aria-label="Ganze Route zeigen">${ic('<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><path d="m8.5 15.5 7-7"/>')}</a>` +
+    `<a href="#" role="button" id="kPanel" title="Menü aus- und einblenden" aria-label="Menü aus- und einblenden">${ic('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M14.5 5v14"/>')}</a>`;
+  L.DomEvent.disableClickPropagation(d);
+  d.querySelector("#kRoute").onclick = e => { e.preventDefault(); const g = pfad && routenGrenzen(); if (g) map.flyToBounds(g, { ...kartenRand(10, 65, 60), duration: 0.6 }); };
+  d.querySelector("#kPanel").onclick = e => { e.preventDefault(); document.body.classList.toggle("panelZu"); map.invalidateSize(); };
+  return d;
+};
+kartenKnoepfe.addTo(map);
 function zeigeOrt(i) {
   if (i === null || i === undefined) return;
   map.flyTo(pt(i), Math.max(map.getZoom(), 7), { duration: 0.8 });
