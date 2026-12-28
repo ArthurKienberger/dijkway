@@ -155,11 +155,11 @@ BUD: 11
 
 [XIY-DUS] Xi'an–Duisburg (fester Fahrplan) | Betreiber nicht genannt | Bahn | 1 pro Woche | Quelle: https://railfreight.com/beltandroad/2022/11/09/new-silk-road-record-xian-duisburg-in-10-days-with-fixed-timetable (Stand 09.11.2022; normal ca. 2 Wochen)
 XIY: 0
-DUS: 14    (Duisburg; im Netz als DUS Düsseldorf)
+DUI: 14
 
 [CKG-DUS] Chongqing–Duisburg (Yuxinou) | Betreiber nicht genannt | Bahn | 1 pro Woche | Route: über Kasachstan–Russland–Belarus–Polen | Quelle: https://www.railfreight.com/?p=8291 (Stand 2024; 12–18 Tage, Mittelwert; Häufigkeit nicht veröffentlicht)
 CKG: 0
-DUS: 15    (Duisburg; im Netz als DUS Düsseldorf)
+DUI: 15
 
 [XIY-GYD] Xi'an–Baku (Mittlerer Korridor) | Betreiber nicht genannt | Bahn | 2 pro Woche | Route: über Kasachstan–Kaspisches Meer–Aserbaidschan | Quelle: https://www.trend.az/business/4145509.html (Stand 24.01.2026; Durchschnitt Jan. 2026)
 XIY: 0
@@ -376,13 +376,15 @@ ROT: 30
 BRE: 32
 LEH: 38
 
-[TAE3] North Europe – US Gulf | ONE/OOCL/APL/CMA CGM | See | wöchentlich, Abfahrt Sa | Route: Atlantik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/TAE3_W.txt (Stand 17.12.2026)
+[TAE3] North Europe – US Gulf | ONE/OOCL/APL/CMA CGM | See | wöchentlich, Abfahrt Sa | Route: Atlantik | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/TAE3_W.txt (Stand 17.12.2026), https://www.cma-cgm.com/ebusiness/schedules/line-services/flyer/VICTORY (ab Rotterdam aktualisierte Rotation 28.12.2026)
 SOU: 0
 ROT: 3
 ANT: 5
-BRE: 9
-HOU: 33
-MSY: 37
+BRR: 9
+VER: 28
+ZBV: 30
+HOU: 34
+MSY: 38
 
 [ESA] Far East – South America East Coast | Evergreen/COSCO/PIL | See | wöchentlich, Abfahrt Mo | Route: Kap | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/ESA_W.txt (Stand 17.12.2026)
 SHA: 0
@@ -497,11 +499,11 @@ ROT: 0
 HUY: 12.5
 
 [F04] Hoek van Holland–Harwich | Stena Line | Fähre | See | Einheit: Stunden | täglich, 2 pro Tag | Quelle: https://stenalinefreight.com/routes/hoek-van-holland-harwich/ (Stand 12/2026)
-ROT: 0
-LON: 7.5
+HVH: 0
+HWH: 7.5
 [F04-R] Harwich–Hoek van Holland | Stena Line | Fähre | See | Einheit: Stunden | täglich, 2 pro Tag | Quelle: https://stenalinefreight.com/routes/hoek-van-holland-harwich/ (Stand 12/2026)
-LON: 0
-ROT: 7.5
+HWH: 0
+HVH: 7.5
 
 [F06] Holyhead–Dublin | Stena Line | Fähre | See | Einheit: Stunden | täglich, 4 pro Tag | Quelle: https://stenalinefreight.com/routes/dublin-holyhead/ (Stand 12/2026; je Richtung)
 HOL: 0
@@ -511,11 +513,11 @@ DUB: 0
 HOL: 3.25
 
 [F07] Cairnryan–Belfast | Stena Line | Fähre | See | Einheit: Stunden | täglich, 6 pro Tag | Quelle: https://stenalinefreight.com/routes/belfast-cairnryan/ (Stand 12/2026)
-GLA: 0
+ZBN: 0
 BEL: 2.25
 [F07-R] Belfast–Cairnryan | Stena Line | Fähre | See | Einheit: Stunden | täglich, 6 pro Tag | Quelle: https://stenalinefreight.com/routes/belfast-cairnryan/ (Stand 12/2026)
 BEL: 0
-GLA: 2.25
+ZBN: 2.25
 
 [F08] Belfast–Liverpool | Stena Line | Fähre | See | Einheit: Stunden | täglich, 2 pro Tag | Quelle: https://stenalinefreight.com/routes/belfast-liverpool/ (Stand 12/2026)
 BEL: 0
@@ -636,9 +638,29 @@ STO: 11.67
 STO: 0
 TKU: 10.5
 
-[F23] Naantali–Kapellskär | Finnlines (Finnlink) | Fähre | See | Einheit: Stunden | täglich, Abfahrt 10:00 22:45 | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/ (Stand 12/2026; Mo/Di 10:45)
-TKU: 0
-STO: 8.6
+[F23] Naantali–Kapellskär über Långnäs | Finnlines | Fähre | See | Einheit: Stunden | Mo Di, Abfahrt 10:45 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+NNL: 0
+ZBT: 8.75
+
+[F23-MI] Naantali–Kapellskär über Långnäs | Finnlines | Fähre | See | Einheit: Stunden | Mi Do Fr Sa So, Abfahrt 10:00 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+NNL: 0
+ZBT: 8.75
+
+[F23-N] Naantali–Kapellskär über Långnäs | Finnlines | Fähre | See | Einheit: Stunden | täglich, Abfahrt 22:45 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+NNL: 0
+ZBT: 8.5
+
+[F23-R] Kapellskär–Naantali über Långnäs | Finnlines | Fähre | See | Einheit: Stunden | Mo Di, Abfahrt 10:30 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+ZBT: 0
+NNL: 8.42
+
+[F23-MI-R] Kapellskär–Naantali über Långnäs | Finnlines | Fähre | See | Einheit: Stunden | Mi Do Fr Sa So, Abfahrt 10:45 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+ZBT: 0
+NNL: 8.42
+
+[F23-N-R] Kapellskär–Naantali über Långnäs | Finnlines | Fähre | See | Einheit: Stunden | täglich, Abfahrt 21:45 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+ZBT: 0
+NNL: 8.5
 
 [F24] Helsinki–Stockholm | Tallink Silja (Silja Symphony/Serenade) | Fähre | See | Einheit: Stunden | täglich, Abfahrt 16:45 | Quelle: https://image.tallink.com/image/upload/cargo/terms-and-conditions/timetables-cargo-2026.pdf (Stand 08.06.2026)
 HEL: 0
@@ -757,15 +779,15 @@ WIE: 19
 
 [R02] TransFER Verona–Duisburg | Rail Cargo Group | Bahn | Einheit: Stunden | 10 pro Woche | Quelle: https://www.railcargo.com/en/dms/factsheets/factsheet-transfer-verona-duisburg-en (Stand 01/2026; Spanne 29–37 h; Zeiten aus PDF-Layout, unsicher)
 VRN: 0
-DUS: 33    (Duisburg; im Netz als DUS)
+DUI: 33
 [R02-R] TransFER Duisburg–Verona | Rail Cargo Group | Bahn | Einheit: Stunden | 10 pro Woche | Quelle: https://www.railcargo.com/en/dms/factsheets/factsheet-transfer-verona-duisburg-en (Stand 01/2026; z. B. Mo 14:00, 30,5 h)
-DUS: 0
+DUI: 0
 VRN: 30.5
 
-[R03] TransFER Wien–Triest | Rail Cargo Group | Bahn | Einheit: Stunden | Mi, Abfahrt 18:00 | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-vienna-trieste-en.pdf (Stand 01/2026, gültig bis 31.12.2026)
+[R03] TransFER Wien–Triest | Rail Cargo Group | Bahn | Einheit: Stunden | Mi, Abfahrt 18:00 | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-vienna-trieste-en.pdf (Stand 01/2026, gültig bis 31.12.2026) | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft.
 WIE: 0
 TRS: 18.5
-[R03-R] TransFER Triest–Wien | Rail Cargo Group | Bahn | Einheit: Stunden | Di, Abfahrt 12:00 | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-vienna-trieste-en.pdf (Stand 01/2026; Samstagszug 44 h)
+[R03-R] TransFER Triest–Wien | Rail Cargo Group | Bahn | Einheit: Stunden | Di, Abfahrt 12:00 | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-vienna-trieste-en.pdf (Stand 01/2026; Samstagszug 44 h) | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft.
 TRS: 0
 WIE: 24
 
@@ -777,12 +799,12 @@ WIE: 44
 WIE: 0
 BUD: 17
 
-[R06] ROLA Wörgl–Trento | Rail Cargo Operator Austria (ÖBB) | Fähre | Bahn | Einheit: Stunden | So Mo Di Mi Do Fr, Abfahrt 17:15 | Quelle: https://www.railcargo.com/de/dam/jcr:a984064f-3c6e-4bef-8ea9-123a0785b434/rola-woergl-trento-de-2026.pdf (gültig ab 14.12.2025; Wörgl als INN; LKW fährt auf den Zug)
-INN: 0
+[R06] ROLA Wörgl–Trento | Rail Cargo Operator Austria (ÖBB) | Fähre | Bahn | Einheit: Stunden | So Mo Di Mi Do Fr, Abfahrt 17:15 | Quelle: https://www.railcargo.com/de/dam/jcr:a984064f-3c6e-4bef-8ea9-123a0785b434/rola-woergl-trento-de-2026.pdf (gültig ab 14.12.2025; LKW fährt auf den Zug)
+WOG: 0
 TRT: 6.25
 [R06-R] ROLA Trento–Wörgl | Rail Cargo Operator Austria (ÖBB) | Fähre | Bahn | Einheit: Stunden | Mo Di Mi Do Fr, Abfahrt 20:50 | Quelle: https://www.railcargo.com/de/dam/jcr:a984064f-3c6e-4bef-8ea9-123a0785b434/rola-woergl-trento-de-2026.pdf (gültig ab 14.12.2025; Sa 10:50)
 TRT: 0
-INN: 5.67
+WOG: 5.67
 
 
 # ============================================================ ERGÄNZUNG 18.12.2026 (Evergreen, Eimskip, FESCO)
@@ -1109,8 +1131,8 @@ SHA: 2
 NGB: 3
 SZX: 5
 SGN: 14
-MUD: 17
-LED: 39
+MUD: 27 (geschätzt, Zeit für den Seeweg über Malakka angepasst)
+LED: 49 (geschätzt)
 
 [FSKL] FESCO Saint-Petersburg Kaliningrad Line | FESCO | See | 2 pro Woche | Quelle: https://www.fesco.ru/en/clients/container/line/fskl/ ("2 flights per week", 2 Tage; Stand 18.12.2026)
 LED: 0
@@ -1144,7 +1166,7 @@ TSN: 0
 TAO: 3
 NGB: 5.5
 SHA: 10.5
-PUS: 11
+PUS: 11.75 (geschätzt, korrigiert wegen unplausibler Geschwindigkeit)
 NYC: 38
 ORF: 42
 SAV: 45
@@ -1508,18 +1530,18 @@ YUL: 14
 # Spliethoff Europa–Große Seen: "fortnightly year-round sailings", "typically 15-day transit time" (Spliethoff);
 # Antwerpen->Picton 12 Tage, ->Cleveland 15 Tage (Spliethoff-Meldung zur Peyton Lynn C, 2021).
 # Frequenz: alle 14 Tage (der Planer rechnet mit echtem 14-Tage-Takt; Woche nicht veröffentlicht = angenommen).
-[SPL-CLE] Spliethoff Cleveland-Europe Express (westwärts) | Spliethoff | See | alle 14 Tage | Route: Atlantik | Quelle: https://spliethoff.com/liner-service-europe-great-lakes (Stand 19.12.2026); https://www.marinelink.com/news/clevelandeurope-sailing377474
+[SPL-CLE] Spliethoff Cleveland-Europe Express (westwärts) | Spliethoff | See | alle 14 Tage | Route: Atlantik | Quelle: https://spliethoff.com/liner-service-europe-great-lakes (Stand 19.12.2026); https://www.marinelink.com/news/clevelandeurope-sailing377474 | Gültig: 12.03.2026–20.12.2026, 12.03.2027–19.12.2027 | Hinweis: Direkte Seepassage nur in der Schifffahrtssaison. Abfahrtsgrenzen modelliert, 2027 fortgeschrieben. Winterzustellung über andere Häfen. | Kurs: Sankt-Lorenz-Seeweg
 ANT: 0
-PCN: 12
+ZBW: 12
 CVL: 15
 
 # Port of Cleveland: "arrive at the Port of Antwerp in 14 to 15 days"
-[SPL-CLE-O] Spliethoff Cleveland-Europe Express (ostwärts) | Spliethoff | See | alle 14 Tage | Route: Atlantik | Quelle: https://www.portofcleveland.com/cleveland-europe-express/ (Stand 19.12.2026)
+[SPL-CLE-O] Spliethoff Cleveland-Europe Express (ostwärts) | Spliethoff | See | alle 14 Tage | Route: Atlantik | Quelle: https://www.portofcleveland.com/cleveland-europe-express/ (Stand 19.12.2026) | Gültig: 22.03.2026–30.12.2026, 22.03.2027–29.12.2027 | Hinweis: Direkte Seepassage nur in der Schifffahrtssaison. Abfahrtsgrenzen modelliert, 2027 fortgeschrieben. Winterzustellung über andere Häfen. | Kurs: Sankt-Lorenz-Seeweg
 CVL: 0
 ANT: 15
 
 # Spliethoff Antwerpen–Duluth: monatlicher Liniendienst (Transitzeit nicht veröffentlicht), im Planer alle 4 Wochen.
-[SPL-DLH] Spliethoff Antwerpen–Duluth (monatlich) | Spliethoff | See | monatlich | Route: Atlantik | Quelle: https://maritimemag.com/en/spliethoff-launching-monthly-liner-service-to-duluth/ (Stand 19.12.2026)
+[SPL-DLH] Spliethoff Antwerpen–Duluth (monatlich) | Spliethoff | See | monatlich | Route: Atlantik | Quelle: https://maritimemag.com/en/spliethoff-launching-monthly-liner-service-to-duluth/ (Stand 19.12.2026) | Gültig: 12.03.2026–16.12.2026, 12.03.2027–15.12.2027 | Hinweis: Direkte Seepassage nur in der Schifffahrtssaison. Abfahrtsgrenzen modelliert, 2027 fortgeschrieben. Winterzustellung über andere Häfen. | Kurs: Sankt-Lorenz-Seeweg
 ANT: 0
 DLH: 19   (geschätzt)
 
@@ -1577,7 +1599,7 @@ GYE: 14
 # LAE nordwärts, Reise MARY SCHULTE 147N. Balboa -> PTY.
 [LAE-N] Latin America Express (nordwärts) | Evergreen | See | wöchentlich | Quelle: https://ss.shipmentlink.com/tvs2/download_txt/LAE_9.txt (Stand 19.12.2026)
 GYE: 0
-PTY: 1
+PTY: 2 (geschätzt, auf volle Tage gerundete Hafenfolge)
 CIO: 3
 SNZ: 5
 LZC: 9
@@ -1730,9 +1752,291 @@ BTR: 1.5   (geschätzt)
 MEM: 7   (geschätzt)
 
 # ---------------------------------------------------------------------- Hinweise
-# Fehlende Häfen (nicht in fracht.txt, daher weggelassen): Chancay (Peru), Altamira (Mexiko; ATM = Altamira/Brasilien),
+# Fehlende Häfen (nicht in fracht.txt, daher weggelassen): Chancay (Peru),
 #   Caldera (Costa Rica; CDR = Caldera/Chile), Moín/Limón (Costa Rica), Puerto Santo Tomás de Castilla (Guatemala),
 #   Caucedo und Rio Haina (als SDQ zusammengefasst), Leixões (als OPO), Burns Harbor (Indiana), Valleyfield (Québec),
 #   Ramey's Bend (Ontario), Wallhamn (Schweden), Zeebrugge, Germersheim, Lázaro-Cárdenas-Nachbarhafen nicht nötig.
 # Nicht gefunden (kein veröffentlichter Fahrplan): Donau-Containerlinie (Constanța–Budapest–Wien–Linz), American Patriot Holdings
 #   (Projekt gestoppt), SEACOR AMH, Contargo-Fahrpläne (nur als Download hinter Portal), Hapag-Lloyd AT1/AT2 und CMA CGM (Seiten gesperrt).
+
+# Große Seen: Schleusen Montreal–Ontario 22.03.2026 bis Anfang Januar 2027.
+# https://greatlakes-seaway.com/wp-content/uploads/2026/02/notice20260219_en.pdf
+# Nur die direkte Durchfahrt pausiert, der Betreiber bietet im Winter weiterhin kombinierte Transporte an.
+# Neue Transatlantikdienste. Zeitangaben als gerundete kumulierte Transittage je Rotation,
+# einzelne Häfen ausgelassen. Kein Live-Fahrplan. Tage und Uhrzeiten je Abfahrt sind modelliert.
+
+[MSC-DRA] MSC Dragon | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+MLG: 0
+GOA: 4
+LSA: 6
+NAP: 9
+SIS: 15
+BOS: 22
+NYC: 24
+BWI: 28
+ORF: 29
+SAV: 32
+FPO: 35
+
+[MSC-MGW] MSC MedGulf Richtung USA | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+NAP: 0
+LVN: 3
+GOA: 5
+BCN: 8
+VLC: 11
+SIS: 14
+SAV: 25
+MIA: 29
+VER: 34
+ZBV: 36
+HOU: 38
+MSY: 43
+
+[MSC-MGE] MSC MedGulf Richtung Europa | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+VER: 0
+ZBV: 1.5
+HOU: 5
+MSY: 8
+FPO: 12
+BCN: 26
+NAP: 31
+LVN: 34
+GOA: 38
+VLC: 39
+SIS: 43
+
+[MSC-MCA] MSC Med Canadian Richtung Kanada | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+SLR: 0
+LVN: 2
+GOA: 4
+VLC: 7
+SIS: 11
+YHZ: 17
+YUL: 21
+
+[MSC-MCB] MSC Med Canadian Richtung Europa | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+YUL: 0
+SLR: 13
+LVN: 16
+GOA: 17
+VLC: 20
+SIS: 24
+
+[MSC-CAX] MSC Canada Express Richtung Kanada | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+SIS: 0
+VGO: 2
+GIJ: 4
+BIO: 6
+FXT: 10
+ANT: 13
+LEH: 14
+YUL: 24
+YHZ: 29
+
+[MSC-CAY] MSC Canada Express Richtung Europa | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+YUL: 0
+YHZ: 4
+SIS: 15
+VGO: 17
+GIJ: 19
+BIO: 20
+
+[MSC-MEX1W] MSC Montreal Express 1 Richtung Kanada | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+ANT: 0
+BRR: 3
+LEH: 5
+LIV: 9
+YUL: 19
+
+[MSC-MEX1E] MSC Montreal Express 1 Richtung Europa | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+YUL: 0
+ANT: 10
+BRR: 13
+LEH: 16
+LIV: 19
+
+[MSC-ECU] MSC Ecuador – NWC – USA | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+BRR: 0
+CHS: 10
+ORF: 12
+JAX: 15
+
+[MSC-NEU2] MSC NEUSEC 2 | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+BRR: 0
+ROT: 2
+ANT: 4
+LEH: 5
+BOS: 15
+PHL: 17
+NYC: 19
+ORF: 22
+BWI: 23
+SAV: 26
+CHS: 28
+
+[MSC-MEXGW] MSC Mexico Gulf Express Richtung USA | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+FXT: 0
+ANT: 2
+ROT: 4
+BRR: 6
+FPO: 17
+VER: 21
+ZBV: 24
+HOU: 27
+MSY: 30
+MOB: 32
+
+[MSC-MEXGE] MSC Mexico Gulf Express Richtung Europa | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+VER: 0
+ZBV: 1
+HOU: 3
+MSY: 6
+MOB: 7
+FPO: 10
+ANT: 21
+ROT: 24
+BRR: 26
+
+[MSC-MEA] MSC MedUSEC Richtung Europa | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Atlantik | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+NYC: 0
+BOS: 3
+ORF: 6
+BWI: 8
+SAV: 12
+CHS: 13
+MLG: 23
+VLC: 24
+NAP: 30
+LVN: 33
+GOA: 35
+
+[MSC-CAL] MSC California Express Richtung Mittelmeer | MSC | See | wöchentlich | Hinweis: Gerundete Transittage aus der Rotation, Wochenabfahrt als Modell. | Route: Panama | Quelle: https://www.msc.com/-/media/files/msc-cargo/msc-solutions/trades/east-west-network/msc-transatlantic-services.pdf
+SEA: 0
+YVR: 2
+OAK: 10
+LAX: 13
+CIV: 49
+LSA: 54
+BCN: 58
+VLC: 59
+ZCX: 63
+
+[PH-HNL] Long Beach–Honolulu (Hawaii) | Pasha Hawaii | See | Mi Sa | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.pashahawaii.com/services/containers/container-shipping-overview
+LGB: 0
+HNL: 4
+
+[PH-ITO] San Diego–Hilo | Pasha Hawaii | See | alle 14 Tage | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.pashahawaii.com/resources/vehicles/vehicles-faq
+SAN: 0
+ITO: 7
+
+[PH-OGG] San Diego–Kahului | Pasha Hawaii | See | alle 14 Tage | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.pashahawaii.com/resources/vehicles/vehicles-faq
+SAN: 0
+OGG: 7
+
+[MA-HNL] Long Beach–Honolulu (Hawaii) | Matson | See | Mi Sa | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.matson.com/matnav/services/hawaii.html
+LGB: 0
+HNL: 4.5 (geschätzt)
+
+[MA-OAK] Oakland–Honolulu (Hawaii) | Matson | See | 2 pro Woche | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.matson.com/matnav/services/hawaii.html
+OAK: 0
+HNL: 4.5 (geschätzt)
+
+[TOTE-N] Tacoma–Anchorage | TOTE Maritime | See | Mi Fr | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.totemaritime.com/wp-content/uploads/Shipping-to-Alaska-with-TOTE.pdf
+AFH: 0
+ANH: 3.5 (geschätzt)
+
+[TOTE-S] Anchorage–Tacoma | TOTE Maritime | See | So Di | Hinweis: Musterabfahrten, Hafenaufenthalt nicht separat berechnet. | Quelle: https://www.totemaritime.com/wp-content/uploads/Shipping-to-Alaska-with-TOTE.pdf
+ANH: 0
+AFH: 3.5 (geschätzt)
+
+[DFDS-ZBU-ZBT] Paldiski–Kapellskär | DFDS | See | Mo Di Do Fr Sa So | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/paldiski-kapellskar
+ZBU: 0
+ZBT: 10 (geschätzt)
+
+[DFDS-ZBT-ZBU] Kapellskär–Paldiski | DFDS | See | Mo Di Mi Do Fr So | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/paldiski-kapellskar
+ZBT: 0
+ZBU: 10 (geschätzt)
+
+[DFDS-ZBQ-KLJ] Karlshamn–Klaipėda | DFDS | See | täglich | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn
+ZBQ: 0
+KLJ: 14 (geschätzt)
+
+[DFDS-KLJ-ZBQ] Klaipėda–Karlshamn | DFDS | See | täglich | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/klaipeda-karlshamn
+KLJ: 0
+ZBQ: 14 (geschätzt)
+
+[DFDS-ROT-ZBP] Rotterdam–Immingham | DFDS | See | Mo Di Mi Do Fr | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/rotterdam-immingham
+ROT: 0
+ZBP: 12 (geschätzt)
+
+[DFDS-ZBP-ROT] Immingham–Rotterdam | DFDS | See | Mo Di Mi Do Fr | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/rotterdam-immingham
+ZBP: 0
+ROT: 12 (geschätzt)
+
+[DFDS-CUX-ZBP] Cuxhaven–Immingham | DFDS | See | Mo Mi Fr | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/cuxhaven-immingham
+CUX: 0
+ZBP: 20 (geschätzt)
+
+[DFDS-ZBP-CUX] Immingham–Cuxhaven | DFDS | See | Di Do Sa | Hinweis: Modellwoche aus Beispielabfahrten, saisonale Abweichungen möglich. | Fähre | Einheit: Stunden | Quelle: https://www.dfds.com/en/freight-ferries-and-logistics/routes-and-schedules/cuxhaven-immingham
+ZBP: 0
+CUX: 20 (geschätzt)
+
+[RCG-SZG-DUI] TransFER Salzburg–Duisburg | Rail Cargo Group | Bahn | 10 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Fahrzeit modelliert. | Einheit: Stunden | Quelle: https://www.railcargo.com/de/news/2026/transfer-updates-wagenladung
+SZG: 0
+DUI: 24 (geschätzt)
+
+[RCG-DUI-WEL] TransFER Duisburg–Wels | Rail Cargo Group | Bahn | 10 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Fahrzeit modelliert. | Einheit: Stunden | Quelle: https://www.railcargo.com/de/news/2026/transfer-updates-wagenladung
+DUI: 0
+WEL: 25 (geschätzt)
+
+[RCG-SZG-AUG] TransFER Salzburg–Augsburg | Rail Cargo Group | Bahn | 4 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Fahrzeit modelliert. | Einheit: Stunden | Quelle: https://www.railcargo.com/de/news/2026/transfer-updates-wagenladung
+SZG: 0
+AUG: 8 (geschätzt)
+
+[RCG-AUG-SZG] TransFER Augsburg–Salzburg | Rail Cargo Group | Bahn | 4 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Fahrzeit modelliert. | Einheit: Stunden | Quelle: https://www.railcargo.com/de/news/2026/transfer-updates-wagenladung
+AUG: 0
+SZG: 8 (geschätzt)
+
+[RCG-DUI-MMX] TransFER Duisburg–Malmö | Rail Cargo Group | Bahn | 3 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Fahrzeit modelliert. | Einheit: Stunden | Quelle: https://www.railcargo.com/de/news/2026/transfer-updates-wagenladung
+DUI: 0
+MMX: 32 (geschätzt)
+
+[RCG-MMX-DUI] TransFER Malmö–Duisburg | Rail Cargo Group | Bahn | 3 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Fahrzeit modelliert. | Einheit: Stunden | Quelle: https://www.railcargo.com/de/news/2026/transfer-updates-wagenladung
+MMX: 0
+DUI: 32 (geschätzt)
+
+[RCG-TRS-L1] TransFER Linz–Triest | Rail Cargo Group | Bahn | Sa, Abfahrt 19:00 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-linz-trieste-en.pdf
+LNZ: 0
+TRS: 70
+
+[RCG-TRS-L2] TransFER Linz–Triest | Rail Cargo Group | Bahn | Di, Abfahrt 19:00 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-linz-trieste-en.pdf
+LNZ: 0
+TRS: 47
+
+[RCG-TRS-L3] TransFER Triest–Linz | Rail Cargo Group | Bahn | Di, Abfahrt 09:00 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-linz-trieste-en.pdf
+TRS: 0
+LNZ: 27
+
+[RCG-TRS-L4] TransFER Triest–Linz | Rail Cargo Group | Bahn | Fr, Abfahrt 20:00 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-linz-trieste-en.pdf
+TRS: 0
+LNZ: 64
+
+[RCG-TRS-M1] TransFER Triest–München | Rail Cargo Group | Bahn | Mo Di Mi Do, Abfahrt 12:00 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-munich-trieste-en.pdf
+TRS: 0
+MUC: 20
+
+[RCG-TRS-M2] TransFER Triest–München | Rail Cargo Group | Bahn | Sa, Abfahrt 20:00 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-munich-trieste-en.pdf
+TRS: 0
+MUC: 36
+
+[RCG-TRS-M3] TransFER München–Triest | Rail Cargo Group | Bahn | Mo Di Mi Do Fr, Abfahrt 15:00 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-munich-trieste-en.pdf
+MUC: 0
+TRS: 17
+
+[RCG-TRS-W1] TransFER Wien–Triest | Rail Cargo Group | Bahn | Fr, Abfahrt 18:30 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-vienna-trieste-en.pdf
+WIE: 0
+TRS: 66
+
+[RCG-TRS-W2] TransFER Triest–Wien | Rail Cargo Group | Bahn | Sa, Abfahrt 12:00 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-vienna-trieste-en.pdf
+TRS: 0
+WIE: 44

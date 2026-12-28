@@ -1,4 +1,4 @@
-# Echte Fahrpläne PERSONENVERKEHR – gesammelt für eine spätere Erweiterung ("Privatverkehr").
+# Echte Fahrpläne PERSONENVERKEHR.
 # Wird vom Personenverkehr-Modus in fracht.html benutzt.
 #
 # Recherche am 17.12.2026 (seit 13.12.2026 gilt der europäische Fahrplan 2027).
@@ -6,7 +6,7 @@
 #   ORT: Stunden seit Abfahrt am ersten Halt (echte Fahrzeit, Zeitzonen herausgerechnet; Abfahrt = Ortszeit)
 # Quellen: Betreiber-Seiten (ÖBB, DB, Eurostar, P&O, Color Line, Flix), seat61.com (Fahrplanseite von Mark Smith, Fahrplan 2027),
 #          info.flightmapper.net (Flugpläne mit Gültigkeit, Winterflugplan ab 25.10.2026).
-# Für später nötig: ein Gültigkeitsfeld je Verbindung (Bauarbeiten 2027, z. B. Rosenheim–Salzburg 8.2.–9.7.2027).
+# Gültig: TT.MM.JJJJ–TT.MM.JJJJ, weitere Intervalle mit Komma. Ohne Feld wird der Takt fortgeschrieben.
 
 # ============================================================ ZUG (Tag)
 [RJX-SZG-WIE] Railjet Xpress Salzburg–Wien | ÖBB | Zug | täglich, 2 pro Stunde | Preis ab: 19,90 € | Quelle: https://www.oebb.at/en/fahrplan/fernreisen-oesterreich ; https://www.seat61.com/international-trains/trains-from-Salzburg.htm (Stand 17.12.2026)
@@ -31,10 +31,9 @@ WIE: 4.07
 SZG: 0
 INN: 1.8
 
-[RJ-SZG-VRN] Railjet Salzburg–Innsbruck–Verona (Umstieg Innsbruck) | ÖBB/DB | Zug | täglich, Abfahrt 06:56 08:56 10:56 12:56 14:56 | Preis ab: 29,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Salzburg.htm (Stand 17.12.2026)
-SZG: 0
-INN: 1.8
-VRN: 6.0
+[RJ-SZG-VRN] Railjet Innsbruck–Verona | ÖBB/DB | Zug | täglich, Abfahrt 09:00 11:00 13:00 15:00 17:00 | Hinweis: Anschluss aus dem bisherigen Reisebeispiel, Abfahrten in Innsbruck modelliert | Quelle: https://www.seat61.com/international-trains/trains-from-Salzburg.htm (Stand 17.12.2026)
+INN: 0
+VRN: 4.2 (geschätzt)
 
 [RJ83] Railjet München–Innsbruck–Verona–Bologna | ÖBB/DB/Trenitalia | Zug | täglich, Abfahrt 09:32 13:32 | Preis ab: 27,99 € | Quelle: https://www.seat61.com/trains-and-routes/munich-to-venice-by-eurocity-train.htm (Stand 17.12.2026)
 MUC: 0
@@ -155,11 +154,10 @@ STO: 0
 CPH: 5.2
 
 # ============================================================ NACHTZUG
-[NJ-WIE-HAM] Nightjet Wien–Linz–Hamburg/Amsterdam | ÖBB | Nachtzug | täglich, Abfahrt 20:04 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
+[NJ-WIE-HAM] Nightjet Wien–Linz–Hamburg | ÖBB | Nachtzug | täglich, Abfahrt 20:04 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm (Stand 17.12.2026)
 WIE: 0
 LNZ: 1.0
 HAM: 12.57
-AMS: 13.92
 
 [NJ-HAM-WIE] Nightjet Hamburg–Wien | ÖBB | Nachtzug | täglich, Abfahrt 20:28 | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Hamburg.htm (Stand 17.12.2026)
 HAM: 0
@@ -244,9 +242,6 @@ ATH: 0
 HER: 9.5
 
 # ============================================================ FLUG (info.flightmapper.net, abgerufen 17.12.2026)
-[LH1103] Lufthansa Salzburg–Frankfurt | Lufthansa | Flug | Di Mi Do Fr Sa So, Abflug 10:30 | Quelle: https://info.flightmapper.net/route/Lufthansa_LH_SZG_FRA (Sommer 2026; Winter 2026/27 nicht gelesen)
-SZG: 0
-FRA: 1.0
 
 [OS199] Austrian Wien–Frankfurt | Austrian | Flug | täglich, Abflug 06:00 07:00 | Quelle: https://info.flightmapper.net/route/Austrian_OS_VIE_FRA (Stand 17.12.2026; weitere Flüge nicht erfasst)
 WIE: 0
@@ -291,137 +286,38 @@ JNB: 10.83
 
 # ============================================================ FLUG (Ergänzung 18.12.2026)
 
-[LH1105] Lufthansa Salzburg–Frankfurt | Lufthansa | Flug | täglich, Abflug 14:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_FRA (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-FRA: 1.08
 
-[LH1107] Lufthansa Salzburg–Frankfurt | Lufthansa | Flug | Mi So, Abflug 18:35 | Quelle: https://info.flightmapper.net/route/YY_SZG_FRA (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-FRA: 1.08
 
-[TK1384] Turkish Airlines Salzburg–Istanbul | Turkish Airlines | Flug | Mo Mi Fr So, Abflug 19:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_IST (Stand 18.12.2026)
-SZG: 0
-IST: 2.58
 
-[TK1382] Turkish Airlines Salzburg–Istanbul | Turkish Airlines | Flug | Di Do Sa, Abflug 09:45 | Quelle: https://info.flightmapper.net/route/YY_SZG_IST (Stand 18.12.2026)
-SZG: 0
-IST: 2.58
 
-[EW4338] Eurowings Salzburg–Düsseldorf | Eurowings | Flug | Mo Di Mi Do, Abflug 17:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_DUS (Stand 18.12.2026)
-SZG: 0
-DUS: 1.17
 
-[EW4334] Eurowings Salzburg–Düsseldorf | Eurowings | Flug | Mo Sa, Abflug 06:45 | Quelle: https://info.flightmapper.net/route/YY_SZG_DUS (Stand 18.12.2026)
-SZG: 0
-DUS: 1.17
 
-[EW4342] Eurowings Salzburg–Berlin | Eurowings | Flug | Fr So, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_BER (Stand 18.12.2026)
-SZG: 0
-BER: 1.17
 
-[EW4354] Eurowings Salzburg–Hamburg | Eurowings | Flug | Mo Di Mi Do, Abflug 07:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_HAM (Stand 18.12.2026)
-SZG: 0
-HAM: 1.33
 
-[EW7275] Eurowings Salzburg–Hamburg | Eurowings | Flug | Fr So, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_HAM (Stand 18.12.2026)
-SZG: 0
-HAM: 1.33
 
-[HV6592] Transavia Salzburg–Amsterdam | Transavia | Flug | Mo Di Mi Do Fr Sa, Abflug 09:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_AMS (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-AMS: 1.75
 
-[HV6006] Transavia Salzburg–Amsterdam | Transavia | Flug | Sa So, Abflug 09:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_AMS (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-AMS: 1.75
 
-[BA683] British Airways Salzburg–London Heathrow | British Airways | Flug | Fr Sa So, Abflug 12:40 | Quelle: https://info.flightmapper.net/route/YY_SZG_LHR (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-LON: 2.08
 
-[BA685] British Airways Salzburg–London Heathrow | British Airways | Flug | Sa, Abflug 17:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_LHR (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-LON: 2
 
-[BA2625] British Airways Salzburg–London Gatwick | British Airways | Flug | Mi Fr, Abflug 13:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_LGW (Stand 18.12.2026)
-SZG: 0
-LON: 2.08
 
-[BA2629] British Airways Salzburg–London Gatwick | British Airways | Flug | Mo, Abflug 18:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_LGW (Stand 18.12.2026)
-SZG: 0
-LON: 2.08
 
-[FR305] Ryanair Salzburg–London Stansted | Ryanair | Flug | Mo Do Fr So, Abflug 10:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_STN (Stand 18.12.2026)
-SZG: 0
-LON: 1.92
 
-[FR309] Ryanair Salzburg–London Stansted | Ryanair | Flug | Fr So, Abflug 16:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_STN (Stand 18.12.2026)
-SZG: 0
-LON: 1.92
 
-[U22640] EasyJet Salzburg–London Luton | EasyJet | Flug | Sa So, Abflug 14:30 | Quelle: https://info.flightmapper.net/route/YY_SZG_LTN (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-LON: 2.08
 
-[FR1738] Ryanair Salzburg–Manchester | Ryanair | Flug | Mo Sa, Abflug 10:10 | Quelle: https://info.flightmapper.net/route/YY_SZG_MAN (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-MCR: 2.17
 
-[LS890] Jet2 Salzburg–Manchester | Jet2 | Flug | Sa, Abflug 11:40 | Quelle: https://info.flightmapper.net/route/YY_SZG_MAN (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-MCR: 2.33
 
-[FZ1450] Flydubai Salzburg–Dubai | Flydubai | Flug | Di Do Sa, Abflug 13:50 | Quelle: https://info.flightmapper.net/route/YY_SZG_DXB (Stand 18.12.2026)
-SZG: 0
-DXB: 6.08
 
-[SK2624] SAS Salzburg–Kopenhagen | SAS | Flug | Do Sa So, Abflug 19:55 | Quelle: https://info.flightmapper.net/route/YY_SZG_CPH (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-CPH: 1.67
 
-[D83595] Norwegian Air Sweden Salzburg–Kopenhagen | Norwegian Air Sweden | Flug | Mi Sa, Abflug 21:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_CPH (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-CPH: 1.58
 
-[AY1502] Finnair Salzburg–Helsinki | Finnair | Flug | Sa, Abflug 16:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_HEL (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-HEL: 2.5
 
-[SK2916] SAS Salzburg–Stockholm | SAS | Flug | Sa, Abflug 17:10 | Quelle: https://info.flightmapper.net/route/YY_SZG_ARN (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-STO: 2.17
 
-[D84472] Norwegian Air Sweden Salzburg–Stockholm | Norwegian Air Sweden | Flug | Mi, Abflug 13:25 | Quelle: https://info.flightmapper.net/route/YY_SZG_ARN (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-STO: 2.08
 
-[DY1643] Norwegian Salzburg–Oslo | Norwegian | Flug | Sa, Abflug 14:15 | Quelle: https://info.flightmapper.net/route/YY_SZG_OSL (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-OSL: 2.25
 
-[FR1411] Ryanair Salzburg–Dublin | Ryanair | Flug | Sa So, Abflug 11:30 | Quelle: https://info.flightmapper.net/route/YY_SZG_DUB (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-DUB: 2.5
 
-[FR1420] Ryanair Salzburg–Dublin | Ryanair | Flug | Sa, Abflug 14:30 | Quelle: https://info.flightmapper.net/route/YY_SZG_DUB (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-DUB: 2.5
 
-[EW4398] Eurowings Salzburg–Barcelona | Eurowings | Flug | Mo, Abflug 11:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_BCN (Stand 18.12.2026)
-SZG: 0
-BCN: 2.17
 
-[EW4368] Eurowings Salzburg–Palma | Eurowings | Flug | Mi Fr So, Abflug 06:35 | Quelle: https://info.flightmapper.net/route/YY_SZG_PMI (Stand 18.12.2026)
-SZG: 0
-PMI: 2
 
-[EW6821] Eurowings Salzburg–Palma | Eurowings | Flug | Mo, Abflug 17:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_PMI (Stand 18.12.2026)
-SZG: 0
-PMI: 2
 
-[LY5194] El Al Salzburg–Tel Aviv | El Al | Flug | Do So, Abflug 19:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_TLV (Stand 18.12.2026; Muster Winter 2025/26)
-SZG: 0
-TLV: 3.5
 
 [LH492] Lufthansa Frankfurt–Vancouver | Lufthansa | Flug | täglich, Abflug 10:40 | Quelle: https://info.flightmapper.net/route/YY_FRA_YVR (Stand 18.12.2026)
 FRA: 0
@@ -3394,9 +3290,9 @@ MIA: 8.75
 BSB: 0
 MAO: 3
 
-[LA3704] LATAM Airlines Brasília–Belfast | LATAM Airlines | Flug | täglich, Abflug 08:30 | Quelle: http://info.flightmapper.net/route/YY_BSB_BEL (Stand 18.12.2026)
+[LA3704] LATAM Airlines Brasília–Belém | LATAM Airlines | Flug | täglich, Abflug 08:30 | Quelle: http://info.flightmapper.net/route/YY_BSB_BEL (Stand 18.12.2026)
 BSB: 0
-BEL: 2.5
+BLM: 2.5
 
 [LA4002] LATAM Airlines Bogotá–Medellín | LATAM Airlines | Flug | täglich, Abflug 06:45 | Quelle: http://info.flightmapper.net/route/YY_BOG_MDE (Stand 18.12.2026)
 BOG: 0
@@ -4909,13 +4805,13 @@ HNL: 5.92
 HNL: 0
 SFO: 5.17
 
-[AS47] Alaska Airlines Ancona–Seattle | Alaska Airlines | Flug | täglich, Abflug 07:15 | Quelle: http://info.flightmapper.net/route/YY_ANC_SEA (Stand 18.12.2026)
-ANC: 0
+[AS47] Alaska Airlines Anchorage–Seattle | Alaska Airlines | Flug | täglich, Abflug 07:15 | Quelle: http://info.flightmapper.net/route/YY_ANC_SEA (Stand 18.12.2026)
+ANH: 0
 SEA: 3.62
 
-[AS79] Alaska Airlines Seattle–Ancona | Alaska Airlines | Flug | täglich, Abflug 08:00 | Quelle: http://info.flightmapper.net/route/YY_SEA_ANC (Stand 18.12.2026)
+[AS79] Alaska Airlines Seattle–Anchorage | Alaska Airlines | Flug | täglich, Abflug 08:00 | Quelle: http://info.flightmapper.net/route/YY_SEA_ANC (Stand 18.12.2026)
 SEA: 0
-ANC: 3.72
+ANH: 3.72
 
 [DL414] Delta Air Lines Dallas–Atlanta | Delta Air Lines | Flug | täglich, Abflug 13:25 | Quelle: http://info.flightmapper.net/route/YY_DFW_ATL (Stand 18.12.2026)
 DFW: 0
@@ -5675,54 +5571,17 @@ MCR: 2.33
 INN: 0
 BRI: 2.17
 
-# ============================================================ FLUG Salzburg (zusätzlich zu den bestehenden)
-[JU321] Air Serbia Salzburg–Belgrad | Air Serbia | Flug | Fr, Abflug 09:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_BEG (Stand 19.12.2026; gültig ab 03.04.2026 ohne Enddatum)
-SZG: 0
-BEG: 1.75
 
-[JU325] Air Serbia Salzburg–Belgrad | Air Serbia | Flug | Mo, Abflug 20:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_BEG (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
-SZG: 0
-BEG: 1.75
 
-[BT282] airBaltic Salzburg–Riga | airBaltic | Flug | Sa, Abflug 19:20 | Quelle: https://info.flightmapper.net/route/YY_SZG_RIX (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-RIX: 2.17
 
-[BT836] airBaltic Salzburg–Tallinn | airBaltic | Flug | Sa, Abflug 11:50 | Quelle: https://info.flightmapper.net/route/YY_SZG_TLL (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-TLL: 2.42
 
-[FI575] Icelandair Salzburg–Keflavík | Icelandair | Flug | Sa, Abflug 14:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_KEF (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-KEF: 4.5
 
-[LS778] Jet2 Salzburg–Edinburgh | Jet2 | Flug | Sa, Abflug 10:30 | Quelle: https://info.flightmapper.net/route/YY_SZG_EDI (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-EDI: 2.58
 
-[LS346] Jet2 Salzburg–Belfast | Jet2 | Flug | Sa, Abflug 11:40 | Quelle: https://info.flightmapper.net/route/YY_SZG_BFS (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-BEL: 2.67
 
-[LS424] Jet2 Salzburg–Leeds/Bradford | Jet2 | Flug | Sa, Abflug 13:05 | Quelle: https://info.flightmapper.net/route/YY_SZG_LBA (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-LEE: 2.33
 
-[LS1292] Jet2 Salzburg–Birmingham | Jet2 | Flug | Sa, Abflug 10:00 | Quelle: https://info.flightmapper.net/route/YY_SZG_BHX (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-BIR: 2.25
 
-[FR4258] Ryanair Salzburg–Birmingham | Ryanair | Flug | Sa, Abflug 17:50 | Quelle: https://info.flightmapper.net/route/YY_SZG_BHX (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-BIR: 2.08
 
-[U23488] EasyJet Salzburg–Liverpool | EasyJet | Flug | Sa, Abflug 15:10 | Quelle: https://info.flightmapper.net/route/YY_SZG_LPL (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-LIV: 2.33
 
-[EW4304] Eurowings Salzburg–Marrakesch | Eurowings | Flug | Di Fr Sa, Abflug 11:25 (Fr 11:20, Sa 11:10) | Quelle: https://info.flightmapper.net/route/YY_SZG_RAK (Stand 19.12.2026; Muster Winter 2025/26)
-SZG: 0
-RAK: 3.83
 
 # ============================================================ FLUG Chicago O'Hare – Europa/Nahost (noch nicht in personenverkehr.txt)
 # Flugzeit = Blockzeit im Sommerflugplan 2026 (beide Seiten Sommerzeit, daher zeitzonensicher); Abflugzeit = Winterflugplan ab 24./25.10.2026.
@@ -5788,3 +5647,544 @@ DXB: 13.42
 #   Karpathos, Zakynthos, Billund, Istanbul Sabiha Gökçen (GRZ–SAW Pegasus PC910/916 – könnte auf IST gelegt werden), Monastir, Mulhouse.
 # Weggelassen wegen unbekannter Zwischenzeiten: IrAero IO106/IO110 Wladiwostok–(Blagoweschtschensk/Tschita)–Irkutsk, Ural U6 572 Wladiwostok–Jekaterinburg–St. Petersburg.
 # Hinweis Codes: interner Code für Keflavík = KEF, Belfast = BEL, Leeds = LEE, Birmingham (UK) = BIR, Bristol = BRI, Liverpool = LIV, Manchester = MCR, Chicago = CHI.
+
+# Fahrplanergänzung 28.12.2026. Linien und Musterfahrpläne, keine Live-Auskunft.
+
+[NJ-WIE-AMS] Nightjet Wien–Linz–Amsterdam | ÖBB | Nachtzug | täglich, Abfahrt 20:04 | Hinweis: Separater Zugteil ab Wien. | Preis ab: 59,90 € | Quelle: https://www.seat61.com/international-trains/trains-from-Vienna.htm
+WIE: 0
+LNZ: 1
+AMS: 13.92
+
+[HZ5469] Peking-Daxing–Wladiwostok | Aurora | Flug | Mo Di Do Sa So, Abflug 02:20 | Hinweis: Flughafenwechsel in Peking zwischen PEK und PKX prüfen. | Quelle: https://info.flightmapper.net/route/YY_PKX_VVO
+PEK: 0
+VVO: 2.5
+
+[S76242] Peking-Daxing–Wladiwostok | S7 Airlines | Flug | Di So, Abflug 02:50 | Hinweis: Flughafenwechsel in Peking zwischen PEK und PKX prüfen. | Quelle: https://info.flightmapper.net/route/YY_PKX_VVO
+PEK: 0
+VVO: 2.5833
+
+[SU6646] Harbin–Wladiwostok | Aeroflot | Flug | Mi Sa, Abflug 01:05 | Quelle: https://info.flightmapper.net/route/YY_HRB_VVO
+HRB: 0
+VVO: 1.5
+
+[S76246] Shanghai–Wladiwostok | S7 Airlines | Flug | Mo Do Sa, Abflug 05:55 | Quelle: https://info.flightmapper.net/route/YY_PVG_VVO
+SHA: 0
+VVO: 3.5
+
+[TW-CHI-DBQ] Chicago–Dubuque | Trailways | Fernbus | täglich, Abfahrt 11:45 | Hinweis: Ein täglicher Bus im Modell. Die Verkehrstage können abweichen. | Quelle: https://trailways.com/schedules/bus-from-chicago-il-to-dubuque-ia/
+CHI: 0
+DBQ: 3.5
+
+[TW-DBQ-CHI] Dubuque–Chicago | Trailways | Fernbus | täglich, Abfahrt 19:00 | Hinweis: Ein täglicher Bus im Modell. Die Verkehrstage können abweichen. | Quelle: https://trailways.com/schedules/bus-from-dubuque-ia-to-chicago-il/
+DBQ: 0
+CHI: 3.5
+
+# Chiemgau. Regelzeiten anhand RE 5 79020 und 79009; Abweichungen einzelner Züge, Bauarbeiten und Feiertage nicht vollständig abgebildet.
+
+[RE5-SZG] RE 5 Salzburg–München | BRB | Zug | täglich, Abfahrt 05:05 06:05 07:05 08:05 09:05 10:05 11:05 12:05 13:05 14:05 15:05 16:05 17:05 18:05 19:05 | Gültig: 13.12.2026–07.02.2027, 10.07.2027–11.12.2027 | Hinweis: Regelfahrplan als Taktmodell, einzelne Fahrzeiten und Feiertage weichen ab. Bauzeit im Frühjahr 2027 ausgenommen. | Quelle: https://www.brb.de/de/fahrplaene/linienuebersicht-fahrplaene/linie/re-5
+SZG: 0.0
+ZAE: 0.31667
+ZAI: 0.45
+TRA: 0.65
+ZAP: 0.75
+ZAV: 0.85
+ZAW: 0.95
+ZAX: 1.01667
+ZAY: 1.13333
+ROE: 1.4
+MUC: 2.01667
+
+[RE5-MUC] RE 5 München–Salzburg | BRB | Zug | täglich, Abfahrt 06:55 07:55 08:55 09:55 10:55 11:55 12:55 13:55 14:55 15:55 16:55 17:55 18:55 | Gültig: 13.12.2026–07.02.2027, 10.07.2027–11.12.2027 | Hinweis: Regelfahrplan als Taktmodell, einzelne Fahrzeiten und Feiertage weichen ab. Bauzeit im Frühjahr 2027 ausgenommen. | Quelle: https://www.brb.de/de/fahrplaene/linienuebersicht-fahrplaene/linie/re-5
+MUC: 0.0
+ROE: 0.66667
+ZAY: 0.85
+ZAX: 0.95
+ZAW: 1.03333
+ZAV: 1.13333
+ZAP: 1.21667
+TRA: 1.35
+ZAI: 1.51667
+ZAE: 1.68333
+SZG: 1.85
+
+# Salzburg Airport Flugplan 365, Stand 23.12.2026. Kompakte Auswahl. Zeiten und Rückrichtungen als Modell markiert.
+
+[SZG-01] Salzburg–Frankfurt | Lufthansa | Flug | täglich, Abflug 06:30 10:55 14:45 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+FRA: 1.0833 (geschätzt)
+
+[SZG-01R] Frankfurt–Salzburg | Lufthansa | Flug | täglich, Abflug 09:05 13:00 19:55 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+FRA: 0
+SZG: 1.0833 (geschätzt)
+
+[SZG-02] Salzburg–Düsseldorf | Eurowings | Flug | täglich, Abflug 07:00 16:25 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+DUS: 1.1667 (geschätzt)
+
+[SZG-02R] Düsseldorf–Salzburg | Eurowings | Flug | täglich, Abflug 09:00 18:20 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+DUS: 0
+SZG: 1.1667 (geschätzt)
+
+[SZG-03] Salzburg–Berlin | Eurowings | Flug | Mo Mi Fr So, Abflug 08:00 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+BER: 1.1667 (geschätzt)
+
+[SZG-03R] Berlin–Salzburg | Eurowings | Flug | Mo Mi Fr So, Abflug 10:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+BER: 0
+SZG: 1.1667 (geschätzt)
+
+[SZG-04] Salzburg–Hamburg | Eurowings | Flug | täglich, Abflug 07:30 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+HAM: 1.3333 (geschätzt)
+
+[SZG-04R] Hamburg–Salzburg | Eurowings | Flug | täglich, Abflug 09:30 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+HAM: 0
+SZG: 1.3333 (geschätzt)
+
+[SZG-05] Salzburg–Istanbul | Turkish Airlines | Flug | täglich, Abflug 09:35 19:10 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+IST: 2.5833 (geschätzt)
+
+[SZG-05R] Istanbul–Salzburg | Turkish Airlines | Flug | täglich, Abflug 08:00 17:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+IST: 0
+SZG: 2.5833 (geschätzt)
+
+[SZG-06] Salzburg–Dubai | flydubai | Flug | Di Do Sa, Abflug 14:00 | Gültig: 25.10.2026–27.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+DXB: 6.0833 (geschätzt)
+
+[SZG-06R] Dubai–Salzburg | flydubai | Flug | Di Do Sa, Abflug 09:00 | Gültig: 25.10.2026–27.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+DXB: 0
+SZG: 6.0833 (geschätzt)
+
+[SZG-07] Salzburg–Dubai | flydubai | Flug | Mo Di Do Sa So, Abflug 14:00 | Gültig: 28.03.2027–30.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+DXB: 6.0833 (geschätzt)
+
+[SZG-07R] Dubai–Salzburg | flydubai | Flug | Mo Di Do Sa So, Abflug 09:00 | Gültig: 28.03.2027–30.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+DXB: 0
+SZG: 6.0833 (geschätzt)
+
+[SZG-08] Salzburg–Tel Aviv | El Al / Sun d'Or | Flug | Di Do So, Abflug 12:00 | Gültig: 25.10.2026–27.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+TLV: 3.5 (geschätzt)
+
+[SZG-08R] Tel Aviv–Salzburg | El Al / Sun d'Or | Flug | Di Do So, Abflug 08:00 | Gültig: 25.10.2026–27.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+TLV: 0
+SZG: 3.5 (geschätzt)
+
+[SZG-09] Salzburg–Tel Aviv | El Al / Sun d'Or | Flug | Mo Mi Fr, Abflug 12:00 | Gültig: 28.03.2027–30.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+TLV: 3.5 (geschätzt)
+
+[SZG-09R] Tel Aviv–Salzburg | El Al / Sun d'Or | Flug | Mo Mi Fr, Abflug 08:00 | Gültig: 28.03.2027–30.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+TLV: 0
+SZG: 3.5 (geschätzt)
+
+[SZG-10] Salzburg–Kopenhagen | SAS | Flug | Do Sa So, Abflug 12:00 | Gültig: 12.12.2026–27.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+CPH: 1.6667 (geschätzt)
+
+[SZG-10R] Kopenhagen–Salzburg | SAS | Flug | Do Sa So, Abflug 09:00 | Gültig: 12.12.2026–27.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+CPH: 0
+SZG: 1.6667 (geschätzt)
+
+[SZG-11] Salzburg–Kopenhagen | Norwegian | Flug | Mi Sa, Abflug 15:00 | Gültig: 19.12.2026–27.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+CPH: 1.5833 (geschätzt)
+
+[SZG-11R] Kopenhagen–Salzburg | Norwegian | Flug | Mi Sa, Abflug 12:00 | Gültig: 19.12.2026–27.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+CPH: 0
+SZG: 1.5833 (geschätzt)
+
+[SZG-12] Salzburg–Kopenhagen | SAS | Flug | Mo Mi Sa, Abflug 12:00 | Gültig: 19.06.2027–11.09.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+CPH: 1.6667 (geschätzt)
+
+[SZG-12R] Kopenhagen–Salzburg | SAS | Flug | Mo Mi Sa, Abflug 09:00 | Gültig: 19.06.2027–11.09.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+CPH: 0
+SZG: 1.6667 (geschätzt)
+
+[SZG-13] Salzburg–Oslo | Norwegian | Flug | Sa, Abflug 15:00 | Gültig: 09.01.2027–27.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+OSL: 2.25 (geschätzt)
+
+[SZG-13R] Oslo–Salzburg | Norwegian | Flug | Sa, Abflug 11:00 | Gültig: 09.01.2027–27.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+OSL: 0
+SZG: 2.25 (geschätzt)
+
+[SZG-14] Salzburg–Helsinki | Finnair | Flug | Sa, Abflug 16:20 | Gültig: 02.01.2027–13.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+HEL: 2.5 (geschätzt)
+
+[SZG-14R] Helsinki–Salzburg | Finnair | Flug | Sa, Abflug 12:30 | Gültig: 02.01.2027–13.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+HEL: 0
+SZG: 2.5 (geschätzt)
+
+[SZG-15] Salzburg–Stockholm | Norwegian | Flug | Mi Sa, Abflug 15:00 | Gültig: 26.12.2026–27.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+STO: 2.0833 (geschätzt)
+
+[SZG-15R] Stockholm–Salzburg | Norwegian | Flug | Mi Sa, Abflug 11:00 | Gültig: 26.12.2026–27.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+STO: 0
+SZG: 2.0833 (geschätzt)
+
+[SZG-16] Salzburg–Stockholm | SAS | Flug | Sa, Abflug 12:00 | Gültig: 20.02.2027–13.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+STO: 2.1667 (geschätzt)
+
+[SZG-16R] Stockholm–Salzburg | SAS | Flug | Sa, Abflug 08:00 | Gültig: 20.02.2027–13.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+STO: 0
+SZG: 2.1667 (geschätzt)
+
+[SZG-17] Salzburg–Tallinn | airBaltic | Flug | Sa, Abflug 11:50 | Gültig: 26.12.2026–20.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+TLL: 2.4167 (geschätzt)
+
+[SZG-17R] Tallinn–Salzburg | airBaltic | Flug | Sa, Abflug 09:00 | Gültig: 26.12.2026–20.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+TLL: 0
+SZG: 2.4167 (geschätzt)
+
+[SZG-18] Salzburg–Dublin | Ryanair | Flug | Sa So, Abflug 13:00 | Gültig: 05.12.2026–04.04.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+DUB: 2.5 (geschätzt)
+
+[SZG-18R] Dublin–Salzburg | Ryanair | Flug | Sa So, Abflug 08:30 | Gültig: 05.12.2026–04.04.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+DUB: 0
+SZG: 2.5 (geschätzt)
+
+[SZG-19] Salzburg–Keflavík | Icelandair | Flug | Sa, Abflug 14:00 | Gültig: 19.12.2026–27.02.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+KEF: 4.5 (geschätzt)
+
+[SZG-19R] Keflavík–Salzburg | Icelandair | Flug | Sa, Abflug 07:30 | Gültig: 19.12.2026–27.02.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+KEF: 0
+SZG: 4.5 (geschätzt)
+
+[SZG-20] Salzburg–London | British Airways | Flug | täglich, Abflug 12:00 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+LON: 2.0833 (geschätzt)
+
+[SZG-20R] London–Salzburg | British Airways | Flug | täglich, Abflug 08:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+LON: 0
+SZG: 2.0833 (geschätzt)
+
+[SZG-21] Salzburg–London | Ryanair | Flug | Mo Di Mi Fr So, Abflug 10:20 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+LON: 1.9167 (geschätzt)
+
+[SZG-21R] London–Salzburg | Ryanair | Flug | Mo Di Mi Fr So, Abflug 06:30 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+LON: 0
+SZG: 1.9167 (geschätzt)
+
+[SZG-22] Salzburg–Bristol | easyJet | Flug | Sa, Abflug 12:00 | Gültig: 12.12.2026–20.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+BRI: 2.1667 (geschätzt)
+
+[SZG-22R] Bristol–Salzburg | easyJet | Flug | Sa, Abflug 08:00 | Gültig: 12.12.2026–20.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+BRI: 0
+SZG: 2.1667 (geschätzt)
+
+[SZG-23] Salzburg–Edinburgh | Jet2 | Flug | Sa, Abflug 10:30 | Gültig: 26.12.2026–27.02.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+EDI: 2.5833 (geschätzt)
+
+[SZG-23R] Edinburgh–Salzburg | Jet2 | Flug | Sa, Abflug 06:30 | Gültig: 26.12.2026–27.02.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+EDI: 0
+SZG: 2.5833 (geschätzt)
+
+[SZG-24] Salzburg–Belfast | Jet2 | Flug | Sa, Abflug 11:40 | Gültig: 19.12.2026–20.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+BEL: 2.6667 (geschätzt)
+
+[SZG-24R] Belfast–Salzburg | Jet2 | Flug | Sa, Abflug 07:00 | Gültig: 19.12.2026–20.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+BEL: 0
+SZG: 2.6667 (geschätzt)
+
+[SZG-25] Salzburg–Leeds | Jet2 | Flug | Sa, Abflug 13:05 | Gültig: 19.12.2026–27.02.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+LEE: 2.3333 (geschätzt)
+
+[SZG-25R] Leeds–Salzburg | Jet2 | Flug | Sa, Abflug 09:00 | Gültig: 19.12.2026–27.02.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+LEE: 0
+SZG: 2.3333 (geschätzt)
+
+[SZG-26] Salzburg–Birmingham | Jet2 | Flug | Sa, Abflug 10:00 | Gültig: 19.12.2026–10.04.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+BIR: 2.25 (geschätzt)
+
+[SZG-26R] Birmingham–Salzburg | Jet2 | Flug | Sa, Abflug 06:00 | Gültig: 19.12.2026–10.04.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+BIR: 0
+SZG: 2.25 (geschätzt)
+
+[SZG-27] Salzburg–Liverpool | easyJet | Flug | Sa, Abflug 15:10 | Gültig: 19.12.2026–27.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+LIV: 2.3333 (geschätzt)
+
+[SZG-27R] Liverpool–Salzburg | easyJet | Flug | Sa, Abflug 10:30 | Gültig: 19.12.2026–27.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+LIV: 0
+SZG: 2.3333 (geschätzt)
+
+[SZG-28] Salzburg–Manchester | Ryanair | Flug | Mo Sa, Abflug 11:45 | Gültig: 05.12.2026–10.04.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+MCR: 2.1667 (geschätzt)
+
+[SZG-28R] Manchester–Salzburg | Ryanair | Flug | Mo Sa, Abflug 07:00 | Gültig: 05.12.2026–10.04.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+MCR: 0
+SZG: 2.1667 (geschätzt)
+
+[SZG-29] Salzburg–Belgrad | Air Serbia | Flug | Mo Mi Fr, Abflug 16:45 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+BEG: 1.75 (geschätzt)
+
+[SZG-29R] Belgrad–Salzburg | Air Serbia | Flug | Mo Mi Fr, Abflug 14:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+BEG: 0
+SZG: 1.75 (geschätzt)
+
+[SZG-30] Salzburg–Pristina | GP Aviation | Flug | Do So, Abflug 13:00 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+PRN: 1.6667 (geschätzt)
+
+[SZG-30R] Pristina–Salzburg | GP Aviation | Flug | Do So, Abflug 10:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+PRN: 0
+SZG: 1.6667 (geschätzt)
+
+[SZG-31] Salzburg–Eindhoven | Transavia | Flug | Di Do Sa So, Abflug 15:00 | Gültig: 17.12.2026–26.01.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+EIN: 1.5833 (geschätzt)
+
+[SZG-31R] Eindhoven–Salzburg | Transavia | Flug | Di Do Sa So, Abflug 12:00 | Gültig: 17.12.2026–26.01.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+EIN: 0
+SZG: 1.5833 (geschätzt)
+
+[SZG-32] Salzburg–Rotterdam | Transavia | Flug | täglich, Abflug 16:00 | Gültig: 12.12.2026–11.04.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ROT: 1.5833 (geschätzt)
+
+[SZG-32R] Rotterdam–Salzburg | Transavia | Flug | täglich, Abflug 13:00 | Gültig: 12.12.2026–11.04.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ROT: 0
+SZG: 1.5833 (geschätzt)
+
+[SZG-33] Salzburg–Amsterdam | Transavia | Flug | täglich, Abflug 18:00 | Gültig: 01.12.2026–27.03.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+AMS: 1.75 (geschätzt)
+
+[SZG-33R] Amsterdam–Salzburg | Transavia | Flug | täglich, Abflug 15:00 | Gültig: 01.12.2026–27.03.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+AMS: 0
+SZG: 1.75 (geschätzt)
+
+[SZG-34] Salzburg–Amsterdam | Transavia | Flug | Do So, Abflug 18:00 | Gültig: 28.03.2027–30.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+AMS: 1.75 (geschätzt)
+
+[SZG-34R] Amsterdam–Salzburg | Transavia | Flug | Do So, Abflug 15:00 | Gültig: 28.03.2027–30.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+AMS: 0
+SZG: 1.75 (geschätzt)
+
+[SZG-35] Salzburg–Marrakesch | Eurowings | Flug | Di Fr, Abflug 11:25 | Gültig: 25.10.2026–07.05.2027, 02.11.2027–31.12.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+RAK: 4.0 (geschätzt)
+
+[SZG-35R] Marrakesch–Salzburg | Eurowings | Flug | Di Fr, Abflug 06:30 | Gültig: 25.10.2026–07.05.2027, 02.11.2027–31.12.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+RAK: 0
+SZG: 4.0 (geschätzt)
+
+[SZG-36] Salzburg–Hurghada | Eurowings | Flug | Di Do Sa So, Abflug 08:00 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+HRG: 4.0833 (geschätzt)
+
+[SZG-36R] Hurghada–Salzburg | Eurowings | Flug | Di Do Sa So, Abflug 14:00 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+HRG: 0
+SZG: 4.0833 (geschätzt)
+
+[SZG-37] Salzburg–Marsa Alam | Eurowings | Flug | Do, Abflug 08:00 | Gültig: 25.10.2026–29.04.2027, 04.11.2027–31.12.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+RMF: 4.3333 (geschätzt)
+
+[SZG-37R] Marsa Alam–Salzburg | Eurowings | Flug | Do, Abflug 14:00 | Gültig: 25.10.2026–29.04.2027, 04.11.2027–31.12.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+RMF: 0
+SZG: 4.3333 (geschätzt)
+
+[SZG-38] Salzburg–Palma (Mallorca) | Eurowings | Flug | täglich, Abflug 09:00 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+PMI: 2.0 (geschätzt)
+
+[SZG-38R] Palma (Mallorca)–Salzburg | Eurowings | Flug | täglich, Abflug 12:00 | Gültig: 20.12.2026–10.01.2027, 14.02.2027–14.11.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+PMI: 0
+SZG: 2.0 (geschätzt)
+
+[SZG-39] Salzburg–Barcelona | Eurowings | Flug | Mo Fr, Abflug 13:00 | Gültig: 18.12.2026–04.01.2027, 12.02.2027–01.11.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+BCN: 2.1667 (geschätzt)
+
+[SZG-39R] Barcelona–Salzburg | Eurowings | Flug | Mo Fr, Abflug 16:00 | Gültig: 18.12.2026–04.01.2027, 12.02.2027–01.11.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+BCN: 0
+SZG: 2.1667 (geschätzt)
+
+[SZG-40] Salzburg–Alicante | Ryanair | Flug | Mi So, Abflug 13:00 | Gültig: 25.10.2026–09.01.2027, 01.02.2027–31.12.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ALC: 2.5833 (geschätzt)
+
+[SZG-40R] Alicante–Salzburg | Ryanair | Flug | Mi So, Abflug 16:30 | Gültig: 25.10.2026–09.01.2027, 01.02.2027–31.12.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ALC: 0
+SZG: 2.5833 (geschätzt)
+
+[SZG-41] Salzburg–Las Palmas de Gran Canaria | Eurowings | Flug | Mi So, Abflug 09:00 | Gültig: 25.10.2026–02.05.2027, 10.10.2027–31.12.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ZCX: 4.8333 (geschätzt)
+
+[SZG-41R] Las Palmas de Gran Canaria–Salzburg | Eurowings | Flug | Mi So, Abflug 14:00 | Gültig: 25.10.2026–02.05.2027, 10.10.2027–31.12.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ZCX: 0
+SZG: 4.8333 (geschätzt)
+
+[SZG-42] Salzburg–Granadilla (Teneriffa Süd) | Eurowings | Flug | Fr, Abflug 09:00 | Gültig: 25.10.2026–07.05.2027, 05.11.2027–31.12.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ZCY: 5.0 (geschätzt)
+
+[SZG-42R] Granadilla (Teneriffa Süd)–Salzburg | Eurowings | Flug | Fr, Abflug 14:00 | Gültig: 25.10.2026–07.05.2027, 05.11.2027–31.12.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ZCY: 0
+SZG: 5.0 (geschätzt)
+
+[SZG-43] Salzburg–Rom | SkyAlps | Flug | Mo Fr, Abflug 10:00 | Gültig: 25.10.2026–04.01.2027, 05.03.2027–29.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ROM: 1.75 (geschätzt)
+
+[SZG-43R] Rom–Salzburg | SkyAlps | Flug | Mo Fr, Abflug 13:00 | Gültig: 25.10.2026–04.01.2027, 05.03.2027–29.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ROM: 0
+SZG: 1.75 (geschätzt)
+
+[SZG-44] Salzburg–Cagliari | Eurowings | Flug | So, Abflug 09:00 | Gültig: 11.07.2027–24.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+CAG: 1.8333 (geschätzt)
+
+[SZG-44R] Cagliari–Salzburg | Eurowings | Flug | So, Abflug 12:00 | Gültig: 11.07.2027–24.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+CAG: 0
+SZG: 1.8333 (geschätzt)
+
+[SZG-45] Salzburg–Olbia | Eurowings | Flug | Mi Sa, Abflug 09:00 | Gültig: 01.05.2027–30.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+OLB: 1.5833 (geschätzt)
+
+[SZG-45R] Olbia–Salzburg | Eurowings | Flug | Mi Sa, Abflug 12:00 | Gültig: 01.05.2027–30.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+OLB: 0
+SZG: 1.5833 (geschätzt)
+
+[SZG-46] Salzburg–Lamezia Terme | Eurowings | Flug | Sa, Abflug 10:00 | Gültig: 15.05.2027–25.09.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ZCW: 2.0 (geschätzt)
+
+[SZG-46R] Lamezia Terme–Salzburg | Eurowings | Flug | Sa, Abflug 13:00 | Gültig: 15.05.2027–25.09.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ZCW: 0
+SZG: 2.0 (geschätzt)
+
+[SZG-47] Salzburg–Calvi (Korsika) | Eurowings | Flug | So, Abflug 10:00 | Gültig: 02.05.2027–03.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+CAV: 1.5 (geschätzt)
+
+[SZG-47R] Calvi (Korsika)–Salzburg | Eurowings | Flug | So, Abflug 13:00 | Gültig: 02.05.2027–03.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+CAV: 0
+SZG: 1.5 (geschätzt)
+
+[SZG-48] Salzburg–Paris | Air France | Flug | Fr So, Abflug 12:00 | Gültig: 02.07.2027–05.09.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+PAR: 1.75 (geschätzt)
+
+[SZG-48R] Paris–Salzburg | Air France | Flug | Fr So, Abflug 09:00 | Gültig: 02.07.2027–05.09.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+PAR: 0
+SZG: 1.75 (geschätzt)
+
+[SZG-49] Salzburg–Burgas | Eurowings | Flug | Sa, Abflug 08:00 | Gültig: 10.07.2027–11.09.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+BOJ: 2.0833 (geschätzt)
+
+[SZG-49R] Burgas–Salzburg | Eurowings | Flug | Sa, Abflug 12:00 | Gültig: 10.07.2027–11.09.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+BOJ: 0
+SZG: 2.0833 (geschätzt)
+
+[SZG-50] Salzburg–Karpathos | Eurowings | Flug | Di, Abflug 08:00 | Gültig: 18.05.2027–05.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ZCS: 2.6667 (geschätzt)
+
+[SZG-50R] Karpathos–Salzburg | Eurowings | Flug | Di, Abflug 13:00 | Gültig: 18.05.2027–05.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ZCS: 0
+SZG: 2.6667 (geschätzt)
+
+[SZG-51] Salzburg–Korfu | Eurowings | Flug | So, Abflug 08:00 | Gültig: 16.05.2027–26.09.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ZCT: 1.9167 (geschätzt)
+
+[SZG-51R] Korfu–Salzburg | Eurowings | Flug | So, Abflug 12:00 | Gültig: 16.05.2027–26.09.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ZCT: 0
+SZG: 1.9167 (geschätzt)
+
+[SZG-52] Salzburg–Kos | Eurowings | Flug | Mi Sa, Abflug 08:00 | Gültig: 08.05.2027–02.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ZCU: 2.5833 (geschätzt)
+
+[SZG-52R] Kos–Salzburg | Eurowings | Flug | Mi Sa, Abflug 13:00 | Gültig: 08.05.2027–02.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ZCU: 0
+SZG: 2.5833 (geschätzt)
+
+[SZG-53] Salzburg–Heraklion (Kreta) | Eurowings | Flug | Mo Mi Fr So, Abflug 08:00 | Gültig: 03.05.2027–01.11.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+HER: 2.75 (geschätzt)
+
+[SZG-53R] Heraklion (Kreta)–Salzburg | Eurowings | Flug | Mo Mi Fr So, Abflug 13:00 | Gültig: 03.05.2027–01.11.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+HER: 0
+SZG: 2.75 (geschätzt)
+
+[SZG-54] Salzburg–Rhodos | Eurowings | Flug | Di Do Sa, Abflug 08:00 | Gültig: 01.05.2027–30.10.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ZCR: 2.75 (geschätzt)
+
+[SZG-54R] Rhodos–Salzburg | Eurowings | Flug | Di Do Sa, Abflug 13:00 | Gültig: 01.05.2027–30.10.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ZCR: 0
+SZG: 2.75 (geschätzt)
+
+[SZG-55] Salzburg–Zakynthos | Eurowings | Flug | Do, Abflug 08:00 | Gültig: 06.05.2027–30.09.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+ZCV: 2.1667 (geschätzt)
+
+[SZG-55R] Zakynthos–Salzburg | Eurowings | Flug | Do, Abflug 13:00 | Gültig: 06.05.2027–30.09.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+ZCV: 0
+SZG: 2.1667 (geschätzt)
+
+[SZG-56] Salzburg–Antalya | Corendon | Flug | Mi So, Abflug 08:00 | Gültig: 05.05.2027–29.09.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+AYT: 2.8333 (geschätzt)
+
+[SZG-56R] Antalya–Salzburg | Corendon | Flug | Mi So, Abflug 13:00 | Gültig: 05.05.2027–29.09.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+AYT: 0
+SZG: 2.8333 (geschätzt)
+
+[SZG-57] Salzburg–Larnaka (Zypern) | Eurowings | Flug | Sa, Abflug 08:00 | Gültig: 08.05.2027–06.11.2027 | Hinweis: Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+SZG: 0
+LRN: 3.1667 (geschätzt)
+
+[SZG-57R] Larnaka (Zypern)–Salzburg | Eurowings | Flug | Sa, Abflug 13:00 | Gültig: 08.05.2027–06.11.2027 | Hinweis: Rückflug modelliert, Tage vom Hinflug übernommen. Uhrzeit und Dauer geschätzt, Verkehrstage teils vereinfacht. | Quelle: https://www.salzburg-airport.com/fileadmin/user_upload/Flugplan/Salzburg_Airport_Flugplan_365.pdf (23.12.2026)
+LRN: 0
+SZG: 3.1667 (geschätzt)
+
+[P-F23] Naantali–Kapellskär über Långnäs | Finnlines | Fähre | Mo Di, Abfahrt 10:45 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+NNL: 0
+ZBT: 8.75
+
+[P-F23-MI] Naantali–Kapellskär über Långnäs | Finnlines | Fähre | Mi Do Fr Sa So, Abfahrt 10:00 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+NNL: 0
+ZBT: 8.75
+
+[P-F23-N] Naantali–Kapellskär über Långnäs | Finnlines | Fähre | täglich, Abfahrt 22:45 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+NNL: 0
+ZBT: 8.5
+
+[P-F23-R] Kapellskär–Naantali über Långnäs | Finnlines | Fähre | Mo Di, Abfahrt 10:30 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+ZBT: 0
+NNL: 8.42
+
+[P-F23-MI-R] Kapellskär–Naantali über Långnäs | Finnlines | Fähre | Mi Do Fr Sa So, Abfahrt 10:45 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+ZBT: 0
+NNL: 8.42
+
+[P-F23-N-R] Kapellskär–Naantali über Långnäs | Finnlines | Fähre | täglich, Abfahrt 21:45 | Gültig: 01.01.2026–23.12.2027 | Hinweis: Regelwoche, Sondertage und Zeitumstellung ausgenommen. | Quelle: https://www.finnlines.com/routes/naantali-kapellskar/
+ZBT: 0
+NNL: 8.5

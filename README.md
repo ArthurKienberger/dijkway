@@ -2,11 +2,19 @@
 
 Fracht- und Reiseplaner mit dem **Dijkstra-Algorithmus** (Schulprojekt NWTK).
 
-**Online:** https://arthurkienberger.github.io/dijkway/
+**Online:** https://transport.tools/
 
 - Güterverkehr (Schiff, Bahn, LKW, Flugzeug) und Personenverkehr (Zug, Bus, Fähre, Flug, Auto)
 - Optimiert nach Kosten, Zeit, CO₂ oder Distanz – die Suche wird Schritt für Schritt auf der Weltkarte gezeigt
-- Echte Fahr- und Flugpläne (Quellen in `fahrplaene.txt` und `personenverkehr.txt`), Lücken optional mit geschätzten Verbindungen gefüllt
+- Hinterlegte Fahr- und Flugpläne (Quellen in `fahrplaene.txt` und `personenverkehr.txt`), Lücken optional mit geschätzten Verbindungen gefüllt
 - Dauer optimistisch und realistisch (Verspätungen, Lenkzeiten, Hafenstau, Eis im Winter)
 
 Diese Seite wird mit `python veroeffentlichen.py --push` aus dem Projektordner erzeugt – hier nichts von Hand ändern.
+
+## Daten und Grenzen
+
+Statisches Schulmodell ohne Live-Daten. Preise, Emissionen, Abfahrten und Strecken sind teilweise geschätzt. Hinweise und Quellen sind in den Fahrplandetails der Etappen abrufbar. Die Zeiten werden in der Zeitzone des Startorts mit dem UTC-Versatz des Starttags angezeigt. Sonderfahrpläne, Grenzübertritte und Buchbarkeit müssen separat geprüft werden.
+
+- Ortsdaten und Zeitzonen teilweise aus [GeoNames](https://download.geonames.org/export/dump/), © GeoNames, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ausgewählt, gerundet und dem Netz zugeordnet.
+- Flughafencodes aus [OurAirports](https://ourairports.com/data/) und [airportsdata](https://github.com/mborsetti/airportsdata) ([MIT-Lizenz](LICENSE-airportsdata.txt)). Mehrere Flughäfen können einer gemeinsamen Stadt zugeordnet sein.
+- Land- und Gewässerflächen von [Natural Earth](https://www.naturalearthdata.com/) zur Prüfung neuer Straßenverbindungen.
