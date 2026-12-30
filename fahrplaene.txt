@@ -2040,3 +2040,96 @@ TRS: 66
 [RCG-TRS-W2] TransFER Triest–Wien | Rail Cargo Group | Bahn | Sa, Abfahrt 12:00 | Gültig: 01.01.2026–31.12.2026 | Hinweis: Terminalzeiten vom letzten Check-in bis zur Abholbereitschaft. Feiertage ausgenommen. | Einheit: Stunden | Quelle: https://www.railcargo.com/bg/dms/factsheets/factsheet-transfer-vienna-trieste-en.pdf
 TRS: 0
 WIE: 44
+
+# ============================================================ GEGENRICHTUNGEN als Modell (30.12.2026, werkzeuge/gegenrichtung.py)
+[XIY-BUD-RM] Budapest–Xi'an (Xi'an–Budapest, Gegenrichtung) | Xi'an Free Trade Port Construction and Operation Co. | Bahn | 1 pro Woche | Route: über Kasachstan–Russland–Belarus | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://en.shaanxi.gov.cn/news/pn/202511/t20251127_3589448.html (Stand 27.11.2025; 10 Tage 23 h)
+BUD: 0
+XIY: 11 (geschätzt)
+
+[RCG-XBE-RM] Budapest–Xi'an (Xi'an–Budapest, Gegenrichtung) | Rail Cargo Group (ÖBB) | Bahn | 1 pro Woche | Route: über Dostyk–Ukraine–Záhony | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.railcargo.com/en/network/eurasia/xian-budapest-express (ohne Datum; 11–15 Tage, Mittelwert)
+BUD: 0
+XIY: 13 (geschätzt)
+
+[CKG-BUD-RM] Budapest–Chongqing (Chongqing–Budapest, Gegenrichtung) | China Railway Chengdu Group | Bahn | 1 pro Woche | Route: über Alashankou–Kasachstan–Polen–Tschechien–Slowakei | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://en.people.cn/n3/2025/1201/c90000-20396978.html (Stand 01.12.2025; Häufigkeit nicht veröffentlicht)
+BUD: 0
+CKG: 11 (geschätzt)
+
+[XIY-DUS-RM] Duisburg–Xi'an (Xi'an–Duisburg, Gegenrichtung) | Betreiber nicht genannt | Bahn | 1 pro Woche | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://railfreight.com/beltandroad/2022/11/09/new-silk-road-record-xian-duisburg-in-10-days-with-fixed-timetable (Stand 09.11.2022; normal ca. 2 Wochen)
+DUI: 0
+XIY: 14 (geschätzt)
+
+[CKG-DUS-RM] Duisburg–Chongqing (Chongqing–Duisburg, Gegenrichtung) | Betreiber nicht genannt | Bahn | 1 pro Woche | Route: über Kasachstan–Russland–Belarus–Polen | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.railfreight.com/?p=8291 (Stand 2024; 12–18 Tage, Mittelwert; Häufigkeit nicht veröffentlicht)
+DUI: 0
+CKG: 15 (geschätzt)
+
+[XIY-GYD-RM] Baku–Xi'an (Xi'an–Baku, Gegenrichtung) | Betreiber nicht genannt | Bahn | 2 pro Woche | Route: über Kasachstan–Kaspisches Meer–Aserbaidschan | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.trend.az/business/4145509.html (Stand 24.01.2026; Durchschnitt Jan. 2026)
+GYD: 0
+XIY: 16 (geschätzt)
+
+[R05-RM] Budapest–Wien (TransFER, Gegenrichtung) | Rail Cargo Group | Bahn | Einheit: Stunden | Mo, Abfahrt 13:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.railcargo.com/bs/dms/factsheets/factsheet-transfer-wels-vienna-budapest-en.pdf (Stand 11/2026; Freitagszug 65 h; Layout unsicher)
+BUD: 0
+WIE: 17 (geschätzt)
+
+[B12-25-RM] Bremerhaven–Wien (TransFER, Gegenrichtung) | Rail Cargo Group | Bahn | Einheit: Stunden | Mo Do, Abfahrt 18:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.railcargo.com/sl/dms/factsheets/factsheet-transfer-vienna-hamburg-bremerhaven-en.pdf (Stand 12/2026, gültig 13.12.2026–11.12.2027; Mo → Do 00:00, Do → Sa 23:30)
+BRR: 0
+WIE: 54 (geschätzt)
+
+[B12-31-RM] Rotterdam–Nürnberg (Rail, Gegenrichtung) | Hutchison Ports Europe Intermodal | Bahn | Einheit: Stunden | Di Do, Abfahrt 18:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://a.storyblok.com/f/296214567212766/x/a5d08b5355/nurnberg-schedule-2027.pdf (Stand 15.07.2026; Bereitstellung Mi/Fr 23:00; NR11 Mo 10:00 → Di 21:00)
+ROT: 0
+NUE: 29 (geschätzt)
+
+[B12-34-RM] Prag–Rotterdam (METRANS, Gegenrichtung) | METRANS (HHLA) | Bahn | Einheit: Stunden | Mo Di Mi Do Fr Sa (Di 2 Züge) | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://metrans.eu/solutions/metrans-rail-solutions/timetable/ (abgerufen 19.12.2026; Rotterdam RSC)
+PRG: 0
+ROT: 36 (geschätzt)
+
+[B12-35-RM] Hamburg–Salzburg (METRANS, Gegenrichtung) | METRANS (HHLA) | Bahn | Einheit: Stunden | Di Mi Do | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://metrans.eu/solutions/metrans-rail-solutions/timetable/ (abgerufen 19.12.2026; Salzburg CTS → Hamburg CTA)
+HAM: 0
+SZG: 30 (geschätzt)
+
+[B12-40-RM] Chicago–San Bernardino (UP, Gegenrichtung) | Union Pacific | Bahn | Mo Di Mi Do Fr (5 pro Woche) | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.up.com/press-releases/service/la-chicago-intermodal-nr-250807 (Stand 07.08.2025, Start 03.09.2025; IEIT → Global 2; Wochentage nicht veröffentlicht)
+CHI: 0
+ONT: 3 (geschätzt)
+
+[B12-41-RM] Chicago–Los Angeles (UP, Gegenrichtung) | Union Pacific | Bahn | täglich | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.up.com/press-releases/service/la-chicago-service-nr-240503 (Stand 03.05.2024; City of Industry (Los Angeles) → Global 2 Northlake)
+CHI: 0
+LAX: 3 (geschätzt)
+
+[B12-42-RM] Toledo–Los Angeles (BNSF/CSX, Gegenrichtung) | BNSF + CSX | Bahn | 5 pro Woche | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (BNSF-Pressemitteilung 14.11.2025, gültig ab 17.11.2025; Hobart → Northwest Ohio, 89 h; Toledo als nächster Knoten)
+TLD: 0
+LAX: 3.71 (geschätzt)
+
+[B12-43-RM] Columbus–Los Angeles (BNSF/CSX, Gegenrichtung) | BNSF + CSX | Bahn | 5 pro Woche | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 115 h)
+CMH: 0
+LAX: 4.79 (geschätzt)
+
+[B12-44-RM] Louisville–Los Angeles (BNSF/CSX, Gegenrichtung) | BNSF + CSX | Bahn | 5 pro Woche | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 109 h)
+SDF: 0
+LAX: 4.54 (geschätzt)
+
+[B12-45-RM] New York–Los Angeles (BNSF/CSX, Gegenrichtung) | BNSF + CSX | Bahn | 5 pro Woche | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 126 h; South Kearny NJ als NYC)
+NYC: 0
+LAX: 5.25 (geschätzt)
+
+[B12-46-RM] Philadelphia–Los Angeles (BNSF/CSX, Gegenrichtung) | BNSF + CSX | Bahn | 5 pro Woche | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 158 h)
+PHL: 0
+LAX: 6.58 (geschätzt)
+
+[B12-47-RM] Springfield–Los Angeles (BNSF/CSX, Gegenrichtung) | BNSF + CSX | Bahn | 5 pro Woche | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.supplychaindive.com/news/bsnf-csx-intermodal-speed-launch-new-lanes/806801/ (ab 17.11.2025; 136 h)
+SFY: 0
+LAX: 5.67 (geschätzt)
+
+[B12-63-RM] Hamburg–Zhengzhou (Zhengzhou–Hamburg, Gegenrichtung) | China Railway Zhengzhou Group | Bahn | Sa, 1 pro Woche | Route: über Małaszewicze | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.ecns.cn/cns-wire/2026-08-11/detail-ihfifqmx7358394.shtml (Stand 11.08.2026; von 15 auf 11 Tage verkürzt; Wochentag widersprüchlich)
+HAM: 0
+CGO: 11 (geschätzt)
+
+[B12-64-RM] Posen–Changsha (Changsha–Posen, Gegenrichtung) | China Railway Guangzhou Group (Changsha Nord) | Bahn | 1 pro Woche (geschätzt) | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://enghunan.gov.cn/hneng/News/FMEH/202607/t20260715_34026681.html (Stand 15.07.2026; 12 Tage 17 h; seit 11/2025)
+POZ: 0
+CSX: 12.71 (geschätzt)
+
+[RCG-SZG-DUI-RM] Duisburg–Salzburg (TransFER, Gegenrichtung) | Rail Cargo Group | Bahn | 10 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Laufzeit rund 20 h laut Betreiber. | Einheit: Stunden | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.railcargo.com/de/dms/promotions/rcg-promotion-transfer-salzburg-duisburg-wels-de.pdf (Stand 28.12.2026)
+DUI: 0
+SZG: 20 (geschätzt)
+
+[RCG-DUI-WEL-RM] Wels–Duisburg (TransFER, Gegenrichtung) | Rail Cargo Group | Bahn | 10 pro Woche | Hinweis: Wagenladungsverkehr, Frequenz laut Betreiber. Fahrzeit modelliert. | Einheit: Stunden | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.railcargo.com/de/news/2026/transfer-updates-wagenladung
+WEL: 0
+DUI: 25 (geschätzt)

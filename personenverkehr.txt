@@ -6733,3 +6733,1302 @@ ATH: 9.5
 
 # Nicht gefunden / nicht geprüft: X2000-STO-CPH (Direktzüge ab 20.1.2027, keine Zeiten), TL-HEL-TLL, PO-DOV-CAL, BAL-BCN-PMI;
 # Nachrang (Budget): G1 G79 G87 G817 SHATABDI-DEL-AAM VB-DEL-VNS KTM-9550 KTM-9120 ENR-980 DOGU-ESB-ERZ ONCF-TNG-RAK RAJ-DEL-BOM RAJ-DEL-CCU TNX-DEL-MAA MEWAR-DEL-UDR SRT-9-BKK-CNX ENR-2030 SPIRIT-QLD-BNE-CNS
+
+# ============================================================ GEGENRICHTUNGEN als Modell (30.12.2026, werkzeuge/gegenrichtung.py)
+[X2000-STO-CPH-RM] Kopenhagen–Stockholm (X2000, Gegenrichtung) | SJ | Zug | täglich, Abfahrt 15:21 | Preis ab: 346 SEK | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/international-trains/trains-from-Stockholm.htm (Stand 17.12.2026; derzeit teils Ersatz mit Umstieg Malmö)
+CPH: 0
+STO: 5.2 (geschätzt)
+
+[TL-HEL-TLL-RM] Tallinn–Helsinki (Tallink, Gegenrichtung) | Tallink Silja | Fähre | täglich, Abfahrt 07:30 10:30 13:30 16:30 19:30 22:30 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://tallink.com/travelling/one-way/helsinki-tallinn-ferry (Zeiten über Omio, Stand 17.12.2026)
+TLL: 0
+HEL: 2 (geschätzt)
+
+[PO-DOV-CAL-RM] Calais–Dover (P&O, Gegenrichtung) | P&O Ferries | Fähre | täglich, Abfahrt 03:30 06:15 08:15 09:45 11:30 13:40 15:05 16:40 18:50 20:45 23:55 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.poferries.com/en/routes/dover-to-calais/timetables (Stand 17.12.2026)
+CAL: 0
+DOV: 1.5 (geschätzt)
+
+[BAL-BCN-PMI-RM] Palma–Barcelona (Baleària, Gegenrichtung) | Baleària | Fähre | täglich, Abfahrt 22:15 | Preis ab: 35 € | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.ferryhopper.com/en/blog/featured/balearia-barcelona-mallorca (Aggregator, Stand 17.12.2026)
+PMI: 0
+BCN: 7.25 (geschätzt)
+
+[OS335-RM] London–Wien | Austrian | Flug | Mo Di Mi Do Fr Sa, Abflug 15:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 17.12.2026; So 11:35)
+LON: 0
+WIE: 2.5 (geschätzt)
+
+[TK1884-RM] Istanbul–Wien | Turkish Airlines | Flug | täglich, Abflug 15:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 17.12.2026)
+IST: 0
+WIE: 2.33 (geschätzt)
+
+[EK128-RM] Dubai–Wien | Emirates | Flug | täglich, Abflug 01:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 17.12.2026; EK126 21:45)
+DXB: 0
+WIE: 5.5 (geschätzt)
+
+[OS5-RM] Bangkok–Wien | Austrian | Flug | Mo Di Do Sa, Abflug 14:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 17.12.2026; OS7 Di Do Sa 23:25; Frequenz Winter widersprüchlich)
+BKK: 0
+WIE: 10.08 (geschätzt)
+
+[LH400-RM] New York–Frankfurt | Lufthansa | Flug | täglich, Abflug 16:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/flight/Lufthansa_LH_400 (Stand 17.12.2026)
+NYC: 0
+FRA: 9.58 (geschätzt)
+
+[LX282-RM] Johannesburg–Zürich | SWISS | Flug | täglich, Abflug 12:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 17.12.2026)
+JNB: 0
+ZUR: 10.83 (geschätzt)
+
+[LH404-RM] New York–Frankfurt | Lufthansa | Flug | täglich, Abflug 22:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+NYC: 0
+FRA: 8.92 (geschätzt)
+
+[UA43-RM] New York–Frankfurt | United Airlines | Flug | täglich, Abflug 16:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+NYC: 0
+FRA: 8.92 (geschätzt)
+
+[LH2-RM] Hamburg–Frankfurt | Lufthansa | Flug | täglich, Abflug 08:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HAM: 0
+FRA: 1.08 (geschätzt)
+
+[LH172-RM] Berlin–Frankfurt | Lufthansa | Flug | täglich, Abflug 08:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BER: 0
+FRA: 1.08 (geschätzt)
+
+[LH900-RM] London–Frankfurt | Lufthansa | Flug | täglich, Abflug 09:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LON: 0
+FRA: 1.67 (geschätzt)
+
+[AF1019-RM] Paris–Frankfurt | Air France | Flug | täglich, Abflug 09:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026; Muster Winter 2025/26)
+PAR: 0
+FRA: 1.5 (geschätzt)
+
+[LH992-RM] Amsterdam–Frankfurt | Lufthansa | Flug | Mo Di Mi Do Fr So, Abflug 09:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+AMS: 0
+FRA: 1.17 (geschätzt)
+
+[LH230-RM] Rom–Frankfurt | Lufthansa | Flug | täglich, Abflug 09:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ROM: 0
+FRA: 1.83 (geschätzt)
+
+[LH1112-RM] Madrid–Frankfurt | Lufthansa | Flug | täglich, Abflug 14:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MAD: 0
+FRA: 2.67 (geschätzt)
+
+[LH1124-RM] Barcelona–Frankfurt | Lufthansa | Flug | täglich, Abflug 10:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BCN: 0
+FRA: 2 (geschätzt)
+
+[LH2054-RM] Hamburg–München | Lufthansa | Flug | Mo Di Mi Do Fr So, Abflug 10:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HAM: 0
+MUC: 1.33 (geschätzt)
+
+[LH1928-RM] Berlin–München | Lufthansa | Flug | Mo Di Mi Do Sa, Abflug 09:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026; Muster Winter 2025/26)
+BER: 0
+MUC: 1.17 (geschätzt)
+
+[BA945-RM] London–München | British Airways | Flug | Di Mi Do, Abflug 13:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LON: 0
+MUC: 2.17 (geschätzt)
+
+[AF1123-RM] Paris–München | Air France | Flug | täglich, Abflug 10:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PAR: 0
+MUC: 1.92 (geschätzt)
+
+[KL1848-RM] Amsterdam–München | KLM | Flug | täglich, Abflug 09:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+AMS: 0
+MUC: 1.75 (geschätzt)
+
+[LH1866-RM] Rom–München | Lufthansa | Flug | Do Fr Sa So, Abflug 12:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ROM: 0
+MUC: 1.5 (geschätzt)
+
+[IB1314-RM] Madrid–München | Iberia | Flug | täglich, Abflug 23:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MAD: 0
+MUC: 2.83 (geschätzt)
+
+[VL1808-RM] Barcelona–München | Lufthansa City Airlines | Flug | Mo Di Mi Do Sa, Abflug 09:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BCN: 0
+MUC: 2.08 (geschätzt)
+
+[LX180-RM] Bangkok–Zürich | Swiss | Flug | täglich, Abflug 12:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BKK: 0
+ZUR: 10.75 (geschätzt)
+
+[LX1050-RM] Hamburg–Zürich | Swiss | Flug | täglich, Abflug 10:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HAM: 0
+ZUR: 1.58 (geschätzt)
+
+[LX962-RM] Berlin–Zürich | Swiss | Flug | täglich, Abflug 23:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BER: 0
+ZUR: 1.42 (geschätzt)
+
+[LX316-RM] London–Zürich | Swiss | Flug | täglich, Abflug 09:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LON: 0
+ZUR: 2 (geschätzt)
+
+[LX632-RM] Paris–Zürich | Swiss | Flug | täglich, Abflug 10:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PAR: 0
+ZUR: 1.58 (geschätzt)
+
+[LX724-RM] Amsterdam–Zürich | Swiss | Flug | täglich, Abflug 10:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+AMS: 0
+ZUR: 1.75 (geschätzt)
+
+[AZ573-RM] Rom–Zürich | ITA Airways | Flug | täglich, Abflug 21:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026; Muster Winter 2025/26)
+ROM: 0
+ZUR: 1.5 (geschätzt)
+
+[IB628-RM] Madrid–Zürich | Iberia | Flug | täglich, Abflug 15:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MAD: 0
+ZUR: 2.42 (geschätzt)
+
+[LX1950-RM] Barcelona–Zürich | Swiss | Flug | täglich, Abflug 00:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BCN: 0
+ZUR: 1.83 (geschätzt)
+
+[OS251-RM] Hamburg–Wien | Austrian | Flug | täglich, Abflug 09:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HAM: 0
+WIE: 1.58 (geschätzt)
+
+[OS223-RM] Berlin–Wien | Austrian | Flug | Mo Di Mi Do Fr Sa, Abflug 09:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BER: 0
+WIE: 1.25 (geschätzt)
+
+[OS361-RM] Paris–Wien | Austrian | Flug | täglich, Abflug 10:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PAR: 0
+WIE: 2.08 (geschätzt)
+
+[OS311-RM] Amsterdam–Wien | Austrian | Flug | täglich, Abflug 10:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+AMS: 0
+WIE: 1.92 (geschätzt)
+
+[OS553-RM] Rom–Wien | Austrian | Flug | täglich, Abflug 15:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ROM: 0
+WIE: 1.58 (geschätzt)
+
+[IB792-RM] Madrid–Wien | Iberia | Flug | täglich, Abflug 16:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026; Muster Winter 2025/26)
+MAD: 0
+WIE: 3.17 (geschätzt)
+
+[FR13-RM] Barcelona–Wien | Ryanair | Flug | Mo Di Mi Do Fr So, Abflug 09:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BCN: 0
+WIE: 2.5 (geschätzt)
+
+[TK800-RM] Bogotá–Istanbul | Turkish Airlines | Flug | Mi Fr So, Abflug 15:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BOG: 0
+IST: 13.67 (geschätzt)
+
+[JQ719-RM] Hobart–Sydney | Jetstar | Flug | täglich, Abflug 09:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HBA: 0
+SYD: 1.83 (geschätzt)
+
+[VA712-RM] Adelaide–Perth | Virgin Australia | Flug | Mo Di Mi Do Fr Sa, Abflug 13:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ADL: 0
+PTH: 2.83 (geschätzt)
+
+[VA462-RM] Perth–Brisbane | Virgin Australia | Flug | täglich, Abflug 14:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PTH: 0
+BNE: 5.42 (geschätzt)
+
+[QF710-RM] Cairns–Brisbane | Qantas | Flug | täglich, Abflug 15:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CNS: 0
+BNE: 2.5 (geschätzt)
+
+[JQ9-RM] Tokio–Brisbane | Jetstar | Flug | täglich, Abflug 19:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+TYO: 0
+BNE: 9.17 (geschätzt)
+
+[JQ43-RM] Denpasar–Melbourne | Jetstar | Flug | täglich, Abflug 15:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DPS: 0
+MEL: 6.17 (geschätzt)
+
+[KE412-RM] Seoul–Auckland | Korean Air | Flug | täglich, Abflug 21:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SEL: 0
+AKL: 11.92 (geschätzt)
+
+[NZ23-RM] Auckland–Vancouver | Air New Zealand | Flug | täglich, Abflug 07:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+AKL: 0
+YVR: 13.92 (geschätzt)
+
+[ET843-RM] Kinshasa–Addis Abeba | Ethiopian Airlines | Flug | täglich, Abflug 02:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+FIH: 0
+ADD: 4.5 (geschätzt)
+
+[ET821-RM] Kigali–Addis Abeba | Ethiopian Airlines | Flug | täglich, Abflug 02:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KGL: 0
+ADD: 3 (geschätzt)
+
+[ET935-RM] Abidjan–Addis Abeba | Ethiopian Airlines | Flug | Di Do Fr, Abflug 15:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ABJ: 0
+ADD: 6.25 (geschätzt)
+
+[ET863-RM] Lusaka–Addis Abeba | Ethiopian Airlines | Flug | täglich, Abflug 15:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LUN: 0
+ADD: 4.08 (geschätzt)
+
+[ET873-RM] Harare–Addis Abeba | Ethiopian Airlines | Flug | täglich, Abflug 15:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HRE: 0
+ADD: 4.17 (geschätzt)
+
+[ET819-RM] Maputo–Addis Abeba | Ethiopian Airlines | Flug | Mo Di Mi Do Fr So, Abflug 15:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MPM: 0
+ADD: 5.08 (geschätzt)
+
+[ET951-RM] Abuja–Addis Abeba | Ethiopian Airlines | Flug | täglich, Abflug 14:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ABV: 0
+ADD: 4.67 (geschätzt)
+
+[ET402-RM] Dschidda–Addis Abeba | Ethiopian Airlines | Flug | Mo Di Sa, Abflug 03:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+JED: 0
+ADD: 2.5 (geschätzt)
+
+[ET628-RM] Bangkok–Addis Abeba | Ethiopian Airlines | Flug | Di Do Sa So, Abflug 14:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BKK: 0
+ADD: 8.58 (geschätzt)
+
+[ET604-RM] Peking–Addis Abeba | Ethiopian Airlines | Flug | täglich, Abflug 19:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PEK: 0
+ADD: 10.42 (geschätzt)
+
+[ET606-RM] Guangzhou–Addis Abeba | Ethiopian Airlines | Flug | täglich, Abflug 17:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CAN: 0
+ADD: 9.92 (geschätzt)
+
+[ET644-RM] Hongkong–Addis Abeba | Ethiopian Airlines | Flug | Di Do Sa So, Abflug 16:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HKG: 0
+ADD: 10 (geschätzt)
+
+[ET672-RM] Seoul–Addis Abeba | Ethiopian Airlines | Flug | Mo Mi Do Fr Sa So, Abflug 17:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SEL: 0
+ADD: 10.75 (geschätzt)
+
+[ET506-RM] São Paulo–Addis Abeba | Ethiopian Airlines | Flug | täglich, Abflug 18:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SAO: 0
+ADD: 12.17 (geschätzt)
+
+[ET322-RM] Mombasa–Addis Abeba | Ethiopian Airlines | Flug | täglich, Abflug 12:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MBA: 0
+ADD: 2.33 (geschätzt)
+
+[SA188-RM] Daressalam–Johannesburg | South African Airways | Flug | täglich, Abflug 03:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DAR: 0
+JNB: 3.5 (geschätzt)
+
+[SA58-RM] Kinshasa–Johannesburg | South African Airways | Flug | Mo Mi Do Sa So, Abflug 00:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+FIH: 0
+JNB: 3.83 (geschätzt)
+
+[WB109-RM] Kigali–Johannesburg | RwandAir | Flug | täglich, Abflug 21:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KGL: 0
+JNB: 3.83 (geschätzt)
+
+[SV948-RM] Dschidda–Nairobi | Saudia | Flug | Mo Mi Do Fr, Abflug 04:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+JED: 0
+NBO: 3.75 (geschätzt)
+
+[KQ886-RM] Bangkok–Nairobi | Kenya Airways | Flug | Di Do Sa, Abflug 15:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BKK: 0
+NBO: 9.52 (geschätzt)
+
+[KQ706-RM] Lusaka–Nairobi | Kenya Airways | Flug | Mo Mi, Abflug 10:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LUN: 0
+NBO: 2.75 (geschätzt)
+
+[KQ704-RM] Harare–Nairobi | Kenya Airways | Flug | Mo Do Fr Sa So, Abflug 16:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HRE: 0
+NBO: 3 (geschätzt)
+
+[KQ554-RM] Kinshasa–Nairobi | Kenya Airways | Flug | Mo Di So, Abflug 14:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+FIH: 0
+NBO: 3.33 (geschätzt)
+
+[KQ520-RM] Abidjan–Nairobi | Kenya Airways | Flug | Di Do Sa, Abflug 13:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ABJ: 0
+NBO: 6.08 (geschätzt)
+
+[KQ256-RM] Antananarivo–Nairobi | Kenya Airways | Flug | Do So, Abflug 16:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+TNR: 0
+NBO: 3.33 (geschätzt)
+
+[QC315-RM] Douala–Lagos | Camair-Co | Flug | Mi Fr So, Abflug 00:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DLA: 0
+LOS: 1.5 (geschätzt)
+
+[UA997-RM] Washington–Accra | United Airlines | Flug | Mo Mi Fr Sa, Abflug 07:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+WAS: 0
+ACC: 11.67 (geschätzt)
+
+[RJ502-RM] Amman–Kairo | Royal Jordanian | Flug | Di Do Sa, Abflug 12:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026; Muster Winter 2025/26)
+AMM: 0
+CAI: 1.33 (geschätzt)
+
+[NP261-RM] Kuwait–Kairo | Nile Air | Flug | Mi Fr, Abflug 21:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KWI: 0
+CAI: 2.5 (geschätzt)
+
+[MS843-RM] Tunis–Kairo | EgyptAir | Flug | Fr Sa So, Abflug 11:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+TUN: 0
+CAI: 3.42 (geschätzt)
+
+[MS845-RM] Algier–Kairo | EgyptAir | Flug | täglich, Abflug 14:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ALG: 0
+CAI: 4.25 (geschätzt)
+
+[MS709-RM] Beirut–Kairo | EgyptAir | Flug | täglich, Abflug 10:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BEY: 0
+CAI: 1.33 (geschätzt)
+
+[MS881-RM] Accra–Kairo | EgyptAir | Flug | Fr Sa, Abflug 14:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ACC: 0
+CAI: 6.25 (geschätzt)
+
+[MS839-RM] Johannesburg–Kairo | EgyptAir | Flug | Mo Mi Fr So, Abflug 09:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026; Muster Winter 2025/26)
+JNB: 0
+CAI: 8.33 (geschätzt)
+
+[AT570-RM] Tunis–Casablanca | Royal Air Maroc | Flug | täglich, Abflug 12:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+TUN: 0
+CAS: 3 (geschätzt)
+
+[QR1398-RM] Doha–Casablanca | Qatar Airways | Flug | täglich, Abflug 03:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DOH: 0
+CAS: 6.92 (geschätzt)
+
+[AT409-RM] Marrakesch–Casablanca | Royal Air Maroc | Flug | täglich, Abflug 10:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+RAK: 0
+CAS: 1.08 (geschätzt)
+
+[SV372-RM] Dschidda–Casablanca | Saudia | Flug | täglich, Abflug 01:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+JED: 0
+CAS: 6 (geschätzt)
+
+[AT204-RM] Miami–Casablanca | Royal Air Maroc | Flug | Fr So, Abflug 22:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MIA: 0
+CAS: 9.25 (geschätzt)
+
+[AT218-RM] Washington–Casablanca | Royal Air Maroc | Flug | Mo Fr So, Abflug 21:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+WAS: 0
+CAS: 8.33 (geschätzt)
+
+[AT215-RM] São Paulo–Casablanca | Royal Air Maroc | Flug | Di Mi Fr So, Abflug 01:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SAO: 0
+CAS: 9.83 (geschätzt)
+
+[AT291-RM] Luanda–Casablanca | Royal Air Maroc | Flug | Mo Do Sa, Abflug 08:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LAD: 0
+CAS: 7.08 (geschätzt)
+
+[AT265-RM] Kinshasa–Casablanca | Royal Air Maroc | Flug | Mo Do Sa, Abflug 07:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+FIH: 0
+CAS: 6.67 (geschätzt)
+
+[AT523-RM] Bamako–Casablanca | Royal Air Maroc | Flug | Mo Do Sa So, Abflug 02:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BKO: 0
+CAS: 3.42 (geschätzt)
+
+[AT511-RM] Nouakchott–Casablanca | Royal Air Maroc | Flug | Di Mi Do So, Abflug 03:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+NKC: 0
+CAS: 2.92 (geschätzt)
+
+[AT513-RM] Lomé–Casablanca | Royal Air Maroc | Flug | Mo Sa, Abflug 05:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LFW: 0
+CAS: 4.42 (geschätzt)
+
+[WB1252-RM] Kigali–Istanbul | RwandAir | Flug | Di Do Sa, Abflug 02:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KGL: 0
+IST: 7.25 (geschätzt)
+
+[TK591-RM] Kampala–Istanbul | Turkish Airlines | Flug | Fr So, Abflug 00:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KLA: 0
+IST: 7 (geschätzt)
+
+[TK540-RM] Luanda–Istanbul | Turkish Airlines | Flug | Mo, Abflug 17:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LAD: 0
+IST: 9.08 (geschätzt)
+
+[TK530-RM] Kinshasa–Istanbul | Turkish Airlines | Flug | Mi So, Abflug 10:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+FIH: 0
+IST: 8.33 (geschätzt)
+
+[TK555-RM] Abidjan–Istanbul | Turkish Airlines | Flug | So, Abflug 21:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ABJ: 0
+IST: 7.42 (geschätzt)
+
+[TK44-RM] Kapstadt–Istanbul | Turkish Airlines | Flug | täglich, Abflug 13:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CPT: 0
+IST: 10.92 (geschätzt)
+
+[TK6455-RM] Khartum–Istanbul | Turkish Airlines | Flug | Mo, Abflug 16:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KRT: 0
+IST: 4.5 (geschätzt)
+
+[TK573-RM] Mombasa–Istanbul | Turkish Airlines | Flug | Mo Do Sa, Abflug 06:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MBA: 0
+IST: 7.25 (geschätzt)
+
+[TK623-RM] Abuja–Istanbul | Turkish Airlines | Flug | Di Mi Fr So, Abflug 22:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ABV: 0
+IST: 6.67 (geschätzt)
+
+[EK713-RM] Lusaka–Dubai | Emirates | Flug | täglich, Abflug 16:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LUN: 0
+DXB: 7.08 (geschätzt)
+
+[EK747-RM] Tunis–Dubai | Emirates | Flug | Mo Mi Do Fr Sa So, Abflug 14:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+TUN: 0
+DXB: 6.92 (geschätzt)
+
+[EK757-RM] Algier–Dubai | Emirates | Flug | täglich, Abflug 14:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ALG: 0
+DXB: 7.5 (geschätzt)
+
+[FZ1289-RM] Mombasa–Dubai | Flydubai | Flug | Mo Di Do Fr, Abflug 22:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MBA: 0
+DXB: 5.5 (geschätzt)
+
+[WB305-RM] Kigali–Dubai | RwandAir | Flug | täglich, Abflug 07:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KGL: 0
+DXB: 6 (geschätzt)
+
+[QR1389-RM] Kigali–Doha | Qatar Airways | Flug | Mo Mi Fr So, Abflug 15:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KGL: 0
+DOH: 6.17 (geschätzt)
+
+[WB1672-RM] Daressalam–Doha | RwandAir | Flug | Mo Di Do Sa So, Abflug 15:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DAR: 0
+DOH: 5.42 (geschätzt)
+
+[QR1423-RM] Accra–Doha | Qatar Airways | Flug | Mi So, Abflug 16:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ACC: 0
+DOH: 8.83 (geschätzt)
+
+[WB1527-RM] Kampala–Doha | RwandAir | Flug | täglich, Abflug 17:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KLA: 0
+DOH: 5.5 (geschätzt)
+
+[WB1663-RM] Lusaka–Doha | RwandAir | Flug | Mi Fr So, Abflug 10:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LUN: 0
+DOH: 7.08 (geschätzt)
+
+[WB1643-RM] Maputo–Doha | RwandAir | Flug | täglich, Abflug 10:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MPM: 0
+DOH: 8 (geschätzt)
+
+[QR1424-RM] Abidjan–Doha | Qatar Airways | Flug | Di Fr, Abflug 09:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ABJ: 0
+DOH: 9.25 (geschätzt)
+
+[QR1399-RM] Tunis–Doha | Qatar Airways | Flug | täglich, Abflug 15:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+TUN: 0
+DOH: 6.5 (geschätzt)
+
+[QR1379-RM] Algier–Doha | Qatar Airways | Flug | täglich, Abflug 15:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ALG: 0
+DOH: 7.25 (geschätzt)
+
+[QR1433-RM] Abuja–Doha | Qatar Airways | Flug | Mo Do Sa, Abflug 09:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ABV: 0
+DOH: 7.83 (geschätzt)
+
+[G37480-RM] Asunción–São Paulo | Gol | Flug | täglich, Abflug 12:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ASU: 0
+SAO: 2.25 (geschätzt)
+
+[G31692-RM] Salvador–São Paulo | Gol | Flug | täglich, Abflug 18:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SSA: 0
+SAO: 2.33 (geschätzt)
+
+[G31586-RM] Recife–São Paulo | Gol | Flug | Mo Di Mi Do Fr, Abflug 13:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+REC: 0
+SAO: 3.25 (geschätzt)
+
+[G31558-RM] Fortaleza–São Paulo | Gol | Flug | Mo Di Mi Do Fr Sa, Abflug 03:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+FOR: 0
+SAO: 3.5 (geschätzt)
+
+[LA3296-RM] Manaus–São Paulo | LATAM Airlines | Flug | täglich, Abflug 17:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MAO: 0
+SAO: 4 (geschätzt)
+
+[DL268-RM] Atlanta–São Paulo | Delta Air Lines | Flug | täglich, Abflug 20:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ATL: 0
+SAO: 9.92 (geschätzt)
+
+[UA63-RM] Houston–São Paulo | United Airlines | Flug | Mo Di Mi Do Fr Sa, Abflug 06:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HOU: 0
+SAO: 10.08 (geschätzt)
+
+[LA8060-RM] Kapstadt–São Paulo | LATAM Airlines | Flug | Mo Do Sa, Abflug 12:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CPT: 0
+SAO: 7.17 (geschätzt)
+
+[AA904-RM] Miami–Rio de Janeiro | American Airlines | Flug | Mo Mi Do Sa, Abflug 08:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MIA: 0
+RIO: 8.75 (geschätzt)
+
+[LA3748-RM] Manaus–Brasília | LATAM Airlines | Flug | täglich, Abflug 12:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MAO: 0
+BSB: 3 (geschätzt)
+
+[LA3704-RM] Belém–Brasília | LATAM Airlines | Flug | täglich, Abflug 12:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BLM: 0
+BSB: 2.5 (geschätzt)
+
+[LA4069-RM] Cali–Bogotá | LATAM Airlines | Flug | täglich, Abflug 12:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CLO: 0
+BOG: 1.08 (geschätzt)
+
+[QL2981-RM] Caracas–Bogotá | LASER Airlines | Flug | Mo Mi Fr So, Abflug 14:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CCS: 0
+BOG: 1.67 (geschätzt)
+
+[AV68-RM] Cancún–Bogotá | Avianca | Flug | täglich, Abflug 16:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CUN: 0
+BOG: 3.83 (geschätzt)
+
+[AV34-RM] Guatemala-Stadt–Bogotá | Avianca | Flug | täglich, Abflug 14:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+GUA: 0
+BOG: 3.25 (geschätzt)
+
+[AV70-RM] San Salvador–Bogotá | Avianca | Flug | täglich, Abflug 12:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SSV: 0
+BOG: 2.92 (geschätzt)
+
+[P57012-RM] Havanna–Bogotá | Wingo | Flug | Di Mi Do Sa, Abflug 09:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HAV: 0
+BOG: 3.57 (geschätzt)
+
+[LA1429-RM] Guayaquil–Lima | LATAM Airlines | Flug | täglich, Abflug 15:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+GYE: 0
+LMA: 2.25 (geschätzt)
+
+[LA2478-RM] Los Angeles–Lima | LATAM Airlines | Flug | täglich, Abflug 08:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LAX: 0
+LMA: 9 (geschätzt)
+
+[LA2019-RM] Iquitos–Lima | LATAM Airlines | Flug | täglich, Abflug 14:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026; Muster Winter 2025/26)
+IQT: 0
+LMA: 2 (geschätzt)
+
+[LA532-RM] New York–Santiago de Chile | LATAM Airlines | Flug | Mo Di Mi Do Fr Sa, Abflug 09:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+NYC: 0
+SCL: 10.58 (geschätzt)
+
+[CM396-RM] Panama-Stadt–Santiago de Chile | Copa Airlines | Flug | täglich, Abflug 11:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PTY: 0
+SCL: 5.72 (geschätzt)
+
+[LA406-RM] Montevideo–Santiago de Chile | LATAM Airlines | Flug | Mo Di Do Fr, Abflug 11:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MVD: 0
+SCL: 2.3 (geschätzt)
+
+[LA890-RM] La Paz–Santiago de Chile | LATAM Airlines | Flug | Do Sa, Abflug 08:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LPB: 0
+SCL: 2.98 (geschätzt)
+
+[UC3617-RM] Buenos Aires–Montevideo | LATAM Cargo Chile | Flug | Mo, Abflug 08:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BUE: 0
+MVD: 0.92 (geschätzt)
+
+[JA3797-RM] Buenos Aires–Asunción | JetSmart Chile | Flug | Mo, Abflug 01:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BUE: 0
+ASU: 1.92 (geschätzt)
+
+[AM29-RM] Mexiko-Stadt–Buenos Aires | Aeromexico | Flug | täglich, Abflug 08:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MEX: 0
+BUE: 9.67 (geschätzt)
+
+[CM142-RM] San Juan–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 17:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SJU: 0
+PTY: 2.82 (geschätzt)
+
+[CM258-RM] Guayaquil–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 14:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+GYE: 0
+PTY: 2.28 (geschätzt)
+
+[CM472-RM] Los Angeles–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 18:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LAX: 0
+PTY: 7.1 (geschätzt)
+
+[CM470-RM] Toronto–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 02:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+YYZ: 0
+PTY: 5.53 (geschätzt)
+
+[CM113-RM] Cancún–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 14:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CUN: 0
+PTY: 2.82 (geschätzt)
+
+[CM816-RM] San Salvador–Panama-Stadt | Copa Airlines | Flug | Di Do Fr Sa So, Abflug 13:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SSV: 0
+PTY: 2.13 (geschätzt)
+
+[CM106-RM] Managua–Panama-Stadt | Copa Airlines | Flug | Di Mi Fr Sa So, Abflug 14:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MGA: 0
+PTY: 1.7 (geschätzt)
+
+[CM291-RM] Asunción–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 07:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ASU: 0
+PTY: 6.23 (geschätzt)
+
+[CM125-RM] Montevideo–Panama-Stadt | Copa Airlines | Flug | täglich, Abflug 23:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MVD: 0
+PTY: 7.35 (geschätzt)
+
+[CM205-RM] Brasília–Panama-Stadt | Copa Airlines | Flug | Mo Di Mi Do Sa So, Abflug 02:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BSB: 0
+PTY: 6.47 (geschätzt)
+
+[UA718-RM] San Francisco–Mexiko-Stadt | United Airlines | Flug | täglich, Abflug 17:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SFO: 0
+MEX: 4.98 (geschätzt)
+
+[AC997-RM] Vancouver–Mexiko-Stadt | Air Canada | Flug | täglich, Abflug 13:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+YVR: 0
+MEX: 6 (geschätzt)
+
+[NH179-RM] Tokio–Mexiko-Stadt | ANA | Flug | täglich, Abflug 08:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+TYO: 0
+MEX: 14.75 (geschätzt)
+
+[AA833-RM] Quito–Miami | American Airlines | Flug | täglich, Abflug 23:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+UIO: 0
+MIA: 4.08 (geschätzt)
+
+[AA1127-RM] Medellín–Miami | American Airlines | Flug | täglich, Abflug 14:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MDE: 0
+MIA: 3.5 (geschätzt)
+
+[DL621-RM] Cancún–New York | Delta Air Lines | Flug | täglich, Abflug 14:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CUN: 0
+NYC: 4.08 (geschätzt)
+
+[AC1370-RM] Cancún–Toronto | Air Canada | Flug | täglich, Abflug 14:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CUN: 0
+YYZ: 4.33 (geschätzt)
+
+[SQ192-RM] Hanoi–Singapur | Singapore Airlines | Flug | täglich, Abflug 12:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HNO: 0
+SIN: 3.42 (geschätzt)
+
+[AI2106-RM] Mumbai–Singapur | Air India | Flug | täglich, Abflug 16:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BOM: 0
+SIN: 6.08 (geschätzt)
+
+[AI347-RM] Chennai–Singapur | Air India | Flug | täglich, Abflug 12:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MAA: 0
+SIN: 4.25 (geschätzt)
+
+[SQ462-RM] Colombo–Singapur | Singapore Airlines | Flug | täglich, Abflug 11:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CMB: 0
+SIN: 3.83 (geschätzt)
+
+[CA976-RM] Peking–Singapur | Air China | Flug | täglich, Abflug 17:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PEK: 0
+SIN: 6.25 (geschätzt)
+
+[SQ878-RM] Taipeh–Singapur | Singapore Airlines | Flug | täglich, Abflug 18:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+TPE: 0
+SIN: 4.67 (geschätzt)
+
+[CZ352-RM] Guangzhou–Singapur | China Southern | Flug | täglich, Abflug 14:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CAN: 0
+SIN: 4.25 (geschätzt)
+
+[SQ38-RM] Los Angeles–Singapur | Singapore Airlines | Flug | täglich, Abflug 21:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LAX: 0
+SIN: 15.17 (geschätzt)
+
+[VN610-RM] Hanoi–Bangkok | Vietnam Airlines | Flug | täglich, Abflug 15:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HNO: 0
+BKK: 1.92 (geschätzt)
+
+[8M336-RM] Rangun–Bangkok | Myanmar Airways | Flug | täglich, Abflug 12:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+RGN: 0
+BKK: 1.33 (geschätzt)
+
+[TG664-RM] Shanghai–Bangkok | Thai Airways | Flug | täglich, Abflug 17:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SHA: 0
+BKK: 4.25 (geschätzt)
+
+[TG614-RM] Peking–Bangkok | Thai Airways | Flug | täglich, Abflug 17:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PEK: 0
+BKK: 4.67 (geschätzt)
+
+[BR212-RM] Taipeh–Bangkok | EVA Air | Flug | täglich, Abflug 18:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+TPE: 0
+BKK: 3.5 (geschätzt)
+
+[5J930-RM] Manila–Bangkok | Cebu Pacific | Flug | täglich, Abflug 17:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MNL: 0
+BKK: 3.83 (geschätzt)
+
+[TG433-RM] Jakarta–Bangkok | Thai Airways | Flug | täglich, Abflug 12:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CGK: 0
+BKK: 3.58 (geschätzt)
+
+[TG319-RM] Kathmandu–Bangkok | Thai Airways | Flug | täglich, Abflug 13:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KTM: 0
+BKK: 3.42 (geschätzt)
+
+[AK139-RM] Kuala Lumpur–Hongkong | AirAsia | Flug | täglich, Abflug 18:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KUL: 0
+HKG: 4 (geschätzt)
+
+[CX777-RM] Jakarta–Hongkong | Cathay Pacific | Flug | täglich, Abflug 15:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CGK: 0
+HKG: 5 (geschätzt)
+
+[6E1708-RM] Delhi–Hongkong | IndiGo | Flug | täglich, Abflug 15:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DEL: 0
+HKG: 6.58 (geschätzt)
+
+[CX830-RM] New York–Hongkong | Cathay Pacific | Flug | täglich, Abflug 14:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+NYC: 0
+HKG: 15.5 (geschätzt)
+
+[BR8-RM] San Francisco–Taipeh | EVA Air | Flug | täglich, Abflug 07:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SFO: 0
+TPE: 11.17 (geschätzt)
+
+[CA1305-RM] Shenzhen–Peking | Air China | Flug | Mo Di Do Fr Sa So, Abflug 22:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SZX: 0
+PEK: 3.42 (geschätzt)
+
+[MU5331-RM] Shenzhen–Shanghai | China Eastern | Flug | täglich, Abflug 12:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SZX: 0
+SHA: 2.5 (geschätzt)
+
+[CA1403-RM] Kunming–Peking | Air China | Flug | täglich, Abflug 11:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KMG: 0
+PEK: 3.75 (geschätzt)
+
+[CA1209-RM] Xi'an–Peking | Air China | Flug | täglich, Abflug 13:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+XIY: 0
+PEK: 2.42 (geschätzt)
+
+[UA772-RM] Los Angeles–Peking | United Airlines | Flug | Mo Do Sa, Abflug 09:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LAX: 0
+PEK: 12.25 (geschätzt)
+
+[UA889-RM] San Francisco–Peking | United Airlines | Flug | täglich, Abflug 16:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SFO: 0
+PEK: 11.5 (geschätzt)
+
+[CA981-RM] New York–Peking | Air China | Flug | Mo Di Do Fr So, Abflug 00:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+NYC: 0
+PEK: 15.42 (geschätzt)
+
+[MU583-RM] Los Angeles–Shanghai | China Eastern | Flug | täglich, Abflug 11:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LAX: 0
+SHA: 11.92 (geschätzt)
+
+[UA858-RM] San Francisco–Shanghai | United Airlines | Flug | täglich, Abflug 10:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SFO: 0
+SHA: 11.17 (geschätzt)
+
+[MU587-RM] New York–Shanghai | China Eastern | Flug | Di So, Abflug 15:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026; Muster Winter 2025/26)
+NYC: 0
+SHA: 14.92 (geschätzt)
+
+[TW201-RM] Fukuoka–Seoul | T'way Air | Flug | täglich, Abflug 12:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+FUK: 0
+SEL: 1.42 (geschätzt)
+
+[5J185-RM] Manila–Seoul | Cebu Pacific | Flug | täglich, Abflug 13:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MNL: 0
+SEL: 4.33 (geschätzt)
+
+[VN409-RM] Ho-Chi-Minh-Stadt–Seoul | Vietnam Airlines | Flug | täglich, Abflug 15:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SGN: 0
+SEL: 5.33 (geschätzt)
+
+[KE41-RM] Seattle–Seoul | Korean Air | Flug | täglich, Abflug 11:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SEA: 0
+SEL: 9.83 (geschätzt)
+
+[KE1811-RM] Busan–Seoul | Korean Air | Flug | täglich, Abflug 12:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PUS: 0
+SEL: 1.08 (geschätzt)
+
+[JL257-RM] Hiroshima–Tokio | JAL | Flug | täglich, Abflug 12:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HIJ: 0
+TYO: 1.42 (geschätzt)
+
+[JL10-RM] Chicago–Tokio | JAL | Flug | täglich, Abflug 09:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CHI: 0
+TYO: 11.67 (geschätzt)
+
+[DL166-RM] Seattle–Tokio | Delta Air Lines | Flug | täglich, Abflug 11:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SEA: 0
+TYO: 9.17 (geschätzt)
+
+[NH869-RM] Manila–Tokio | ANA | Flug | täglich, Abflug 15:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MNL: 0
+TYO: 5 (geschätzt)
+
+[NH837-RM] Delhi–Tokio | ANA | Flug | täglich, Abflug 19:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DEL: 0
+TYO: 10.33 (geschätzt)
+
+[OD306-RM] Denpasar–Kuala Lumpur | Batik Air Malaysia | Flug | täglich, Abflug 14:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DPS: 0
+KUL: 3 (geschätzt)
+
+[PR526-RM] Manila–Kuala Lumpur | Philippine Airlines | Flug | täglich, Abflug 18:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MNL: 0
+KUL: 4 (geschätzt)
+
+[MH190-RM] Delhi–Kuala Lumpur | Malaysia Airlines | Flug | täglich, Abflug 23:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DEL: 0
+KUL: 5.5 (geschätzt)
+
+[MH194-RM] Mumbai–Kuala Lumpur | Malaysia Airlines | Flug | täglich, Abflug 00:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BOM: 0
+KUL: 5.17 (geschätzt)
+
+[AK47-RM] Colombo–Kuala Lumpur | AirAsia | Flug | täglich, Abflug 22:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CMB: 0
+KUL: 3.5 (geschätzt)
+
+[AK528-RM] Ho-Chi-Minh-Stadt–Kuala Lumpur | AirAsia | Flug | täglich, Abflug 11:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SGN: 0
+KUL: 2.08 (geschätzt)
+
+[MH1162-RM] Penang–Kuala Lumpur | Malaysia Airlines | Flug | täglich, Abflug 20:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+PEN: 0
+KUL: 1 (geschätzt)
+
+[MH2610-RM] Kota Kinabalu–Kuala Lumpur | Malaysia Airlines | Flug | täglich, Abflug 13:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+BKI: 0
+KUL: 2.67 (geschätzt)
+
+[MH2520-RM] Kuching–Kuala Lumpur | Malaysia Airlines | Flug | täglich, Abflug 13:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+KCH: 0
+KUL: 1.83 (geschätzt)
+
+[IP204-RM] Surabaya–Jakarta | Pelita Air Service | Flug | täglich, Abflug 13:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SUB: 0
+CGK: 1.58 (geschätzt)
+
+[SJ580-RM] Makassar–Jakarta | Sriwijaya Air | Flug | täglich, Abflug 18:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+UPG: 0
+CGK: 2.42 (geschätzt)
+
+[GA968-RM] Medina–Jakarta | Garuda Indonesia | Flug | Mo Di Mi Do Sa So, Abflug 17:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MED: 0
+CGK: 9.83 (geschätzt)
+
+[5J963-RM] Davao–Manila | Cebu Pacific | Flug | täglich, Abflug 11:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DVO: 0
+MNL: 2 (geschätzt)
+
+[VN122-RM] Da Nang–Ho-Chi-Minh-Stadt | Vietnam Airlines | Flug | täglich, Abflug 12:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DAD: 0
+SGN: 1.33 (geschätzt)
+
+[6E163-RM] Ahmedabad–Delhi | IndiGo | Flug | täglich, Abflug 12:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+AMD: 0
+DEL: 1.75 (geschätzt)
+
+[AI1715-RM] Kochi–Delhi | Air India | Flug | täglich, Abflug 11:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+COK: 0
+DEL: 3.33 (geschätzt)
+
+[AI2627-RM] Goa–Delhi | Air India | Flug | täglich, Abflug 14:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+GOI: 0
+DEL: 2.75 (geschätzt)
+
+[6E6747-RM] Chennai–Mumbai | IndiGo | Flug | täglich, Abflug 13:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MAA: 0
+BOM: 2.08 (geschätzt)
+
+[AI2471-RM] Kalkutta–Mumbai | Air India | Flug | täglich, Abflug 15:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CCU: 0
+BOM: 2.75 (geschätzt)
+
+[6E5318-RM] Hyderabad–Mumbai | IndiGo | Flug | täglich, Abflug 13:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+HYD: 0
+BOM: 1.5 (geschätzt)
+
+[6E357-RM] Goa–Mumbai | IndiGo | Flug | täglich, Abflug 13:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+GOI: 0
+BOM: 1.25 (geschätzt)
+
+[6E904-RM] Chennai–Bangalore | IndiGo | Flug | täglich, Abflug 11:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MAA: 0
+BLR: 1 (geschätzt)
+
+[6E1175-RM] Colombo–Chennai | IndiGo | Flug | täglich, Abflug 13:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CMB: 0
+MAA: 1.33 (geschätzt)
+
+[AI2227-RM] Dhaka–Delhi | Air India | Flug | täglich, Abflug 15:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DAC: 0
+DEL: 2.42 (geschätzt)
+
+[6E1105-RM] Dhaka–Kalkutta | IndiGo | Flug | täglich, Abflug 18:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DAC: 0
+CCU: 0.92 (geschätzt)
+
+[AI173-RM] San Francisco–Delhi | Air India | Flug | täglich, Abflug 08:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SFO: 0
+DEL: 17.25 (geschätzt)
+
+[AA1766-RM] New York–Dallas | American Airlines | Flug | täglich, Abflug 15:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+NYC: 0
+DFW: 3.53 (geschätzt)
+
+[CK225-RM] Chicago–Seattle | China Cargo Airlines | Flug | täglich, Abflug 17:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CHI: 0
+SEA: 3.75 (geschätzt)
+
+[DL860-RM] San Francisco–Boston | Delta Air Lines | Flug | täglich, Abflug 15:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SFO: 0
+BOS: 6.92 (geschätzt)
+
+[AA1224-RM] Chicago–Houston | American Airlines | Flug | täglich, Abflug 15:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CHI: 0
+HOU: 2.82 (geschätzt)
+
+[UA469-RM] Los Angeles–Houston | United Airlines | Flug | täglich, Abflug 12:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LAX: 0
+HOU: 3.75 (geschätzt)
+
+[UA450-RM] New York–Houston | United Airlines | Flug | täglich, Abflug 16:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+NYC: 0
+HOU: 3.63 (geschätzt)
+
+[AS812-RM] San Francisco–Honolulu | Alaska Airlines | Flug | täglich, Abflug 21:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SFO: 0
+HNL: 5.17 (geschätzt)
+
+[DL414-RM] Atlanta–Dallas | Delta Air Lines | Flug | täglich, Abflug 17:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+ATL: 0
+DFW: 2.15 (geschätzt)
+
+[AA1562-RM] Miami–Dallas | American Airlines | Flug | täglich, Abflug 17:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+MIA: 0
+DFW: 2.98 (geschätzt)
+
+[AA420-RM] Denver–Dallas | American Airlines | Flug | täglich, Abflug 14:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+DEN: 0
+DFW: 2.23 (geschätzt)
+
+[AC166-RM] Toronto–Edmonton | Air Canada | Flug | täglich, Abflug 17:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+YYZ: 0
+YEG: 3.88 (geschätzt)
+
+[AC264-RM] Toronto–Winnipeg | Air Canada | Flug | täglich, Abflug 16:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+YYZ: 0
+YWG: 2.6 (geschätzt)
+
+[AC234-RM] Edmonton–Vancouver | Air Canada | Flug | täglich, Abflug 13:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+YEG: 0
+YVR: 1.62 (geschätzt)
+
+[AC501-RM] Chicago–Toronto | Air Canada | Flug | täglich, Abflug 10:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+CHI: 0
+YYZ: 2 (geschätzt)
+
+[PD663-RM] Los Angeles–Toronto | Porter Airlines | Flug | täglich, Abflug 15:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+LAX: 0
+YYZ: 5.33 (geschätzt)
+
+[AC8898-RM] New York–Montreal | Air Canada | Flug | täglich, Abflug 22:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+NYC: 0
+YUL: 1.8 (geschätzt)
+
+[AC564-RM] San Francisco–Vancouver | Air Canada | Flug | täglich, Abflug 12:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: http://info.flightmapper.net/ (Hinrichtung) (Stand 18.12.2026)
+SFO: 0
+YVR: 2.42 (geschätzt)
+
+[G1-RM] Shanghai–Peking (G-Zug, Gegenrichtung) | China Railway | Zug | täglich, Abfahrt 06:30 09:00 10:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/beijing-to-shanghai-by-train.htm (Stand 18.12.2026)
+SHA: 0
+PEK: 4.6 (geschätzt)
+
+[G79-RM] Guangzhou–Peking (G-Zug, Gegenrichtung) | China Railway | Zug | täglich, Abfahrt 07:26 08:00 10:00 14:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/China.htm (Stand 18.12.2026)
+CAN: 0
+PEK: 7.32 (geschätzt)
+
+[G87-RM] Xi'an–Peking (G-Zug, Gegenrichtung) | China Railway | Zug | täglich, Abfahrt 07:00 07:55 09:55 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/China.htm (Stand 18.12.2026)
+XIY: 0
+PEK: 4.25 (geschätzt)
+
+[G817-RM] Guangzhou–Shanghai (G-Zug, Gegenrichtung) | China Railway | Zug | täglich, Abfahrt 08:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/China.htm (Stand 18.12.2026)
+CAN: 0
+SHA: 6.65 (geschätzt)
+
+[DOGU-ESB-ERZ-RM] Erzurum–Ankara (Doğu, Gegenrichtung) | TCDD Taşımacılık | Nachtzug | täglich, Abfahrt 18:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/train-travel-in-turkey.htm (Stand 18.12.2026)
+ERZ: 0
+VAS: 9.5 (geschätzt)
+ASR: 13.32 (geschätzt)
+ESB: 20.17 (geschätzt)
+
+[ONCF-TNG-RAK-RM] Marrakesch–Tanger (Nachtzug, Gegenrichtung) | ONCF | Nachtzug | täglich, Abfahrt 23:25 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/train-travel-in-morocco.htm (Stand 18.12.2026)
+RAK: 0
+CAS: 2.85 (geschätzt)
+TNG: 9.6 (geschätzt)
+
+[RAJ-DEL-BOM-RM] Mumbai–Delhi (Rajdhani, Gegenrichtung) | Indian Railways | Nachtzug | täglich, Abfahrt 16:55 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+BOM: 0
+DEL: 15.67 (geschätzt)
+
+[RAJ-DEL-CCU-RM] Kalkutta–Delhi (Rajdhani, Gegenrichtung) | Indian Railways | Nachtzug | täglich, Abfahrt 16:50 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+CCU: 0
+DEL: 17.08 (geschätzt)
+
+[SHATABDI-DEL-AAM-RM] Agra–Delhi (Shatabdi, Gegenrichtung) | Indian Railways | Zug | täglich, Abfahrt 06:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+AAM: 0
+DEL: 1.83 (geschätzt)
+
+[VB-DEL-VNS-RM] Varanasi–Delhi (Vande, Gegenrichtung) | Indian Railways | Zug | täglich, Abfahrt 06:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+VNS: 0
+DEL: 8 (geschätzt)
+
+[TNX-DEL-MAA-RM] Chennai–Delhi (Tamil, Gegenrichtung) | Indian Railways | Nachtzug | täglich, Abfahrt 21:05 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+MAA: 0
+DEL: 33.17 (geschätzt)
+
+[MEWAR-DEL-UDR-RM] Udaipur–Delhi (Mewar, Gegenrichtung) | Indian Railways | Nachtzug | täglich, Abfahrt 18:25 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/India.htm (Stand 18.12.2026)
+UDR: 0
+DEL: 12.83 (geschätzt)
+
+[SRT-9-BKK-CNX-RM] Chiang Mai–Bangkok (Special, Gegenrichtung) | State Railway of Thailand | Nachtzug | täglich, Abfahrt 18:40 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/Thailand.htm (Stand 18.12.2026)
+CNX: 0
+BKK: 12.58 (geschätzt)
+
+[KTM-9550-RM] Kuala Lumpur–Johor Bahru (KTM, Gegenrichtung) | KTM | Zug | täglich, Abfahrt 05:30 07:10 08:25 09:55 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/Malaysia.htm (Stand 18.12.2026)
+KUL: 0
+JHB: 4.67 (geschätzt)
+
+[KTM-9120-RM] Ipoh–Kuala Lumpur (KTM, Gegenrichtung) | KTM | Zug | täglich, Abfahrt 07:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/Malaysia.htm (Stand 18.12.2026)
+IPH: 0
+KUL: 2.4 (geschätzt)
+
+[ENR-2030-RM] Luxor–Kairo (Talgo, Gegenrichtung) | Egyptian National Railways | Nachtzug | täglich, Abfahrt 19:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/Egypt.htm (Stand 18.12.2026)
+LXR: 0
+CAI: 8.67 (geschätzt)
+
+[ENR-980-RM] Assuan–Kairo (VIP-Zug, Gegenrichtung) | Egyptian National Railways | Zug | täglich, Abfahrt 08:00 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/Egypt.htm (Stand 18.12.2026)
+ASW: 0
+LXR: 3.5 (geschätzt)
+CAI: 14.42 (geschätzt)
+
+[SPIRIT-QLD-BNE-CNS-RM] Cairns–Brisbane (Spirit, Gegenrichtung) | Queensland Rail | Nachtzug | Mo Mi Fr Sa, Abfahrt 15:45 | Hinweis: Gegenrichtung modelliert, Abfahrt und Dauer wie in der Hinrichtung (geschätzt) | Quelle: https://www.seat61.com/Australia.htm (Stand 18.12.2026)
+CNS: 0
+TSV: 6.87 (geschätzt)
+ROK: 16.32 (geschätzt)
+BNE: 24.75 (geschätzt)
+
+[S75204-RM] Nowosibirsk–Wladiwostok | S7 Airlines | Flug | täglich, Abflug 13:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+OVB: 0
+VVO: 6 (geschätzt)
+
+[S75208-RM] Nowosibirsk–Wladiwostok | S7 Airlines | Flug | Mo Mi Do Sa So, Abflug 16:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 23.09.2026 ohne Enddatum)
+OVB: 0
+VVO: 6 (geschätzt)
+
+[S76404-RM] Irkutsk–Wladiwostok | S7 Airlines | Flug | täglich, Abflug 12:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 30.03./03.05./08.09.2026 ohne Enddatum)
+IKT: 0
+VVO: 4.33 (geschätzt)
+
+[SU6555-RM] Chabarowsk–Wladiwostok | Aeroflot | Flug | täglich, Abflug 08:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+KHV: 0
+VVO: 1.5 (geschätzt)
+
+[HZ5602-RM] Chabarowsk–Wladiwostok | Aurora | Flug | Mo Di Mi Do Fr Sa, Abflug 19:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+KHV: 0
+VVO: 1.42 (geschätzt)
+
+[SU644-RM] Bangkok–Wladiwostok | Aeroflot | Flug | Di Do So, Abflug 17:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 31.03./02.04.2026 ohne Enddatum)
+BKK: 0
+VVO: 7.33 (geschätzt)
+
+[S76261-RM] Bangkok–Wladiwostok | S7 Airlines | Flug | Di Fr, Abflug 20:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 22.09.2026 ohne Enddatum)
+BKK: 0
+VVO: 6.75 (geschätzt)
+
+[HZ5680-RM] Juschno-Sachalinsk–Wladiwostok | Aurora | Flug | täglich, Abflug 14:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 02.01.2026 ohne Enddatum)
+UUS: 0
+VVO: 1.67 (geschätzt)
+
+[S76201-RM] Juschno-Sachalinsk–Wladiwostok | S7 Airlines | Flug | Mo, Abflug 16:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 29.03./07.09.2026 ohne Enddatum)
+UUS: 0
+VVO: 1.58 (geschätzt)
+
+[HZ5614-RM] Petropawlowsk-Kamtschatski–Wladiwostok | Aurora | Flug | Mi Fr So, Abflug 13:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 02.01.2026 ohne Enddatum)
+PKC: 0
+VVO: 3.25 (geschätzt)
+
+[S76207-RM] Jakutsk–Wladiwostok | S7 Airlines | Flug | Di Do Fr So, Abflug 22:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 31.03.2026 ohne Enddatum)
+YKS: 0
+VVO: 3.25 (geschätzt)
+
+[HY708-RM] Taschkent–Wladiwostok | Uzbekistan Airways | Flug | Do, Abflug 01:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 21.10.2026)
+TAS: 0
+VVO: 7.75 (geschätzt)
+
+[OS120-RM] Wien–Graz | Austrian | Flug | Mo Di Mi Do Fr Sa, Abflug 07:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 26.10.2026)
+WIE: 0
+GRZ: 0.58 (geschätzt)
+
+[OS118-RM] Wien–Graz | Austrian | Flug | So, Abflug 17:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 25./26.10.2026)
+WIE: 0
+GRZ: 0.58 (geschätzt)
+
+[OS116-RM] Wien–Graz | Austrian | Flug | Mi Do Fr, Abflug 20:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 28.10.2026)
+WIE: 0
+GRZ: 0.67 (geschätzt)
+
+[EN8067-RM] Frankfurt–Graz | Air Dolomiti | Flug | täglich, Abflug 08:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+FRA: 0
+GRZ: 1.42 (geschätzt)
+
+[EN8061-RM] Frankfurt–Graz | Air Dolomiti | Flug | täglich, Abflug 12:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+FRA: 0
+GRZ: 1.42 (geschätzt)
+
+[EN8063-RM] Frankfurt–Graz | Air Dolomiti | Flug | täglich, Abflug 17:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+FRA: 0
+GRZ: 1.42 (geschätzt)
+
+[EN8065-RM] Frankfurt–Graz | Air Dolomiti | Flug | Mo Di Mi Do Fr So, Abflug 21:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+FRA: 0
+GRZ: 1.42 (geschätzt)
+
+[EN8011-RM] München–Graz | Air Dolomiti | Flug | Mo Di Mi Do Fr Sa, Abflug 11:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 30.03.2026 ohne Enddatum)
+MUC: 0
+GRZ: 0.92 (geschätzt)
+
+[EN8013-RM] München–Graz | Air Dolomiti | Flug | täglich, Abflug 15:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+MUC: 0
+GRZ: 0.92 (geschätzt)
+
+[EN8015-RM] München–Graz | Air Dolomiti | Flug | täglich, Abflug 18:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 29.03.2026 ohne Enddatum)
+MUC: 0
+GRZ: 0.92 (geschätzt)
+
+[LX1513-RM] Zürich–Graz | Swiss | Flug | Mo Mi Do Fr So, Abflug 17:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 25.–28.10.2026)
+ZUR: 0
+GRZ: 1.25 (geschätzt)
+
+[EW8347-RM] Berlin–Graz | Eurowings | Flug | Fr So, Abflug 21:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 25./30.10.2026)
+BER: 0
+GRZ: 1.33 (geschätzt)
+
+[EW4500-RM] Hamburg–Graz | Eurowings | Flug | Fr So, Abflug 20:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 25./30.10.2026)
+HAM: 0
+GRZ: 1.5 (geschätzt)
+
+[EW9725-RM] Düsseldorf–Graz | Eurowings | Flug | Mo Di Mi Do Fr So, Abflug 09:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 25.–30.10.2026)
+DUS: 0
+GRZ: 1.42 (geschätzt)
+
+[BA2633-RM] London–Graz | British Airways | Flug | Mo Mi Fr, Abflug 14:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 26.–30.10.2026)
+LON: 0
+GRZ: 2.33 (geschätzt)
+
+[OS110-RM] Wien–Klagenfurt | Austrian | Flug | täglich, Abflug 16:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+WIE: 0
+KLU: 0.92 (geschätzt)
+
+[OS112-RM] Wien–Klagenfurt | Austrian | Flug | Mo Di Mi Do Fr Sa, Abflug 07:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 08.06.2026 ohne Enddatum)
+WIE: 0
+KLU: 0.83 (geschätzt)
+
+[FR1269-RM] London–Klagenfurt | Ryanair | Flug | Mo, Abflug 12:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 26.10.2026)
+LON: 0
+KLU: 2.17 (geschätzt)
+
+[FR1694-RM] London–Linz | Ryanair | Flug | Mo Sa, Abflug 17:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+LON: 0
+LNZ: 2 (geschätzt)
+
+[OS102-RM] Wien–Innsbruck | Austrian | Flug | Mo Di Mi Do, Abflug 10:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 26.10.2026)
+WIE: 0
+INN: 1 (geschätzt)
+
+[OS106-RM] Wien–Innsbruck | Austrian | Flug | täglich, Abflug 17:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+WIE: 0
+INN: 1 (geschätzt)
+
+[OS108-RM] Wien–Innsbruck | Austrian | Flug | täglich, Abflug 20:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 19.09.2026 ohne Enddatum)
+WIE: 0
+INN: 1 (geschätzt)
+
+[U28698-RM] London–Innsbruck | EasyJet | Flug | Mo, Abflug 17:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 26.10.2026)
+LON: 0
+INN: 2 (geschätzt)
+
+[U28694-RM] London–Innsbruck | EasyJet | Flug | Di Fr So, Abflug 12:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+LON: 0
+INN: 2 (geschätzt)
+
+[BA2621-RM] London–Innsbruck | British Airways | Flug | Mo Di Mi Do Fr, Abflug 13:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+LON: 0
+INN: 1.92 (geschätzt)
+
+[BA687-RM] London–Innsbruck | British Airways | Flug | Mo Do Fr Sa So, Abflug 15:25 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26, Jan–März)
+LON: 0
+INN: 2.17 (geschätzt)
+
+[OS323-RM] Amsterdam–Innsbruck | Austrian | Flug | Sa, Abflug 17:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+AMS: 0
+INN: 1.67 (geschätzt)
+
+[OS301-RM] Brüssel–Innsbruck | Austrian | Flug | Sa, Abflug 18:30 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26, Jan–Feb)
+BRU: 0
+INN: 1.5 (geschätzt)
+
+[OS677-RM] Warschau–Innsbruck | Austrian | Flug | Sa, Abflug 17:00 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26, Jan–März)
+WAW: 0
+INN: 1.5 (geschätzt)
+
+[OS987-RM] Kopenhagen–Innsbruck | Austrian | Flug | Sa So, Abflug 17:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+CPH: 0
+INN: 1.58 (geschätzt)
+
+[AY1494-RM] Helsinki–Innsbruck | Finnair | Flug | Sa, Abflug 13:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26, Jan–März)
+HEL: 0
+INN: 2.83 (geschätzt)
+
+[BT284-RM] Riga–Innsbruck | airBaltic | Flug | So, Abflug 14:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+RIX: 0
+INN: 2.33 (geschätzt)
+
+[IB802-RM] Madrid–Innsbruck | Iberia | Flug | Mi So, Abflug 18:55 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+MAD: 0
+INN: 2.58 (geschätzt)
+
+[FI577-RM] Keflavík–Innsbruck | Icelandair | Flug | Sa, Abflug 21:40 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+KEF: 0
+INN: 4.58 (geschätzt)
+
+[LS788-RM] Edinburgh–Innsbruck | Jet2 | Flug | Sa, Abflug 21:20 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+EDI: 0
+INN: 2.5 (geschätzt)
+
+[LS940-RM] Manchester–Innsbruck | Jet2 | Flug | Sa So, Abflug 15:35 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+MCR: 0
+INN: 2.33 (geschätzt)
+
+[U22952-RM] Bristol–Innsbruck | EasyJet | Flug | Do Fr So, Abflug 12:15 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+BRI: 0
+INN: 2.17 (geschätzt)
+
+[IB342-RM] Madrid–Chicago | Iberia | Flug | täglich, Abflug 12:05 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 25.10.2026)
+MAD: 0
+CHI: 8.42 (geschätzt)
+
+[SK944-RM] Kopenhagen–Chicago | SAS | Flug | Mo Di Do Fr Sa So, Abflug 13:50 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 24.10.2026)
+CPH: 0
+CHI: 8.5 (geschätzt)
+
+[FI852-RM] Keflavík–Chicago | Icelandair | Flug | täglich, Abflug 09:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Winter 2026/27, gültig ab 24./25.10.2026)
+KEF: 0
+CHI: 6.25 (geschätzt)
+
+[FI856-RM] Keflavík–Chicago | Icelandair | Flug | Mo Do Sa, Abflug 12:45 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; gültig ab 16.09.2026 ohne Enddatum)
+KEF: 0
+CHI: 6.08 (geschätzt)
+
+[EK236-RM] Dubai–Chicago | Emirates | Flug | täglich, Abflug 21:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
+DXB: 0
+CHI: 13.42 (geschätzt)

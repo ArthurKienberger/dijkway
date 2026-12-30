@@ -11,12 +11,19 @@ class Strecken {
     for (const zeile of text.split(/\r?\n/)) {
       if (!zeile || zeile.startsWith("#")) continue;
       const [typ, a, b, d, linie] = zeile.split(" ");
-      if (!linie || !(+d > 0)) continue;
+      if (!(+d > 0) || (!linie && !/^[SsB]$/.test(typ))) continue;      // S/B dürfen ohne Verlauf kommen (strecken-km.txt), er wird nachgeladen
       // "s" = Straße, in einer Richtung berechnet und für beide Richtungen verwendet (halbe Dateigröße).
       const beide = typ === "s", art = beide ? "S" : typ;
       const m = "SBMK".includes(art) ? art : "W";      // M Seeweg, K Seeweg ums Kap, W Fluss
       if (!beide || !this.wege.has(m+a+"-"+b)) this.wege.set(m+a+"-"+b, { typ: art, km: +d, linie });
       if ((m !== "S" || beide) && !(beide && this.wege.has(m+b+"-"+a))) this.wege.set(m+b+"-"+a, { typ: art, km: +d, linie, umgekehrt: true });
+    }
+  }
+  // Verläufe aus der vollen strecken.txt in die schon geladenen Kilometer-Einträge eintragen.
+  ergaenze(text) {
+    for (const [key, d] of new Strecken(text).wege) {
+      const alt = this.wege.get(key);
+      if (alt && !alt.linie && alt.km === d.km) { alt.linie = d.linie; if (d.umgekehrt) alt.umgekehrt = true; }
     }
   }
   // Polyline mit 4 Nachkommastellen, vorzeichenbehaftete Differenzen in 5-Bit-Gruppen.
