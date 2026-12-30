@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Nachrichten</title>
+<title>Chat mit Claude</title>
 <style>
 :root { --bg: #f3f5f8; --karte: #fff; --text: #16202c; --leise: #5b6776; --linie: #dde3ea; --akzent: #1c5fc4; }
 @media (prefers-color-scheme: dark) { :root { --bg: #10151c; --karte: #1a222c; --text: #e8edf3; --leise: #97a4b3; --linie: #2b3643; --akzent: #7fb0ff; } }
@@ -21,19 +21,23 @@ article { background: var(--karte); border: 1px solid var(--linie); border-radiu
 article p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 time { color: var(--leise); font-size: 13px; }
 img { display: block; width: 100%; height: auto; border-radius: 8px; margin-top: 10px; background: var(--linie); }
-form { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 18px; }
+article.du { border-left: 4px solid var(--akzent); margin-left: 28px; }
+b { margin-right: 8px; }
+form { margin-bottom: 14px; background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 18px; }
 label { display: block; font-weight: 600; margin-bottom: 8px; }
-input, button { font: inherit; padding: 11px 12px; border-radius: 10px; width: 100%; }
-input { border: 1px solid var(--linie); background: var(--bg); color: var(--text); letter-spacing: .04em; }
+input, textarea, button { font: inherit; padding: 11px 12px; border-radius: 10px; width: 100%; }
+input, textarea { border: 1px solid var(--linie); background: var(--bg); color: var(--text); }
+textarea { display: block; resize: vertical; min-height: 78px; }
+button:disabled { opacity: .6; cursor: default; }
 button { border: 0; background: var(--akzent); color: var(--bg); font-weight: 600; margin-top: 10px; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
-#fehler { color: #c0392b; margin: 10px 0 0; } #fehler:empty { display: none; }
+#fehler { color: #c0392b; margin: 10px 0 0; } #fehler:empty, #meldung:empty { display: none; } #meldung { color: var(--leise); margin: 10px 0 0; font-size: 14px; }
 @media (prefers-color-scheme: dark) { #fehler { color: #ff9b8f; } }
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<header><div><h1>Nachrichten von Claude</h1><div id="stand" role="status">Lädt …</div></div></header>
+<header><div><h1>Chat mit Claude</h1><div id="stand" role="status">Lädt …</div></div></header>
 <main>
   <form id="tor" hidden>
     <label for="code">Code</label>
@@ -41,21 +45,28 @@ button { border: 0; background: var(--akzent); color: var(--bg); font-weight: 60
     <button>Öffnen</button>
     <p id="fehler" role="alert"></p>
   </form>
+  <form id="schreiben" hidden>
+    <label for="text">An Claude schreiben</label>
+    <textarea id="text" maxlength="1500" placeholder="z. B. Die Burg ist mir zu hell"></textarea>
+    <button id="senden">Senden</button>
+    <p id="meldung" role="status"></p>
+  </form>
   <div id="liste"></div>
 </main>
-<script>
+<script type="module">
+import { verbinde } from './mqtt.js';
 // Alle Inhalte liegen verschlüsselt auf dem Server (AES-GCM, Schlüssel aus dem Zugangscode). Entschlüsselt wird nur hier im Browser.
 const $ = (id) => document.getElementById(id), LAGER = 'chat-code';
 const lager = { lies() { try { return localStorage.getItem(LAGER); } catch { return null; } }, setz(c) { try { c ? localStorage.setItem(LAGER, c) : localStorage.removeItem(LAGER); } catch {} } };
 const bytes = (b64) => Uint8Array.from(atob(b64), (z) => z.charCodeAt(0));
 const oeffne = (key, b) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12));
-let key = null, code = null, letzte = '', gesehen = 0, laeuft = false, nochmal = false; const bilder = new Map();
+let key = null, code = null, letzte = '', stand = '', gesehen = 0, laeuft = false, nochmal = false, daten = null; let leitung = null; const post = new Map(), okay = new Set(), bilder = new Map();
 if (location.hash.length > 1) { code = decodeURIComponent(location.hash.slice(1)); history.replaceState(null, '', location.pathname); } else code = lager.lies();
 async function schluessel(c, d) {
   const roh = await crypto.subtle.importKey('raw', new TextEncoder().encode(c.toLowerCase().replace(/[^a-z0-9]/g, '')), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(d.salz), iterations: d.runden }, roh, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(d.salz), iterations: d.runden }, roh, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
-function frage(text) { key = null; $('tor').hidden = false; $('fehler').textContent = text || ''; $('stand').textContent = 'Gesperrt'; }
+function frage(text) { key = null; letzte = ''; daten = null; leitung?.schliesse(); leitung = null; post.clear(); $('schreiben').hidden = true; $('liste').replaceChildren(); $('tor').hidden = false; $('fehler').textContent = text || ''; $('stand').textContent = 'Gesperrt'; }
 async function bild(img, b) {
   try {
     if (!bilder.has(b.datei)) { const r = await fetch('b/' + b.datei); if (!r.ok) throw 0; bilder.set(b.datei, URL.createObjectURL(new Blob([await oeffne(key, new Uint8Array(await r.arrayBuffer()))], { type: 'image/jpeg' }))); }
@@ -66,11 +77,24 @@ function zeige(liste) {
   const ziel = $('liste'); ziel.replaceChildren();
   for (const n of [...liste].reverse()) {
     const a = document.createElement('article'), t = document.createElement('time'), p = document.createElement('p');
-    t.dateTime = n.zeit; t.textContent = new Date(n.zeit).toLocaleString('de-AT', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }); p.textContent = n.text; a.append(t, p);
+    t.dateTime = n.zeit; t.textContent = new Date(n.zeit).toLocaleString('de-AT', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }); p.textContent = n.text;
+    const wer = document.createElement('b'); wer.textContent = n.von === 'du' ? 'Du' : 'Claude'; if (n.von === 'du') a.className = 'du'; a.append(wer, t); if (n.von === 'du') { const o = document.createElement('time'); o.textContent = !post.has(n.id) || okay.has(n.id) ? ' · angekommen' : ' · unterwegs'; a.append(o); } a.append(p);
     for (const b of n.bilder || []) { const i = document.createElement('img'); i.width = b.b; i.height = b.h; i.alt = b.alt || 'Screenshot'; a.append(i); bild(i, b); }
     ziel.append(a);
   }
   if (document.hidden && liste.length > gesehen) document.title = `(${liste.length - gesehen}) Nachrichten`; else gesehen = liste.length;
+}
+// Antworten gehen verschlüsselt über einen zufälligen Kanal beim öffentlichen MQTT-Server von HiveMQ. Der Kanalname steht nur im verschlüsselten Teil.
+function verbinden() {
+  if (leitung || !daten?.kanal) return; const k = daten.kanal;
+  leitung = verbinde({ themen: [k + '/n/+', k + '/ok/+'], beiStatus: (an) => { $('senden').disabled = !an; }, beiNachricht: async (thema, text) => {
+    const id = thema.split('/').pop(); if (!text) return; if (thema.includes('/ok/')) { okay.add(id); zeichne(); return; }
+    try { post.set(id, { ...JSON.parse(new TextDecoder().decode(await oeffne(key, bytes(text)))), id, von: 'du' }); zeichne(); } catch {}
+  } });
+}
+function zeichne() {
+  if (!daten) return; const fest = new Set(daten.liste.map((m) => m.id)), dazu = [...post.values()].filter((m) => !fest.has(m.id)), jetzt = letzte + dazu.map((m) => m.id + okay.has(m.id));
+  if (jetzt === stand) return; stand = jetzt; zeige([...daten.liste, ...dazu].sort((x, y) => new Date(x.zeit) - new Date(y.zeit)));
 }
 async function lade() {
   if (laeuft) { nochmal = true; return; } laeuft = true;
@@ -79,16 +103,27 @@ async function lade() {
     if (!code) { if ($('tor').hidden) frage(); $('stand').textContent = 'Gesperrt'; return; }
     if (!window.crypto || !crypto.subtle) { frage('Bitte die Seite mit https:// öffnen.'); return; }
     if (d.inhalt !== letzte || !key) {
-      let liste;
-      try { key = key || await schluessel(code, d); liste = JSON.parse(new TextDecoder().decode(await oeffne(key, bytes(d.inhalt)))); }
+      let neu;
+      try { key = key || await schluessel(code, d); neu = JSON.parse(new TextDecoder().decode(await oeffne(key, bytes(d.inhalt)))); }
       catch { code = null; lager.setz(null); frage('Der Code stimmt nicht.'); return; }
-      lager.setz(code); $('tor').hidden = true; letzte = d.inhalt; zeige(liste);
+      lager.setz(code); $('tor').hidden = true; letzte = d.inhalt; daten = Array.isArray(neu) ? { liste: neu } : neu; $('schreiben').hidden = !daten.kanal; stand = '';
     }
+    zeichne(); verbinden();
     $('stand').textContent = 'Aktualisiert um ' + new Date().toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
   } catch { $('stand').textContent = 'Keine Verbindung, neuer Versuch in 30 Sekunden'; } finally { laeuft = false; if (nochmal) { nochmal = false; setTimeout(lade); } }
 }
+$('schreiben').onsubmit = async (e) => {
+  e.preventDefault(); const text = $('text').value.trim(); if (!text || !key || !daten) return;
+  $('senden').disabled = true; $('meldung').textContent = 'Sendet …';
+  try {
+    const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify({ text, zeit: new Date().toISOString() })))), b = new Uint8Array(12 + c.length); b.set(iv); b.set(c, 12);
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(10)), (x) => x.toString(16).padStart(2, '0')).join('');
+    await leitung.sende(daten.kanal + '/n/' + id, btoa(String.fromCharCode(...b)));
+    $('text').value = ''; $('meldung').textContent = 'Gesendet. Claude liest es, solange der Laptop läuft.';
+  } catch { $('meldung').textContent = 'Nicht gesendet, bitte noch einmal versuchen.'; } finally { $('senden').disabled = false; }
+};
 $('tor').onsubmit = (e) => { e.preventDefault(); code = $('code').value.trim(); if (code) { $('fehler').textContent = ''; $('stand').textContent = 'Öffnet …'; lade(); } };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { document.title = 'Nachrichten'; gesehen = 1e9; lade().then(() => { gesehen = document.querySelectorAll('article').length; }); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { document.title = 'Chat mit Claude'; gesehen = 1e9; lade().then(() => { gesehen = document.querySelectorAll('article').length; }); } });
 lade(); setInterval(lade, 30000);
 </script>
 </body>
