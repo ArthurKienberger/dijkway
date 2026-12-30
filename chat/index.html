@@ -20,6 +20,7 @@ main { padding: 16px; padding-bottom: 48px; }
 article { background: var(--karte); border: 1px solid var(--linie); border-radius: 14px; padding: 12px 14px; margin: 0 0 14px; }
 article p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 time { color: var(--leise); font-size: 13px; }
+audio { display: block; width: 100%; margin-top: 10px; }
 img { display: block; width: 100%; height: auto; border-radius: 8px; margin-top: 10px; background: var(--linie); }
 article.du { border-left: 4px solid var(--akzent); margin-left: 28px; }
 b { margin-right: 8px; }
@@ -69,7 +70,7 @@ async function schluessel(c, d) {
 function frage(text) { key = null; letzte = ''; daten = null; leitung?.schliesse(); leitung = null; post.clear(); $('schreiben').hidden = true; $('liste').replaceChildren(); $('tor').hidden = false; $('fehler').textContent = text || ''; $('stand').textContent = 'Gesperrt'; }
 async function bild(img, b) {
   try {
-    if (!bilder.has(b.datei)) { const r = await fetch('b/' + b.datei); if (!r.ok) throw 0; bilder.set(b.datei, URL.createObjectURL(new Blob([await oeffne(key, new Uint8Array(await r.arrayBuffer()))], { type: 'image/jpeg' }))); }
+    if (!bilder.has(b.datei)) { const r = await fetch('b/' + b.datei); if (!r.ok) throw 0; bilder.set(b.datei, URL.createObjectURL(new Blob([await oeffne(key, new Uint8Array(await r.arrayBuffer()))], { type: b.typ === 'ton' ? 'audio/wav' : 'image/jpeg' }))); }
     img.src = bilder.get(b.datei);
   } catch { img.alt = 'Bild konnte nicht geladen werden'; setTimeout(() => bild(img, b), 30000); }
 }
@@ -79,7 +80,7 @@ function zeige(liste) {
     const a = document.createElement('article'), t = document.createElement('time'), p = document.createElement('p');
     t.dateTime = n.zeit; t.textContent = new Date(n.zeit).toLocaleString('de-AT', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }); p.textContent = n.text;
     const wer = document.createElement('b'); wer.textContent = n.von === 'du' ? 'Du' : 'Claude'; if (n.von === 'du') a.className = 'du'; a.append(wer, t); if (n.von === 'du') { const o = document.createElement('time'); o.textContent = !post.has(n.id) || okay.has(n.id) ? ' · angekommen' : ' · unterwegs'; a.append(o); } a.append(p);
-    for (const b of n.bilder || []) { const i = document.createElement('img'); i.width = b.b; i.height = b.h; i.alt = b.alt || 'Screenshot'; a.append(i); bild(i, b); }
+    for (const b of n.bilder || []) { if (b.typ === 'ton') { const o = document.createElement('audio'); o.controls = true; o.preload = 'metadata'; a.append(o); bild(o, b); continue; } const i = document.createElement('img'); i.width = b.b; i.height = b.h; i.alt = b.alt || 'Screenshot'; a.append(i); bild(i, b); }
     ziel.append(a);
   }
   if (document.hidden && liste.length > gesehen) document.title = `(${liste.length - gesehen}) Nachrichten`; else gesehen = liste.length;
