@@ -2851,6 +2851,7 @@ function zeigeKilometer(pk) {
 
 // Die zwei haeufigsten Fragen direkt unter der Ueberschrift: Wo umsteigen? Was dauert so lange?
 function kopfInfo(kette) {
+  if (!kette.length) return "";
   const rs = PROFIL === "reisen", zeit = t => { const d = datum(t).split(", "); return rs ? d.at(-1) : d.slice(0, 2).join(", "); };
   const um = kette.filter((x, i) => i && (x.u || x.linie !== kette[i - 1].linie || fahrzeugArt(x) !== fahrzeugArt(kette[i - 1])));
   const wo = um.slice(0, 3).map(x => `<b>${esc(nameVon(x.von))}</b> (${rs ? `${zeit(x.start)} → ${zeit(x.ab)}` : zeit(x.start)})`).join(", ");
@@ -3122,10 +3123,11 @@ async function berechne(zoomen = true, animieren = true, automatisch = false) {
   const zw = [...document.querySelectorAll(".zwFeld")].filter(x => x.value.trim());
   const via = zw.map(x => { const i = findeStadt(x.value); x.classList.toggle("fehler", i === null); if (i !== null) x.value = ortText(i); else unbekannt.push(x.value.trim()); return i; });
   [$("start"), $("ziel"), ...document.querySelectorAll(".zwFeld")].forEach(meintestDu);
-  if (unbekannt.length) { zeigeTab("planen"); rechenSig = null; pruefeAktuell(); leereErgebnis(`Ort nicht gefunden: ${unbekannt.join(", ")}. Bitte einen Vorschlag aus der Liste wählen.`); return; }
+  if (unbekannt.length) { zeigeTab("planen"); rechenSig = null; pruefeAktuell(); leereErgebnis(!$("start").value.trim() || !$("ziel").value.trim() ? "Bitte Start und Ziel eingeben." : `Ort nicht gefunden: ${unbekannt.join(", ")}. Bitte einen Vorschlag aus der Liste wählen.`); return; }
   const mengeWert = parseFloat(String($("menge").value).replace(",", "."));
   $("menge").classList.toggle("fehler", !(mengeWert > 0));
   if (!(mengeWert > 0) || (PROFIL === "reisen" && !Number.isInteger(mengeWert))) { $("menge").classList.add("fehler"); leereErgebnis(PROFIL === "reisen" ? "Bitte eine ganze Personenzahl ab 1 eingeben." : "Bitte eine Menge größer als 0 eingeben (z. B. 0,1 für 100 kg)."); return; }
+  if (s === z && !via.length) { $("ziel").classList.add("fehler"); zeigeTab("planen"); leereErgebnis("Start und Ziel sind gleich. Bitte einen anderen Ort wählen."); return; }
   startI = s; zielI = z; viaI = via;
   setzeFeld("start", s); setzeFeld("ziel", z);
   CFG = baueCfg();
