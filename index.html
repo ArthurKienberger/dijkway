@@ -2,9 +2,11 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>DijkWay – Fracht- und Reiseplaner</title>
-<meta name="claude:search" content="DijkWay ist ein interaktiver Routenplaner auf einer Weltkarte, der mit dem Dijkstra-Algorithmus den günstigsten, schnellsten oder klimafreundlichsten Weg für Fracht oder Reisende sucht. Man wählt Start, Ziel, Menge und Verkehrsmittel und sieht die Suche Schritt für Schritt, ein fahrendes Fahrzeug und eine Zeitleiste. Ähnlich einem Frachtrechner oder Reiseplaner mit Schiff, Bahn, LKW und Flugzeug.">
-<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><rect width='64' height='64' rx='14' fill='%230a2540'/><path d='M14 46 L28 30 L38 38 L50 18' fill='none' stroke='%231f9d5c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><path d='M14 46 L24 48 M28 30 L22 20 M38 38 L48 44' stroke='%238fd3ff' stroke-width='2.5' stroke-linecap='round' opacity='.7'/><circle cx='14' cy='46' r='5' fill='%23fff'/><circle cx='28' cy='30' r='4' fill='%238fd3ff'/><circle cx='38' cy='38' r='4' fill='%238fd3ff'/><circle cx='50' cy='18' r='6' fill='%23ff5c8a'/></svg>">
+<title>Transport Tools – Fracht und Reisen planen</title>
+<script>if (location.protocol === "http:" && /(^|\.)transport\.tools$/.test(location.hostname)) location.replace("https:" + location.href.slice(5));</script>
+<meta name="description" content="Den günstigsten, schnellsten oder klimafreundlichsten Weg für Fracht und Reisen finden – und Dijkstra beim Suchen zusehen.">
+<meta name="claude:search" content="Transport Tools ist ein interaktiver Routenplaner auf einer Weltkarte, der mit dem Dijkstra-Algorithmus den günstigsten, schnellsten oder klimafreundlichsten Weg für Fracht oder Reisende sucht. Man wählt Start, Ziel, Menge und Verkehrsmittel und sieht die Suche Schritt für Schritt, ein fahrendes Fahrzeug und eine Zeitleiste. Ähnlich einem Frachtrechner oder Reiseplaner mit Schiff, Bahn, LKW und Flugzeug.">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><rect width='64' height='64' rx='16' fill='%231f56e0'/><path d='M35 20h15' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' opacity='.45'/><path d='M14 20h7c7.5 0 11 4 11 11v14' fill='none' stroke='%23fff' stroke-width='6.5' stroke-linecap='round'/><circle cx='32' cy='47' r='7' fill='%23fff'/><circle cx='32' cy='47' r='3' fill='%231f56e0'/></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
@@ -157,7 +159,7 @@
   .zl-anteile small { color: var(--leise); }
   #zlCursor { position: absolute; top: -3px; bottom: -3px; width: 3px; background: #d32f2f; left: 0; display: none; pointer-events: none; border-radius: 2px; }
   .zl-achse { display: flex; justify-content: space-between; font-size: 11px; color: var(--leise); margin-top: 2px; }
-  #zlInfo { font-size: 12.5px; min-height: 18px; margin-top: 3px; }
+  #zlInfo { font-size: 12.5px; min-height: 16px; margin: 3px 0 0; }
   .fahrzeug { background: none; border: none; }
   .fahrzeug div { transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
   .fahrzeug .sym { font-size: 26px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
@@ -266,7 +268,6 @@
   .punkt.ok { background: var(--akzent); } .punkt.nein { background: #e53935; } .punkt.start { background: #3d7ff0; }
   .punkt.suche { background: #ff8f00; animation: pulsen 1s ease-in-out infinite; }
   @keyframes pulsen { 50% { opacity: .35; } }
-  #intro .wahl button b { display: flex; justify-content: center; color: #0a2540; }
   /* Karte: Steuerelemente als schwebende Karten */
   .leaflet-bar, .leaflet-control-layers { border: none !important; box-shadow: var(--karte-schatten) !important; border-radius: 10px !important; overflow: hidden; }
   .leaflet-bar a { width: 36px !important; height: 36px !important; line-height: 34px !important; font: 400 20px/34px "Inter", sans-serif !important; color: #344054 !important; border-bottom-color: #eef0f3 !important; }
@@ -291,12 +292,14 @@
   #druckKopf { display: none; }
   /* --- Barrierefreiheit --- */
   body:not(.dunkel) .ergKette span { color: color-mix(in srgb, var(--c) 74%, #000); } body.dunkel .seg button.an small { color: #c4ccd8; }
+  body.dunkel .leaflet-control-attribution { background: rgba(27,32,40,.9) !important; color: #c4ccd8; } body.dunkel .leaflet-control-attribution a { color: #9cc2ff !important; }
+  .lLinie { margin-right: 6px; vertical-align: 2px; } #panel [hidden] { display: none; }
   #ansage { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tip { width: 18px; height: 18px; } .tip::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; }
   button:focus-visible, a:focus-visible, summary:focus-visible, .tip:focus-visible, [tabindex]:focus-visible { outline: 3px solid #3d7ff0; outline-offset: 2px; } #map:focus-visible { outline-offset: -3px; }
   #sRegler:focus-visible { box-shadow: 0 0 0 3px rgba(61,127,240,.45); }
   body.dunkel .plan small.warn { color: #f0b35a !important; }
-  #mehrKlapp { margin-top: 12px; } body:not(.hatRoute) #mehrKlapp { display: none; }
+  #mehrKlapp { margin-top: 6px; } #kmDetails details:not([open]) { padding-bottom: 9px; } #kmDetails summary { margin: 0; padding: 0; } body:not(.hatRoute) #mehrKlapp { display: none; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
   .ansicht { box-shadow: var(--karte-schatten); background: rgba(255,255,255,.96); } .ansicht button { padding: 7px 13px; white-space: nowrap; } .ansicht button.an { background: var(--akzent) !important; color: #fff !important; box-shadow: none; }
   body.dunkel .ansicht { background: rgba(27,32,40,.95); } body.dunkel .ansicht button.an { color: #0f1722 !important; }
@@ -465,16 +468,12 @@
   /* Startbildschirm */
   #intro { position: fixed; inset: 0; z-index: 5000; background: rgba(10,37,64,.72); display: flex; align-items: center; justify-content: center; padding: 16px; }
   #intro .karte { background: #fff; color: #1f2430; border-radius: 16px; max-width: 560px; width: 100%; padding: 26px 26px 20px; box-shadow: 0 12px 40px rgba(0,0,0,.35); max-height: 92vh; overflow-y: auto; }
-  #intro h2 { font-size: 30px; text-transform: none; letter-spacing: 0; color: #0a2540; margin: 6px 0 6px; }
-  #intro p { font-size: 16px; line-height: 1.5; margin: 0 0 14px; }
-  #intro .wahl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 10px; }
-  #intro .wahl button { padding: 14px 8px; font-size: 15px; border-radius: 12px; border: 2px solid #d7dde6; background: #f6f8fb; line-height: 1.3; }
-  #intro .wahl button:hover { border-color: #1f9d5c; background: #eefaf3; }
-  #intro .wahl button b { display: block; font-size: 26px; margin-bottom: 4px; }
-  #intro .klein-text { font-size: 13px; color: #667; }
-  #introDijkstra { display: none; background: #f3f7fc; border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.5; margin-bottom: 10px; }
-  #introDijkstra ol { margin: 6px 0 0 18px; padding: 0; }
-  @media (max-width: 560px) { #intro .wahl { grid-template-columns: 1fr; } #intro h2 { font-size: 24px; } }
+  #intro h2 { font-size: 21px; text-transform: none; letter-spacing: 0; color: inherit; margin: 0 0 14px; }
+  #intro ol { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 12px; font-size: 15px; line-height: 1.5; }
+  #intro li { counter-increment: n; position: relative; padding-left: 40px; }
+  #intro li::before { content: counter(n); position: absolute; left: 0; top: -1px; width: 26px; height: 26px; border-radius: 50%; background: #1f56e0; color: #fff; font-weight: 600; font-size: 14px; display: grid; place-items: center; }
+  #intro .farben { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; margin-bottom: 18px; } #intro .farben i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  #titel span { font-weight: 400; } #dErklaer { margin-top: 10px; }
   /* Tour */
   .tour-ziel { outline: 3px solid #ffb300 !important; outline-offset: 3px; border-radius: 6px; position: relative; z-index: 4001; }
   #tourBlase { position: fixed; z-index: 4002; max-width: 300px; background: #263043; color: #fff; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45;
@@ -531,26 +530,16 @@
 </head>
 <body>
 <div id="ansage" role="status" aria-live="polite"></div>
-<div id="intro" style="display:none" role="dialog" aria-modal="true" aria-label="Willkommen bei DijkWay"><div class="karte">
-  <div style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M14 46 L28 30 L38 38 L50 18" fill="none" stroke="#1f9d5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="46" r="5" fill="#fff"/><circle cx="28" cy="30" r="4" fill="#8fd3ff"/><circle cx="38" cy="38" r="4" fill="#8fd3ff"/><circle cx="50" cy="18" r="6" fill="#ff5c8a"/></svg><h2>DijkWay</h2></div>
-  <p><b>DijkWay findet den besten Weg rund um die Welt</b> – für deine Reise oder für Fracht. Und du kannst zusehen, wie der Dijkstra-Algorithmus ihn sucht.</p>
-  <div class="wahl">
-    <button data-intro="fracht"><b><svg class="ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></b>Ware verschicken</button>
-    <button data-intro="reisen"><b><svg class="ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12" rx="2"/><path d="M9 7V5h6v2M3.5 12h17"/></svg></b>Reise planen</button>
-    <button data-intro="dijkstra"><b><svg class="ic" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c3 2.2 8 2.2 11 0V11M21.5 9v5"/></svg></b>Wie funktioniert Dijkstra?</button>
-  </div>
-  <div id="introDijkstra">
-    <b>Dijkstra in 4 Schritten</b> (Edsger Dijkstra, 1956):
-    <ol>
-      <li>Am Start ist der Wert 0, alle anderen Orte sind „unendlich weit“ weg.</li>
-      <li>Nimm den Ort mit dem <b>kleinsten</b> Wert, der noch nicht fertig ist – sein Wert steht jetzt fest.</li>
-      <li>Prüfe alle Strecken von dort: Wird ein Nachbar so <b>billiger/schneller</b> erreicht als bisher? Dann merk dir den neuen Wert und woher man kommt.</li>
-      <li>Wiederhole, bis das Ziel fertig ist. Rückwärts über die gemerkten Vorgänger ergibt sich der beste Weg.</li>
-    </ol>
-    <p class="klein-text" style="margin:8px 0 0">Auf der Karte: <span style="color:#ff8f00">orange</span> = wird gerade geprüft, <span style="color:#b38f00">gelb</span> = entdeckt, <span style="color:#2a66ae">blau</span> = fertig (dunkel = nah am Start, hell = weiter weg). Die <span style="color:#ff8f00">orange</span> Linie ist der beste Weg zum gerade geprüften Ort.</p>
-    <div class="row" style="margin-top:10px"><button class="primary" data-intro="fracht">Los geht's – mit einem Beispiel</button></div>
-  </div>
-  <label class="chk klein-text"><input type="checkbox" id="introNie"> Diesen Startbildschirm nicht mehr zeigen (das ?-Symbol oben rechts öffnet ihn wieder)</label>
+<div id="intro" style="display:none" role="dialog" aria-modal="true" aria-label="So findet Dijkstra den besten Weg"><div class="karte">
+  <h2>So findet Dijkstra den besten Weg</h2>
+  <ol>
+    <li>Der Start hat den Wert 0. Alle anderen Orte sind noch „unendlich weit“ weg.</li>
+    <li>Nimm den offenen Ort mit dem <b>kleinsten Wert</b>. Er steht jetzt fest.</li>
+    <li>Prüfe alle Strecken von dort. Ist ein Nachbar so <b>besser</b> erreichbar, merk dir den neuen Wert und woher man kommt.</li>
+    <li>Wiederhole das, bis das Ziel feststeht. Rückwärts über die gemerkten Orte ergibt sich der Weg.</li>
+  </ol>
+  <div class="farben"><span><i style="background:#ffc42e"></i>entdeckt, noch offen</span><span><i style="background:#ff8f00"></i>wird gerade geprüft</span><span><i style="background:#2a66ae"></i>fertig</span></div>
+  <div class="row"><button class="primary" id="introZu">Alles klar</button><button id="introTour">Rundgang durch die Seite</button></div>
 </div></div>
 <div id="tourBlase" style="display:none"></div><div id="tipBox"></div><div id="vorschlag"></div>
 <div id="app">
@@ -558,12 +547,11 @@
     <div id="statusKnoepfe"><button id="kSchneller">Schneller ››</button><button id="kUeberspringen">Überspringen – Ergebnis zeigen</button></div></div></div>
   <aside id="panel">
     <div id="griff" title="Größer/kleiner"></div>
-    <div class="kopf"><svg id="logo" viewBox="0 0 64 64" width="34" height="34" role="button" tabindex="0" aria-label="Zur Startseite (alles zurücksetzen)" style="cursor:pointer"><title>Zur Startseite</title><rect width="64" height="64" rx="14" fill="#0a2540"/><path d="M14 46 L28 30 L38 38 L50 18" fill="none" stroke="#1f9d5c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 46 L24 48 M28 30 L22 20 M38 38 L48 44" stroke="#8fd3ff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><circle cx="14" cy="46" r="5" fill="#fff"/><circle cx="28" cy="30" r="4" fill="#8fd3ff"/><circle cx="38" cy="38" r="4" fill="#8fd3ff"/><circle cx="50" cy="18" r="6" fill="#ff5c8a"/></svg><h1 id="titel">DijkWay · Fracht</h1>
+    <div class="kopf"><svg id="logo" viewBox="0 0 64 64" width="34" height="34" role="button" tabindex="0" aria-label="Zur Startseite (alles zurücksetzen)" style="cursor:pointer"><title>Zur Startseite</title><rect width="64" height="64" rx="16" fill="#1f56e0"/><path d="M35 20h15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".45"/><path d="M14 20h7c7.5 0 11 4 11 11v14" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><circle cx="32" cy="47" r="7" fill="#fff"/><circle cx="32" cy="47" r="3" fill="#1f56e0"/></svg><h1 id="titel">Transport <span>Tools</span></h1>
       <button class="klein icon" id="hilfeKnopf" title="Erklärung und Tour"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.3-2.5 3.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button>
       <button class="klein icon" id="teilen" title="Link zu dieser Route kopieren"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg></button>
       <button class="klein icon" id="dunkelKnopf" title="Dunkles / helles Design"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div>
     <div class="row" style="margin:6px 0 2px">
-      <span>Datensatz:</span>
       <select id="datensatz" style="flex:1;padding:5px;border:1px solid #cdd2da;border-radius:6px;font:inherit">
         <option value="fracht.txt">Fracht – fracht.txt (See, Straße, Bahn, Luft)</option>
         <option value="welt.txt">Welt – welt.txt (nur Straße)</option>
@@ -581,12 +569,12 @@
 
     <section>
       <h2>Auftrag</h2>
-      <div class="feld mitKnopf"><span>Von</span><input type="text" id="start" autocomplete="off" placeholder="Stadt oder Flughafen, z. B. Shanghai"><button class="klein icon" data-zeige="start" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
+      <div class="feld mitKnopf"><span>Von</span><input type="text" id="start" autocomplete="off" placeholder="Stadt oder Flughafen"><button class="klein icon" data-zeige="start" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
       <div id="zwischen"></div>
-      <div class="feld mitKnopf"><span>Nach</span><input type="text" id="ziel" autocomplete="off" placeholder="Stadt oder Flughafen, z. B. Wien oder VIE"><button class="klein icon" data-zeige="ziel" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
+      <div class="feld mitKnopf"><span>Nach</span><input type="text" id="ziel" autocomplete="off" placeholder="Stadt oder Flughafen"><button class="klein icon" data-zeige="ziel" title="Auf der Karte zeigen"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg></button></div>
       <div class="row" style="margin:-2px 0 6px 48px"><button class="klein" id="zwPlus" title="Zwischenziel einfügen">＋ Zwischenziel</button></div>
       <div class="zeile"><span>Verkehr</span><select id="profil"><option value="fracht">Güterverkehr (Fracht)</option><option value="reisen">Personenverkehr (Reisen)</option></select></div>
-      <div class="zeile"><span><span id="mengeText">Menge (Tonnen)</span><i class="tip" tabindex="0" data-tip="Bei Fracht in Tonnen (0,1 = 100 kg), bei Reisen die Anzahl der Personen. Kleine Mengen sind pro Tonne teurer – wie beim Paket im Vergleich zur LKW-Ladung.">i</i></span><input type="number" id="menge" value="20" min="0.001" step="any"></div>
+      <div class="zeile"><span><span id="mengeText">Menge (t)</span><i class="tip" tabindex="0" data-tip="Bei Fracht in Tonnen (0,1 = 100 kg), bei Reisen die Anzahl der Personen. Kleine Mengen sind pro Tonne teurer – wie beim Paket im Vergleich zur LKW-Ladung.">i</i></span><input type="number" id="menge" value="20" min="0.001" step="any"></div>
       <div class="zeile nurFracht"><span>Ladung<i class="tip" tabindex="0" data-tip="Was wird transportiert? Davon hängt ab, welche Fahrzeuge in Frage kommen (Tanker für Öl, Massengutfrachter für Getreide, Autofrachter für Autos …), was es kostet und ob Fliegen erlaubt ist.">i</i></span><select id="ware"></select></div>
       <div id="wareInfo" class="hint nurFracht" style="margin:-2px 0 6px"></div>
       <div id="containerBox" class="nurFracht">
@@ -603,7 +591,7 @@
         </select>
       </div>
       <div id="modi"></div>
-      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optUmschlag" checked> Umschlag beim Wechsel des Verkehrsmittels (Hafen, Flughafen, Terminal)<i class="tip" tabindex="0" data-tip="Umschlag = die Ware wird umgeladen, z. B. vom Schiff auf den Zug. Das kostet Zeit und Geld (Kran, Lager, Zoll). Bei Reisen heißt das Umsteigen.">i</i></label>
+      <label class="chk" style="margin-top:4px"><input type="checkbox" id="optUmschlag" checked> Umschlag einrechnen<i class="tip" tabindex="0" data-tip="Umschlag = die Ware wird umgeladen, z. B. vom Schiff auf den Zug. Das kostet Zeit und Geld (Kran, Lager, Zoll). Bei Reisen heißt das Umsteigen.">i</i></label>
       <label class="chk nurFracht"><input type="checkbox" id="optMaxDauer" checked> Höchstdauer der Ware einhalten<i class="tip" tabindex="0" data-tip="Manche Waren verderben, z. B. Blumen oder frisches Obst. Wege, die länger dauern als erlaubt, werden dann nicht genommen.">i</i></label>
       <label class="chk nurFracht"><input type="checkbox" id="optFahrplan" checked> Fahrpläne berücksichtigen<i class="tip" tabindex="0" data-tip="Schiffe, Züge und Flüge fahren dann nach Fahrplan. Ohne Häkchen wird mit Durchschnittstempo gerechnet.">i</i></label>
       <label class="chk" id="hybridZeile"><input type="checkbox" id="optHybrid" checked> Geschätzte Verbindungen zulassen<i class="tip" tabindex="0" data-tip="Ergänzt das Frachtangebot durch modellierte Bahn- und Flusswege sowie Lücken bei See- und Flugverbindungen. Bei Reisen fahren Zug, Bus und Fähre immer nach Plan. Straßen und Charter bleiben ohne Fahrplan verfügbar.">i</i></label>
@@ -672,7 +660,7 @@
         <div id="kmDetails"></div>
         <div id="aufschluesselung"></div>
       </details>
-      <div class="row nichtDrucken ergAktionen" style="margin-top:8px"><button id="vergleich">Alle vier Routen auf der Karte zeigen</button><button id="drucken" title="Route als PDF speichern oder drucken"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg> Als PDF speichern</button></div>
+      <div class="row nichtDrucken ergAktionen" style="margin-top:8px"><button id="vergleich">Alle vier Routen zeigen</button><button id="drucken" title="Route als PDF speichern oder drucken"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg> Als PDF speichern</button></div>
       <div id="vergleichBox" style="margin-top:6px"></div>
       <details class="klapp nichtDrucken" id="konsoleKlapp" style="display:none"><summary>Ausgabe wie im Python-Programm <small>interne Kürzel</small></summary><pre id="konsole2"></pre></details>
     </section>
@@ -697,7 +685,7 @@
 
     <section>
       <h2>Anzeige</h2>
-      <label class="chk"><input type="checkbox" id="optNetz" checked> Durchsuchte Orte auch nach der Suche anzeigen</label>
+      <input type="checkbox" id="optNetz" checked hidden>
       <label class="chk"><input type="checkbox" id="optNamen" checked> Alle Städtenamen anzeigen (ab Zoom 7)</label>
       <label class="chk"><input type="checkbox" id="optKm"> Kilometer auf allen Strecken (ab Zoom 8)</label>
       <label class="chk"><input type="checkbox" id="optD"> Werte an den Orten während der Suche (ab Zoom 7)</label>
@@ -949,7 +937,7 @@ function kSuche(s, z, krit, st, via = []) {
   const alteLosZeile = auftrag.querySelector(".row:not(:has(#zwPlus))");
   const hinweis = neu("div", "", ""); hinweis.id = "planHinweis";
   const sofort = zeileVon("optSofort");
-  const erweitert = neu("details", "klapp", `<summary>Erweitert <small>Fahrpläne, Abfahrt, Umschlag …</small></summary>`);
+  const erweitert = neu("details", "klapp", `<summary>Erweitert <small>Fahrpläne, Umschlag …</small></summary>`);
   for (const id of ["optFahrplan", "optHybrid", "fahrplanInfo", "optUmschlag", "optMaxDauer"]) erweitert.appendChild(id === "fahrplanInfo" ? g(id) : zeileVon(id));
   erweitert.appendChild(g("paramTab").closest("details"));
   const sperren = neu("details", "klapp", `<summary>Störungen &amp; Sperrungen <small>Suezkanal, Panama …</small></summary>`);
@@ -983,6 +971,8 @@ function kSuche(s, z, krit, st, via = []) {
   ergebnis.querySelector("h2").textContent = "Ergebnis";
   seite.ergebnis.appendChild(ergebnis);
   seite.dijkstra.append(schritt, tabelle);
+  schritt.append(g("konsoleKlapp"));      // Ausgabe wie im Python-Programm gehört zum Lernen, nicht zum Ergebnis
+  schritt.append(neu("button", "klein", "Wie funktioniert Dijkstra?")); schritt.lastChild.type = "button"; schritt.lastChild.id = "dErklaer";
   const daten = neu("section", "", `<h2>Datensatz</h2>`);
   for (const x of [...panel.querySelectorAll(":scope > .row, :scope > .sub")]) daten.appendChild(x);
   seite.mehr.append(anzeige, bearbeiten, daten);
@@ -1039,19 +1029,20 @@ const BUS = { name: "Fernbus", v: 70, eur: 0.06, co2: 0.03, uh: 0.25, ueur: 0, u
 // Taxi/Regionalbus: Strassenstueck NACH einer Zug-/Flug-/Faehrfahrt (das eigene Auto steht zu Hause). Je Person, Mischwert Regionalbus/Taxi.
 const TAXI = { name: "Taxi/Regionalbus", farbe: "#9e9e9e", v: 50, eur: 0.30, co2: 0.09 };
 let personenText = "", frachtFpText = "", iataText = "";
-function takt(p) {     // "2 pro Stunde", "stündlich", "alle 2 h", "mehrmals täglich" -> Abfahrtszeiten (Annahme 05–22 Uhr)
+function takt(p) {     // "2 pro Stunde", "alle 15–30 min", "stündlich", "alle 2 h", "40 pro Tag" … -> Abfahrtszeiten (Annahme 05–22 Uhr)
   const zeiten = [...p.matchAll(/(\d{1,2}):(\d{2})/g)].map(x => +x[1] + x[2] / 60);
-  let abst = null;
-  const ps = p.match(/(\d+)\s*pro Stunde/i), al = p.match(/alle\s*(\d+)(?:\s*[–-]\s*(\d+))?\s*h/i);
+  let abst = null, h = zeiten.length ? zeiten[0] : 6;
+  const ps = p.match(/(\d+)\s*pro Stunde/i), al = p.match(/alle\s*(\d+)(?:\s*[–-]\s*(\d+))?\s*(h|min)/i), pt = p.match(/(\d+)(?:\s*[–-]\s*\d+)?\s*(?:[A-Za-zÄÖÜäöü]+\s+)?pro Tag/i);
   if (ps) abst = 1 / +ps[1];
+  else if (/mehrmals stündlich/i.test(p)) abst = 1 / 3;
   else if (/stündlich/i.test(p)) abst = 1;
-  else if (al) abst = al[2] ? (+al[1] + +al[2]) / 2 : +al[1];
+  else if (al) abst = (al[2] ? (+al[1] + +al[2]) / 2 : +al[1]) / (al[3].toLowerCase() === "h" ? 1 : 60);
   else if (/mehrmals täglich/i.test(p) && !zeiten.length) abst = 4;
+  else if (pt && !zeiten.length) { const n = Math.max(1, +pt[1]); if (n === 1) h = 10; abst = n === 1 ? 24 : 16 / (n - 1); }      // über den Tag verteilt, nicht nachts
   if (abst === null) return p;
-  let h = zeiten.length ? zeiten[0] : 6;
-  while (h - abst >= 5) h -= abst;
+  while (h - abst >= 5 && !pt) h -= abst;
   const liste = [];
-  for (; h <= 22.01; h += abst) liste.push(`${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`);
+  for (; h <= 22.01; h += abst) { const m = Math.round(h * 60); liste.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`); }
   const tage = (p.match(/\b(Mo|Di|Mi|Do|Fr|Sa|So)\b/g) || []);
   return `${tage.length && !/täglich/i.test(p) ? tage.join(" ") : "täglich"}, Abfahrt ${liste.join(" ")}`;
 }
@@ -1065,7 +1056,10 @@ function personenAlsFahrplan(text) {
     if (mi < 0) return "";
     const art = teile[mi]; teile[mi] = ART[art];
     const pi = teile.findIndex((t, i) => i !== mi && !/^(Quelle|Preis|Route)/i.test(t) && /(täglich|pro |stündlich|Abfahrt|alle|\b(Mo|Di|Mi|Do|Fr|Sa|So)\b)/i.test(t));
-    if (pi >= 0) teile[pi] = takt(teile[pi]);
+    if (pi >= 0) {
+      const alt = teile[pi], hi = teile.findIndex(t => /^Hinweis:/i.test(t)); teile[pi] = takt(alt);
+      if (teile[pi] !== alt) { const t = `Uhrzeiten geschätzt nach Takt „${alt.replace(/^täglich,\s*/, "")}“`; if (hi >= 0) teile[hi] += " " + t + "."; else teile.push("Hinweis: " + t); }
+    }
     teile.push("Einheit: Stunden", "Art: " + art);
     return `[${k[1]}] ${teile.join(" | ")}`;
   }).join("\n");
@@ -1078,14 +1072,14 @@ function setzeProfil(pr) {
   for (const m of MODUS_NAMEN) Object.assign(MODI[m], quelle[m]);
   const r = pr === "reisen";
   $("profil").value = pr; $("kriterium").value = r ? "zeit" : "kosten"; aktualisiereSegmente();      // Reisen meist schnell, Fracht meist günstig
-  $("titel").textContent = r ? "DijkWay · Reisen" : "DijkWay · Fracht";
-  document.title = r ? "DijkWay – Reiseplaner" : "DijkWay – Frachtplaner";
-  $("mengeText").textContent = r ? "Personen" : "Menge (Tonnen)";
+
+
+  $("mengeText").textContent = r ? "Personen" : "Menge (t)";
   $("menge").value = r ? 1 : 20; $("menge").step = r ? 1 : "any";
   document.querySelectorAll(".nurFracht").forEach(el => el.style.display = r ? "none" : "");
   $("kriterium").options[0].text = r ? "Preis (günstigste Reise)" : "Kosten (günstigster Weg)";
   if (r) $("optFahrplan").checked = true;
-  $("optUmschlag").nextSibling.textContent = r ? " Umsteigezeit einplanen" : " Umschlag beim Wechsel des Verkehrsmittels";
+  $("optUmschlag").nextSibling.textContent = r ? " Umsteigezeit einplanen" : " Umschlag einrechnen";
   setzeFahrzeugNamen();                     // Modus-Auswahl und Legende mit den neuen Namen (Auto, Zug, Fähre, Flug bzw. Tanker …)
   uebernimm(originalText, dateiName, r ? personenAlsFahrplan(personenText) : frachtFpText);
 }
@@ -1252,7 +1246,7 @@ function setzeFahrzeugNamen() {      // Fahrzeugnamen passend zur Ladung (Tanker
     for (const m of MODUS_NAMEN) { const f = (w.fz || {})[m]; MODI[m].name = typeof f === "function" ? f(mg) : f || MODI_FRACHT[m].name; }
   }
   baueModusAuswahl();
-  if (typeof legende !== "undefined") { legende.remove(); legende.addTo(map); }
+  if (typeof legende !== "undefined") { legende.remove(); legende.addTo(map); const a = document.querySelector(".ansicht"); if (a) a.parentNode.append(a); }
   pruefeContainer();
 }
 
@@ -1451,25 +1445,39 @@ function abfahrtenText(fp) {
 const zeigeDatum = h => new Date(Date.UTC(2026, 0, 5) + Math.round(h * 60) * 60000).toLocaleString("de-AT",
   { timeZone: "UTC", weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 const datum = t => Number.isFinite(t) ? zeigeDatum((CFG?.startAbs ?? startAbs) + t) : "nicht bestimmbar";
-// Alle Ergebniszeiten verwenden die Uhr des Startorts. Zeitzonen am gewählten Abfahrtstag.
-function zeitversatz() {
-  const cache = new Map(), zeit = new Date(Date.UTC(2026, 0, 5, 12) + Math.floor(startAbs / 24) * 86400000);
-  function offset(zone) {
-    if (!zone) return null;
-    if (!cache.has(zone)) {
-      let wert = null;
-      try {
-        const fmt = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "longOffset" });
-        const gmt = fmt.formatToParts(zeit).find(t => t.type === "timeZoneName").value;
-        const m = gmt.match(/([+-])(\d+):(\d+)/);
-        wert = m ? (m[1] === "-" ? -1 : 1) * (+m[2] + +m[3] / 60) : 0;
-      } catch { /* unbekannte Zone im Browser */ }
-      cache.set(zone, wert);
-    }
-    return cache.get(zone);
+// Zeitzonen: gerechnet wird in der Uhr des Startorts, angezeigt wird die Ortszeit am jeweiligen Ort.
+const zonenCache = new Map();
+function offsetVon(zone, stunden) {      // Abstand zu UTC in Stunden an diesem Tag
+  if (!zone) return null;
+  const tag = Math.floor(stunden / 24), key = zone + tag;
+  if (!zonenCache.has(key)) {
+    let wert = null;
+    try {
+      const gmt = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "longOffset" }).formatToParts(new Date(Date.UTC(2026, 0, 5, 12) + tag * 864e5)).find(t => t.type === "timeZoneName").value;
+      const m = gmt.match(/([+-])(\d+):(\d+)/);
+      wert = m ? (m[1] === "-" ? -1 : 1) * (+m[2] + +m[3] / 60) : 0;
+    } catch { /* unbekannte Zone im Browser */ }
+    zonenCache.set(key, wert);
   }
-  const basis = offset(zonen.get(knoten[startI]?.code));
-  return linien.map(l => basis == null ? 0 : (offset(zonen.get(l.stops[0].code)) ?? basis) - basis);
+  return zonenCache.get(key);
+}
+function zoneVon(i) {      // ohne eigene Angabe: Zone des nächsten Ortes
+  const k = knoten[i]; if (!k) return null;
+  if (!zonen.has(k.code)) {
+    let best = Infinity, z = null; const f = Math.cos(k.lat * Math.PI / 180);
+    for (const o of knoten) { const zo = !o.meer && zonen.get(o.code); if (!zo) continue; const d = (o.lat - k.lat) ** 2 + ((o.lon - k.lon) * f) ** 2; if (d < best) { best = d; z = zo; } }
+    zonen.set(k.code, z);
+  }
+  return zonen.get(k.code);
+}
+function ortsdatum(t, i) {
+  if (!Number.isFinite(t)) return datum(t);
+  const ab = CFG?.startAbs ?? startAbs, a = offsetVon(zoneVon(startI), ab), b = offsetVon(zoneVon(i), ab + t);
+  return datum(a == null || b == null ? t : t + b - a);
+}
+function zeitversatz() {
+  const basis = offsetVon(zoneVon(startI), startAbs);
+  return linien.map(l => basis == null ? 0 : (offsetVon(zonen.get(l.stops[0].code), startAbs) ?? basis) - basis);
 }
 const quellenLink = q => { const u = (q.match(/https?:\/\/[^\s)]+/) || [])[0]; return u ? esc(q).replace(esc(u), `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`) : esc(q); };
 
@@ -1764,7 +1772,7 @@ let legendeOffen = innerHeight >= 860;
 legende.onAdd = () => {
   const d = L.DomUtil.create("div", "legende");
   L.DomEvent.disableClickPropagation(d);
-  d.innerHTML = `<details${legendeOffen ? " open" : ""}><summary>Legende</summary>` + auswahlModi().map(m => `<div><i class="l" style="border-color:${fahrzeug(m).farbe}"></i>${fahrzeug(m).name}</div>`).join("") + `
+  d.innerHTML = `<details${legendeOffen ? " open" : ""}><summary>Legende</summary>` + auswahlModi().map(m => `<div><svg class="lLinie" width="24" height="6" aria-hidden="true"><path d="M0 3H24" stroke="${fahrzeug(m).farbe}" stroke-width="4" stroke-dasharray="${{ Luft: "6 3", Bahn: "10.5 3", Bus: "8 2.5 3 2.5", Binnen: "3 3" }[m] || ""}"/></svg>${fahrzeug(m).name}</div>`).join("") + `
     <div><i style="background:#fff;border:3px solid ${F.start}"></i>Start &nbsp; <i style="background:#fff;border:3px solid ${F.ziel}"></i>Ziel</div>
     <div class="lTitel">Während der Suche</div>
     <div><i style="background:${F.aktuell}"></i>wird gerade geprüft</div>
@@ -2649,20 +2657,18 @@ function aufschluesselung(pk) {
   }
   const liste = [...zeilen.values()];
   if (U.n) liste.push({ ...U, name: `${PROFIL === "reisen" ? "Umsteigen" : "Umschlag"} (${U.n}×)`, tipp: PROFIL === "reisen" ? "umsteigen" : "umschlag" });
-  if (P.n) liste.push({ ...P, name: PROFIL === "reisen" ? `Buchungen (${P.n}×)` : `Sendungspauschalen (${P.n}×)`, tipp: "pauschale" });
-  if (N.n) liste.push({ ...N, name: `Übernachtungen unterwegs (Autofahrt)`, tipp: "hotel" });
-  if (warten > 0.01) liste.push({ name: "Warten auf Abfahrt", farbe: "#5b7db1", km: 0, h: warten, eur: 0, co2: 0, tipp: "warten" });
+  if (P.n) liste.push({ ...P, name: PROFIL === "reisen" ? `Buchungen (${P.n}×)` : `Pauschalen (${P.n}×)`, tipp: "pauschale" });
+  if (N.n) liste.push({ ...N, name: "Übernachtungen", tipp: "hotel" });
+  if (warten > 0.01) liste.push({ name: "Warten", farbe: "#5b7db1", km: 0, h: warten, eur: 0, co2: 0, tipp: "warten" });
   const zw = CFG.zeitwert * p.t / 24 * menge;
-  if (zw > 0) liste.push({ name: `Zeitwert der Ware (${fmt(ware().zeitwert)} €/t·Tag)`, farbe: "#888", km: 0, h: 0, eur: zw, co2: 0, tipp: "zeitwert" });
+  if (zw > 0) liste.push({ name: "Zeitwert", farbe: "#888", km: 0, h: 0, eur: zw, co2: 0, tipp: "zeitwert" });
   const ges = liste.reduce((a, z) => ({ km: a.km + z.km, h: a.h + z.h, eur: a.eur + z.eur, co2: a.co2 + z.co2 }), { km: 0, h: 0, eur: 0, co2: 0 });
-  const proKm = (x, km) => km > 0 ? (x / km).toLocaleString("de-AT", { maximumFractionDigits: 2 }) : "–";
   const zeile = (z, fett) => `<tr${fett ? ' style="font-weight:700;border-top:2px solid #cdd2da"' : ""}>` +
-    `<td style="white-space:normal">${fett ? "" : `<span class="etappe-modus" style="background:${z.farbe}">&nbsp;</span> `}${esc(z.name)}${z.tipp ? erkl(z.tipp) : ""}</td>` +
+    `<td style="white-space:normal">${fett ? "" : `<span class="etappe-modus" style="background:${z.farbe}">&nbsp;</span>&nbsp;`}${esc(z.name)}${z.tipp ? erkl(z.tipp) : ""}</td>` +
     `<td>${z.km ? kmZahl(z.km) : "–"}</td><td>${z.h ? zeitText(z.h) : "–"}</td>` +
-    `<td>${z.km && z.h ? Math.round(z.km / z.h) : "–"}</td><td>${z.eur ? euro(z.eur) : "–"}</td><td>${proKm(z.eur, z.km)}</td>` +
-    `<td>${z.co2 ? kg(z.co2) : "–"}</td><td>${menge > 0 && z.eur ? (z.eur / menge).toLocaleString("de-AT", { maximumFractionDigits: 2 }) : "–"}</td></tr>`;
+    `<td>${z.eur ? euro(z.eur) : "–"}</td><td>${z.co2 ? kg(z.co2) : "–"}</td></tr>`;
   return `<h2 style="margin:10px 0 6px">Aufschlüsselung (${mengeText(menge)}${PROFIL === "reisen" ? "" : ", " + esc(ware().name) + (CFG.container ? `, ${CFG.container.n} × ${CFG.container.typ}-Fuß-Container` : "")})</h2><div style="overflow-x:auto"><table>` +
-    `<thead><tr><th>Posten</th><th>km</th><th>Dauer</th><th>Ø km/h${erkl("kmh")}</th><th>Kosten</th><th>€/km</th><th>CO₂${erkl("co2")}</th><th>${PROFIL === "reisen" ? "€/Pers." : "€/t"}</th></tr></thead><tbody>` +
+    `<thead><tr><th>Posten</th><th>km</th><th>Dauer</th><th>Kosten</th><th>CO₂</th></tr></thead><tbody>` +
     liste.map(z => zeile(z, false)).join("") + zeile({ name: "Gesamt", ...ges }, true) + `</tbody></table></div>`;
 }
 
@@ -2691,7 +2697,7 @@ function stueckSymbol(x) {
   return SYMBOL[x.modus];
 }
 function stueckText(x) {
-  const dauer = `${datum(x.t0)} → ${datum(x.t1)} (${zeitText(x.t1 - x.t0)})`;
+  const dauer = `${ortsdatum(x.t0, x.ort ?? x.von)} → ${ortsdatum(x.t1, x.ort ?? x.bis)} (${zeitText(x.t1 - x.t0)})`;
   if (x.typ === "u") return `${PROFIL === "reisen" ? "Umsteigen" : "Umschlag"} in ${esc(nameVon(x.ort))}: ${dauer}`;
   if (x.typ === "w") return `Warten in ${esc(nameVon(x.ort))}${x.linie ? ` auf ${esc(x.linie)}` : ""}: ${dauer}`;
   return `${chip(fahrzeugArt(x))} ${esc(nameVon(x.von))} → ${esc(nameVon(x.bis))} · ${esc(x.fp ? x.fp.linie + " (" + linienArt(x.modus, x.fp) + ")" : x.taxi ? TAXI.name : x.binnen ? binnenName() : MODI[x.modus].name)} · ${kmZahl(x.km)} km · ${dauer}`;
@@ -2738,7 +2744,7 @@ function zeigeReise() {
     `<button id="fahrtKnopf" class="klein">▶ Fahrt abspielen</button></div>` +
     `<div class="zl" id="zl">${st.map((x, i) => { const pz = T ? (x.t1 - x.t0) / T * 100 : 0;
         return `<div class="zl-seg zl-${x.typ}" data-i="${i}" style="flex:${Math.max(x.t1 - x.t0, T * 0.006)};${farbe(x) ? `background:color-mix(in srgb, ${farbe(x)} 82%, #000)` : ""}">${pz >= 8 ? `<span>${Math.round(pz)} %</span>` : ""}</div>`; }).join("")}<div id="zlCursor"></div></div>` +
-    `<div class="zl-achse"><span>${datum(0)}</span><span>${zeitText(T)}</span><span>${datum(T)}</span></div>` +
+    `<div class="zl-achse"><span>${datum(0)}</span><span>${zeitText(T)}</span><span>${ortsdatum(T, zielI)}</span></div>` +
     `<div class="zl-anteile">${anteile.map(a => `<span><i style="background:${a.farbe}"></i>${esc(a.name)} <b>${a.pz < 1 ? "<1" : Math.round(a.pz)} %</b> <small>${zeitText(a.h)}</small></span>`).join("")}</div><div id="zlInfo" class="hint"></div>`;
   box.querySelectorAll(".zl-seg").forEach(el => {
     const x = st[+el.dataset.i];
@@ -2779,7 +2785,7 @@ function starteFahrt() {
     const pos = x.typ === "f" ? positionBei(x, x.t1 > x.t0 ? (t - x.t0) / (x.t1 - x.t0) : 1) : L.latLng(pt(x.ort));
     marker.setLatLng(pos);
     const el = marker.getElement();
-    if (el) { el.querySelector(".sym").textContent = stueckSymbol(x); el.querySelector(".dat").textContent = datum(t); }
+    if (el) { el.querySelector(".sym").textContent = stueckSymbol(x); el.querySelector(".dat").textContent = ortsdatum(t, x.ort ?? x.von); }
     $("zlCursor").style.left = `calc(${a * 100}% - 1px)`;
     document.querySelectorAll(".zl-seg").forEach(s => s.classList.toggle("an", st[+s.dataset.i] === x));
     if (fahrt.x !== x) { fahrt.x = x; hebeHervor(x); $("zlInfo").innerHTML = stueckText(x); }
@@ -2852,14 +2858,11 @@ function zeigeKilometer(pk) {
 // Die zwei haeufigsten Fragen direkt unter der Ueberschrift: Wo umsteigen? Was dauert so lange?
 function kopfInfo(kette) {
   if (!kette.length) return "";
-  const rs = PROFIL === "reisen", zeit = t => { const d = datum(t).split(", "); return rs ? d.at(-1) : d.slice(0, 2).join(", "); };
+  const rs = PROFIL === "reisen", zeit = (t, i) => { const d = ortsdatum(t, i).split(", "); return rs ? d.at(-1) : d.slice(0, 2).join(", "); };
   const um = kette.filter((x, i) => i && (x.u || x.linie !== kette[i - 1].linie || fahrzeugArt(x) !== fahrzeugArt(kette[i - 1])));
-  const wo = um.slice(0, 3).map(x => `<b>${esc(nameVon(x.von))}</b> (${rs ? `${zeit(x.start)} → ${zeit(x.ab)}` : zeit(x.start)})`).join(", ");
-  const teile = new Map(); let ges = 0, warten = 0;
-  for (const x of kette) { const n = fahrtName(x); teile.set(n, (teile.get(n) || 0) + x.an - x.ab); warten += x.warten; ges = x.an; }
-  const [name, h] = [...teile].sort((a, b) => b[1] - a[1])[0];
-  return `<div class="ergInfo">${um.length ? `${um.length}× ${rs ? "umsteigen" : "umladen"} in ${wo}${um.length > 3 ? " …" : ""}` : rs ? "Direkt, ohne Umsteigen" : "Direkt, ohne Umladen"}</div>` +
-    (kette.length > 1 || warten > 1 ? `<div class="ergInfo">Längster Teil: ${esc(name)}, ${zeitText(h)} von ${zeitText(ges)}${warten > ges * .1 ? ` · dazu ${zeitText(warten)} Warten auf Abfahrten` : ""}</div>` : "");
+  const wo = um.slice(0, 3).map(x => `<b>${esc(nameVon(x.von))}</b> (${rs ? `${zeit(x.start, x.von)} → ${zeit(x.ab, x.von)}` : zeit(x.start, x.von)})`).join(", ");
+  
+  return `<div class="ergInfo">${um.length ? `${um.length}× ${rs ? "umsteigen" : "umladen"} in ${wo}${um.length > 3 ? " …" : ""}` : rs ? "Direkt, ohne Umsteigen" : "Direkt, ohne Umladen"}</div>`;
 }
 function zeigeErgebnis(fertig = true) {
   const kon = $("konsole");
@@ -2885,9 +2888,9 @@ function zeigeErgebnis(fertig = true) {
     const w = PROFIL === "reisen" ? {} : ware();
     const gruende = [...real.gruende].sort((a, b) => b[1] - a[1]).map(([g, h]) => `<li>${esc(g)}: +${zeitText(h)}</li>`).join("");
     $("laenge").innerHTML = `<div class="ergSub">${{ kosten: "Günstigster Weg", zeit: "Schnellster Weg", co2: "Weg mit dem wenigsten CO₂", km: "Kürzester Weg" }[kriterium()]} · Abfahrt ${datum(0)}` +
-      `<i class="tip" tabindex="0" data-tip="Alle Zeiten in der Ortszeit von ${esc(nameVon(startI))}.">i</i></div>` +
-      `<div class="dauerband"><div><span>planmäßig${erkl("optimistisch")}</span><b>${zeitText(s.h)}</b><small>Ankunft ${datum(s.h)}</small></div>` +
-      `<div class="real"><span>realistisch${erkl("realistisch")}</span><b>${zeitText(real.t)}</b><small>Ankunft ${datum(real.t)}</small></div></div>` +
+      `<i class="tip" tabindex="0" data-tip="Alle Uhrzeiten sind Ortszeit, also die Uhrzeit vor Ort.">i</i></div>` +
+      `<div class="dauerband"><div><span>planmäßig${erkl("optimistisch")}</span><b>${zeitText(s.h)}</b><small>Ankunft ${ortsdatum(s.h, zielI)}</small></div>` +
+      `<div class="real"><span>realistisch${erkl("realistisch")}</span><b>${zeitText(real.t)}</b><small>Ankunft ${ortsdatum(real.t, zielI)}</small></div></div>` +
       (gruende && Number.isFinite(real.t) ? `<details class="gruende"><summary>Warum realistisch +${zeitText(real.t - s.h)}?${real.verpasst ? ` (${real.verpasst}× Anschluss verpasst)` : ""}</summary><ul>${gruende}</ul></details>` : "") +
       (w.maxTage && s.h > w.maxTage * 24 ? `<div class="warnung">${esc(w.name)} darf höchstens ${w.maxTage} Tage unterwegs sein – diese Route dauert ${zeitText(s.h)}.</div>` : "");
     const rs = PROFIL === "reisen", n = Math.max(s.menge, 1e-9), luft = luftlinie(startI, zielI);
@@ -2905,11 +2908,11 @@ function zeigeErgebnis(fertig = true) {
     zeigeReise();
     // Reiseplan als Zeitachse (wie in einer Bahn-App): Ort – Umsteigen/Warten – Fahrt – Ort
     const etDaten = etappen(pfadKanten); window.etDaten = etDaten;
-    const uhr = t => { const d = datum(t), i = d.lastIndexOf(", "); return i < 0 ? [d, ""] : [d.slice(i + 2), d.slice(0, i)]; };
+    const uhr = (t, ort) => { const d = ortsdatum(t, ort), i = d.lastIndexOf(", "); return i < 0 ? [d, ""] : [d.slice(i + 2), d.slice(0, i)]; };
     let letzterTag = "";
-    const zeitSpalte = t => { const [z, tag] = uhr(t), neu = tag !== letzterTag; letzterTag = tag; return `<b>${z}</b>${neu && tag ? `<small>${tag}</small>` : ""}`; };
+    const zeitSpalte = (t, ort) => { const [z, tag] = uhr(t, ort), neu = tag !== letzterTag; letzterTag = tag; return `<b>${z}</b>${neu && tag ? `<small>${tag}</small>` : ""}`; };
     const linienText = x => x.fp ? [...new Set([x.fp.betreiber, x.fp.name].filter(Boolean))].join(" · ") : "";
-    const ortZeile = (i, t, art) => `<li class="pOrt klickbar${art ? " " + art : ""}" data-ort="${i}" title="Klick: auf ${esc(nameVon(i))} zoomen"><span class="pZeit">${zeitSpalte(t)}</span>` +
+    const ortZeile = (i, t, art) => `<li class="pOrt klickbar${art ? " " + art : ""}" data-ort="${i}" title="Klick: auf ${esc(nameVon(i))} zoomen"><span class="pZeit">${zeitSpalte(t, i)}</span>` +
       `<span class="pSpur"><i></i></span><span class="pText"><b>${esc(ortText(i))}</b>${art === "start" ? "<small>Start</small>" : art === "ziel" ? "<small>Ziel</small>" : ""}</span></li>`;
     const preisName = PROFIL === "reisen" ? "Preis" : "Kosten";
     let plan = "";
@@ -2936,9 +2939,9 @@ function zeigeErgebnis(fertig = true) {
         (x.nacht ? `<small>inkl. Übernachtungen ${euro(x.nacht)}${erkl("hotel")}</small>` : "") +
         (geschaetzt ? `<small class="warn">geschätzt</small>` : "") +
         (charter ? `<small>Charter (eigenes Schiff, ca. 3 Tage bis es bereitliegt)${erkl("tramp")}</small>` : "") +
-        (x.fp && x.fp.geschaetzt ? `<small class="warn">Zeit teils geschätzt</small>` : "");
+        (x.fp && (x.fp.geschaetzt || /geschätzt|angenommen|modelliert/.test(x.fp.annahme)) ? `<small class="warn">Zeiten geschätzt</small>` : "");
       plan += `<li class="pFahrt klickbar${x.modus === "Luft" ? " luft" : ""}" data-et="${n}" style="--c:${farbe}" title="Klick: auf diesen Abschnitt zoomen">` +
-        `<span class="pZeit">${pause ? zeitSpalte(x.ab) : ""}</span><span class="pSpur"></span><span class="pText">` +
+        `<span class="pZeit">${pause ? zeitSpalte(x.ab, x.von) : ""}</span><span class="pSpur"></span><span class="pText">` +
         `<span class="pKopf">${PLAN_ICON[PROFIL === "reisen" && art === "Straße" ? "Auto" : art] || ""}<b>${esc(x.taxi ? TAXI.name : x.binnen ? binnenName() : linienArt(x.modus, x.fp))}</b><em>${zeitText(x.an - x.ab)}</em></span>` +
         (x.fp ? `<span class="pLinie">${esc(linienText(x))}${fl && fl.abflug ? ` <small>${fl.abflug} → ${fl.ankunft}</small>` : ""}</span>` : "") +
         `<span class="pWerte"><span>${kmZahl(x.km)} km</span><span>${preisName} ${euro(x.eur)}</span>${x.fp ? `<span>Linie ${esc(x.linie)}</span>` : ""}</span>` + hinweise +
@@ -3543,14 +3546,7 @@ function zeigeFahrplanInfo() {
   if (!linien.length) { $("fahrplanInfo").textContent = "Keine Fahrpläne geladen (fahrplaene.txt fehlt)."; $("optFahrplan").disabled = true; return; }
   $("optFahrplan").disabled = PROFIL === "reisen";
   $("optHybrid").disabled = !fahrplanAn();
-  const n = {};
-  for (const l of linien) {
-    const art = l.art || (l.binnen ? "Binnenschiff" : l.roro ? "RoRo" : l.modus);
-    n[art] = (n[art] || 0) + 1;
-  }
-  $("fahrplanInfo").textContent = fahrplanAn() ? `${linien.length} Linien · ` +
-    Object.entries(n).map(([m, c]) => `${c} ${m}`).join(" · ") +
-    ". Fahrzeiten und Preise sind teils geschätzt. Quellen stehen bei den Etappen." : "Ohne Fahrpläne werden Fahrzeiten aus Streckenlänge und Durchschnittstempo berechnet.";
+  $("fahrplanInfo").textContent = "";
 }
 (() => { const d = new Date(); const p = x => String(x).padStart(2, "0");
          $("abfahrt").value = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T08:00`; })();
@@ -3607,8 +3603,7 @@ function aktualisiereInfo() {
   const orte = knoten.filter(k => !k.meer).length;
   const nFp = kanten.filter(e => e.fp).length;
   kanten.forEach(e => { if (e.fp) n[e.modus]--; });
-  $("info").textContent = `${dateiName}: ${orte} Städte` + (orte < knoten.length ? ` + ${knoten.length - orte} Wegpunkte auf See` : "") +
-    " · " + MODUS_NAMEN.filter(m => n[m]).map(m => `${n[m] / 2} ${m}`).join(" · ") + (nFp ? ` · ${linien.length} Fahrplan-Linien` : "");
+  $("info").textContent = `${orte.toLocaleString("de-AT")} Orte · ${(kanten.length / 2).toLocaleString("de-AT", { maximumFractionDigits: 0 })} Strecken` + (nFp ? ` · ${linien.length.toLocaleString("de-AT")} Linien nach Fahrplan` : "");
 }
 
 $("berechnen").onclick = () => { gestartet = true; berechne(); };
@@ -3629,7 +3624,7 @@ $("drucken").onclick = () => {
   stoppe(); stoppeFahrt();
   if (sIdx !== schritte.length - 1) { sIdx = schritte.length - 1; zeichne(); }
   const halte = [startI, ...viaI, zielI].map(nameVon).join(" → ");
-  $("druckKopf").innerHTML = `<h1>DijkWay · ${esc(halte)}</h1><p>${PROFIL === "reisen" ? `${mengeText(menge())}` : `${mengeText(menge())}, ${esc(ware().name)}`} · optimiert nach ${esc(KRIT[kriterium()].text)} · ` +
+  $("druckKopf").innerHTML = `<h1>${esc(halte)}</h1><p>${PROFIL === "reisen" ? `${mengeText(menge())}` : `${mengeText(menge())}, ${esc(ware().name)}`} · optimiert nach ${esc(KRIT[kriterium()].text)} · ` +
     `Abfahrt ${esc(datum(0))} · ${fahrplanAn() ? "Linienfahrpläne" : "ohne Fahrpläne"} · erstellt ${new Date().toLocaleDateString("de-AT")} mit https://transport.tools/ · Wege © OpenStreetMap-Mitwirkende, https://www.openstreetmap.org/copyright</p>`;
 
   // Karte vorher auf Druckgroesse bringen und genau auf die Route (mit etwas Rand) zoomen, dann auf die Kacheln warten
@@ -3680,7 +3675,7 @@ $("optGebiet").onchange = () => zeichne();
 $("optNetz").checked = lsGet("dijkMitSuche") !== "0";
 $("optNetz").onchange = () => { lsSet("dijkMitSuche", $("optNetz").checked ? "1" : "0"); zeichne(); };
 // Zuruecksetzen bzw. Klick aufs Logo: saubere Startseite ohne Route und ohne lange Adresse
-function zurStartseite() { try { sessionStorage.setItem("dijkKeinIntro", "1"); } catch (e) {} location.href = location.pathname; }
+function zurStartseite() { location.href = location.pathname; }
 $("reset").onclick = zurStartseite;
 $("laden").onclick = $("ladenFehler").onclick = () => $("datei").click();
 $("datei").onchange = async e => {
@@ -3767,7 +3762,7 @@ ansicht.onAdd = () => {
   d.onclick = e => { const b = e.target.closest("button"); if (b) { $("optNetz").checked = b.dataset.a === "suche"; $("optNetz").dispatchEvent(new Event("change")); } };
   return d;
 };
-ansicht.addTo(map);
+ansicht.addTo(map); ansicht.getContainer().parentNode.append(ansicht.getContainer());
 const kartenKnoepfe = L.control({ position: "bottomright" });
 kartenKnoepfe.onAdd = () => {
   const d = L.DomUtil.create("div", "leaflet-bar kartenKnoepfe"), ic = p => `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -3879,30 +3874,13 @@ function urlEinstellungenAnwenden() {     // einmal nach dem ersten Laden
 }
 
 // ------------------------------------------------ Startbildschirm und Tour ---
-function zeigeIntro() { $("intro").style.display = "flex"; setTimeout(() => $("intro").querySelector("[data-intro]").focus(), 50); $("introDijkstra").style.display = "none"; $("introNie").checked = lsGet("dijkIntroNie") === "1"; }
-function schliesseIntro(wahl) {
-  $("intro").style.display = "none";
-  lsSet("dijkIntroNie", $("introNie").checked ? "1" : "0");
-  if (wahl === "reisen") { setzeProfil("reisen"); $("start").value = "SZG"; $("ziel").value = "ROM"; $("kriterium").value = "zeit"; }
-  else if (wahl === "fracht") { if (PROFIL !== "fracht") setzeProfil("fracht"); $("start").value = "SHA"; $("ziel").value = "WIE"; $("kriterium").value = "kosten"; $("menge").value = 20; }
-  aktualisiereSegmente();
-  const ci = f => codeIndex.has($(f).value) ? codeIndex.get($(f).value) : findeStadt($(f).value);
-  if (wahl) { setzeFeld("start", ci("start")); setzeFeld("ziel", ci("ziel")); }
-  if (gestartet) berechne(true, true); else warteAufStart();
-  if (lsGet("dijkTourFertig") !== "1") setTimeout(starteTour, 600);
-}
-document.querySelectorAll("[data-intro]").forEach(b => b.onclick = () => {
-  if (b.dataset.intro === "dijkstra") { $("introDijkstra").style.display = "block"; $("introDijkstra").scrollIntoView({ block: "nearest" }); return; }
-  schliesseIntro(b.dataset.intro);
-});
-$("intro").addEventListener("click", e => { if (e.target.id === "intro") schliesseIntro(null); });
-$("hilfeKnopf").onclick = () => { TOUR = TOUR_LANG; lsSet("dijkTourFertig", "0"); zeigeIntro(); };
-const TOUR_KURZ = [      // beim allerersten Besuch nur das Nötigste
-  ["#start", "<b>Von</b> und <b>Nach</b>: Tippe einen Ort ein und wähle einen Vorschlag."],
-  ["#kritSeg", "<b>Was ist dir wichtig?</b> Je nachdem findet Dijkstra einen anderen Weg."],
-  ["#berechnen", "Los geht’s! Du siehst live, wie sich die Suche ausbreitet. Danach steht hier das Ergebnis. Mehr Hilfe gibt es jederzeit beim <b>?</b> oben."],
-];
-const TOUR_LANG = [
+function zeigeIntro() { $("intro").style.display = "flex"; setTimeout(() => $("introZu").focus(), 50); }
+function schliesseIntro() { $("intro").style.display = "none"; }
+$("introZu").onclick = schliesseIntro;
+$("introTour").onclick = () => { schliesseIntro(); starteTour(); };
+$("intro").addEventListener("click", e => { if (e.target.id === "intro") schliesseIntro(); });
+$("hilfeKnopf").onclick = $("dErklaer").onclick = zeigeIntro;
+const TOUR = [
   ["#start", "Hier gibst du ein, <b>wo es losgeht</b> – Stadtname oder Flughafen-Code (IATA oder ICAO), z. B. „Salzburg“ oder „SZG“. Beim Tippen kommen Vorschläge."],
   ["#ziel", "Und hier, <b>wohin</b> es gehen soll."],
   ["#profilSeg", "Hier wählst du: <b>Güter verschicken</b> oder <b>selbst reisen</b>."],
@@ -3911,13 +3889,13 @@ const TOUR_LANG = [
   ["#berechnen", "Klick hier – der Computer sucht. Auf der Karte siehst du live, <b>wie sich Dijkstra vom Start aus Ort für Ort vorarbeitet</b>. Mit „Ergebnis sofort zeigen“ geht es ohne Animation."],
   ["#map", "Die Karte: <span style='color:#ffb74d'>orange</span> = wird gerade geprüft, <span style='color:#ffe082'>gelb</span> = entdeckt, <span style='color:#9cbcff'>blau</span> = fertig (je heller, desto weiter weg). Die orange Linie zeigt den besten Weg zum gerade geprüften Ort. Mausrad = zoomen, Klick auf einen Ort = Details."],
   [".tabs", "Oben wechselst du zwischen <b>Planen</b>, <b>Ergebnis</b>, <b>Dijkstra</b> (Schritt für Schritt und Distanztabelle) und <b>Mehr</b> (Anzeige, Strecken bearbeiten, Datensatz)."],
-  ["#reise", "Das Ergebnis: Dauer (optimistisch und realistisch), Preis, CO₂ und der Reiseverlauf. <b>▶ Fahrt abspielen</b> zeigt die Reise als Animation. Die kleinen <i class='tip' style='pointer-events:none'>i</i> erklären Fachbegriffe."],
+  ["#reise", "Das Ergebnis: Dauer (planmäßig und realistisch), Preis, CO₂ und der Reiseverlauf. <b>Fahrt abspielen</b> zeigt die Reise als Animation. Die kleinen <i class='tip' style='pointer-events:none'>i</i> erklären Fachbegriffe."],
 ];
-let TOUR = TOUR_KURZ, tourNr = -1;
+let tourNr = -1;
 function starteTour() { tourNr = 0; zeigeTourSchritt(); }
 function beendeTour() {
   document.querySelectorAll(".tour-ziel").forEach(el => el.classList.remove("tour-ziel"));
-  $("tourBlase").style.display = "none"; tourNr = -1; lsSet("dijkTourFertig", "1");
+  $("tourBlase").style.display = "none"; tourNr = -1;
 }
 function zeigeTourSchritt() {
   document.querySelectorAll(".tour-ziel").forEach(el => el.classList.remove("tour-ziel"));
@@ -3942,10 +3920,6 @@ function zeigeTourSchritt() {
   $("tourAus").onclick = beendeTour;
   $("tourWeiter").onclick = () => { tourNr++; zeigeTourSchritt(); };
 }
-// Erster Aufruf: Startbildschirm (nicht bei geteilten Links mit Route)
-let keinIntro = false;
-try { keinIntro = sessionStorage.getItem("dijkKeinIntro") === "1"; sessionStorage.removeItem("dijkKeinIntro"); } catch (e) {}
-if (!URLP.has("von") && !keinIntro && lsGet("dijkIntroNie") !== "1") zeigeIntro();
 $("logo").onclick = zurStartseite;
 $("logo").onkeydown = e => { if (e.key === "Enter" || e.key === " ") zurStartseite(); };
 

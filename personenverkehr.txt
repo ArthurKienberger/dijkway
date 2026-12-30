@@ -8032,3 +8032,315 @@ CHI: 6.08 (geschätzt)
 [EK236-RM] Dubai–Chicago | Emirates | Flug | täglich, Abflug 21:10 | Hinweis: Rückflug modelliert (Landung + Bodenzeit), Uhrzeit und Dauer geschätzt | Quelle: https://info.flightmapper.net/ (Hinrichtung) (Stand 19.12.2026; Muster Winter 2025/26)
 DXB: 0
 CHI: 13.42 (geschätzt)
+
+# ============================================================ ZUG: wichtige Strecken ergänzt (Recherche 30.12.2026)
+[TGV-PAR-LYO] TGV INOUI Paris–Lyon | SNCF | Zug | täglich, 1 pro Stunde | Quelle: https://www.seat61.com/france.htm (Stand 30.12.2026)
+PAR: 0
+LYO: 1.95
+
+[TGV-LYO-PAR] TGV INOUI Lyon–Paris | SNCF | Zug | täglich, 1 pro Stunde | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.seat61.com/france.htm (Stand 30.12.2026)
+LYO: 0
+PAR: 1.95
+
+[TGV-PAR-BOD] TGV INOUI Paris–Bordeaux | SNCF | Zug | täglich, 1 pro Stunde | Quelle: https://www.seat61.com/international-trains/other-cities/trains-from-Bordeaux.htm (Stand 30.12.2026)
+PAR: 0
+BOD: 2.15
+
+[TGV-BOD-PAR] TGV INOUI Bordeaux–Paris | SNCF | Zug | täglich, 1 pro Stunde | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.seat61.com/international-trains/other-cities/trains-from-Bordeaux.htm (Stand 30.12.2026)
+BOD: 0
+PAR: 2.15
+
+[TGV-PAR-LIL] TGV INOUI Paris–Lille | SNCF | Zug | täglich, 22 pro Tag | Preis ab: 15 € | Quelle: https://www.sncf-connect.com/en-ch/train/route/paris/lille (Stand 30.12.2026)
+PAR: 0
+LIL: 0.95
+
+[TGV-LIL-PAR] TGV INOUI Lille–Paris | SNCF | Zug | täglich, 22 pro Tag | Preis ab: 15 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.sncf-connect.com/en-ch/train/route/paris/lille (Stand 30.12.2026)
+LIL: 0
+PAR: 0.95
+
+[LNER-LON-EDI] LNER London–Edinburgh | LNER | Zug | täglich, 2 pro Stunde | Preis ab: 23 € | Quelle: https://seat61.com/london-to-edinburgh-by-train.htm (Stand 30.12.2026)
+LON: 0
+EDI: 4
+
+[LNER-EDI-LON] LNER Edinburgh–London | LNER | Zug | täglich, 2 pro Stunde | Preis ab: 23 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://seat61.com/london-to-edinburgh-by-train.htm (Stand 30.12.2026)
+EDI: 0
+LON: 4
+
+[AWC-LON-MCR] Avanti London–Manchester | Avanti West Coast | Zug | täglich, 3 pro Stunde | Preis ab: 37 € | Quelle: https://www.avantiwestcoast.co.uk/where-we-go/our-routes/manchester-to-london (Stand 30.12.2026)
+LON: 0
+MCR: 2.12
+
+[AWC-MCR-LON] Avanti Manchester–London | Avanti West Coast | Zug | täglich, 3 pro Stunde | Preis ab: 37 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.avantiwestcoast.co.uk/where-we-go/our-routes/manchester-to-london (Stand 30.12.2026)
+MCR: 0
+LON: 2.12
+
+[AWC-LON-BHX] Avanti London–Birmingham | Avanti West Coast | Zug | täglich, 1 pro Stunde | Quelle: https://avantiwestcoast.co.uk/travel-information/train-times/london-euston/Birmingham-New-Street (Stand 30.12.2026)
+LON: 0
+BIR: 1.33
+
+[AWC-BHX-LON] Avanti Birmingham–London | Avanti West Coast | Zug | täglich, 1 pro Stunde | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://avantiwestcoast.co.uk/travel-information/train-times/london-euston/Birmingham-New-Street (Stand 30.12.2026)
+BIR: 0
+LON: 1.33
+
+[ICE-FRA-STR] ICE Frankfurt–Stuttgart | DB | Zug | täglich, 40 pro Tag | Preis ab: 18 € | Quelle: https://www.bahn.de/reisen/view/verbindung/stuttgart/frankfurt.shtml (Stand 30.12.2026)
+FRA: 0
+STR: 1.3
+
+[ICE-STR-FRA] ICE Stuttgart–Frankfurt | DB | Zug | täglich, 40 pro Tag | Preis ab: 18 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.bahn.de/reisen/view/verbindung/stuttgart/frankfurt.shtml (Stand 30.12.2026)
+STR: 0
+FRA: 1.3
+
+[FR-MIL-NAP] Frecciarossa Mailand–Bologna–Florenz–Rom–Neapel | Trenitalia | Zug | täglich, 36 pro Tag | Hinweis: Zwischenzeiten geschätzt. | Quelle: https://www.trenitalia.com/en/connections/to-naples-with-frecciarossa.html (Stand 30.12.2026)
+MIL: 0
+BLQ: 1.03
+FLR: 1.75
+ROM: 3.17
+NAP: 4.33
+
+[FR-NAP-MIL] Frecciarossa Neapel–Rom–Florenz–Bologna–Mailand | Trenitalia | Zug | täglich, 36 pro Tag | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. Zwischenzeiten geschätzt. | Quelle: https://www.trenitalia.com/en/connections/to-naples-with-frecciarossa.html (Stand 30.12.2026)
+NAP: 0
+ROM: 1.16
+FLR: 2.58
+BLQ: 3.3
+MIL: 4.33
+
+[FR-MIL-VCE] Frecciarossa Mailand–Venedig | Trenitalia | Zug | täglich, 48 pro Tag | Quelle: https://www.thetrainline.com/en/train-companies/frecciarossa (Stand 30.12.2026)
+MIL: 0
+VCE: 2.5
+
+[FR-VCE-MIL] Frecciarossa Venedig–Mailand | Trenitalia | Zug | täglich, 48 pro Tag | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.thetrainline.com/en/train-companies/frecciarossa (Stand 30.12.2026)
+VCE: 0
+MIL: 2.5
+
+[FR-ROM-VCE] Frecciarossa Rom–Venedig | Trenitalia | Zug | täglich, 32 pro Tag | Quelle: https://www.trenitalia.com/it/frecciarossa/collegamenti-frecciarossa/viaggia-tra-roma-e-venezia-con-frecciarossa.app.html (Stand 30.12.2026)
+ROM: 0
+VCE: 3.97
+
+[FR-VCE-ROM] Frecciarossa Venedig–Rom | Trenitalia | Zug | täglich, 32 pro Tag | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.trenitalia.com/it/frecciarossa/collegamenti-frecciarossa/viaggia-tra-roma-e-venezia-con-frecciarossa.app.html (Stand 30.12.2026)
+VCE: 0
+ROM: 3.97
+
+[FR-MIL-TRN] Frecciarossa Mailand–Turin | Trenitalia | Zug | täglich, 1 pro Stunde | Quelle: https://www.sbb.ch/it/tempo-libero-vacanze/europa/paesi-citta/italia/frecce.html (Stand 30.12.2026)
+MIL: 0
+TRN: 1
+
+[FR-TRN-MIL] Frecciarossa Turin–Mailand | Trenitalia | Zug | täglich, 1 pro Stunde | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.sbb.ch/it/tempo-libero-vacanze/europa/paesi-citta/italia/frecce.html (Stand 30.12.2026)
+TRN: 0
+MIL: 1
+
+[AVE-MAD-SVQ] AVE Madrid–Sevilla | Renfe | Zug | täglich, 28 pro Tag | Preis ab: 28 € | Quelle: https://www.seat61.com/Spain-trains.htm (Stand 30.12.2026)
+MAD: 0
+SVQ: 2.5
+
+[AVE-SVQ-MAD] AVE Sevilla–Madrid | Renfe | Zug | täglich, 28 pro Tag | Preis ab: 28 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.seat61.com/Spain-trains.htm (Stand 30.12.2026)
+SVQ: 0
+MAD: 2.5
+
+[AVE-MAD-VLC] AVE Madrid–Valencia | Renfe | Zug | täglich, 23 pro Tag | Preis ab: 8 € | Quelle: https://www.thetrainline.com/train-times/madrid-to-valencia (Stand 30.12.2026)
+MAD: 0
+VLC: 1.9
+
+[AVE-VLC-MAD] AVE Valencia–Madrid | Renfe | Zug | täglich, 23 pro Tag | Preis ab: 8 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.thetrainline.com/train-times/madrid-to-valencia (Stand 30.12.2026)
+VLC: 0
+MAD: 1.9
+
+[AVE-MAD-AGP] AVE Madrid–Málaga | Renfe | Zug | täglich, 22 pro Tag | Preis ab: 16 € | Quelle: https://www.thetrainline.com/en/train-times/madrid-to-malaga-maria-zambrano (Stand 30.12.2026)
+MAD: 0
+MLG: 2.55
+
+[AVE-AGP-MAD] AVE Málaga–Madrid | Renfe | Zug | täglich, 22 pro Tag | Preis ab: 16 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.thetrainline.com/en/train-times/madrid-to-malaga-maria-zambrano (Stand 30.12.2026)
+MLG: 0
+MAD: 2.55
+
+[AP-LIS-OPO] Alfa Pendular Lissabon–Porto | CP | Zug | täglich, 15 pro Tag | Preis ab: 10 € | Quelle: https://seat61.com/trains-and-routes/lisbon-to-porto-by-train.htm (Stand 30.12.2026)
+LIS: 0
+OPO: 2.97
+
+[AP-OPO-LIS] Alfa Pendular Porto–Lissabon | CP | Zug | täglich, 15 pro Tag | Preis ab: 10 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://seat61.com/trains-and-routes/lisbon-to-porto-by-train.htm (Stand 30.12.2026)
+OPO: 0
+LIS: 2.97
+
+[SJ-STO-GOT] SJ Schnellzug Stockholm–Göteborg | SJ | Zug | täglich, 1 pro Stunde | Quelle: https://www.seat61.com/international-trains/trains-from-Stockholm.htm (Stand 30.12.2026)
+STO: 0
+GOT: 3.02
+
+[SJ-GOT-STO] SJ Schnellzug Göteborg–Stockholm | SJ | Zug | täglich, 1 pro Stunde | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.seat61.com/international-trains/trains-from-Stockholm.htm (Stand 30.12.2026)
+GOT: 0
+STO: 3.02
+
+[VY-OSL-BGO] Bergenbahn Oslo–Bergen | Vy | Zug | täglich, 5 pro Tag | Quelle: https://www.vy.no/en/train/routes/the-bergen-line (Stand 30.12.2026)
+OSL: 0
+BGO: 6.75
+
+[VY-BGO-OSL] Bergenbahn Bergen–Oslo | Vy | Zug | täglich, 5 pro Tag | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.vy.no/en/train/routes/the-bergen-line (Stand 30.12.2026)
+BGO: 0
+OSL: 6.75
+
+[EIP-WAW-KRK] EIP Warschau–Krakau | PKP Intercity | Zug | täglich, 1 pro Stunde | Hinweis: Stundentakt angenommen. | Quelle: https://www.interrail.com/en/plan-your-trip/trains-europe/trains-country/trains-poland (Stand 30.12.2026)
+WAW: 0
+KRK: 2.42
+
+[EIP-KRK-WAW] EIP Krakau–Warschau | PKP Intercity | Zug | täglich, 1 pro Stunde | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. Stundentakt angenommen. | Quelle: https://www.interrail.com/en/plan-your-trip/trains-europe/trains-country/trains-poland (Stand 30.12.2026)
+KRK: 0
+WAW: 2.42
+
+[EIP-WAW-GDN] EIP Warschau–Danzig | PKP Intercity | Zug | täglich, 1 pro Stunde | Hinweis: Stundentakt angenommen. | Quelle: https://www.interrail.com/en/plan-your-trip/trains-europe/trains-country/trains-poland (Stand 30.12.2026)
+WAW: 0
+GDN: 2.5
+
+[EIP-GDN-WAW] EIP Danzig–Warschau | PKP Intercity | Zug | täglich, 1 pro Stunde | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. Stundentakt angenommen. | Quelle: https://www.interrail.com/en/plan-your-trip/trains-europe/trains-country/trains-poland (Stand 30.12.2026)
+GDN: 0
+WAW: 2.5
+
+[IC-ZUR-GVA] IC Zürich–Bern–Genf | SBB | Zug | täglich, 2 pro Stunde | Quelle: https://www.interrail.com/en/plan-your-trip/trains-europe/trains-country/trains-switzerland (Stand 30.12.2026)
+ZUR: 0
+BRN: 0.93
+GVA: 2.75
+
+[IC-GVA-ZUR] IC Genf–Bern–Zürich | SBB | Zug | täglich, 2 pro Stunde | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.interrail.com/en/plan-your-trip/trains-europe/trains-country/trains-switzerland (Stand 30.12.2026)
+GVA: 0
+BRN: 1.82
+ZUR: 2.75
+
+[IC-ZUR-BSL] IC Zürich–Basel | SBB | Zug | täglich, 78 pro Tag | Quelle: https://www.thetrainline.com/en/train-times/zurich-hb-to-basel-sbb (Stand 30.12.2026)
+ZUR: 0
+BSL: 0.87
+
+[IC-BSL-ZUR] IC Basel–Zürich | SBB | Zug | täglich, 78 pro Tag | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.thetrainline.com/en/train-times/zurich-hb-to-basel-sbb (Stand 30.12.2026)
+BSL: 0
+ZUR: 0.87
+
+[RJ-WIE-INN] Railjet Wien–Salzburg–Innsbruck | ÖBB | Zug | täglich, 1 pro Stunde | Quelle: https://www.oebb.at/en/reiseplanung-services/oebb-zugverbindungen/zugverbindungen-oesterreich (Stand 30.12.2026)
+WIE: 0
+SZG: 2.5
+INN: 4.27
+
+[RJ-INN-WIE] Railjet Innsbruck–Salzburg–Wien | ÖBB | Zug | täglich, 1 pro Stunde | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.oebb.at/en/reiseplanung-services/oebb-zugverbindungen/zugverbindungen-oesterreich (Stand 30.12.2026)
+INN: 0
+SZG: 1.77
+WIE: 4.27
+
+[IC-GRZ-SZG] InterCity Graz–Salzburg | ÖBB | Zug | täglich, 7 pro Tag | Quelle: https://www.oebb.at/en/reiseplanung-services/oebb-zugverbindungen/zugverbindungen-oesterreich/suedstrecke/salzburg-graz (Stand 30.12.2026)
+GRZ: 0
+SZG: 3.82
+
+[IC-SZG-GRZ] InterCity Salzburg–Graz | ÖBB | Zug | täglich, 7 pro Tag | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.oebb.at/en/reiseplanung-services/oebb-zugverbindungen/zugverbindungen-oesterreich/suedstrecke/salzburg-graz (Stand 30.12.2026)
+SZG: 0
+GRZ: 3.82
+
+[IR-DUB-ORK] InterCity Dublin–Cork | Irish Rail | Zug | täglich, 1 pro Stunde | Preis ab: 22 € | Quelle: https://www.irishrail.ie/en-ie/rail-fares-and-tickets/fares-info/dublin-cork (Stand 30.12.2026)
+DUB: 0
+COR: 2.58
+
+[IR-ORK-DUB] InterCity Cork–Dublin | Irish Rail | Zug | täglich, 1 pro Stunde | Preis ab: 22 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.irishrail.ie/en-ie/rail-fares-and-tickets/fares-info/dublin-cork (Stand 30.12.2026)
+COR: 0
+DUB: 2.58
+
+[VR-HEL-TMP] VR Helsinki–Tampere | VR | Zug | täglich, 31 pro Tag | Preis ab: 9 € | Quelle: https://rail.ninja/route/helsinki-to-tampere (Stand 30.12.2026)
+HEL: 0
+TMP: 1.5
+
+[VR-TMP-HEL] VR Tampere–Helsinki | VR | Zug | täglich, 31 pro Tag | Preis ab: 9 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://rail.ninja/route/helsinki-to-tampere (Stand 30.12.2026)
+TMP: 0
+HEL: 1.5
+
+[SHK-OSA-FUK] Shinkansen Osaka–Hiroshima–Fukuoka | JR West | Zug | täglich, 3 pro Stunde | Preis ab: 82 € | Quelle: https://ekitan.com/en/article/osaka-to-hiroshima-shinkansen (Stand 30.12.2026)
+OSA: 0
+HIJ: 1.4
+FUK: 2.4
+
+[SHK-FUK-OSA] Shinkansen Fukuoka–Hiroshima–Osaka | JR West | Zug | täglich, 3 pro Stunde | Preis ab: 82 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://ekitan.com/en/article/osaka-to-hiroshima-shinkansen (Stand 30.12.2026)
+FUK: 0
+HIJ: 1
+OSA: 2.4
+
+[CRH-SHA-HGH] G-Zug Shanghai–Hangzhou | China Railway | Zug | täglich, 120 pro Tag | Preis ab: 8 € | Quelle: https://www.trip.com/guide/train/shanghai-to-hangzhou.html (Stand 30.12.2026)
+SHA: 0
+HGH: 0.75
+
+[CRH-HGH-SHA] G-Zug Hangzhou–Shanghai | China Railway | Zug | täglich, 120 pro Tag | Preis ab: 8 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.trip.com/guide/train/shanghai-to-hangzhou.html (Stand 30.12.2026)
+HGH: 0
+SHA: 0.75
+
+[CRH-SHA-NKG] G-Zug Shanghai–Nanjing | China Railway | Zug | täglich, 235 pro Tag | Preis ab: 7 € | Quelle: https://www.travelchinaguide.com/china-trains/high-speed/shanghai-nanjing.htm (Stand 30.12.2026)
+SHA: 0
+NKG: 1
+
+[CRH-NKG-SHA] G-Zug Nanjing–Shanghai | China Railway | Zug | täglich, 235 pro Tag | Preis ab: 7 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.travelchinaguide.com/china-trains/high-speed/shanghai-nanjing.htm (Stand 30.12.2026)
+NKG: 0
+SHA: 1
+
+[XRL-CAN-HKG] G-Zug Guangzhou–Shenzhen–Hongkong | China Railway / MTR | Zug | täglich, 24 pro Tag | Preis ab: 23 € | Hinweis: Zwischenzeit geschätzt. | Quelle: https://www.sz.gov.cn/en_szgov/news/latest/content/post_13004817.html (Stand 30.12.2026)
+CAN: 0
+SZX: 0.5
+HKG: 0.8
+
+[XRL-HKG-CAN] G-Zug Hongkong–Shenzhen–Guangzhou | China Railway / MTR | Zug | täglich, 24 pro Tag | Preis ab: 23 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. Zwischenzeit geschätzt. | Quelle: https://www.sz.gov.cn/en_szgov/news/latest/content/post_13004817.html (Stand 30.12.2026)
+HKG: 0
+SZX: 0.3
+CAN: 0.8
+
+[AMTRAK-NYC-WAS] Amtrak Acela New York–Washington | Amtrak | Zug | täglich, 13 pro Tag | Preis ab: 18 € | Hinweis: Zahl der Züge aus älterem Fahrplan. | Quelle: https://www.seat61.com/UnitedStates.htm (Stand 30.12.2026)
+NYC: 0
+WAS: 2.8
+
+[AMTRAK-WAS-NYC] Amtrak Acela New Washington–York | Amtrak | Zug | täglich, 13 pro Tag | Preis ab: 18 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. Zahl der Züge aus älterem Fahrplan. | Quelle: https://www.seat61.com/UnitedStates.htm (Stand 30.12.2026)
+WAS: 0
+NYC: 2.8
+
+[AMTRAK-NYC-BOS] Amtrak Acela New York–Boston | Amtrak | Zug | täglich, 8 pro Tag | Preis ab: 23 € | Hinweis: Zahl der Züge aus älterem Fahrplan. | Quelle: https://www.seat61.com/UnitedStates.htm (Stand 30.12.2026)
+NYC: 0
+BOS: 3.5
+
+[AMTRAK-BOS-NYC] Amtrak Acela New Boston–York | Amtrak | Zug | täglich, 8 pro Tag | Preis ab: 23 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. Zahl der Züge aus älterem Fahrplan. | Quelle: https://www.seat61.com/UnitedStates.htm (Stand 30.12.2026)
+BOS: 0
+NYC: 3.5
+
+[SAPSAN-MOW-LED] Sapsan Moskau–St. Petersburg | RZD | Zug | täglich, 14 pro Tag | Preis ab: 43 € | Hinweis: Zahl der Züge aus älterem Fahrplan. | Quelle: https://msk1.ru/text/transport/2026/11/26/76790788/ (Stand 30.12.2026)
+MOW: 0
+LED: 3.8
+
+[SAPSAN-LED-MOW] Sapsan St. Petersburg–Moskau | RZD | Zug | täglich, 14 pro Tag | Preis ab: 43 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. Zahl der Züge aus älterem Fahrplan. | Quelle: https://msk1.ru/text/transport/2026/11/26/76790788/ (Stand 30.12.2026)
+LED: 0
+MOW: 3.8
+
+[YHT-IST-ANK] YHT Istanbul–Ankara | TCDD Taşımacılık | Zug | täglich, 15 pro Tag | Preis ab: 20 € | Quelle: https://www.e-yasamrehberi.com/tren-saatleri/anahat-trenleri/istanbul-ankara-hizli-tren-saatleri.html (Stand 30.12.2026)
+IST: 0
+ESB: 4.3
+
+[YHT-ANK-IST] YHT Ankara–Istanbul | TCDD Taşımacılık | Zug | täglich, 15 pro Tag | Preis ab: 20 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.e-yasamrehberi.com/tren-saatleri/anahat-trenleri/istanbul-ankara-hizli-tren-saatleri.html (Stand 30.12.2026)
+ESB: 0
+IST: 4.3
+
+[IR-DEL-AGR] Shatabdi Express Delhi–Agra | Indian Railways | Zug | täglich, Abfahrt 06:00 | Quelle: https://www.seat61.com/India.htm (Stand 30.12.2026)
+DEL: 0
+AAM: 1.8
+
+[IR-AGR-DEL] Shatabdi Express Agra–Delhi | Indian Railways | Zug | täglich, Abfahrt 06:00 | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.seat61.com/India.htm (Stand 30.12.2026)
+AAM: 0
+DEL: 1.8
+
+[IR-BOM-PNQ] Vande Bharat / Deccan Queen Mumbai–Pune | Indian Railways | Zug | täglich, Abfahrt 16:05 16:25 17:10 | Quelle: https://www.punekarnews.in/?p=214619 (Stand 30.12.2026)
+BOM: 0
+PNQ: 3.1
+
+[IR-PNQ-BOM] Vande Bharat / Deccan Queen Pune–Mumbai | Indian Railways | Zug | täglich, Abfahrt 16:05 16:25 17:10 | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://www.punekarnews.in/?p=214619 (Stand 30.12.2026)
+PNQ: 0
+BOM: 3.1
+
+[WHOOSH-JKT-BDO] Whoosh Jakarta–Bandung | KCIC | Zug | täglich, 42 pro Tag | Preis ab: 8 € | Quelle: https://voi.id/en/amp/559363 (Stand 30.12.2026)
+CGK: 0
+BDO: 0.7
+
+[WHOOSH-BDO-JKT] Whoosh Bandung–Jakarta | KCIC | Zug | täglich, 42 pro Tag | Preis ab: 8 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://voi.id/en/amp/559363 (Stand 30.12.2026)
+BDO: 0
+CGK: 0.7
+
+[NSW-SYD-CBR] NSW TrainLink Sydney–Canberra | NSW TrainLink | Zug | täglich, Abfahrt 07:11 12:11 17:16 | Preis ab: 29 € | Quelle: https://transportnsw.info/destination-route/SYD/CBR (Stand 30.12.2026)
+SYD: 0
+CBR: 4.15
+
+[NSW-CBR-SYD] NSW TrainLink Canberra–Sydney | NSW TrainLink | Zug | täglich, Abfahrt 07:11 12:11 17:16 | Preis ab: 29 € | Hinweis: Gegenrichtung; Takt und Fahrzeit wie in der Hinrichtung angenommen. | Quelle: https://transportnsw.info/destination-route/SYD/CBR (Stand 30.12.2026)
+CBR: 0
+SYD: 4.15
+

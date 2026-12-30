@@ -1,4 +1,4 @@
-# DijkWay
+# Transport Tools
 
 Fracht- und Reiseplaner mit dem **Dijkstra-Algorithmus** (Schulprojekt NWTK).
 
@@ -13,7 +13,7 @@ Diese Seite wird mit `python veroeffentlichen.py --push` aus dem Projektordner e
 
 ## Daten und Grenzen
 
-Statisches Schulmodell ohne Live-Daten. Preise, Emissionen, Abfahrten und Strecken sind teilweise geschätzt. Hinweise und Quellen sind in den Fahrplandetails der Etappen abrufbar. Die Zeiten werden in der Zeitzone des Startorts mit dem UTC-Versatz des Starttags angezeigt. Sonderfahrpläne, Grenzübertritte und Buchbarkeit müssen separat geprüft werden.
+Statisches Schulmodell ohne Live-Daten. Preise, Emissionen, Abfahrten und Strecken sind teilweise geschätzt. Hinweise und Quellen sind in den Fahrplandetails der Etappen abrufbar. Alle Uhrzeiten sind Ortszeiten. Sonderfahrpläne, Grenzübertritte und Buchbarkeit müssen separat geprüft werden.
 
 - Ortsdaten und Zeitzonen teilweise aus [GeoNames](https://download.geonames.org/export/dump/), © GeoNames, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ausgewählt, gerundet und dem Netz zugeordnet.
 - Flughafencodes aus [OurAirports](https://ourairports.com/data/) und [airportsdata](https://github.com/mborsetti/airportsdata) ([MIT-Lizenz](LICENSE-airportsdata.txt)). Mehrere Flughäfen können einer gemeinsamen Stadt zugeordnet sein.
