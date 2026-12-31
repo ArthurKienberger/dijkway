@@ -34,11 +34,15 @@ button { border: 0; background: var(--akzent); color: var(--bg); font-weight: 60
 :focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
 #fehler { color: #c0392b; margin: 10px 0 0; } #fehler:empty, #meldung:empty { display: none; } #meldung { color: var(--leise); margin: 10px 0 0; font-size: 14px; }
 @media (prefers-color-scheme: dark) { #fehler { color: #ff9b8f; } }
+nav { display: flex; gap: 8px; margin-top: 10px; }
+nav button { margin: 0; background: var(--karte); color: var(--text); border: 1px solid var(--linie); padding: 9px 12px; }
+nav button[aria-pressed=true] { background: var(--akzent); color: var(--bg); border-color: var(--akzent); }
+nav span { display: inline-block; min-width: 20px; margin-left: 8px; padding: 0 6px; border-radius: 10px; background: #c0392b; color: #fff; font-size: 13px; }
 [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<header><div><h1>Chat mit Claude</h1><div id="stand" role="status">Lädt …</div></div></header>
+<header><div><h1>Chat mit Claude</h1><div id="stand" role="status">Lädt …</div><nav id="wahl" aria-label="Chat auswählen" hidden></nav></div></header>
 <main>
   <form id="tor" hidden>
     <label for="code">Code</label>
@@ -47,8 +51,8 @@ button { border: 0; background: var(--akzent); color: var(--bg); font-weight: 60
     <p id="fehler" role="alert"></p>
   </form>
   <form id="schreiben" hidden>
-    <label for="text">An Claude schreiben</label>
-    <textarea id="text" maxlength="1500" placeholder="z. B. Die Burg ist mir zu hell"></textarea>
+    <label for="text" id="an">An Claude schreiben</label>
+    <textarea id="text" maxlength="1500" placeholder="Nachricht"></textarea>
     <button id="senden">Senden</button>
     <p id="meldung" role="status"></p>
   </form>
@@ -59,6 +63,9 @@ import { verbinde } from './mqtt.js';
 // Alle Inhalte liegen verschlüsselt auf dem Server (AES-GCM, Schlüssel aus dem Zugangscode). Entschlüsselt wird nur hier im Browser.
 const $ = (id) => document.getElementById(id), LAGER = 'chat-code';
 const lager = { lies() { try { return localStorage.getItem(LAGER); } catch { return null; } }, setz(c) { try { c ? localStorage.setItem(LAGER, c) : localStorage.removeItem(LAGER); } catch {} } };
+const CHATS = { spiele: 'AI Games', transport: 'Transport Tools' }, von = (m) => CHATS[m.chat] ? m.chat : 'spiele'; // alte Nachrichten ohne Angabe gehören zu den Spielen
+const merk = { lies(k) { try { return localStorage.getItem(k); } catch { return null; } }, setz(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+let chat = CHATS[merk.lies('chat-wahl')] ? merk.lies('chat-wahl') : 'spiele';
 const bytes = (b64) => Uint8Array.from(atob(b64), (z) => z.charCodeAt(0));
 const oeffne = (key, b) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12));
 let key = null, code = null, letzte = '', stand = '', gesehen = 0, laeuft = false, nochmal = false, daten = null; let leitung = null; const post = new Map(), okay = new Set(), bilder = new Map();
@@ -67,7 +74,7 @@ async function schluessel(c, d) {
   const roh = await crypto.subtle.importKey('raw', new TextEncoder().encode(c.toLowerCase().replace(/[^a-z0-9]/g, '')), 'PBKDF2', false, ['deriveKey']);
   return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(d.salz), iterations: d.runden }, roh, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
-function frage(text) { key = null; letzte = ''; daten = null; leitung?.schliesse(); leitung = null; post.clear(); $('schreiben').hidden = true; $('liste').replaceChildren(); $('tor').hidden = false; $('fehler').textContent = text || ''; $('stand').textContent = 'Gesperrt'; }
+function frage(text) { key = null; letzte = ''; daten = null; leitung?.schliesse(); leitung = null; post.clear(); $('schreiben').hidden = $('wahl').hidden = true; $('liste').replaceChildren(); $('tor').hidden = false; $('fehler').textContent = text || ''; $('stand').textContent = 'Gesperrt'; }
 async function bild(img, b) {
   try {
     if (!bilder.has(b.datei)) { const r = await fetch('b/' + b.datei); if (!r.ok) throw 0; bilder.set(b.datei, URL.createObjectURL(new Blob([await oeffne(key, new Uint8Array(await r.arrayBuffer()))], { type: b.typ === 'ton' ? 'audio/wav' : 'image/jpeg' }))); }
@@ -79,11 +86,20 @@ function zeige(liste) {
   for (const n of [...liste].reverse()) {
     const a = document.createElement('article'), t = document.createElement('time'), p = document.createElement('p');
     t.dateTime = n.zeit; t.textContent = new Date(n.zeit).toLocaleString('de-AT', { weekday: 'short', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }); p.textContent = n.text;
-    const wer = document.createElement('b'); wer.textContent = n.von === 'du' ? 'Du' : 'Claude'; if (n.von === 'du') a.className = 'du'; a.append(wer, t); if (n.von === 'du') { const o = document.createElement('time'); o.textContent = !post.has(n.id) || okay.has(n.id) ? ' · angekommen' : ' · unterwegs'; a.append(o); } a.append(p);
+    const wer = document.createElement('b'); wer.textContent = n.von === 'du' ? 'Du' : CHATS[chat]; if (n.von === 'du') a.className = 'du'; a.append(wer, t); if (n.von === 'du') { const o = document.createElement('time'); o.textContent = !post.has(n.id) || okay.has(n.id) ? ' · angekommen' : ' · unterwegs'; a.append(o); } a.append(p);
     for (const b of n.bilder || []) { if (b.typ === 'ton') { const o = document.createElement('audio'); o.controls = true; o.preload = 'metadata'; a.append(o); bild(o, b); continue; } const i = document.createElement('img'); i.width = b.b; i.height = b.h; i.alt = b.alt || 'Screenshot'; a.append(i); bild(i, b); }
     ziel.append(a);
   }
-  if (document.hidden && liste.length > gesehen) document.title = `(${liste.length - gesehen}) Nachrichten`; else gesehen = liste.length;
+}
+function reiter(alle) {
+  const w = $('wahl'); w.hidden = false; $('an').textContent = `An ${CHATS[chat]} schreiben`; $('senden').textContent = `An ${CHATS[chat]} senden`;
+  if (!document.hidden) merk.setz('chat-gelesen-' + chat, new Date().toISOString());
+  w.replaceChildren(...Object.entries(CHATS).map(([k, name]) => {
+    const b = document.createElement('button'), seit = merk.lies('chat-gelesen-' + k) || 0, neu = k === chat ? 0 : alle.filter((m) => von(m) === k && m.von !== 'du' && new Date(m.zeit) > new Date(seit)).length;
+    b.type = 'button'; b.textContent = name; b.setAttribute('aria-pressed', k === chat); b.onclick = () => { chat = k; merk.setz('chat-wahl', k); $('meldung').textContent = ''; stand = ''; zeichne(); $('wahl').querySelector('[aria-pressed=true]').focus(); };
+    if (neu) { const s = document.createElement('span'); s.textContent = neu; s.setAttribute('aria-label', neu + ' neu'); b.append(s); } return b;
+  }));
+  if (document.hidden && alle.length > gesehen) document.title = `(${alle.length - gesehen}) Nachrichten`; else gesehen = alle.length;
 }
 // Antworten gehen verschlüsselt über einen zufälligen Kanal beim öffentlichen MQTT-Server von HiveMQ. Der Kanalname steht nur im verschlüsselten Teil.
 function verbinden() {
@@ -95,7 +111,7 @@ function verbinden() {
 }
 function zeichne() {
   if (!daten) return; const fest = new Set(daten.liste.map((m) => m.id)), dazu = [...post.values()].filter((m) => !fest.has(m.id)), jetzt = letzte + dazu.map((m) => m.id + okay.has(m.id));
-  if (jetzt === stand) return; stand = jetzt; zeige([...daten.liste, ...dazu].sort((x, y) => new Date(x.zeit) - new Date(y.zeit)));
+  if (jetzt === stand) return; stand = jetzt; const alle = [...daten.liste, ...dazu].sort((x, y) => new Date(x.zeit) - new Date(y.zeit)); zeige(alle.filter((m) => von(m) === chat)); reiter(alle);
 }
 async function lade() {
   if (laeuft) { nochmal = true; return; } laeuft = true;
@@ -114,17 +130,17 @@ async function lade() {
   } catch { $('stand').textContent = 'Keine Verbindung, neuer Versuch in 30 Sekunden'; } finally { laeuft = false; if (nochmal) { nochmal = false; setTimeout(lade); } }
 }
 $('schreiben').onsubmit = async (e) => {
-  e.preventDefault(); const text = $('text').value.trim(); if (!text || !key || !daten) return;
+  e.preventDefault(); const an = chat, text = $('text').value.trim(); if (!text || !key || !daten) return;
   $('senden').disabled = true; $('meldung').textContent = 'Sendet …';
   try {
-    const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify({ text, zeit: new Date().toISOString() })))), b = new Uint8Array(12 + c.length); b.set(iv); b.set(c, 12);
+    const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify({ text, chat: an, zeit: new Date().toISOString() })))), b = new Uint8Array(12 + c.length); b.set(iv); b.set(c, 12);
     const id = Array.from(crypto.getRandomValues(new Uint8Array(10)), (x) => x.toString(16).padStart(2, '0')).join('');
     await leitung.sende(daten.kanal + '/n/' + id, btoa(String.fromCharCode(...b)));
-    $('text').value = ''; $('meldung').textContent = 'Gesendet. Claude liest es, solange der Laptop läuft.';
+    $('text').value = ''; $('meldung').textContent = `Gesendet. ${CHATS[an]} liest es, solange der Laptop läuft.`;
   } catch { $('meldung').textContent = 'Nicht gesendet, bitte noch einmal versuchen.'; } finally { $('senden').disabled = false; }
 };
 $('tor').onsubmit = (e) => { e.preventDefault(); code = $('code').value.trim(); if (code) { $('fehler').textContent = ''; $('stand').textContent = 'Öffnet …'; lade(); } };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { document.title = 'Chat mit Claude'; gesehen = 1e9; lade().then(() => { gesehen = document.querySelectorAll('article').length; }); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { document.title = 'Chat mit Claude'; stand = ''; lade(); } });
 lade(); setInterval(lade, 30000);
 </script>
 </body>
