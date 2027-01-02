@@ -28,7 +28,7 @@ button { border: 0; background: var(--akzent); color: var(--bg); font-weight: 60
 </main>
 <script type="module">
 import { verbinde } from '../chat/mqtt.js';
-// Nachrichten liegen nur verschlüsselt beim öffentlichen MQTT-Server von HiveMQ. Schlüssel und Kanal entstehen aus dem Code.
+// Nachrichten liegen nur verschlüsselt beim öffentlichen MQTT-Server von EMQX. Schlüssel und Kanal entstehen aus dem Code.
 const $ = (id) => document.getElementById(id), SALZ = 'TF0XeJxkHu5UEqidScLYuA==', RUNDEN = 600000, bytes = (s) => Uint8Array.from(atob(s), (z) => z.charCodeAt(0)), hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join(''), LAGER = 'chat-code', alle = new Map(); let key, kanal, leitung, pause;
 const merk = (c) => { try { if (c === undefined) return localStorage.getItem(LAGER); c ? localStorage.setItem(LAGER, c) : localStorage.removeItem(LAGER); } catch {} };
 function zeichne() {
@@ -39,7 +39,7 @@ function zeichne() {
 async function oeffne(code) {
   $('stand').textContent = 'Öffnet …'; const roh = await crypto.subtle.importKey('raw', new TextEncoder().encode(code.toLowerCase().replace(/[^a-z0-9]/g, '')), 'PBKDF2', false, ['deriveBits']), b = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(SALZ), iterations: RUNDEN }, roh, 384));
   key = await crypto.subtle.importKey('raw', b.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']); kanal = 'tk-' + hex(b.slice(32)); alle.clear(); leitung?.schliesse(); clearTimeout(pause);
-  leitung = verbinde({ themen: [kanal + '/m/+'], beiStatus: (an) => { $('senden').disabled = !an; $('stand').textContent = an ? 'Verbunden' : 'Keine Verbindung, neuer Versuch läuft'; if (an && !alle.size) pause = setTimeout(() => { if (!alle.size) { merk(''); leitung.schliesse(); $('stand').textContent = 'Gesperrt'; $('tor').hidden = false; $('fehler').hidden = false; $('fehler').textContent = 'Keine Nachrichten gefunden. Stimmt der Code?'; } }, 6000); },
+  leitung = verbinde({ url: 'wss://broker.emqx.io:8084/mqtt', themen: [kanal + '/m/+'], beiStatus: (an) => { $('senden').disabled = !an; $('stand').textContent = an ? 'Verbunden' : 'Keine Verbindung, neuer Versuch läuft'; if (an && !alle.size) pause = setTimeout(() => { if (!alle.size) { merk(''); leitung.schliesse(); $('stand').textContent = 'Gesperrt'; $('tor').hidden = false; $('fehler').hidden = false; $('fehler').textContent = 'Keine Nachrichten gefunden. Stimmt der Code?'; } }, 6000); },
     beiNachricht: async (thema, text) => { const id = thema.split('/').pop(); if (!text) { alle.delete(id); zeichne(); return; } try { const r = bytes(text); alle.set(id, JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: r.slice(0, 12) }, key, r.slice(12))))); merk(code); $('tor').hidden = true; $('schreiben').hidden = false; zeichne(); } catch {} } });
 }
 $('tor').onsubmit = (e) => { e.preventDefault(); $('fehler').hidden = true; if ($('code').value.trim()) oeffne($('code').value.trim()); };
